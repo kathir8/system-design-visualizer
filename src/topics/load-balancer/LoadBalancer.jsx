@@ -77,7 +77,7 @@ export function LoadBalancer() {
               ))
             )}
           </div>
-          {trying && <TryPanel sim={sim} change={change} t={t} showTypes={showTypes} />}
+          {trying && <TryPanel sim={sim} change={change} t={t} skin={skin} showTypes={showTypes} />}
           <div className="move">
             <button onClick={() => go(at - 1)} disabled={at === 0}>{t(ui.back)}</button>
             {trying
@@ -95,7 +95,7 @@ export function LoadBalancer() {
   )
 }
 
-function TryPanel({ sim, change, t, showTypes }) {
+function TryPanel({ sim, change, t, skin, showTypes }) {
   const type = allTypes.find((a) => a.id === sim.algo)
   // "Strong counter" needs a strong counter to make sense, so Counter 1 becomes one.
   const choose = (id) => change((s) => { s.algo = id; s.makeStrong(0, id === 'weighted') })
@@ -122,7 +122,7 @@ function TryPanel({ sim, change, t, showTypes }) {
         <div className="seg four">
           {allTypes.slice(0, 4).map((a) => <button key={a.id} type="button" aria-pressed={sim.algo === a.id} onClick={() => choose(a.id)}>{a.name}</button>)}
         </div>
-        <p className="hint"><b>Good when:</b> {t(type.when)} <button type="button" onClick={() => showTypes(type.id)}>See its good and bad day</button></p>
+        <p className="hint"><b>Good when:</b> {t(type.when[skin])} <button type="button" onClick={() => showTypes(type.id)}>See its good and bad day</button></p>
       </fieldset>
     </div>
   )

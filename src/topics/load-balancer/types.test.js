@@ -66,3 +66,18 @@ test('l7: the line moves to the helper', () => {
   const { door, peak } = run('l7', 'bad', 25)
   assert.ok(door >= 4 && Math.max(...peak) <= 2, `${door} ${peak}`)
 })
+
+test('shop words and computer words never mix, in both languages', () => {
+  const computerWords = /\b(servers?|requests?|load balancer|apps?|websites?|IP)\b/i
+  const shopWords = /\b(counters?|helper|customers?|owner|bill|kadai)\b/i
+  for (const t of allTypes) {
+    for (const part of ['good', 'bad', 'gain', 'cost', 'when', 'real']) {
+      for (const lang of ['en', 'ta']) {
+        const where = `${t.id} ${part} ${lang}`
+        assert.ok(t[part].shop[lang] && t[part].computer[lang], where)
+        assert.doesNotMatch(t[part].shop[lang], computerWords, `${where} shop`)
+        assert.doesNotMatch(t[part].computer[lang], shopWords, `${where} computer`)
+      }
+    }
+  }
+})

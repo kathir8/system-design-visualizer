@@ -6,7 +6,7 @@ import { allTypes, typeGroups, typesIntro } from './types.js'
 const facts = [['gain', 'What you gain'], ['cost', 'What it costs'], ['when', 'Choose it when'], ['real', 'In real life']]
 
 // Each type is a small story with a good day and a bad day, so its strong and
-// weak sides are seen before they are named.
+// weak sides are seen before they are named. All words follow the Shop / Computer view.
 export function Types({ id, pick, skin, setSkin }) {
   const { t } = useLang()
   const [day, setDay] = useState('good')
@@ -51,13 +51,13 @@ export function Types({ id, pick, skin, setSkin }) {
         </div>
         <div className="type-story">
           <div aria-live="polite">
-            <h3>{type.name}</h3>
-            <p className="type-day">{t(type[day])}</p>
+            <h3>{skin === 'shop' ? type.name : type.tech}</h3>
+            <p className="type-day">{t(type[day][skin])}</p>
           </div>
           <dl>
-            {facts.map(([key, head]) => <div key={key} className={key}><dt>{head}</dt><dd>{t(type[key])}</dd></div>)}
+            {facts.map(([key, head]) => <div key={key} className={key}><dt>{head}</dt><dd>{t(type[key][skin])}</dd></div>)}
           </dl>
-          <p className="setting">In NGINX: <code>{type.setting}</code></p>
+          {skin === 'computer' && <p className="setting">In NGINX: <code>{type.setting}</code></p>}
         </div>
       </div>
     </section>

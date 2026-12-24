@@ -180,6 +180,9 @@ and the picture**. Do not write a dry list called "What, Why, Where, When, How".
 - Give each type an everyday name first and its technical name second.
 - Show each type with a **good day** (a case where it works well) and a **bad day** (a case where it
   has trouble). Both are real simulations, and both have tests.
+- All words beside the picture follow the view. In Shop view they talk only about the shop, and in
+  Computer view only about computers. This includes "In real life": a daily-life place in Shop view,
+  and an app or website in Computer view.
 - For each type write: what you gain, what it costs, choose it when, and a real-life example.
 - Every type offered in "Try it yourself" must be explained in the types section.
 
