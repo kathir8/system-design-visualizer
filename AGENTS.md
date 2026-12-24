@@ -158,6 +158,14 @@ These were decided by the project owner. Do not change them without asking.
 - The animation must be a real simulation, not a drawing that pretends. If the text says
   "the line grows", the simulation must really make the line grow.
 
+**Test, fix, and test again. This rule is strict.** After building a topic, test every story step and every
+type fully, on its good day and its bad day, in both views. If anything is wrong, fix it properly and test
+everything again. Repeat this until everything works correctly. Only then is the topic done.
+
+- The picture must match its words **all the time**, not only at some moments. If the text says "nobody
+  answers", the picture must never show somebody answering.
+- Watch each picture for longer than one full loop.
+
 ### 2. What every topic must answer
 
 A learner must leave with the full picture of the concept. Teach the answers **through the story
@@ -335,14 +343,16 @@ A plain string is always English.
 8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
    This opens it on the main page and counts it as done.
 9. Run `npm run status`, `npm test` and `npm run build`.
-10. Go through the checklist below, then commit.
+10. Test every step and every type fully. Fix what is wrong and test everything again, until all of it works.
+11. Go through the checklist below, then commit.
 
 The shared parts are used by every topic. Do not copy them into a topic. The comment at the top of
 `StepPlayer.jsx` and `Types.jsx` says what a topic must give them. If you change a shared part, check every finished topic again.
 
 ## Checklist: a topic is done when
 
-- [ ] Every step teaches one idea, and the picture really shows it
+- [ ] Every step and every type was tested fully, fixed, and tested again until nothing was wrong
+- [ ] Every step teaches one idea, and the picture shows it all the time, not only sometimes
 - [ ] Sections and headings match the list in "Sections and headings of a topic page"
 - [ ] What, why, how, where, when, gain and cost are all answered through the story
 - [ ] Every common type has a good day, a bad day, gain, cost, when and a real example

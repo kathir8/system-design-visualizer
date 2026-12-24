@@ -16,7 +16,7 @@ const scores = (sim) => [
   { label: labels.served, value: sim.done },
   { label: labels.waiting, value: sim.waiting },
   { label: labels.lost, value: sim.lost, bad: sim.lost > 0 },
-  { label: labels.time, value: `${sim.averageTime?.toFixed(1) ?? 0}s` },
+  { label: labels.time, value: sim.averageTime ? `${sim.averageTime.toFixed(1)}s` : '–' },
 ]
 
 export function LoadBalancer() {

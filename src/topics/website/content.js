@@ -6,7 +6,7 @@ import { PARTS } from './sim.js'
 
 export const steps = [
   {
-    sim: { visitors: 4, talk: true, every: 1.2 },
+    sim: { visitors: 4, talk: true, every: 1.2, newPhones: true },
     title: 'Everybody asks the same question',
     shop: {
       en: 'A sweet shop is famous. From every home, people send someone to ask, “What is the price today?” The owner tells them one by one. The others stand and wait.',
@@ -18,7 +18,7 @@ export const steps = [
     },
   },
   {
-    sim: { visitors: 3, talk: true, every: 1.4, events: [{ at: 5, off: true, night: true }, { at: 13, on: true, night: false }], loop: 18 },
+    sim: { visitors: 3, talk: true, every: 1.4, events: [{ at: 0, off: true, night: true }] },
     title: 'At night, nobody answers',
     shop: {
       en: 'Night comes and the owner goes to sleep. People still want to know the price, but there is nobody to tell them. They go back with no answer.',
@@ -66,7 +66,7 @@ export const steps = [
     },
   },
   {
-    sim: { visitors: 3, every: 6, events: [{ at: 6, price: 25 }, { at: 19, price: 20 }], loop: 26 },
+    sim: { visitors: 3, every: 6, events: [{ at: 8, price: 25 }, { at: 20, price: 30 }, { at: 32, price: 20 }], loop: 36 },
     title: 'Change it once, everyone can see it',
     shop: {
       en: 'The price changes. The owner corrects one page, not a thousand papers. The next person who asks gets the new price. But a paper that is already at home still shows the old one.',
@@ -78,7 +78,7 @@ export const steps = [
     },
   },
   {
-    sim: { visitors: 3, every: 2.6, events: [{ at: 5, off: true }, { at: 12.5, on: true }], loop: 20 },
+    sim: { visitors: 3, every: 2.6, events: [{ at: 0, off: true }] },
     title: 'What if the desk is closed?',
     shop: {
       en: 'The page is safe inside, but the desk is closed. A helper who comes now goes back with nothing. So the shop pays for a desk that somebody looks after day and night.',
@@ -90,7 +90,7 @@ export const steps = [
     },
   },
   {
-    sim: { visitors: 4, every: 0.9, travel: 0.7 },
+    sim: { visitors: 4, every: 0.9, travel: 0.7, marks: true },
     title: 'You use this every day',
     shop: {
       en: 'Exam marks used to be on a paper on the school wall. Everyone had to go there and push through the crowd. Now the same list reaches every home, and nobody has to stand in the sun.',
@@ -115,6 +115,7 @@ export const tryIt = {
 // Names of the numbers and controls. Always English. Some follow the Shop / Computer view.
 export const labels = {
   opened: 'Opened',
+  answered: 'Answered',
   waiting: 'Waiting',
   lost: 'No answer',
   wrong: 'Not helpful',

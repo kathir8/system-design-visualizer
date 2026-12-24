@@ -12,10 +12,10 @@ import { code } from './code.js'
 
 const mood = (sim, skin) => moods[sim.mood === 'off' && skin === 'shop' ? 'closed' : sim.mood]
 const scores = (sim) => [
-  { label: labels.opened, value: sim.done },
+  { label: sim.talk ? labels.answered : labels.opened, value: sim.done },
   { label: labels.waiting, value: sim.waiting },
   sim.wantsOwn ? { label: labels.wrong, value: sim.wrong, bad: sim.wrong > 0 } : { label: labels.lost, value: sim.lost, bad: sim.lost > 0 },
-  { label: labels.time, value: `${sim.averageTime?.toFixed(1) ?? 0}s` },
+  { label: labels.time, value: sim.averageTime ? `${sim.averageTime.toFixed(1)}s` : '–' },
 ]
 
 export function Website() {

@@ -68,7 +68,7 @@ export const typeGroups = [
           },
         },
         bad: {
-          sim: { visitors: 4, every: 0.3, own: true, wantsOwn: true, work: 1.6 },
+          sim: { visitors: 4, every: 0.3, own: true, wantsOwn: true, work: 1.6, newPhones: true },
           shop: {
             en: 'On a festival day everyone asks at the same time. Each paper is written by hand, so a line forms and everyone waits.',
             ta: 'Deepavali naal, ellarum ore nerathula kekkuranga. Ovvoru paper-um kaiyala ezhudhanum. So line nikkudhu, ellarum wait pannuranga.',
@@ -98,7 +98,7 @@ export const typeGroups = [
       {
         id: 'app', name: 'Frame once, then small notes', tech: 'Single-page app (client-side rendering)',
         good: {
-          sim: { visitors: 3, every: 1.8, parts: ['frame', 'note'], keepFirst: true, own: true, wantsOwn: true, heavy: 2.4 },
+          sim: { visitors: 3, every: 1.8, parts: ['frame', 'note'], keepFirst: true, own: true, wantsOwn: true, heavy: 2.4, events: [{ at: 16, newDay: true }], loop: 16 },
           shop: {
             en: 'The first time, the shop sends a big empty frame to your home. After that it sends only a small note, and you put it in the frame. The first time is slow. Every time after that is quick.',
             ta: 'Mudhal thadava, kadai oru periya kaali frame-a un veetuku anuppum. Adhuku apram chinna note mattum varum, nee adha frame la vechuppa. Mudhal thadava slow, apram ellam fast.',

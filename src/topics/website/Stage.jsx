@@ -8,7 +8,7 @@ const CLOTHES = ['#e0457b', '#2340c7', '#0f8a67', '#8a4bd0']
 const words = {
   home: 'Home', phone: 'Phone', owner: 'Owner', laptop: 'Your laptop', desk: 'Shop desk', server: 'Server',
   asleep: 'Sleeping', closed: 'Closed', off: 'Off',
-  old: 'Old price', wrong: 'Not my order', noAnswer: 'No answer', notFound: 'Not found', orders: 'Orders', waiting: 'Waiting', opening: 'Opening',
+  old: 'Old price', wrong: 'Not my order', noAnswer: 'No answer', notFound: 'Not found', orders: 'Orders', marks: 'Marks', waiting: 'Waiting', opening: 'Opening', again: 'Refreshing',
 }
 const PAGE = { w: 100, h: 84 }
 
@@ -44,7 +44,7 @@ function layout(tall, n) {
 
 const mix = (a, b, t, s = { x: 0, y: 0 }) => ({ x: a.x + (b.x - a.x) * t + s.x, y: a.y + (b.y - a.y) * t + s.y })
 
-function target(r, sim, L) {
+function target(r, sim, L, skin) {
   const home = L.homes[r.who]
   if (!home) return null
   const door = L.door(home)
@@ -52,6 +52,7 @@ function target(r, sim, L) {
   if (r.phase === 'go') return mix(door, L.slot(sim.queue.length), t, { x: -L.side.x, y: -L.side.y })
   if (r.phase === 'wait') return L.slot(sim.queue.indexOf(r))
   if (r.phase === 'make') return L.front
+  if (r.refused && skin === 'computer') return L.front
   if (r.phase === 'back') return mix(L.front, door, t, L.side)
   return null
 }
@@ -59,14 +60,15 @@ function target(r, sim, L) {
 const labelOf = (part, skin) => partNames[part]?.[skin === 'shop' ? 'name' : 'tech']
 
 function Traveller({ r, x, y, skin, tall }) {
-  const lost = r.phase === 'lost'
+  // A server that is off sends nothing back, so in the computer view the request ends there.
+  const lost = Boolean(r.refused) && skin === 'computer'
   const back = r.phase === 'back'
   const nothing = back && !r.found
   const label = labelOf(r.part, skin)
   const color = lost || nothing ? RED : CLOTHES[r.who]
-  if (r.t < 0) return null
+  if (r.t < 0 || (lost && r.t > 0.6)) return null
   return (
-    <g transform={`translate(${x} ${y + (lost ? r.t * 14 : 0)})`} opacity={lost ? 1 - Math.max(0, r.t - 0.4) / 0.6 : 1}>
+    <g transform={`translate(${x} ${y})`} opacity={lost ? 1 - r.t / 0.6 : 1}>
       {skin === 'shop' ? (
         <>
           <path d="M-9 11a9 10 0 0 1 18 0z" fill={color} />
@@ -109,7 +111,23 @@ function Page({ page, sim, who }) {
         : <rect x="52" y="24" width="40" height="14" rx="3" fill="#dfe4f4" />}
       <path d="M52 46h40M52 53h28" stroke="#8d91a8" strokeWidth="2.6" strokeLinecap="round" />
       <rect x="6" y="63" width="88" height="15" rx={looks ? 7 : 0} fill={looks ? '#ffc931' : '#fff'} stroke={looks ? INK : '#8d91a8'} strokeWidth="1.4" strokeDasharray={has('actions') || app ? undefined : '3 3'} />
-      <text x="50" y="74.5" className="page-button">{has('actions') || app ? 'Buy' : 'Buy ?'}</text>
+      <text x="50" y="74.5" className="page-button">{page.own ? 'My order' : has('actions') || app ? 'Buy' : 'Buy ?'}</text>
+    </>
+  )
+}
+
+// The list that used to hang on the school wall: roll number and marks.
+function Marks() {
+  return (
+    <>
+      <rect width="100" height="18" fill="#2340c7" />
+      <text x="50" y="13" className="page-button" style={{ fill: '#fff' }}>Exam marks</text>
+      {[[101, 92], [102, 78], [103, 85]].map(([roll, mark], k) => (
+        <g key={roll} transform={`translate(0 ${37 + k * 19})`}>
+          <text x="28" className="page-button">{roll}</text><text x="72" className="page-button">{mark}</text>
+          {k < 2 && <path d="M8 6h84" stroke="#c5cbe0" strokeWidth="1.2" />}
+        </g>
+      ))}
     </>
   )
 }
@@ -120,7 +138,8 @@ function Home({ v, i, at, L, sim, skin, onTap }) {
   const { page } = v
   const wrong = sim.wantsOwn && page && !page.error && !page.own
   const bad = page?.error ?? (wrong ? 'wrong' : sim.isOld(v) ? 'old' : '')
-  const state = bad || (v.busy ? (page?.parts.size ? 'opening' : 'waiting') : '')
+  const complete = page && (page.parts.has('page') || sim.parts.every((p) => page.parts.has(p) || sim.missing.has(p)))
+  const state = bad || (!v.busy ? '' : !page || page.error || sim.talk ? 'waiting' : complete ? 'again' : 'opening')
   const { w, h } = PAGE
   const tap = onTap && {
     role: 'button', tabIndex: 0, className: 'tap', onClick: () => onTap(i),
@@ -138,7 +157,7 @@ function Home({ v, i, at, L, sim, skin, onTap }) {
           {!page ? (v.busy && <g fill="#aab2cf">{[34, 50, 66].map((x) => <circle key={x} cx={x} cy="42" r="4" />)}</g>)
             : page.error ? <path d="M36 30v5M64 30v5M34 60q16-16 32 0" fill="none" stroke="#6b7192" strokeWidth="4" strokeLinecap="round" />
             : sim.talk ? <g><path d="M10 14h80v44h-44l-14 14v-14h-22z" fill="#dbe3ff" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" /><text x="50" y="45" className="page-number">₹{page.price}</text></g>
-            : <Page page={page} sim={sim} who={i} />}
+            : sim.marks ? <Marks /> : <Page page={page} sim={sim} who={i} />}
         </svg>
         <rect width={w} height={h} fill="none" stroke={bad ? RED : INK} strokeWidth="2" />
       </g>
@@ -176,7 +195,7 @@ function Desk({ sim, L, skin }) {
             <path d={on ? 'M-6-8v3M6-8v3M-5 2q5 4 10 0' : 'M-9-6h6M3-6h6'} stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" /></g>
         ) : (
           <g><rect x="-34" y="-28" width="68" height="56" rx="4" fill="#fff" stroke={INK} strokeWidth="2.2" />
-            <text y="0" className={sim.own ? 's-label' : 'desk-price'}>{sim.own ? words.orders : `₹${sim.price}`}</text><path d="M-22 11h44M-22 19h28" stroke="#8d91a8" strokeWidth="3" strokeLinecap="round" /></g>
+            <text y="0" className={sim.own || sim.marks ? 's-label' : 'desk-price'}>{sim.own ? words.orders : sim.marks ? words.marks : `₹${sim.price}`}</text><path d="M-22 11h44M-22 19h28" stroke="#8d91a8" strokeWidth="3" strokeLinecap="round" /></g>
         )}
       </g>
       {files && files.map((p, k) => {
@@ -206,7 +225,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
   const now = new Map()
   for (const r of sim.trips) {
     const old = before.get(r.id)
-    const to = target(r, sim, L) ?? old
+    const to = target(r, sim, L, skin) ?? old
     if (!to) continue
     // Ease towards the target so people walk up the line instead of jumping.
     now.set(r.id, old && playing ? { x: old.x + (to.x - old.x) * 0.3, y: old.y + (to.y - old.y) * 0.3 } : to)

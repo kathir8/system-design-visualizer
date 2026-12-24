@@ -22,7 +22,8 @@ export class Sim {
     this.own = cfg.own ?? false // the page is made for one person
     this.wantsOwn = cfg.wantsOwn ?? false // visitors ask about their own order
     this.keepFirst = cfg.keepFirst ?? false // the first part is remembered after one visit
-    this.newPhones = cfg.newPhones ?? false // every visit is somebody's first visit
+    this.newPhones = cfg.newPhones ?? false // every visit starts with an empty home or screen
+    this.marks = cfg.marks ?? false // the page is a list of exam marks, not a price list
     this.heavy = cfg.heavy ?? 1 // how much slower the first part comes back
     this.events = cfg.events ?? []
     this.loop = cfg.loop ?? 0
@@ -42,6 +43,7 @@ export class Sim {
     this.wrong = 0 // pages that opened but did not answer the visitor
     this.recent = [] // last opened pages: seconds each one took
     this.setVisitors(cfg.visitors)
+    this.runEvents() // so the very first picture is already right
   }
 
   setVisitors(n) {
@@ -77,9 +79,15 @@ export class Sim {
     parts.forEach((part, k) => this.trips.push({ id: nextId++, who, round: v.round, part, phase: 'go', t: -0.45 * k }))
   }
 
+  // Everyone is a first-time visitor again.
+  forget() {
+    this.drop(() => true)
+    this.visitors.forEach((v, i) => Object.assign(v, { page: null, busy: false, kept: false, pending: 0, next: this.time + 0.3 + i * 0.5 }))
+  }
+
   turnOff() {
     this.on = false
-    for (const r of [this.busy, ...this.queue]) if (r) this.fail(r)
+    for (const r of [this.busy, ...this.queue]) if (r) this.refuse(r)
     this.busy = null
     this.queue = []
   }
@@ -88,10 +96,13 @@ export class Sim {
     this.on = true
   }
 
-  // Nobody answered. The old page is replaced only if the first part failed.
+  // The desk is closed, so the helper turns back with nothing.
+  refuse(r) {
+    Object.assign(r, { phase: 'back', t: 0, found: false, refused: true })
+  }
+
+  // Home again with no answer. The old page is replaced only if the first part failed.
   fail(r) {
-    r.phase = 'lost'
-    r.t = 0
     this.lost++
     const v = this.visitors[r.who]
     v.failed = true
@@ -100,6 +111,7 @@ export class Sim {
   }
 
   deliver(r) {
+    if (r.refused) return this.fail(r)
     const v = this.visitors[r.who]
     if (r.part === this.parts[0]) {
       if (!r.found) {
@@ -138,6 +150,7 @@ export class Sim {
       if (e.on) this.turnOn()
       if (e.price !== undefined) this.price = e.price
       if (e.night !== undefined) this.night = e.night
+      if (e.newDay) this.forget()
     })
     if (this.loop && t >= this.loop) {
       this.cycleStart = this.time
@@ -155,7 +168,7 @@ export class Sim {
       r.t += dt / (this.travel * (r.phase === 'back' && r.part === this.parts[0] ? this.heavy : 1))
       if (r.t < 1) continue
       if (r.phase === 'go') {
-        if (!this.on) this.fail(r)
+        if (!this.on) this.refuse(r)
         else {
           r.phase = 'wait'
           this.queue.push(r)

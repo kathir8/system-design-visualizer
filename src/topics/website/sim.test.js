@@ -13,24 +13,26 @@ const run = (sim, seconds, look = () => {}) => {
 }
 const make = (n) => new Sim(steps[n - 1].sim)
 
-test('1: the owner helps one person while others wait', () => {
-  let most = 0
-  const sim = run(make(1), 30, (s) => { most = Math.max(most, s.waiting) })
-  assert.ok(most >= 3, `${most}`)
+test('1: the owner helps one person while others wait, all the time', () => {
+  let line = 0
+  const sim = run(make(1), 90, (s, t) => { if (t > 5 && s.waiting >= 2) line++ })
+  assert.ok(line / (85 * 60) > 0.8, `a line is seen ${line / (85 * 60)} of the time`)
   assert.ok(sim.averageTime > 4, `${sim.averageTime}`)
+  assert.equal(sim.lost, 0)
 })
-test('2: nobody gets an answer at night, and answers return in the morning', () => {
-  let atNight, morning
-  const sim = run(make(2), 17.9, (s, t) => {
-    if (t === 6.5) atNight = s.done
-    if (t === 13) morning = s.done
+test('2: it is always night, and nobody ever gets an answer', () => {
+  const sim = run(make(2), 90, (s) => {
+    assert.ok(s.night && !s.on)
+    assert.equal(s.done, 0)
+    assert.ok(s.visitors.every((v) => !v.page || v.page.error === 'noAnswer'))
+    // Everyone who reached the shop is walking back with nothing.
+    assert.ok(s.trips.every((r) => r.phase === 'go' || (r.phase === 'back' && r.refused)))
   })
-  assert.equal(morning, atNight)
-  assert.ok(sim.lost >= 3 && sim.done > morning, `lost ${sim.lost}`)
+  assert.ok(sim.lost > 20)
 })
 test('3: the page is handed out quickly, also at night', () => {
   let before, after
-  const sim = run(make(3), 60, (s, t) => {
+  const sim = run(make(3), 90, (s, t) => {
     if (t === 6) { assert.ok(s.night); before = s.done }
     if (t === 12) { assert.ok(s.night); after = s.done }
   })
@@ -49,6 +51,9 @@ test('4: one helper goes, asks and brings the page back', () => {
   assert.ok(seen.includes('go') && seen.includes('back'))
   assert.ok(sim.visitors[0].page.parts.has('page'))
 })
+test('4 and 5: nothing is ever lost', () => {
+  for (const n of [4, 5]) assert.equal(run(make(n), 90).lost, 0)
+})
 test('5: words come first, and the other parts are asked only after that', () => {
   const order = []
   run(make(5), 9, (s) => {
@@ -59,22 +64,36 @@ test('5: words come first, and the other parts are asked only after that', () =>
   assert.equal(order[0], 'words')
   assert.deepEqual([...order].sort(), [...PARTS].sort())
 })
-test('6: open pages stay old until they are opened again', () => {
-  let sawOld = false
-  const sim = run(make(6), 18, (s) => {
-    const prices = s.visitors.map((v) => v.page?.price)
-    if (s.price === 25 && prices.includes(20) && prices.includes(25)) sawOld = true
+test('6: a new page has the new price, and open pages stay old until they are opened again', () => {
+  let old = 0
+  let changes = 0
+  let last = make(6).price
+  let everyoneHasIt = true
+  run(make(6), 108, (s) => {
+    if (s.price !== last) {
+      // Before the price changes again, every home has seen the last one.
+      assert.ok(everyoneHasIt, `a home missed the price ${last}`)
+      changes++
+      last = s.price
+      everyoneHasIt = false
+      assert.ok(s.visitors.every((v) => s.isOld(v)), 'open pages do not change by themselves')
+    }
+    if (s.visitors.every((v) => v.page?.price === s.price)) everyoneHasIt = true
+    if (s.visitors.some((v) => s.isOld(v))) old++
   })
-  assert.ok(sawOld)
-  assert.deepEqual(sim.visitors.map((v) => v.page.price), [25, 25, 25])
+  assert.ok(changes >= 8, `${changes}`)
+  assert.ok(old / (108 * 60) > 0.4, `old pages are seen ${old / (108 * 60)} of the time`)
 })
-test('7: with the desk closed every new visit fails, and then it works again', () => {
-  let stayed = false
-  const sim = run(make(7), 12, (s) => { if (!s.on && s.visitors.some((v) => v.page?.parts.has('page'))) stayed = true })
-  assert.ok(stayed)
+test('7: the desk is always closed, and every home gets no answer', () => {
+  const sim = run(make(7), 90, (s) => {
+    assert.ok(!s.on)
+    assert.equal(s.done, 0)
+  })
   assert.ok(sim.visitors.every((v) => v.page.error === 'noAnswer'))
-  run(sim, 6.5)
-  assert.ok(sim.visitors.every((v) => !v.page.error))
+})
+test('2 and 7: the very first picture is already right', () => {
+  assert.ok(make(2).night && !make(2).on)
+  assert.ok(!make(7).on)
 })
 test('8: many homes open the page and nobody is refused', () => {
   const sim = run(make(8), 60)

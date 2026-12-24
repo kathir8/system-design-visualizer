@@ -45,14 +45,16 @@ test('6: shortest line keeps the slow counter calm', () => {
 test('7: a crash loses a few, then the health check stops it', () => {
   const sim = new Sim(steps[6].sim)
   const at = {}
-  for (let i = 0; i < 15 * 60; i++) {
+  let helpedAgain = false
+  for (let i = 0; i < 19 * 60; i++) {
     sim.step(1 / 60)
     if (i === 6 * 60) at.six = sim.lost
-    if (i === 10 * 60) at.ten = sim.lost
+    if (i === 13 * 60) at.ten = sim.lost
+    if (i > 14 * 60 && i < 18.9 * 60 && sim.servers[1].busy) helpedAgain = true
   }
   assert.ok(at.six >= 1)
   assert.equal(at.ten, at.six)
-  assert.ok(sim.servers[1].up && sim.servers[1].knownUp)
+  assert.ok(helpedAgain, 'people go to the counter again after it opens')
 })
 test('8: the backup helper takes over', () => {
   const sim = new Sim(steps[7].sim)
@@ -69,6 +71,33 @@ test('9: the ready shop serves the sudden crowd', () => {
   const { sim, peak } = run(steps[8].sim, 60)
   assert.equal(sim.lost, 0)
   assert.ok(sim.done > 100 && Math.max(...peak) <= 3, `done ${sim.done} peak ${peak}`)
+})
+
+// The picture must match the words all the time, not only at some moments. Each check runs for 90 seconds.
+const share = (n, from, test) => {
+  const sim = new Sim(steps[n - 1].sim)
+  let yes = 0
+  let all = 0
+  for (let i = 0; i < 90 * 60; i++) {
+    sim.step(1 / 60)
+    if (i / 60 < from) continue
+    all++
+    if (test(sim)) yes++
+  }
+  return yes / all
+}
+const line = (s, i) => s.servers[i].queue.length
+test('always: the pictures never stop showing what the words say', () => {
+  const must = (name, got, least) => assert.ok(got >= least, `${name}: ${got}`)
+  must('1 calm', share(1, 0, (s) => s.lost === 0 && line(s, 0) <= 1), 1)
+  must('2 long line', share(2, 8, (s) => line(s, 0) >= 4), 0.98)
+  must('3 long line beside empty counters', share(3, 8, (s) => line(s, 0) >= 4 && !line(s, 1) && !line(s, 2)), 0.98)
+  must('4 short lines', share(4, 0, (s) => s.lost === 0 && s.waiting <= 4), 1)
+  must('5 only the slow line is long', share(5, 20, (s) => line(s, 1) >= 4 && line(s, 0) <= 2 && line(s, 2) <= 2), 0.98)
+  must('6 short lines', share(6, 0, (s) => s.lost === 0 && line(s, 1) <= 2), 1)
+  must('7 one counter closed', share(7, 0, (s) => !s.servers[1].up), 0.65)
+  must('8 first helper away', share(8, 0, (s) => !s.lbUp), 0.65)
+  must('9 a crowd, and nobody sent away', share(9, 2, (s) => s.rate > 4 && s.lost === 0), 1)
 })
 
 // "Try it yourself": run for some seconds and return the longest line at counter 2 and the last message.

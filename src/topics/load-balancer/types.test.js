@@ -67,6 +67,24 @@ test('l7: the line moves to the helper', () => {
   assert.ok(door >= 4 && Math.max(...peak) <= 2, `${door} ${peak}`)
 })
 
+test('always: bad days keep showing their problem', () => {
+  const share = (id, from, test) => {
+    const sim = new Sim(allTypes.find((t) => t.id === id).bad.sim)
+    let yes = 0
+    for (let i = 0; i < 90 * 60; i++) { sim.step(1 / 60); if (i / 60 >= from && test(sim, sim.servers.map((s) => s.queue.length))) yes++ }
+    return yes / ((90 - from) * 60)
+  }
+  const got = {
+    turn: share('turn', 20, (s, q) => q[1] >= 4 && q[0] <= 2 && q[2] <= 2),
+    shortest: share('shortest', 5, (s) => s.servers[1].broken && s.recentLost.length > 0),
+    weighted: share('weighted', 15, (s, q) => q[0] >= 4 && q[1] <= 2 && q[2] <= 2),
+    same: share('same', 20, (s, q) => q[0] >= 3 && q[1] <= 1 && q[2] <= 1),
+    l4: share('l4', 5, (s) => s.recentLost.length > 0),
+    l7: share('l7', 15, (s) => s.reading.length >= 3),
+  }
+  for (const [id, n] of Object.entries(got)) assert.ok(n > 0.9, `${id}: ${n}`)
+})
+
 test('shop words and computer words never mix, in both languages', () => {
   const computerWords = /\b(servers?|requests?|load balancer|apps?|websites?|IP)\b/i
   const shopWords = /\b(counters?|helper|customers?|owner|bill|kadai)\b/i

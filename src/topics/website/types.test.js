@@ -23,7 +23,8 @@ for (const t of allTypes) {
   test(`${t.id}: a good day helps everyone`, () => {
     const { sim } = run(t.id, 'good', 60)
     assert.equal(sim.lost + sim.wrong, 0)
-    assert.ok(sim.averageTime < 3, `${sim.averageTime}`)
+    // The app's slow first opening is part of its good day, so its average is a little higher.
+    assert.ok(sim.averageTime < (t.id === 'app' ? 3.6 : 3), `${sim.averageTime}`)
   })
 }
 test('ready: quick pages, but none of them answers the visitor', () => {
@@ -38,8 +39,18 @@ test('fresh: a crowd makes a line and long waits', () => {
   assert.ok(bad.sim.averageTime > good.sim.averageTime * 2, `${bad.sim.averageTime} ${good.sim.averageTime}`)
 })
 test('app: the first opening is slow and the next ones are quick', () => {
-  const { times } = run('app', 'good', 30)
+  const { times } = run('app', 'good', 15)
   assert.ok(Math.min(...times.slice(0, 3)) > Math.max(...times.slice(3)) * 1.8, `${times}`)
+})
+test('app: the slow first opening is shown again in every round', () => {
+  const { times } = run('app', 'good', 80)
+  assert.ok(times.filter((t) => t > 4).length >= 12, `${times.map((t) => t.toFixed(1))}`)
+})
+test('fresh: on a bad day there is a line almost all the time', () => {
+  const sim = new Sim(allTypes.find((t) => t.id === 'fresh').bad.sim)
+  let line = 0
+  for (let i = 0; i < 90 * 60; i++) { sim.step(1 / 60); if (i > 300 && sim.waiting >= 2) line++ }
+  assert.ok(line / (85 * 60) > 0.8, `${line / (85 * 60)}`)
 })
 test('app: on a bad day the screen is empty most of the time', () => {
   const { emptyShare } = run('app', 'bad', 40)

@@ -111,7 +111,7 @@ export const typeGroups = [
           },
         },
         bad: {
-          sim: { ...CROWD, rate: 2.4, strong: [0], algo: 'weighted', events: [{ at: 2, slow: 0 }, { at: 15, normal: 0 }], loop: 22 },
+          sim: { ...CROWD, rate: 2.4, strong: [0], algo: 'weighted', events: [{ at: 1, slow: 0 }] },
           shop: {
             en: 'Today Counter 1 becomes slow. But the rule on the paper still says “send two”. The helper follows the old rule, and that line grows.',
             ta: 'Innaiku Counter 1 slow aagiduchu. Aana paper la innum “rendu per anuppu” nu thaan iruku. Helper pazhaya rule-a follow pannudhu, line perusa aagudhu.',

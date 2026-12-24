@@ -78,13 +78,13 @@ export const steps = [
   {
     sim: {
       servers: 3, rate: 1.8, lb: true,
-      events: [{ at: 3, crash: 1 }, { at: 11, recover: 1 }], loop: 16,
+      events: [{ at: 2, crash: 1 }, { at: 14, recover: 1 }], loop: 17,
     },
     checks: true,
     title: 'A counter suddenly closes',
     shop: {
-      en: 'Counter 2 closes without warning. The people already there lose their place. But the helper checks every counter again and again, sees it is closed, and stops sending people there.',
-      ta: 'Counter 2 sollama kollama close aagiduchu. Anga ninnavanga paavam. Aana helper adikadi ella counter-aiyum check pannum. Close nu therinja udane anga yaaraiyum anuppadhu.',
+      en: 'Counter 2 closes without warning. The people already there lose their place. But the helper checks every counter again and again, sees it is closed, and stops sending people there. When it opens again, people go there again.',
+      ta: 'Counter 2 sollama kollama close aagiduchu. Anga ninnavanga paavam. Aana helper adikadi ella counter-aiyum check pannum. Close nu therinja udane anga yaaraiyum anuppadhu. Thirumba open aana, marubadiyum anuppum.',
     },
     computer: {
       en: 'This is a health check. Every few seconds the load balancer asks each server, “Are you OK?” No answer means no more requests. When the server is back, it gets work again.',
@@ -94,12 +94,12 @@ export const steps = [
   {
     sim: {
       servers: 3, rate: 1.8, lb: true, backup: true,
-      events: [{ at: 3, lbDown: true }, { at: 11, lbBack: true }], loop: 16,
+      events: [{ at: 2, lbDown: true }, { at: 14, lbBack: true }], loop: 17,
     },
     title: 'What if the helper is away?',
     shop: {
-      en: 'If the only helper goes away, nobody can get in. So a big shop keeps a second helper ready. When the first one is away, the second one starts work.',
-      ta: 'Irukura ore helper-um poitta, yaarum ulla poga mudiyadhu. Adhanala periya kadai la innoru helper ready-a irukum. Mudhal helper illana, rendavadhu helper vela aarambikum.',
+      en: 'If the only helper goes away, nobody can get in. So a big shop keeps a second helper ready. When the first one is away, the second one starts work. When the first one is back, the second one rests.',
+      ta: 'Irukura ore helper-um poitta, yaarum ulla poga mudiyadhu. Adhanala periya kadai la innoru helper ready-a irukum. Mudhal helper illana, rendavadhu helper vela aarambikum. Mudhal helper thirumba vandha, rendavadhu rest edukum.',
     },
     computer: {
       en: 'One part that can stop everything is called a single point of failure. So big websites run at least two load balancers.',
@@ -108,8 +108,7 @@ export const steps = [
   },
   {
     sim: {
-      servers: 5, rate: 1.4, lb: true,
-      events: [{ at: 4, rate: 4.6 }, { at: 16, rate: 1.4 }], loop: 21,
+      servers: 5, rate: 1.4, lb: true, events: [{ at: 1.5, rate: 4.6 }],
     },
     title: 'You use this every day',
     shop: {
