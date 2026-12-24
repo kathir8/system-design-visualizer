@@ -14,7 +14,7 @@ import { showTypes } from './Types.jsx'
 //   scores    (sim) => [{ label, value, bad }], the numbers under the picture
 //   skin, setSkin   'shop' or 'computer', kept by the topic page because the types section follows it too
 //   pickType  (id) => opens a type in the types section. Leave it out if the topic has no types
-//   mood      (sim) => ({ ok, en, ta }), the live message in "Try it yourself"
+//   mood      (sim, skin) => ({ ok, en, ta }), the live message in "Try it yourself"
 // Stage and Controls change the simulation with change((sim) => ...). Stage gets `change` only in "Try it yourself".
 export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, mood, skin, setSkin, pickType }) {
   const { t } = useLang()

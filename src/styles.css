@@ -53,6 +53,11 @@ button:disabled { cursor: default; opacity: .4; }
 .stage .s-bad { fill: var(--red); }
 .stage .s-slow { fill: #8a5a00; }
 .stage .s-good { fill: var(--green); }
+.stage .s-soft { fill: var(--soft); }
+.s-line { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.page-number { font-size: 20px; font-weight: 600; }
+.page-button { font-size: 11px; font-weight: 600; }
+.desk-price { font-size: 26px; font-weight: 600; }
 .tap { cursor: pointer; }
 .score { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px; }
 .score div { text-align: center; padding: 0 4px; }
@@ -103,6 +108,8 @@ fieldset .four button { white-space: normal; line-height: 1.2; }
 .types-intro { max-width: 75ch; font-size: 1.125rem; }
 .type-groups { display: grid; grid-template-columns: 2fr 1fr; gap: 16px 24px; margin: 20px 0 16px; }
 .type-groups h3 { font-size: 1.1rem; margin-bottom: 8px; }
+/* a topic with only one group of types */
+.type-groups > :only-child { grid-column: 1 / -1; }
 .type-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 .type-list button { min-height: 72px; padding: 8px 14px; text-align: left; line-height: 1.25; border-radius: 12px; background: var(--paper); border: 2px solid var(--line); }
 .type-list button:hover { border-color: var(--ink); }

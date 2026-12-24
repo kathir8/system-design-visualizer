@@ -25,14 +25,14 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 1 | 69 |
+| 70 | 2 | 68 |
 
-**Next topic: What is a website** (level 1, Start from zero)
+**Next topic: Client and server** (level 1, Start from zero)
 
-### Level 1: Start from zero (0 of 7)
+### Level 1: Start from zero (1 of 7)
 
-- [ ] What is a website (next)
-- [ ] Client and server
+- [x] What is a website
+- [ ] Client and server (next)
 - [ ] IP address and DNS
 - [ ] Request and response (HTTP)
 - [ ] What is an API
@@ -300,8 +300,10 @@ src/
   Recap.jsx              shared: "What to remember"
   CodeSamples.jsx        shared: "See it in code"
   Quiz.jsx               shared: "Check yourself"
+  loadCode.js            joins a topic's code notes with its sample files
   paint.js               code colouring
   styles.css             all styles
+  topics/website/        What is a website
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
@@ -315,6 +317,7 @@ src/
     code.js              loads the sample files
     samples/             the code samples as real files
 scripts/status.js        writes the Status block
+scripts/checkNotes.js    the checks every topic's code samples must pass
 ```
 
 How words work: an explanation is `{ en: '...', ta: '...' }` and is shown with `t(...)`.

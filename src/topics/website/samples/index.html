@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sweet shop</title>
+  <!-- Looks: colours and shapes (CSS) -->
+  <style>
+    h1 { color: blue; }
+    button { background: gold; }
+  </style>
+</head>
+<body>
+  <!-- Words: what the page says (HTML) -->
+  <h1>Sweet shop</h1>
+  <p>Laddu: <b id="price">20</b> rupees</p>
+  <button id="buy">Buy</button>
+
+  <!-- Actions: what a tap does (JavaScript) -->
+  <script>
+    const button = document.querySelector('#buy');
+    button.addEventListener('click', () => {
+      button.textContent = 'Thank you!';
+    });
+  </script>
+</body>
+</html>

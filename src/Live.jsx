@@ -16,7 +16,7 @@ export function Live({ sim, playing, skin, step, Stage, scores, mood, change }) 
   const [, tick] = useState(0)
   const count = useRef(0)
   const onFrame = useRef(() => { if (++count.current % 12 === 0) tick((n) => n + 1) }).current
-  const now = mood?.(sim)
+  const now = mood?.(sim, skin)
   return (
     <>
       <Film {...{ sim, playing, skin, step, Stage, change, onFrame }} />

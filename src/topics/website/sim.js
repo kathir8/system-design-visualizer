@@ -1,0 +1,211 @@
+// A small, real simulation of visitors asking for a page and getting it.
+// It knows nothing about drawing: the Stage reads `visitors`, `trips` and the desk.
+
+export const TRAVEL = 0.9 // seconds for one way
+export const TALK = 1.8 // seconds the owner needs to tell one person
+export const READY = 0.15 // seconds to hand over a page that is already made
+export const START_PRICE = 20
+
+// The parts of a real page. The first one is the list that names the others.
+export const PARTS = ['words', 'looks', 'actions', 'picture']
+
+let nextId = 1
+
+export class Sim {
+  constructor(cfg) {
+    this.time = 0
+    this.parts = cfg.parts ?? ['page']
+    this.talk = cfg.talk ?? false // the owner answers each person, there is no page yet
+    this.work = cfg.work ?? (this.talk ? TALK : READY) // seconds to make the first part
+    this.travel = cfg.travel ?? TRAVEL
+    this.every = cfg.every ?? 4 // seconds before a visitor asks again
+    this.own = cfg.own ?? false // the page is made for one person
+    this.wantsOwn = cfg.wantsOwn ?? false // visitors ask about their own order
+    this.keepFirst = cfg.keepFirst ?? false // the first part is remembered after one visit
+    this.newPhones = cfg.newPhones ?? false // every visit is somebody's first visit
+    this.heavy = cfg.heavy ?? 1 // how much slower the first part comes back
+    this.events = cfg.events ?? []
+    this.loop = cfg.loop ?? 0
+    this.cycleStart = 0
+    this.fired = new Set()
+    this.price = START_PRICE
+    this.on = true
+    this.night = false
+    this.missing = new Set() // parts the owner forgot to keep
+    this.visitors = []
+    this.trips = []
+    this.queue = []
+    this.busy = null
+    this.left = 0
+    this.done = 0
+    this.lost = 0
+    this.wrong = 0 // pages that opened but did not answer the visitor
+    this.recent = [] // last opened pages: seconds each one took
+    this.setVisitors(cfg.visitors)
+  }
+
+  setVisitors(n) {
+    while (this.visitors.length < n) {
+      const i = this.visitors.length
+      this.visitors.push({ page: null, busy: false, round: 0, pending: 0, since: 0, kept: false, failed: false, next: this.time + 0.2 + (i * this.every) / Math.max(n, 1) })
+    }
+    if (this.visitors.length > n) {
+      this.visitors.length = n
+      this.drop((r) => r.who >= n)
+    }
+  }
+
+  drop(test) {
+    this.trips = this.trips.filter((r) => !test(r))
+    this.queue = this.queue.filter((r) => !test(r))
+    if (this.busy && test(this.busy)) this.busy = null
+  }
+
+  // A visitor opens the page, or refreshes it.
+  visit(who) {
+    const v = this.visitors[who]
+    if (v.busy) return
+    if (this.newPhones) Object.assign(v, { page: null, kept: false })
+    Object.assign(v, { busy: true, failed: false, since: this.time, round: v.round + 1 })
+    this.ask(who, this.keepFirst && v.kept ? this.parts.slice(1) : this.parts.slice(0, 1))
+  }
+
+  ask(who, parts) {
+    const v = this.visitors[who]
+    v.pending = parts.length
+    // Helpers for one page leave one after another, so each can be seen.
+    parts.forEach((part, k) => this.trips.push({ id: nextId++, who, round: v.round, part, phase: 'go', t: -0.45 * k }))
+  }
+
+  turnOff() {
+    this.on = false
+    for (const r of [this.busy, ...this.queue]) if (r) this.fail(r)
+    this.busy = null
+    this.queue = []
+  }
+
+  turnOn() {
+    this.on = true
+  }
+
+  // Nobody answered. The old page is replaced only if the first part failed.
+  fail(r) {
+    r.phase = 'lost'
+    r.t = 0
+    this.lost++
+    const v = this.visitors[r.who]
+    v.failed = true
+    if (r.part === this.parts[0]) v.page = { error: 'noAnswer', parts: new Set() }
+    this.arrived(v)
+  }
+
+  deliver(r) {
+    const v = this.visitors[r.who]
+    if (r.part === this.parts[0]) {
+      if (!r.found) {
+        v.page = { error: 'notFound', parts: new Set() }
+        v.failed = true
+        this.lost++
+        return this.arrived(v)
+      }
+      v.page = { parts: new Set([r.part]), price: r.price, own: this.own }
+      v.kept = true
+      if (this.parts.length > 1) return this.ask(r.who, this.parts.slice(1))
+    } else if (r.found) {
+      v.page.parts.add(r.part)
+      v.page.price = this.keepFirst ? r.price : v.page.price
+    }
+    this.arrived(v)
+  }
+
+  // One asked part is settled. When all are, the visit is over.
+  arrived(v) {
+    if (--v.pending > 0) return
+    v.busy = false
+    v.next = this.time + this.every * (0.9 + Math.random() * 0.2)
+    if (v.failed) return
+    this.done++
+    if (this.wantsOwn && !v.page.own) this.wrong++
+    this.recent = [...this.recent, this.time - v.since].slice(-8)
+  }
+
+  runEvents() {
+    const t = this.time - this.cycleStart
+    this.events.forEach((e, k) => {
+      if (t < e.at || this.fired.has(k)) return
+      this.fired.add(k)
+      if (e.off) this.turnOff()
+      if (e.on) this.turnOn()
+      if (e.price !== undefined) this.price = e.price
+      if (e.night !== undefined) this.night = e.night
+    })
+    if (this.loop && t >= this.loop) {
+      this.cycleStart = this.time
+      this.fired.clear()
+    }
+  }
+
+  step(dt) {
+    this.time += dt
+    this.runEvents()
+    this.visitors.forEach((v, i) => { if (!v.busy && this.time >= v.next) this.visit(i) })
+
+    for (const r of [...this.trips]) {
+      if (r.phase === 'wait' || r.phase === 'make') continue
+      r.t += dt / (this.travel * (r.phase === 'back' && r.part === this.parts[0] ? this.heavy : 1))
+      if (r.t < 1) continue
+      if (r.phase === 'go') {
+        if (!this.on) this.fail(r)
+        else {
+          r.phase = 'wait'
+          this.queue.push(r)
+        }
+      } else {
+        const back = r.phase === 'back'
+        r.phase = 'gone'
+        if (back) this.deliver(r)
+      }
+    }
+
+    if (this.busy) {
+      this.left -= dt
+      if (this.left <= 0) {
+        Object.assign(this.busy, { phase: 'back', t: 0, price: this.price, found: !this.missing.has(this.busy.part) })
+        this.busy = null
+      }
+    }
+    if (!this.busy && this.queue.length) {
+      this.busy = this.queue.shift()
+      this.busy.phase = 'make'
+      this.left = this.busy.part === this.parts[0] ? this.work : READY
+    }
+    this.trips = this.trips.filter((r) => r.phase !== 'gone')
+  }
+
+  isOld(v) {
+    return !!v.page && !v.page.error && !v.page.own && v.page.price !== this.price
+  }
+
+  get homes() {
+    return this.visitors.length
+  }
+
+  get waiting() {
+    return this.queue.length + (this.busy ? 1 : 0)
+  }
+
+  get averageTime() {
+    if (!this.recent.length) return null
+    return this.recent.reduce((a, b) => a + b, 0) / this.recent.length
+  }
+
+  // One word for how things are going, used for the live message in "Try it yourself".
+  get mood() {
+    if (!this.on) return 'off'
+    for (const part of PARTS) if (this.missing.has(part)) return `no-${part}`
+    if (this.visitors.some((v) => v.page?.error)) return 'comingBack'
+    if (this.visitors.some((v) => this.isOld(v))) return 'old'
+    if (this.visitors.some((v) => this.parts.some((p) => !v.page?.parts.has(p)))) return 'opening'
+    return 'good'
+  }
+}
