@@ -139,6 +139,9 @@ npm run build     make the production files in dist/
 npm run status    update the Status block in this file
 ```
 
+Live site: https://kathir-learn-sda.vercel.app/. Vercel publishes every push to `main`, so push only
+work that passes the checklist below.
+
 ## Rules for every topic
 
 These were decided by the project owner. Do not change them without asking.
