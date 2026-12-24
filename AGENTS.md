@@ -206,14 +206,46 @@ If a concept truly has only one type, leave the types section out.
 | English | Now a helper stands at the door. "You go to 1. You go to 2." |
 | Tanglish | Ippo vaasal la oru helper. "Nee 1 ku po. Nee 2 ku po." |
 
-### 4. Sections of a topic page, in this order
+### 4. Sections and headings of a topic page
 
-1. Step buttons, then the picture with the explanation, then "Try it yourself" as the last step
-2. **Types**, each with a good day and a bad day
-3. **What to remember**: one line, then "Use it when", "You may not need it when", "What you gain",
-   "What it costs", "Tools people use"
-4. **See it in code**
-5. **Check yourself**: 3 to 5 short questions, with a reason for each answer
+Every topic uses these sections and headings, in this order. The owner approved this list, so do not
+add, remove, rename or reorder anything without asking.
+
+Words in **bold** are the same in every topic. Words in *italics* change with the topic.
+
+1. **Topic heading**: *topic name*, with the step buttons beside it
+2. **Story**
+   - *Story step headings*, about 5 to 9 steps. Each step has the picture, the live numbers, and:
+     - **In the shop**
+     - **In the computer**
+   - **Try it yourself**, always the last step
+3. **Types**
+   - *Types heading*, then a short text on why more than one type exists
+   - *Question heading for each group of types*
+   - **A good day** and **A bad day**
+   - *Type name*: the everyday name in Shop view, the technical name in Computer view
+     - **What you gain**
+     - **What it costs**
+     - **Choose it when**
+     - **In real life**
+4. **What to remember**: a one-line summary, then
+   - **Use it when**
+   - **You may not need it when**
+   - **What you gain**
+   - **What it costs**
+   - **Tools people use**
+5. **See it in code**
+   - **Frontend**: JavaScript, Angular
+   - **Backend**: Node.js, C#
+   - **DevOps**: *two famous tools for the topic*
+   - **Which type?**, only if the code is different for each type
+6. **Check yourself**: *3 to 5 short questions*, with a reason for each answer
+
+"Topic heading", "Story" and "Types" are names for the sections. They are not printed on the page.
+
+- If a concept has only one type, leave section 3 out.
+- If the story is not about a shop, change "In the shop" and the Shop button to match it, for
+  example "In the library" and "Library".
 
 ### 5. Code samples
 
@@ -307,6 +339,7 @@ Load Balancer must look and work the same afterwards.
 ## Checklist: a topic is done when
 
 - [ ] Every step teaches one idea, and the picture really shows it
+- [ ] Sections and headings match the list in "Sections and headings of a topic page"
 - [ ] What, why, how, where, when, gain and cost are all answered through the story
 - [ ] Every common type has a good day, a bad day, gain, cost, when and a real example
 - [ ] Shop and Computer views both work
