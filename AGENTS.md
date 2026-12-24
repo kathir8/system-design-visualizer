@@ -184,6 +184,7 @@ and the picture**. Do not write a dry list called "What, Why, Where, When, How".
   Computer view only about computers. This includes "In real life": a daily-life place in Shop view,
   and an app or website in Computer view.
 - For each type write: what you gain, what it costs, choose it when, and a real-life example.
+- Do not put code or settings in the types section. All code belongs in "See it in code".
 - Every type offered in "Try it yourself" must be explained in the types section.
 
 Real-life examples should be things people in India know, such as exam results day, ticket booking,
@@ -226,6 +227,8 @@ Every topic has code for all three areas, with a switch between two languages:
 
 - Say honestly how much each area uses the concept, with a short label such as "Mainly used here",
   "Important part" or "Small part". Open the main area first.
+- If the code is different for each type, show a full sample for every type there, with buttons to
+  switch between them. Load Balancer does this for NGINX.
 - Keep samples small. Show the concept and nothing else.
 - Each sample has 3 numbered notes in English and Tanglish. They explain the important lines.
 - Samples are real files in `samples/`. Run or compile them before you add them. If you could not

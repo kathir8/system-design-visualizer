@@ -89,7 +89,7 @@ export function LoadBalancer() {
 
       <Types id={typeId} pick={setTypeId} skin={skin} setSkin={setSkin} />
       <Recap t={t} />
-      <CodeSamples code={code} />
+      <CodeSamples code={code} type={typeId} />
       <Quiz t={t} />
     </main>
   )

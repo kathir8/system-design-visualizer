@@ -57,7 +57,6 @@ export function Types({ id, pick, skin, setSkin }) {
           <dl>
             {facts.map(([key, head]) => <div key={key} className={key}><dt>{head}</dt><dd>{t(type[key][skin])}</dd></div>)}
           </dl>
-          {skin === 'computer' && <p className="setting">In NGINX: <code>{type.setting}</code></p>}
         </div>
       </div>
     </section>

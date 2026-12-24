@@ -1,4 +1,4 @@
-const WORDS = /^(import|from|const|let|var|async|await|function|return|for|if|try|catch|throw|new|export|class|private|this|true|false|upstream|server|listen|location|least_conn|proxy_pass)$/
+const WORDS = /^(import|from|const|let|var|async|await|function|return|for|if|try|catch|throw|new|export|class|private|this|true|false|upstream|server|listen|location|least_conn|ip_hash|stream|weight|proxy_pass)$/
 
 // Just enough colour to read a short sample. Splits a line into [kind, text]:
 // c = comment, s = text in quotes, k = keyword or YAML key, '' = plain.

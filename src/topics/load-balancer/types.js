@@ -1,5 +1,5 @@
 // Every type of load balancing, taught with a good day and a bad day.
-// `name`, `tech` and `setting` are always English. Every explanation has a `shop` and a
+// `name` and `tech` are always English. Code for each type lives in notes.js, not here. Every explanation has a `shop` and a
 // `computer` version, each in `en` and `ta`, and the page shows the one that matches the picture.
 const CROWD = { servers: 3, lb: true }
 
@@ -17,7 +17,6 @@ export const typeGroups = [
     types: [
       {
         id: 'turn', name: 'Turn by turn', tech: 'Round robin',
-        setting: '# nothing to add: this is the default',
         good: {
           sim: { ...CROWD, rate: 2.4 },
           shop: {
@@ -59,7 +58,6 @@ export const typeGroups = [
       },
       {
         id: 'shortest', name: 'Shortest line', tech: 'Least connections',
-        setting: 'least_conn;',
         good: {
           sim: { ...CROWD, rate: 2.3, slow: [1], algo: 'shortest' },
           shop: {
@@ -101,7 +99,6 @@ export const typeGroups = [
       },
       {
         id: 'weighted', name: 'Strong counter gets more', tech: 'Weighted round robin',
-        setting: 'server 10.0.0.11:3000 weight=2;',
         good: {
           sim: { ...CROWD, rate: 3.4, strong: [0], algo: 'weighted' },
           shop: {
@@ -143,7 +140,6 @@ export const typeGroups = [
       },
       {
         id: 'same', name: 'Same person, same counter', tech: 'IP hash, sticky session',
-        setting: 'ip_hash;',
         good: {
           sim: { ...CROWD, rate: 1.8, algo: 'same' },
           shop: {
@@ -190,7 +186,6 @@ export const typeGroups = [
     types: [
       {
         id: 'l4', name: 'Only points the way', tech: 'Layer 4 (network)',
-        setting: 'stream { ... }',
         good: {
           sim: { ...CROWD, rate: 2.8 },
           shop: {
@@ -232,7 +227,6 @@ export const typeGroups = [
       },
       {
         id: 'l7', name: 'Asks what you need', tech: 'Layer 7 (application)',
-        setting: 'location /photos/ { ... }',
         good: {
           sim: { ...CROWD, rate: 1.8, only: [0, 0, 1], algo: 'kind' },
           shop: {
