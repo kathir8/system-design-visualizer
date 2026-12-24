@@ -41,6 +41,12 @@ function Controls({ sim, change }) {
           <button aria-label={`${labels.counters} +1`} disabled={sim.servers.length >= 5} onClick={() => change((s) => s.setServerCount(s.servers.length + 1))}>+</button>
         </div>
       </div>
+      <div className="row">
+        <span id="n-slow">{labels.slow}</span>
+        <div className="seg" role="group" aria-labelledby="n-slow">
+          {sim.servers.map(({ speed }, i) => <button key={i} aria-label={`${labels.counter} ${i + 1}`} aria-pressed={speed < 1} onClick={() => change((s) => s.setSlow(i, speed === 1))}>{i + 1}</button>)}
+        </div>
+      </div>
       <label className="row">
         <span>{labels.helper}</span>
         <input type="checkbox" role="switch" checked={sim.lb} onChange={(e) => change((s) => { s.lb = e.target.checked; s.requests = s.requests.filter((r) => r.phase === 'wait' || r.phase === 'serve') })} />

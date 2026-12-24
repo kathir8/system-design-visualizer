@@ -109,11 +109,11 @@ export const steps = [
 ]
 
 export const tryIt = {
-  sim: { servers: 2, rate: 1.6, lb: true },
+  sim: { servers: 3, rate: 2.2, lb: true },
   title: 'Now you run the shop',
   intro: {
-    en: 'Bring a crowd, add counters, or tap a counter in the picture to close it.',
-    ta: 'Koottatha kootu, counter add pannu, illana picture la counter-a tap panni close pannu.',
+    en: 'Bring a crowd, add counters, or make one slow. Tap a counter in the picture to close it.',
+    ta: 'Koottatha kootu, counter add pannu, illana oru counter-a slow aaku. Picture la counter-a tap panna adhu close aagum.',
   },
 }
 
@@ -125,7 +125,9 @@ export const labels = {
   time: 'Time each',
   customers: 'Crowd',
   perSecond: 'each second',
+  counter: 'Counter',
   counters: 'Counters',
+  slow: 'Make a counter slow',
   helper: 'Helper at the door',
   rule: 'How the helper sends people',
   turn: 'Turn by turn',
@@ -137,6 +139,8 @@ export const moods = {
   good: { ok: true, en: 'All good. Everyone is served quickly.', ta: 'Ellam super. Ellarum fast-a mudichutu poranga.' },
   handled: { ok: true, en: 'One is closed, but the others are managing the work.', ta: 'Onnu close, aana matha counter ellam samaalikudhu.' },
   catchingUp: { ok: true, en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
+  slowLine: { en: 'A slow counter gets the same work as the others, so its line grows. Try “Shortest line”.', ta: 'Slow counter-kum matha counter madhiri same vela pogudhu, so andha line perusa aagudhu. “Shortest line” try pannu.' },
+  slowShared: { ok: true, en: 'The slow counter now gets fewer people, so its line stays short.', ta: 'Slow counter-ku ippo kammi per thaan poranga, so andha line chinnadhave iruku.' },
   tooMany: { en: 'Too many people for the open counters. Add one more counter.', ta: 'Irukura counter-ku koottam romba adhigam. Innoru counter add pannu.' },
   nobodyGuides: { en: 'Everyone stands at Counter 1 because there is no helper. Bring the helper back.', ta: 'Helper illa, adhanala ellarum Counter 1 la nikkuranga. Helper-a thirumba kootitu vaa.' },
   justCrashed: { en: 'A counter just closed. The helper has not noticed yet, so some people are lost.', ta: 'Ippo thaan oru counter close aachu. Helper innum gavanikala, so sila per miss aaguranga.' },

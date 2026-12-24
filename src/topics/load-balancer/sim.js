@@ -3,6 +3,7 @@
 
 export const TRAVEL = 0.75 // seconds for one hop
 export const SERVICE = 0.9 // seconds a normal server needs per request
+export const SLOW = 0.4 // a slow server works at this part of the normal speed
 export const QUEUE_CAP = 6 // people who can wait at one counter
 export const CHECK_EVERY = 1.5 // seconds between health checks
 export const LB_TAKEOVER = 1.5 // seconds until the backup balancer takes over
@@ -22,7 +23,7 @@ export class Sim {
     this.servers = []
     this.requests = []
     this.setServerCount(cfg.servers)
-    for (const i of cfg.slow ?? []) this.servers[i].speed = 0.4
+    for (const i of cfg.slow ?? []) this.setSlow(i, true)
     this.lbUp = true
     this.lbDownAt = 0
     this.activeLb = 0
@@ -57,6 +58,10 @@ export class Sim {
 
   recover(i) {
     this.servers[i].up = true
+  }
+
+  setSlow(i, slow) {
+    this.servers[i].speed = slow ? SLOW : 1
   }
 
   lose(r) {
@@ -215,7 +220,11 @@ export class Sim {
     const usable = this.lb ? up : [this.servers[0]]
     const capacity = usable.reduce((n, s) => n + s.speed / SERVICE, 0)
     if (this.rate > capacity) return !this.lb && this.servers.length > 1 ? 'nobodyGuides' : 'tooMany'
+    // With equal turns, a slow server gets more than it can finish.
+    const tooMuchForSlow = this.lb && up.some((s) => s.speed < 1 && this.rate / up.length > s.speed / SERVICE)
+    if (tooMuchForSlow && this.algo === 'turn') return 'slowLine'
     if (this.waiting > 4) return 'catchingUp'
+    if (tooMuchForSlow) return 'slowShared'
     if (up.length < this.servers.length) return 'handled'
     return 'good'
   }
