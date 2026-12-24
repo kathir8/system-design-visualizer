@@ -3,7 +3,7 @@ export const levels = [
   {
     name: 'Start from zero',
     about: 'What happens when you open a website.',
-    topics: [{ name: 'What is a website', path: 'website' }, 'Client and server', 'IP address and DNS', 'Request and response (HTTP)', 'What is an API', 'What is a database', 'Frontend and backend'],
+    topics: [{ name: 'What is a website', path: 'website' }, { name: 'Client and server', path: 'client-server' }, 'IP address and DNS', 'Request and response (HTTP)', 'What is an API', 'What is a database', 'Frontend and backend'],
   },
   {
     name: 'Handle more people',

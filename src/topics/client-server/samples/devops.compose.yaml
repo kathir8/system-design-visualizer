@@ -1,0 +1,15 @@
+# Save this file as compose.yaml, next to backend.mjs
+services:
+  server:
+    # A box with Node.js inside.
+    image: node:22-alpine
+    volumes:
+      - ./backend.mjs:/app/backend.mjs:ro
+    command: node /app/backend.mjs
+
+    # Clients can reach the server through this door.
+    ports:
+      - "3000:3000"
+
+    # If the server stops by itself, start it again.
+    restart: unless-stopped
