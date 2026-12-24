@@ -42,6 +42,8 @@ export class Sim {
     this.lost = 0
     this.wrong = 0 // pages that opened but did not answer the visitor
     this.recent = [] // last opened pages: seconds each one took
+    this.firstTimes = [] // the same, only for visits that had to bring the kept part
+    this.nextTimes = [] // and only for visits that did not
     this.setVisitors(cfg.visitors)
     this.runEvents() // so the very first picture is already right
   }
@@ -68,7 +70,7 @@ export class Sim {
     const v = this.visitors[who]
     if (v.busy) return
     if (this.newPhones) Object.assign(v, { page: null, kept: false })
-    Object.assign(v, { busy: true, failed: false, since: this.time, round: v.round + 1 })
+    Object.assign(v, { busy: true, failed: false, first: !v.kept, since: this.time, round: v.round + 1 })
     this.ask(who, this.keepFirst && v.kept ? this.parts.slice(1) : this.parts.slice(0, 1))
   }
 
@@ -76,13 +78,13 @@ export class Sim {
     const v = this.visitors[who]
     v.pending = parts.length
     // Helpers for one page leave one after another, so each can be seen.
-    parts.forEach((part, k) => this.trips.push({ id: nextId++, who, round: v.round, part, phase: 'go', t: -0.45 * k }))
+    parts.forEach((part, k) => this.trips.push({ id: nextId++, who, round: v.round, part, phase: 'go', t: -0.6 * k }))
   }
 
-  // Everyone is a first-time visitor again.
-  forget() {
-    this.drop(() => true)
-    this.visitors.forEach((v, i) => Object.assign(v, { page: null, busy: false, kept: false, pending: 0, next: this.time + 0.3 + i * 0.5 }))
+  // Somebody new moves in, so this home has nothing yet.
+  newHome(who) {
+    this.drop((r) => r.who === who)
+    Object.assign(this.visitors[who], { page: null, busy: false, kept: false, pending: 0, next: this.time + 0.8 })
   }
 
   turnOff() {
@@ -138,7 +140,10 @@ export class Sim {
     if (v.failed) return
     this.done++
     if (this.wantsOwn && !v.page.own) this.wrong++
-    this.recent = [...this.recent, this.time - v.since].slice(-8)
+    const took = this.time - v.since
+    this.recent = [...this.recent, took].slice(-8)
+    if (v.first) this.firstTimes.push(took)
+    else this.nextTimes.push(took)
   }
 
   runEvents() {
@@ -150,7 +155,7 @@ export class Sim {
       if (e.on) this.turnOn()
       if (e.price !== undefined) this.price = e.price
       if (e.night !== undefined) this.night = e.night
-      if (e.newDay) this.forget()
+      if (e.newHome !== undefined) this.newHome(e.newHome)
     })
     if (this.loop && t >= this.loop) {
       this.cycleStart = this.time
@@ -216,9 +221,7 @@ export class Sim {
   get mood() {
     if (!this.on) return 'off'
     for (const part of PARTS) if (this.missing.has(part)) return `no-${part}`
-    if (this.visitors.some((v) => v.page?.error)) return 'comingBack'
     if (this.visitors.some((v) => this.isOld(v))) return 'old'
-    if (this.visitors.some((v) => this.parts.some((p) => !v.page?.parts.has(p)))) return 'opening'
     return 'good'
   }
 }

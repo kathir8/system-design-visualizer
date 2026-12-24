@@ -104,7 +104,7 @@ test('8: many homes open the page and nobody is refused', () => {
 test('try it: starts well', () => {
   const sim = run(new Sim(tryIt.sim), 20)
   assert.equal(sim.lost, 0)
-  assert.ok(['good', 'opening'].includes(sim.mood))
+  assert.equal(sim.mood, 'good')
 })
 test('try it: a new price makes open pages old until a refresh', () => {
   const sim = new Sim({ ...tryIt.sim, every: 1000 })
@@ -140,4 +140,32 @@ test('try it: turning the server off during a visit never gets stuck', () => {
   sim.setVisitors(3)
   run(sim, 25)
   assert.ok(sim.visitors.every((v) => !v.page.error && PARTS.every((p) => v.page.parts.has(p) || v.busy)))
+})
+test('the live message is steady, so there is time to read it', () => {
+  for (const homes of [1, 2, 3, 4]) for (let k = 0; k < 40; k++) {
+    const sim = new Sim(tryIt.sim)
+    sim.setVisitors(homes)
+    const heard = [[sim.mood, 0]]
+    const watch = (seconds) => run(sim, seconds, (s) => { if (s.mood !== heard.at(-1)[0]) heard.push([s.mood, s.time]) })
+    watch(15 + (k % 13) / 2)
+    assert.deepEqual(heard.map(([m]) => m), ['good'])
+    sim.price += 5
+    watch(25)
+    assert.deepEqual(heard.map(([m]) => m), ['good', 'old', 'good'])
+    assert.ok(heard[2][1] - heard[1][1] > 2, `"old" stayed only ${heard[2][1] - heard[1][1]} seconds`)
+  }
+})
+test('"all good" is true: whoever asks after it gets the full page with the new price', () => {
+  for (let k = 0; k < 30; k++) {
+    const sim = new Sim(tryIt.sim)
+    run(sim, 5 + k / 4)
+    sim.missing.add(PARTS[k % 4])
+    run(sim, 9)
+    sim.missing.clear()
+    sim.price += 5
+    const asked = sim.visitors.map((v) => v.round)
+    run(sim, 30)
+    sim.visitors.forEach((v, i) => assert.ok(v.round > asked[i] && v.page && !v.page.error && !sim.isOld(v)))
+    assert.equal(sim.mood, 'good')
+  }
 })

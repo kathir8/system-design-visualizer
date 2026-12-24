@@ -43,11 +43,13 @@ export class Sim {
     this.lost = 0
     this.recent = [] // last finished journeys: { at, took }
     this.recentLost = []
+    this.lineSeen = -Infinity
+    this.lined = false
   }
 
   setServerCount(n) {
     while (this.servers.length < n) {
-      this.servers.push({ up: true, knownUp: true, speed: 1, weight: 1, given: 0, broken: false, only: null, queue: [], busy: null, left: 0 })
+      this.servers.push({ up: true, knownUp: true, speed: 1, weight: 1, given: 0, sent: 0, broken: false, only: null, queue: [], busy: null, left: 0 })
     }
     while (this.servers.length > n) {
       const i = this.servers.length - 1
@@ -59,6 +61,7 @@ export class Sim {
 
   crash(i) {
     const s = this.servers[i]
+    if (s.up) s.closedAt = this.time
     s.up = false
     for (const r of [s.busy, ...s.queue]) if (r) this.lose(r)
     s.busy = null
@@ -134,7 +137,10 @@ export class Sim {
     this.events.forEach((e, k) => {
       if (t >= e.at && !this.fired.has(k)) {
         this.fired.add(k)
-        if (e.crash !== undefined) this.crash(e.crash)
+        if (e.crash !== undefined) {
+          this.crash(e.crash)
+          this.lastCheck = this.time // the last check was just before, so the helper does not know yet
+        }
         if (e.recover !== undefined) this.recover(e.recover)
         if (e.rate !== undefined) this.rate = e.rate
         if (e.slow !== undefined) this.setSlow(e.slow, true)
@@ -247,6 +253,7 @@ export class Sim {
     this.requests = this.requests.filter((r) => r.phase !== 'gone')
     this.recent = this.recent.slice(-8)
     this.recentLost = this.recentLost.filter((t) => this.time - t < 4)
+    this.watchLines()
   }
 
   // The helper has decided: walk to the chosen counter.
@@ -254,6 +261,7 @@ export class Sim {
     const to = this.isLbUp(r.lb) ? this.pick(r) : -1
     if (to === undefined || to < 0) return this.lose(r)
     r.server = to
+    this.servers[to].sent++
     r.phase = 'in2'
     r.t = 0
   }
@@ -268,22 +276,41 @@ export class Sim {
   }
 
   // One word for how things are going, used for the live message in "Try it".
+  // The counters that get more than they can finish. A tiny bit too much does not count.
+  get overloaded() {
+    const up = this.servers.filter((s) => s.up)
+    // With "same person", each of the five looks always goes to one counter.
+    const part = (s) => (this.algo === 'weighted' ? s.weight : this.algo === 'same' ? [0, 1, 2, 3, 4].filter((look) => up[look % up.length] === s).length : 1)
+    const parts = up.reduce((n, s) => n + part(s), 0)
+    return up.filter((s) => (this.rate * part(s)) / parts > (1.03 * s.speed) / SERVICE)
+  }
+
+  // The message waits until a line is really there, and then stays, so that it does not flicker.
+  watchLines() {
+    if (this.overloaded.some((s) => s.queue.length >= 3)) this.lineSeen = this.time
+    if (this.waiting > 4) this.lined = true
+    else if (this.waiting < 2) this.lined = false
+  }
+
   get mood() {
     const up = this.servers.filter((s) => s.up)
     if (!up.length) return 'allClosed'
     if (!this.lb && !this.servers[0].up) return 'firstClosed'
-    if (this.servers.some((s) => !s.up && s.knownUp) && this.lb) return 'justCrashed'
+    // Shown for some seconds, so it can be read even when the next check comes at once.
+    if (this.lb && this.servers.some((s) => !s.up && (s.knownUp || this.time - s.closedAt < 8))) return 'justCrashed'
     const usable = this.lb ? up : [this.servers[0]]
     const capacity = usable.reduce((n, s) => n + s.speed / SERVICE, 0)
-    if (this.rate > capacity) return !this.lb && this.servers.length > 1 ? 'nobodyGuides' : 'tooMany'
+    if (this.rate > capacity) {
+      if (!this.lb && this.servers.length > 1) return 'nobodyGuides'
+      if (this.servers.length < 5) return 'tooMany'
+      return up.length < 5 ? 'tooManyClosed' : 'tooManyMax'
+    }
     // With fixed turns, a slow server can get more than it can finish.
-    const turns = up.reduce((n, s) => n + (this.algo === 'weighted' ? s.weight : 1), 0)
-    const share = (s) => (this.rate * (this.algo === 'weighted' ? s.weight : 1)) / turns
-    const tooMuchForSlow = this.lb && up.some((s) => s.speed < 1 && share(s) > s.speed / SERVICE)
+    const tooMuch = this.overloaded
+    const tooMuchForSlow = this.lb && tooMuch.some((s) => s.speed < 1)
     if (tooMuchForSlow && this.algo === 'turn') return 'slowLine'
-    const lines = usable.map((s) => s.queue.length)
-    if (this.lb && this.algo !== 'shortest' && Math.max(...lines) > 3 && Math.min(...lines) <= 1) return 'uneven'
-    if (this.waiting > 4) return 'catchingUp'
+    if (this.lb && this.algo !== 'shortest' && tooMuch.length && this.time - this.lineSeen < 10) return 'overload'
+    if (this.lined) return 'catchingUp'
     if (tooMuchForSlow && this.algo === 'shortest') return 'slowShared'
     if (up.length < this.servers.length) return 'handled'
     return 'good'

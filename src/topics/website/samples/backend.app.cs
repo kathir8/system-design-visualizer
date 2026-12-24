@@ -8,6 +8,10 @@ var orders = new Dictionary<int, string>
     [2] = "On the way",
 };
 
+// The frame, from the Frontend tab, is wwwroot/index.html
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/api/order/{id:int}", (int id) =>
 {
     if (!orders.TryGetValue(id, out var status))

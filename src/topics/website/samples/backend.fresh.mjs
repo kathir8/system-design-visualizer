@@ -1,4 +1,8 @@
 import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+
+// The page with the links, from the Frontend tab.
+const links = await readFile('index.html');
 
 // A real shop keeps this in a database.
 const orders = new Map([
@@ -7,6 +11,12 @@ const orders = new Map([
 ]);
 
 const server = createServer((request, response) => {
+  if (request.url === '/') {
+    response.setHeader('Content-Type', 'text/html');
+    response.end(links);
+    return;
+  }
+
   // Look up what this person asked for.
   const status = orders.get(request.url);
   if (!status) {

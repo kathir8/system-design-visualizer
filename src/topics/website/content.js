@@ -10,7 +10,7 @@ export const steps = [
     title: 'Everybody asks the same question',
     shop: {
       en: 'A sweet shop is famous. From every home, people send someone to ask, “What is the price today?” The owner tells them one by one. The others stand and wait.',
-      ta: 'Oru famous sweet kadai. Ella veetla irundhum “Innaiku enna vela?” nu kekka oruthara anuppuranga. Owner ovvoruthara badhil solluranga. Mathavanga nikkuranga, wait pannuranga.',
+      ta: 'Oru famous sweet kadai. Ella veetla irundhum “Innaiku enna vilai?” nu kekka oruthara anuppuranga. Owner ovvorutharukum thaniya badhil solluranga. Mathavanga nikkuranga, wait pannuranga.',
     },
     computer: {
       en: 'You keep the price list in your laptop. Every friend asks you for it, and you send it to each one yourself. It is the same work again and again.',
@@ -22,7 +22,7 @@ export const steps = [
     title: 'At night, nobody answers',
     shop: {
       en: 'Night comes and the owner goes to sleep. People still want to know the price, but there is nobody to tell them. They go back with no answer.',
-      ta: 'Raathiri aachu, owner thoonga poitanga. Aana makkal-ku innum vela therinjikanum. Solla yaarum illa, so badhil illama thirumbi poranga.',
+      ta: 'Raathiri aachu, owner thoonga poitanga. Aana makkal-ku innum vilai therinjikanum. Solla yaarum illa, so badhil illama thirumbi poranga.',
     },
     computer: {
       en: 'You close your laptop and sleep. The price list is still inside it, but nobody can reach it now.',
@@ -33,7 +33,7 @@ export const steps = [
     sim: { visitors: 4, every: 2.2, events: [{ at: 5, night: true }, { at: 13, night: false }], loop: 18 },
     title: 'Write it once, on a page',
     shop: {
-      en: 'The owner writes everything on one page and keeps a desk that never closes. Whoever asks gets a copy at once, even at night. The owner can sleep.',
+      en: 'The owner writes everything on one page and keeps a desk that is open day and night. Whoever asks gets a copy at once, even at night. The owner can sleep.',
       ta: 'Owner ellathaiyum oru page la ezhudhi, eppovum open-a irukura oru desk la vechutanga. Yaar kettalum udane oru copy, raathiri kooda. Owner nimmadhiya thoongalam.',
     },
     computer: {
@@ -46,19 +46,19 @@ export const steps = [
     title: 'Your helper brings the page',
     shop: {
       en: 'You do not go to the shop. You tell your helper the name of the shop. The helper walks there, asks for the page, and brings a copy home for you.',
-      ta: 'Nee kadai-ku poga vendam. Un helper kitta kadai per-a mattum sollu. Helper anga poi, page-a kettu, oru copy veetuku eduthutu varum.',
+      ta: 'Nee kadai-ku poga vendam. Un helper kitta kadai per-a mattum sollu. Helper anga poi, page-a kettu, oru copy veetuku eduthutu varuvanga.',
     },
     computer: {
-      en: 'The helper is your browser, such as Chrome or Safari. The name you type is the website address. The browser asks the server, the server sends the page, and the browser shows it.',
-      ta: 'Andha helper thaan un browser: Chrome, Safari madhiri. Nee type pannura per thaan website address. Browser server kitta kekkum, server page anuppum, browser adha unaku kaatum.',
+      en: 'Now you are the one who asks. The helper is your browser, such as Chrome or Safari. The name you type is the website address. The browser asks the server, the server sends the page, and the browser shows it.',
+      ta: 'Ippo kekkuradhu nee. Andha helper thaan un browser: Chrome, Safari madhiri. Nee type pannura per thaan website address. Browser server kitta kekkum, server page anuppum, browser adha unaku kaatum.',
     },
   },
   {
     sim: { visitors: 1, every: 4, travel: 1.3, parts: PARTS },
     title: 'A page comes in parts',
     shop: {
-      en: 'The paper with the words comes first. It says, “This page also needs colours, buttons and a picture.” So helpers go again and bring each one. The page becomes complete in front of you.',
-      ta: 'Mudhalla words irukura paper varum. Adhula “Indha page-ku colour, button, picture-um venum” nu irukum. So helpers marubadiyum poi ovvonna eduthutu varuvanga. Un kannu munnadiye page full aagum.',
+      en: 'The paper with the words comes first. It says, “This page also needs colours, a button that works and a picture.” So helpers go again and bring each one. The page becomes complete in front of you.',
+      ta: 'Mudhalla words irukura paper varum. Adhula “Indha page-ku colour, vela seiyura button, picture ellam venum” nu irukum. So helpers marubadiyum poi ovvonna eduthutu varuvanga. Un kannu munnadiye page full aagum.',
     },
     computer: {
       en: 'The words are HTML. The colours and shapes are CSS. What happens when you tap is JavaScript. Pictures are separate files. The browser reads the HTML first, and then asks for the rest.',
@@ -70,10 +70,10 @@ export const steps = [
     title: 'Change it once, everyone can see it',
     shop: {
       en: 'The price changes. The owner corrects one page, not a thousand papers. The next person who asks gets the new price. But a paper that is already at home still shows the old one.',
-      ta: 'Vela maarudhu. Owner oru page-a mattum maathina podhum, aayiram paper illa. Adutha kekkuravangaluku pudhu vela. Aana munnadiye veetla irukura paper la pazhaya vela thaan irukum.',
+      ta: 'Vilai maarudhu. Owner oru page-a mattum maathina podhum, aayiram paper illa. Adutha kekkuravangaluku pudhu vilai. Aana munnadiye veetla irukura paper la pazhaya vilai thaan irukum.',
     },
     computer: {
-      en: 'You change the page on the server once. Anyone who opens it now gets the new one. A screen that was already open shows the old page until it is refreshed.',
+      en: 'The page on the server is changed once. Anyone who opens it now gets the new one. A screen that was already open shows the old page until it is refreshed.',
       ta: 'Server la oru thadava maathina podhum. Ippo open pannuravangaluku pudhu page. Munnadiye open-a irukura screen la, refresh pannura varaikum pazhaya page thaan irukum.',
     },
   },
@@ -81,8 +81,8 @@ export const steps = [
     sim: { visitors: 3, every: 2.6, events: [{ at: 0, off: true }] },
     title: 'What if the desk is closed?',
     shop: {
-      en: 'The page is safe inside, but the desk is closed. A helper who comes now goes back with nothing. So the shop pays for a desk that somebody looks after day and night.',
-      ta: 'Page ulla bathirama iruku, aana desk close. Ippo vara helper verum kaiyoda thirumba pogudhu. So raathiri pagal paathukura oru desk-ku kadai kaasu kudukudhu.',
+      en: 'One day the desk is closed. The page is safe inside, but nobody can get it. A helper who comes now goes back with nothing. So the shop pays for a desk that somebody looks after day and night.',
+      ta: 'Oru naal desk close. Page ulla bathirama iruku, aana yaaralaiyum vaanga mudiyadhu. Ippo vara helper verum kaiyoda thirumba poranga. So raathiri pagal paathukura oru desk-ku kadai kaasu kudukudhu.',
     },
     computer: {
       en: 'If the server stops, the browser says that the page cannot be reached. So most people rent a server from a company that keeps it on all the time. This is called hosting.',
@@ -93,8 +93,8 @@ export const steps = [
     sim: { visitors: 4, every: 0.9, travel: 0.7, marks: true },
     title: 'You use this every day',
     shop: {
-      en: 'Exam marks used to be on a paper on the school wall. Everyone had to go there and push through the crowd. Now the same list reaches every home, and nobody has to stand in the sun.',
-      ta: 'Munnadi exam mark school suvathula ottuvanga. Ellarum anga poi koottathula idichu paakanum. Ippo adhe list ella veetukum varudhu, yaarum veyil la nikka vendam.',
+      en: 'Exam marks used to be on a paper on the school wall. Everyone had to go there and push through the crowd. Now each home sends its helper, and the same list reaches every home. You can stay inside.',
+      ta: 'Munnadi exam mark school suvathula ottuvanga. Ellarum anga poi koottathula idichu paakanum. Ippo ovvoru veetla irundhum helper poi, adhe list-a veetuke eduthutu varanga. Nee veetlaye irukalam.',
     },
     computer: {
       en: 'Exam results, train times, the news, a hotel menu that opens with a QR code. Each one is a page on some server, and your browser brings it to you.',
@@ -105,19 +105,23 @@ export const steps = [
 
 export const tryIt = {
   sim: { visitors: 3, every: 6, parts: PARTS },
-  title: 'Now you run the website',
-  intro: {
-    en: 'Change the price, take away a part, or stop sending the page. Tap any page in the picture to refresh it.',
-    ta: 'Vela-a maathu, page la oru part-a eduthudu, illana page anuppuradha niruthu. Picture la endha page-a tap pannalum adhu refresh aagum.',
+  title: 'Now it is your turn',
+  shop: {
+    en: 'Change the price, take away a part of the page, or close the shop desk. Tap any home in the picture to ask again.',
+    ta: 'Vilai-a maathu, page la oru part-a eduthudu, illana kadai desk-a close pannu. Picture la endha veeta tap pannalum, andha veetla irundhu marubadiyum kekkuvanga.',
+  },
+  computer: {
+    en: 'Change the price, take away a part of the page, or turn the server off. Tap any phone in the picture to open the page again.',
+    ta: 'Vilai-a maathu, page la oru part-a eduthudu, illana server-a off pannu. Picture la endha phone-a tap pannalum page marubadiyum open aagum.',
   },
 }
 
 // Names of the numbers and controls. Always English. Some follow the Shop / Computer view.
 export const labels = {
-  opened: 'Opened',
+  opened: { shop: 'Received', computer: 'Opened' },
   answered: 'Answered',
   waiting: 'Waiting',
-  lost: 'No answer',
+  lost: 'Got nothing',
   wrong: 'Not helpful',
   time: 'Time each',
   visitors: { shop: 'Homes', computer: 'Phones' },
@@ -131,20 +135,34 @@ export const partNames = {
   looks: { name: 'Looks', tech: 'CSS' },
   actions: { name: 'Actions', tech: 'JavaScript' },
   picture: { name: 'Picture', tech: 'Photo' },
+  frame: { name: 'Big frame', tech: 'Program' },
+  note: { name: 'Small note', tech: 'Details' },
 }
 
-// Live messages in "Try it yourself". `ok` ones are green, the others are red.
+// Live messages in "Try it yourself", for each view. `ok` ones are green, the others are red.
+const say = (shop, computer, ok) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
 export const moods = {
-  good: { ok: true, en: 'Everyone sees the full page with today’s price.', ta: 'Ellarukum full page, innaiku vela-oda theriyudhu.' },
-  opening: { ok: true, en: 'The page is opening, part by part.', ta: 'Page konjam konjama open aagudhu.' },
-  comingBack: { ok: true, en: 'The page is back. It will open when they try again.', ta: 'Page thirumba vandhuduchu. Marubadiyum try panna open aagum.' },
-  old: { en: 'Some pages still show the old price. Tap one to refresh it.', ta: 'Sila page la innum pazhaya vela thaan theriyudhu. Adha tap panni refresh pannu.' },
-  closed: { en: 'The desk is closed. A page at home stays, but nobody can get a new one.', ta: 'Desk close. Veetla irukura page appadiye irukum, aana yaaralaiyum pudhusa vaanga mudiyadhu.' },
-  off: { en: 'The server is off. An open page stays, but nobody can open or refresh it.', ta: 'Server off. Open-a irukura page appadiye irukum, aana yaaralaiyum pudhusa open panna, refresh panna mudiyadhu.' },
-  'no-words': { en: 'The words are missing, so there is no page at all. This is the famous “404 Not Found”.', ta: 'Words illa, so page-e illa. Famous-ana “404 Not Found” idhu thaan.' },
-  'no-looks': { en: 'No looks. People can still read it after a refresh, but it is plain.', ta: 'Looks illa. Refresh pannina padika mudiyum, aana romba plain-a irukum.' },
-  'no-actions': { en: 'No actions. After a refresh the button is there, but tapping it does nothing.', ta: 'Actions illa. Refresh pannina button irukum, aana tap panna onnum nadakadhu.' },
-  'no-picture': { en: 'No picture. After a refresh there is an empty box, but the rest works.', ta: 'Picture illa. Refresh pannina kaali box irukum, aana matha ellam vela seiyum.' },
+  good: say(
+    ['Whoever asks now gets the full page with today’s price.', 'Ippo yaar kettalum full page kidaikum, innaiku vilai-oda.'],
+    ['Whoever opens the page now gets all of it, with today’s price.', 'Ippo yaar open pannalum full page varum, innaiku vilai-oda.'], true),
+  old: say(
+    ['Some homes still have the old price. They get the new one when they ask again.', 'Sila veetla innum pazhaya vilai thaan iruku. Marubadiyum kekkum bodhu pudhu vilai kidaikum.'],
+    ['Some phones still show the old price. They get the new one after a refresh.', 'Sila phone la innum pazhaya vilai thaan theriyudhu. Refresh pannina pudhu vilai varum.']),
+  off: say(
+    ['The desk is closed. Whoever asks now gets no answer.', 'Desk close. Ippo yaar kettalum badhil kidaikadhu.'],
+    ['The server is off. Whoever opens or refreshes the page now gets no answer.', 'Server off. Ippo yaar page-a open pannalum, refresh pannalum badhil varadhu.']),
+  'no-words': say(
+    ['The words are missing. Whoever asks again gets no page at all.', 'Words illa. Marubadiyum kettavangaluku page-e kidaikadhu.'],
+    ['The HTML is missing. After a refresh there is no page at all. This is the famous “404 Not Found”.', 'HTML illa. Refresh pannina page-e varadhu. Famous-ana “404 Not Found” idhu thaan.']),
+  'no-looks': say(
+    ['The looks are missing. Whoever asks again can still read the page, but it is plain.', 'Looks illa. Marubadiyum ketta padikura madhiri page varum, aana romba plain-a irukum.'],
+    ['The CSS is missing. After a refresh people can still read the page, but it is plain.', 'CSS illa. Refresh pannina padika mudiyum, aana romba plain-a irukum.']),
+  'no-actions': say(
+    ['The actions are missing. Whoever asks again gets a button that does nothing.', 'Actions illa. Marubadiyum ketta button varum, aana tap panna onnum nadakadhu.'],
+    ['The JavaScript is missing. After a refresh the button is there, but tapping it does nothing.', 'JavaScript illa. Refresh pannina button irukum, aana tap panna onnum nadakadhu.']),
+  'no-picture': say(
+    ['The picture is missing. Whoever asks again gets an empty box, but the rest works.', 'Picture illa. Marubadiyum ketta kaali box varum, aana matha ellam correct-a irukum.'],
+    ['The photo is missing. After a refresh there is an empty box, but the rest works.', 'Photo illa. Refresh pannina kaali box irukum, aana matha ellam vela seiyum.']),
 }
 
 export const recap = {

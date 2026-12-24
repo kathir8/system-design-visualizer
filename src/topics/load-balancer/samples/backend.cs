@@ -1,7 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-// The load balancer asks: "Are you OK?"
+// The health check asks: "Are you OK?"
 app.MapGet("/health", () => "OK");
 
 // The real work. The name shows which server answered.

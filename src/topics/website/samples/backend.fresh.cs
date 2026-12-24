@@ -8,6 +8,10 @@ var orders = new Dictionary<int, string>
     [2] = "On the way",
 };
 
+// The page with the links, from the Frontend tab, is wwwroot/index.html
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/order/{id:int}", (int id) =>
 {
     // Look up what this person asked for.

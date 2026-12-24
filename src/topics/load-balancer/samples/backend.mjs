@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { hostname } from 'node:os';
 
 const server = createServer((request, response) => {
-  // The load balancer asks: "Are you OK?"
+  // The health check asks: "Are you OK?"
   if (request.url === '/health') {
     response.end('OK');
     return;

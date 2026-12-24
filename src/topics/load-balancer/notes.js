@@ -22,7 +22,7 @@ export const areas = [
         name: 'Angular', file: 'frontend.angular.ts', comment: '//',
         notes: [
           { line: ".get('/api/hello'", en: 'The same idea as JavaScript: only one address.', ta: 'JavaScript la paatha adhe idea thaan: ore oru address.' },
-          { line: '.pipe(retry(1))', en: 'retry(1) means: if it fails, try one more time. Angular does the loop for you.', ta: 'retry(1) na, fail aana innoru thadava try pannu nu artham. Loop ellam Angular paathukum.' },
+          { line: '.pipe(retry(1))', en: 'retry(1) means: if it fails, try one more time. You do not write a loop yourself.', ta: 'retry(1) na, fail aana innoru thadava try pannu nu artham. Loop nee ezhudha vendam.' },
           { line: 'error: () =>', en: 'If the second try also fails, show a simple message.', ta: 'Rendavadhu thadavaiyum fail aana, simple-a oru message kaatu.' },
         ],
       },
@@ -40,7 +40,7 @@ export const areas = [
       {
         name: 'Node.js', file: 'backend.mjs', comment: '//',
         notes: [
-          { line: "request.url === '/health'", en: 'This is the health check from step 7. The load balancer calls it again and again.', ta: 'Step 7 la paatha health check idhu thaan. Load balancer idha adikadi call pannum.' },
+          { line: "request.url === '/health'", en: 'This is the health check from step 7. A load balancer or Kubernetes can call it again and again.', ta: 'Step 7 la paatha health check idhu thaan. Load balancer, illana Kubernetes, idha adikadi call pannum.' },
           { line: 'Hello from ${hostname()}', en: 'It sends back the name of the server. Refresh the page and you may see a different name.', ta: 'Endha server badhil sonnuchu nu per varum. Page-a refresh panna, vera per varalam.' },
           { line: 'server.listen(3000)', en: 'Every copy waits for requests at door number 3000. This is called a port.', ta: 'Ella copy-um 3000 nu oru door la request-ku wait pannum. Adhu peru port.' },
         ],
@@ -60,8 +60,8 @@ export const areas = [
     name: 'DevOps',
     use: 'Mainly used here',
     about: {
-      en: 'DevOps people set up the machines and keep them running. The load balancer itself is made here. It is mostly settings, not a program.',
-      ta: 'Machine ellam set up panni, nalla oda vekkuradhu DevOps vela. Load balancer-a inga thaan create pannuvanga. Idhu program illa, mukkalvaasi settings thaan.',
+      en: 'DevOps people set up the machines and keep them running. The load balancer itself is made here. It is mostly settings, not a program. The free NGINX has no regular health check. It notices a bad server only when a request fails.',
+      ta: 'Machine ellam set up panni, nalla oda vekkuradhu DevOps vela. Load balancer-a inga thaan create pannuvanga. Idhu program illa, mukkalvaasi settings thaan. Free NGINX thaanave health check pannadhu. Oru request fail aana thaan, andha server sari illa nu adhuku theriyum.',
     },
     samples: [
       {

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My order</title>
+</head>
+<body>
+  <!-- The frame. It comes once, and it is empty. -->
+  <h1>Your order: <span id="status">...</span></h1>
+  <button id="ask">Ask again</button>
+
+  <script>
+    const place = document.querySelector('#status');
+
+    async function ask() {
+      // Bring only the small note, not a new page.
+      const answer = await fetch('/api/order/1');
+      const note = await answer.json();
+      place.textContent = note.status;
+    }
+
+    document.querySelector('#ask').addEventListener('click', ask);
+    ask();
+  </script>
+</body>
+</html>

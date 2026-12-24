@@ -7,24 +7,66 @@ export const areas = [
     name: 'Frontend',
     use: 'Mainly used here',
     about: {
-      en: 'The page itself is frontend work. This is the small sweet shop page from the story, with its words, looks and actions. Copy the JavaScript one into a file called index.html and open it in your browser.',
-      ta: 'Page-e frontend vela thaan. Story la paatha chinna sweet kadai page idhu: words, looks, actions moonum iruku. JavaScript code-a index.html nu oru file la potu, browser la open panni paaru.',
+      en: 'The page itself is frontend work. The first type is the small sweet shop page from the story. Copy its JavaScript code into a file called index.html and open it in your browser.',
+      ta: 'Page-e frontend vela thaan. Mudhal type, story la paatha chinna sweet kadai page. Adhoda JavaScript code-a index.html nu oru file la potu, browser la open panni paaru.',
     },
     samples: [
       {
-        name: 'JavaScript', file: 'index.html', comment: '<!--',
-        notes: [
-          { line: 'h1 { color: blue; }', en: 'CSS gives the looks. Delete this line and the heading becomes plain black.', ta: 'CSS thaan looks kudukum. Indha line-a delete panna, heading plain black aagidum.' },
-          { line: '<h1>Sweet shop</h1>', en: 'HTML holds the words. h1 means “the biggest heading”.', ta: 'HTML la words irukum. h1 na “periya heading” nu artham.' },
-          { line: "button.addEventListener('click'", en: 'JavaScript waits for a tap on the button, and then changes its words.', ta: 'Button-a tap pannura varaikum JavaScript wait pannum. Tap panna, adhoda words-a maathum.' },
+        name: 'JavaScript', comment: '<!--',
+        variants: [
+          {
+            id: 'ready', name: 'One paper for everyone', file: 'index.html',
+            notes: [
+              { line: 'h1 { color: blue; }', en: 'CSS gives the looks. A small page like this keeps it in the same file. Big pages keep it in its own file, as in step 5.', ta: 'CSS thaan looks kudukum. Chinna page na ore file la vechukalam. Periya page na, step 5 madhiri thani file.' },
+              { line: '<h1>Sweet shop</h1>', en: 'HTML holds the words. h1 means “the biggest heading”.', ta: 'HTML la words irukum. h1 na “romba periya heading” nu artham.' },
+              { line: "button.addEventListener('click'", en: 'JavaScript waits for a tap on the button, and then changes its words.', ta: 'Button-a tap pannura varaikum JavaScript wait pannum. Tap panna, adhoda words-a maathum.' },
+            ],
+          },
+          {
+            id: 'fresh', name: 'Written fresh for you', file: 'frontend.fresh.html',
+            notes: [
+              { line: '<h1>My orders</h1>', en: 'The frontend is very small here. The server does the main work.', ta: 'Inga frontend romba chinnadhu. Mukkiyamana vela ellam server thaan seiyum.' },
+              { line: '<a href="/order/1">', en: 'A link. When you tap it, the browser asks the backend for a whole new page.', ta: 'Idhu oru link. Tap panna, browser backend kitta oru pudhu full page kekkum.' },
+              { line: '<a href="/order/2">', en: 'Another address, so another page. Each person can get a different answer.', ta: 'Vera address, so vera page. Ovvorutharukum vera badhil varalam.' },
+            ],
+          },
+          {
+            id: 'app', name: 'Frame once, then small notes', file: 'frontend.app.html',
+            notes: [
+              { line: '<span id="status">', en: 'This is the empty place in the frame. The small note goes here.', ta: 'Frame la irukura kaali edam idhu. Chinna note inga thaan varum.' },
+              { line: "await fetch('/api/order/1')", en: 'fetch asks the backend for the details only. The page stays open.', ta: 'fetch backend kitta details mattum kekkum. Page appadiye open-a irukum.' },
+              { line: 'place.textContent = note.status', en: 'We put the answer in the empty place. Nothing else on the page changes.', ta: 'Badhil-a kaali edathula podurom. Page la vera edhuvum maaradhu.' },
+            ],
+          },
         ],
       },
       {
-        name: 'Angular', file: 'frontend.angular.ts', comment: '//',
-        notes: [
-          { line: 'template: `', en: 'The same words. In Angular the HTML lives inside a component, a small block you can use again.', ta: 'Adhe words thaan. Angular la HTML oru component-kulla irukum. Component na, thirumba thirumba use panna mudiyura oru chinna block.' },
-          { line: 'styles: `', en: 'The same looks. This CSS touches only this component.', ta: 'Adhe looks thaan. Indha CSS indha component-a mattum thaan maathum.' },
-          { line: "this.label.set('Thank you!')", en: 'We change only the value. Angular changes the page for us.', ta: 'Naama value-a mattum maathurom. Page-a Angular maathidum.' },
+        name: 'Angular', comment: '//',
+        variants: [
+          {
+            id: 'ready', name: 'One paper for everyone', file: 'frontend.angular.ts',
+            notes: [
+              { line: 'template: `', en: 'The same words. In Angular the HTML lives inside a component, a small block you can use again.', ta: 'Adhe words thaan. Angular la HTML oru component-kulla irukum. Component na, thirumba thirumba use panna mudiyura oru chinna block.' },
+              { line: 'styles: `', en: 'The same looks. This CSS touches only this component.', ta: 'Adhe looks thaan. Indha CSS indha component-a mattum thaan maathum.' },
+              { line: "this.label.set('Thank you!')", en: 'We change only the value. Angular changes the page for us.', ta: 'Naama value-a mattum maathurom. Page-a Angular maathidum.' },
+            ],
+          },
+          {
+            id: 'fresh', name: 'Written fresh for you', file: 'frontend.angular.fresh.ts',
+            notes: [
+              { line: 'export const serverRoutes', en: 'This list tells Angular where to make each page: early, or on the server for each visit.', ta: 'Ovvoru page-aiyum munnadiye seiyanuma, illa yaaravadhu varum bodhu server la seiyanuma nu indha list sollum.' },
+              { line: 'RenderMode.Prerender', en: 'Made once, before anyone comes. This is “One paper for everyone”.', ta: 'Yaarum varadhuku munnadiye oru thadava seiyuradhu. Idhu thaan “One paper for everyone”.' },
+              { line: 'RenderMode.Server', en: 'Made on the server each time somebody opens it. This is called server-side rendering.', ta: 'Yaaravadhu open pannura ovvoru thadavaiyum server la seiyuradhu. Idhu peru server-side rendering.' },
+            ],
+          },
+          {
+            id: 'app', name: 'Frame once, then small notes', file: 'frontend.angular.app.ts',
+            notes: [
+              { line: '{{ status() }}', en: 'The empty place in the frame. Angular fills it when the value changes.', ta: 'Frame la irukura kaali edam. Value maarina, Angular adha fill pannum.' },
+              { line: "await fetch('/api/order/1')", en: 'It asks the backend for the details only, not for a page.', ta: 'Backend kitta details mattum kekkum, page illa.' },
+              { line: 'this.status.set(note.status)', en: 'We change only the value. Angular changes the page for us.', ta: 'Naama value-a mattum maathurom. Page-a Angular maathidum.' },
+            ],
+          },
         ],
       },
     ],
@@ -62,7 +104,7 @@ export const areas = [
             notes: [
               { line: "'/api/order/1'", en: 'The address starts with /api. By habit, such addresses give details and not pages.', ta: 'Address /api nu aarambikudhu. Ippadi irundha, page illa, details thaan tharum. Adhu oru pazhakkam.' },
               { line: "'application/json'", en: 'JSON is a simple way to write details so that programs can read them.', ta: 'JSON na, program padikura madhiri details-a simple-a ezhudhura vidham.' },
-              { line: 'JSON.stringify({ status })', en: 'Only a small note goes back. The page in the browser puts it in the right place.', ta: 'Chinna note mattum thaan thirumba pogum. Browser la irukura page adha correct edathula podum.' },
+              { line: 'JSON.stringify({ status })', en: 'Only a small note goes back. The page in the Frontend tab puts it in the empty place.', ta: 'Chinna note mattum thaan thirumba pogum. Frontend tab la irukura page adha kaali edathula podum.' },
             ],
           },
         ],

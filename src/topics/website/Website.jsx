@@ -10,9 +10,9 @@ import { typeGroups, typesIntro } from './types.js'
 import { Stage } from './Stage.jsx'
 import { code } from './code.js'
 
-const mood = (sim, skin) => moods[sim.mood === 'off' && skin === 'shop' ? 'closed' : sim.mood]
-const scores = (sim) => [
-  { label: sim.talk ? labels.answered : labels.opened, value: sim.done },
+const mood = (sim, skin) => ({ ok: moods[sim.mood].ok, ...moods[sim.mood][skin] })
+const scores = (sim, skin) => [
+  { label: sim.talk ? labels.answered : labels.opened[skin], value: sim.done },
   { label: labels.waiting, value: sim.waiting },
   sim.wantsOwn ? { label: labels.wrong, value: sim.wrong, bad: sim.wrong > 0 } : { label: labels.lost, value: sim.lost, bad: sim.lost > 0 },
   { label: labels.time, value: sim.averageTime ? `${sim.averageTime.toFixed(1)}s` : '–' },

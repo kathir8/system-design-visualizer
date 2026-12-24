@@ -60,10 +60,11 @@ const mix = (a, b, t, lane) => ({
 
 function target(r, sim, L) {
   const s = L.servers[r.server]
-  const lb = L.lbs[r.lb] ?? L.lbs[0]
+  // Nobody goes home through a helper who is away.
+  const lb = L.lbs[r.phase.startsWith('out') && !sim.isLbUp(r.lb) ? 1 - r.lb : r.lb] ?? L.lbs[0]
   const back = { x: -L.lane.x * 1.4, y: -L.lane.y * 1.4 }
   switch (r.phase) {
-    case 'in1': return mix(L.users, lb, r.t)
+    case 'in1': return mix(L.users, sim.read ? L.door(lb, sim.reading.length) : lb, r.t) // stop at the end of the line
     case 'read': return L.door(lb, sim.reading.indexOf(r))
     case 'in2': return s && mix(lb, L.slot(s, sim.servers[r.server].queue.length), r.t)
     case 'direct': return s && mix(L.users, L.slot(s, sim.servers[r.server].queue.length), r.t)
@@ -139,7 +140,7 @@ function Balancer({ at, up, on, second, skin }) {
         <path d="M-20 0h12M-8 0L12-14M-8 0h22M-8 0l20 14M6-15l7-1-2 7M9-4l6 4-6 4M11 7l2 8-8-1" fill="none" stroke={INK} strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
       )}
       {!up && <path d="M-10-10l20 20M10-10l-20 20" stroke="#d6372c" strokeWidth="5" strokeLinecap="round" />}
-      <text y="53" className="s-label">{words[key]}{!up && `: ${words.away}`}</text>
+      <text y="53" className="s-label">{words[key]}{!up && `: ${words[skin === 'shop' ? 'away' : 'down']}`}</text>
     </g>
   )
 }
@@ -171,12 +172,12 @@ function Server({ s, i, at, L, skin, onTap }) {
       )) : (
         <g>
           <rect width={w} height="17" rx="6" fill={s.up ? INK : '#8d91a8'} />
-          <circle cx="13" cy="8.5" r="3.6" fill={!s.up ? '#ff8d85' : slow ? '#ffc931' : '#55e0b0'} />
+          <circle cx="13" cy="8.5" r="3.6" fill={!s.up || s.broken ? '#ff8d85' : slow ? '#ffc931' : '#55e0b0'} />
           <path d={`M24 8.5h${w - 36}`} stroke="#fff" strokeWidth="2" strokeDasharray="4 4" opacity=".6" />
         </g>
       )}
-      <text x={w / 2} y={state ? h / 2 + 11 : h / 2 + 16} className={w < 80 ? 's-small' : 's-label'}>{name}</text>
-      {state && <text x={w / 2} y={h / 2 + 27} className={`s-small ${!s.up || s.broken ? 's-bad' : slow ? 's-slow' : 's-good'}`}>{state}</text>}
+      <text x={w / 2} y={state ? h / 2 + 8 : h / 2 + 16} className={w < 80 ? 's-small' : 's-label'}>{name}</text>
+      {state && <text x={w / 2} y={h / 2 + 22} className={`s-small ${!s.up || s.broken ? 's-bad' : slow ? 's-slow' : 's-good'}`}>{state}</text>}
       {s.up && s.busy && <rect x="8" y={h - 7} height="3.5" rx="1.7" width={Math.max(0, (w - 16) * (1 - s.left / 0.9))} fill="#0f8a67" />}
     </g>
   )

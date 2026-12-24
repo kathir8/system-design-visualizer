@@ -7,11 +7,11 @@ import { showTypes } from './Types.jsx'
 // Every topic uses this. The topic gives:
 //   name      the heading
 //   steps     [{ sim, title, shop, computer }], where `sim` is the settings for that step
-//   tryIt     { sim, title, intro } for the last step
+//   tryIt     { sim, title, shop, computer } for the last step
 //   Sim       the simulation class, with step(seconds)
 //   Stage     draws the simulation as an <svg>
 //   Controls  the sliders and buttons of "Try it yourself"
-//   scores    (sim) => [{ label, value, bad }], the numbers under the picture
+//   scores    (sim, skin) => [{ label, value, bad }], the numbers under the picture
 //   skin, setSkin   'shop' or 'computer', kept by the topic page because the types section follows it too
 //   pickType  (id) => opens a type in the types section. Leave it out if the topic has no types
 //   mood      (sim, skin) => ({ ok, en, ta }), the live message in "Try it yourself"
@@ -68,7 +68,7 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
         <section className="talk">
           <div aria-live="polite">
             <h2>{step.title}</h2>
-            {trying ? <p className="try-intro">{t(tryIt.intro)}</p> : (
+            {trying ? <p className="try-intro">{t(tryIt[skin])}</p> : (
               ['shop', 'computer'].map((k) => (
                 <button key={k} className="say" aria-pressed={skin === k} onClick={() => setSkin(k)}>
                   <b>{k === 'shop' ? ui.inShop : ui.inComputer}</b>

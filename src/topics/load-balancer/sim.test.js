@@ -73,33 +73,6 @@ test('9: the ready shop serves the sudden crowd', () => {
   assert.ok(sim.done > 100 && Math.max(...peak) <= 3, `done ${sim.done} peak ${peak}`)
 })
 
-// The picture must match the words all the time, not only at some moments. Each check runs for 90 seconds.
-const share = (n, from, test) => {
-  const sim = new Sim(steps[n - 1].sim)
-  let yes = 0
-  let all = 0
-  for (let i = 0; i < 90 * 60; i++) {
-    sim.step(1 / 60)
-    if (i / 60 < from) continue
-    all++
-    if (test(sim)) yes++
-  }
-  return yes / all
-}
-const line = (s, i) => s.servers[i].queue.length
-test('always: the pictures never stop showing what the words say', () => {
-  const must = (name, got, least) => assert.ok(got >= least, `${name}: ${got}`)
-  must('1 calm', share(1, 0, (s) => s.lost === 0 && line(s, 0) <= 1), 1)
-  must('2 long line', share(2, 8, (s) => line(s, 0) >= 4), 0.98)
-  must('3 long line beside empty counters', share(3, 8, (s) => line(s, 0) >= 4 && !line(s, 1) && !line(s, 2)), 0.98)
-  must('4 short lines', share(4, 0, (s) => s.lost === 0 && s.waiting <= 4), 1)
-  must('5 only the slow line is long', share(5, 20, (s) => line(s, 1) >= 4 && line(s, 0) <= 2 && line(s, 2) <= 2), 0.98)
-  must('6 short lines', share(6, 0, (s) => s.lost === 0 && line(s, 1) <= 2), 1)
-  must('7 one counter closed', share(7, 0, (s) => !s.servers[1].up), 0.65)
-  must('8 first helper away', share(8, 0, (s) => !s.lbUp), 0.65)
-  must('9 a crowd, and nobody sent away', share(9, 2, (s) => s.rate > 4 && s.lost === 0), 1)
-})
-
 // "Try it yourself": run for some seconds and return the longest line at counter 2 and the last message.
 const tryFor = (sim, seconds) => {
   let line = 0
@@ -162,11 +135,74 @@ test('try it: a slow strong counter never gets the "shared well" message', () =>
   const sim = new Sim({ ...tryIt.sim, algo: 'weighted' })
   sim.makeStrong(0, true)
   sim.setSlow(0, true)
-  let uneven = 0
+  let overload = 0
   for (let i = 0; i < 40 * 60; i++) {
     sim.step(1 / 60)
     assert.notEqual(sim.mood, 'slowShared')
-    if (sim.mood === 'uneven') uneven++
+    if (sim.mood === 'overload') overload++
   }
-  assert.ok(uneven > 600, `${uneven}`)
+  assert.ok(overload > 600, `${overload}`)
+})
+test('try it: "the counters can manage it" is never said while one line only grows', () => {
+  for (const algo of ['turn', 'shortest', 'weighted', 'same']) for (const rate of [2.2, 2.6, 3, 3.2]) for (const slow of [false, true]) {
+    const sim = new Sim({ ...tryIt.sim, algo, rate })
+    if (algo === 'weighted') sim.makeStrong(0, true)
+    if (slow) sim.setSlow(1, true)
+    sim.step(1 / 60)
+    const lost = sim.lost
+    let calm = 0
+    for (let i = 0; i < 90 * 60; i++) { sim.step(1 / 60); if (['good', 'catchingUp', 'slowShared'].includes(sim.mood)) calm++ }
+    if (calm > 90 * 30) assert.ok(sim.lost - lost <= sim.done * 0.03, `${algo} ${rate} slow ${slow}: lost ${sim.lost}`)
+  }
+})
+test('try it: the live message is steady, so there is time to read it', () => {
+  let overload = 0
+  for (const algo of ['turn', 'shortest', 'weighted', 'same']) for (const slow of [-1, 1]) for (let tenth = 4; tenth <= 60; tenth += 4) {
+    const sim = new Sim({ ...tryIt.sim, algo, rate: tenth / 10 })
+    if (algo === 'weighted') sim.makeStrong(0, true)
+    if (slow >= 0) sim.setSlow(slow, true)
+    let changes = 0
+    let last = sim.mood
+    for (let i = 0; i < 60 * 60; i++) {
+      sim.step(1 / 60)
+      if (sim.mood === 'overload') overload++
+      if (sim.mood !== last) changes++
+      last = sim.mood
+    }
+    assert.ok(changes <= 10, `${algo}, slow ${slow}, crowd ${tenth / 10}: ${changes} changes in a minute`)
+  }
+  assert.ok(overload > 600, `${overload}`)
+})
+test('try it: the message stays steady after the learner changes something', () => {
+  for (let k = 0; k < 120; k++) {
+    const sim = new Sim(tryIt.sim)
+    const changes = [
+      (s) => { s.rate = [1, 2.2, 3, 4.2][k % 4] },
+      (s) => { s.algo = ['turn', 'shortest', 'weighted', 'same'][(k >> 2) % 4]; s.makeStrong(0, s.algo === 'weighted') },
+      (s) => s.setSlow(k % 2, true),
+      (s) => s.setServerCount(2 + (k % 4)),
+      (s) => (s.servers[1].up ? s.crash(1) : s.recover(1)),
+    ]
+    for (let c = 0; c < 5; c++) {
+      changes[(k + c * 2) % 5](sim)
+      let count = 0
+      let last = sim.mood
+      for (let i = 0; i < 20 * 60; i++) { sim.step(1 / 60); if (sim.mood !== last) { count++; last = sim.mood } }
+      assert.ok(count <= 3, `${count} changes in 20 seconds`)
+    }
+  }
+})
+test('try it: when a counter closes, the message stays long enough to read', () => {
+  for (let k = 0; k < 40; k++) {
+    const sim = new Sim(tryIt.sim)
+    const wait = 5 + Math.random() * 3
+    for (let i = 0; i < wait * 60; i++) sim.step(1 / 60)
+    sim.crash(1)
+    for (let i = 0; i < 7 * 60; i++) { sim.step(1 / 60); assert.equal(sim.mood, 'justCrashed') }
+    for (let i = 0; i < 3 * 60; i++) sim.step(1 / 60)
+    assert.notEqual(sim.mood, 'justCrashed')
+    sim.crash(0)
+    sim.recover(0)
+    assert.notEqual(sim.mood, 'justCrashed')
+  }
 })

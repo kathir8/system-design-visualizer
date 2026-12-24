@@ -1,4 +1,4 @@
-# Start from a small computer with NGINX inside.
+# Start from a box with NGINX inside.
 FROM nginx:alpine
 
 # Our settings for NGINX.

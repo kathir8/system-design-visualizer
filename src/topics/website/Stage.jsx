@@ -8,7 +8,8 @@ const CLOTHES = ['#e0457b', '#2340c7', '#0f8a67', '#8a4bd0']
 const words = {
   home: 'Home', phone: 'Phone', owner: 'Owner', laptop: 'Your laptop', desk: 'Shop desk', server: 'Server',
   asleep: 'Sleeping', closed: 'Closed', off: 'Off',
-  old: 'Old price', wrong: 'Not my order', noAnswer: 'No answer', notFound: 'Not found', orders: 'Orders', marks: 'Marks', waiting: 'Waiting', opening: 'Opening', again: 'Refreshing',
+  old: 'Old price', wrong: 'Not my order', noAnswer: 'No answer', notFound: 'Not found', orders: 'Orders', marks: 'Marks', waiting: 'Waiting', opening: 'Opening', school: 'School',
+  coming: 'More is coming', again: 'Asking again', reopening: 'Opening again', newHome: 'New home', newPhone: 'New phone',
 }
 const PAGE = { w: 100, h: 84 }
 
@@ -18,7 +19,7 @@ function layout(tall, n) {
   if (tall) {
     const gap = 372 / n
     const size = [1.5, 1.45, 1.12, 0.86][n - 1]
-    const y = 398 - (PAGE.h / 2) * size
+    const y = 384 - (PAGE.h / 2) * size
     return {
       box: [380, 440], tall, size,
       homes: Array.from({ length: n }, (_, i) => ({ x: 4 + gap * (i + 0.5), y })),
@@ -38,7 +39,7 @@ function layout(tall, n) {
     desk: { x: 738, y: 240, w: 206, h: 252 },
     front: { x: 612, y: 240 },
     slot: (i) => ({ x: 584 - i * 30, y: 240 }),
-    side: { x: 0, y: 12 },
+    side: { x: 0, y: 18 },
   }
 }
 
@@ -59,12 +60,41 @@ function target(r, sim, L, skin) {
 
 const labelOf = (part, skin) => partNames[part]?.[skin === 'shop' ? 'name' : 'tech']
 
-function Traveller({ r, x, y, skin, tall }) {
+// Where the name of a travelling thing is written, seen from the traveller.
+function labelSpot(r, skin, tall, x, label) {
+  const back = r.phase === 'back'
+  if (back && r.part === 'frame') return { x: skin === 'shop' ? 8 : 0, y: 30, anchor: 'middle' } // the frame is big, so its name goes below it
+  const fits = x + 22 + String(label).length * 7.6 < 376 // near the edge of the picture, the name goes to the other side
+  if (tall) return back && fits ? { x: 22, y: 5, anchor: 'start' } : { x: -15, y: 5, anchor: 'end' }
+  return { x: 0, y: back ? 27 : -14, anchor: 'middle' }
+}
+
+// Names never cover each other: when two meet, only the first one is written.
+function namesToWrite(people, now, skin, tall) {
+  const written = []
+  const ids = new Set()
+  for (const r of people) {
+    const label = labelOf(r.part, skin)
+    if (!label || r.t < 0) continue
+    const at = now.get(r.id)
+    const spot = labelSpot(r, skin, tall, at.x, label)
+    const w = label.length * 7.6
+    const left = at.x + spot.x - (spot.anchor === 'middle' ? w / 2 : spot.anchor === 'end' ? w : 0)
+    const y = at.y + spot.y
+    if (written.some((o) => left < o.left + o.w + 4 && o.left < left + w + 4 && Math.abs(o.y - y) < 17)) continue
+    written.push({ left, w, y })
+    ids.add(r.id)
+  }
+  return ids
+}
+
+function Traveller({ r, x, y, skin, tall, talk, named }) {
   // A server that is off sends nothing back, so in the computer view the request ends there.
   const lost = Boolean(r.refused) && skin === 'computer'
   const back = r.phase === 'back'
   const nothing = back && !r.found
-  const label = labelOf(r.part, skin)
+  const label = named && labelOf(r.part, skin)
+  const spot = labelSpot(r, skin, tall, x, label)
   const color = lost || nothing ? RED : CLOTHES[r.who]
   if (r.t < 0 || (lost && r.t > 0.6)) return null
   return (
@@ -73,17 +103,20 @@ function Traveller({ r, x, y, skin, tall }) {
         <>
           <path d="M-9 11a9 10 0 0 1 18 0z" fill={color} />
           <circle r="6" cy="-4" fill="#8d5a3b" stroke="#fff" strokeWidth="1" />
-          {back && !nothing && <><rect x="5" y="-4" width="12" height="15" rx="1.5" fill="#fff" stroke={INK} strokeWidth="1.4" /><path d="M8 0h6M8 3.5h6M8 7h4" stroke={INK} strokeWidth="1.2" /></>}
+          {/* The owner only tells the price, so there is no paper to carry. */}
+          {back && !nothing && !talk && r.part === 'frame' && <><rect x="6" y="-15" width="26" height="26" rx="2" fill="#fff" stroke={INK} strokeWidth="2" /><path d="M7-11h24" stroke="#2340c7" strokeWidth="5" /></>}
+          {back && !nothing && !talk && r.part === 'note' && <rect x="7" y="0" width="9" height="9" rx="1" fill="#ffc931" stroke={INK} strokeWidth="1.3" />}
+          {back && !nothing && !talk && !['frame', 'note'].includes(r.part) && <><rect x="5" y="-4" width="12" height="15" rx="1.5" fill="#fff" stroke={INK} strokeWidth="1.4" /><path d="M8 0h6M8 3.5h6M8 7h4" stroke={INK} strokeWidth="1.2" /></>}
         </>
       ) : (
         <>
-          <rect x="-11" y="-8" width="22" height="16" rx="3" fill={color} />
+          {back && r.part === 'frame' ? <rect x="-18" y="-13" width="36" height="26" rx="4" fill={color} /> : <rect x="-11" y="-8" width="22" height="16" rx="3" fill={color} />}
           {back && !nothing ? <path d="M-5-3h10M-5 0h10M-5 3h6" stroke="#fff" strokeWidth="1.6" />
             : !lost && !nothing && <path d="M-5 0h9M1-4l4 4-4 4" stroke="#fff" strokeWidth="2" fill="none" />}
         </>
       )}
       {(lost || nothing) && <path d="M-4-4l8 8M4-4l-8 8" stroke="#fff" strokeWidth="2.6" />}
-      {label && !lost && <text x={tall ? (back ? 22 : -15) : 0} y={tall ? 5 : back ? 27 : -14} className="s-small s-line" style={tall ? { textAnchor: back ? 'start' : 'end' } : undefined}>{label}</text>}
+      {label && !lost && <text x={spot.x} y={spot.y} className="s-small s-line" style={{ textAnchor: spot.anchor }}>{label}</text>}
     </g>
   )
 }
@@ -93,6 +126,8 @@ function Page({ page, sim, who }) {
   const has = (p) => page.parts.has(p) || page.parts.has('page')
   const app = sim.parts[0] === 'frame'
   const full = app ? page.parts.has('note') : true
+  // The frame comes empty. Only the note fills it.
+  if (app && !full) return <><rect width="100" height="14" fill="#2340c7" /><path d="M7 21h36v34h-36zM52 24h40v14h-40zM6 63h88v15h-88z" fill="none" stroke="#8d91a8" strokeWidth="1.6" strokeDasharray="3 3" /></>
   const looks = app || has('looks')
   const number = page.own ? `No. ${who + 1}` : `₹${page.price}`
   const old = sim.isOld(sim.visitors[who])
@@ -107,8 +142,7 @@ function Page({ page, sim, who }) {
           {[[11, 22], [19, 22], [27, 22], [15, 14.5], [23, 14.5]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.6" fill="#f0921e" stroke="#b8600a" strokeWidth="1" />)}
         </g>
       ) : <path d="M7 21h36v34h-36zM17 30l16 16M33 30l-16 16" fill="none" stroke="#8d91a8" strokeWidth="1.6" strokeDasharray="3 3" />}
-      {full ? <text x="72" y="37" className="page-number" style={{ fill: old ? RED : page.own ? CLOTHES[who] : INK }}>{number}</text>
-        : <rect x="52" y="24" width="40" height="14" rx="3" fill="#dfe4f4" />}
+      <text x="72" y="37" className="page-number" style={{ fill: old ? RED : page.own ? CLOTHES[who] : INK }}>{number}</text>
       <path d="M52 46h40M52 53h28" stroke="#8d91a8" strokeWidth="2.6" strokeLinecap="round" />
       <rect x="6" y="63" width="88" height="15" rx={looks ? 7 : 0} fill={looks ? '#ffc931' : '#fff'} stroke={looks ? INK : '#8d91a8'} strokeWidth="1.4" strokeDasharray={has('actions') || app ? undefined : '3 3'} />
       <text x="50" y="74.5" className="page-button">{page.own ? 'My order' : has('actions') || app ? 'Buy' : 'Buy ?'}</text>
@@ -139,14 +173,17 @@ function Home({ v, i, at, L, sim, skin, onTap }) {
   const wrong = sim.wantsOwn && page && !page.error && !page.own
   const bad = page?.error ?? (wrong ? 'wrong' : sim.isOld(v) ? 'old' : '')
   const complete = page && (page.parts.has('page') || sim.parts.every((p) => page.parts.has(p) || sim.missing.has(p)))
-  const state = bad || (!v.busy ? '' : !page || page.error || sim.talk ? 'waiting' : complete ? 'again' : 'opening')
+  const isNew = sim.keepFirst && !sim.newPhones && !v.kept
+  const state = bad || (isNew ? (shop ? 'newHome' : 'newPhone') : !v.busy ? '' : !page || page.error || sim.talk ? 'waiting'
+    : complete ? (shop ? 'again' : 'reopening') : shop ? 'coming' : 'opening')
   const { w, h } = PAGE
   const tap = onTap && {
     role: 'button', tabIndex: 0, className: 'tap', onClick: () => onTap(i),
     'aria-label': `Refresh ${name}${state ? `, ${words[state]}` : ''}`,
     onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(i) } },
   }
-  const below = (h / 2) * L.size
+  // The phone has a thick edge, so its name starts lower.
+  const below = (h / 2) * L.size + (shop ? 0 : Math.max(0, 7 * L.size - 6))
   return (
     <g transform={`translate(${at.x} ${at.y})`} {...tap}>
       <g transform={`scale(${L.size}) translate(${-w / 2} ${-h / 2})`}>
@@ -172,7 +209,8 @@ function Desk({ sim, L, skin }) {
   const { x, y, w, h } = L.desk
   const shop = skin === 'shop'
   const { on, talk } = sim
-  const name = words[talk ? (shop ? 'owner' : 'laptop') : shop ? 'desk' : 'server']
+  const school = shop && sim.marks
+  const name = words[talk ? (shop ? 'owner' : 'laptop') : school ? 'school' : shop ? 'desk' : 'server']
   const state = on ? '' : words[shop ? (talk ? 'asleep' : 'closed') : 'off']
   const files = sim.parts === PARTS || sim.parts.length > 2 ? PARTS : null
   const mid = L.tall ? { x: 58, y: 62 } : { x: w / 2, y: files ? 66 : 112 }
@@ -180,7 +218,12 @@ function Desk({ sim, L, skin }) {
   return (
     <g transform={`translate(${x - w / 2} ${y - h / 2})`}>
       <rect width={w} height={h} rx="10" fill={on ? '#fff' : '#e9e9ef'} stroke={on ? INK : RED} strokeWidth="2.6" />
-      {shop ? Array.from({ length: stripes }, (_, k) => (
+      {school ? (
+        <g>
+          <rect width={w} height="20" rx="8" fill="#0f8a67" />
+          <path d={`M${w / 2 - 14} 38v-14l14-9 14 9v14z`} fill="#fff" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+        </g>
+      ) : shop ? Array.from({ length: stripes }, (_, k) => (
         <path key={k} transform={`translate(${(k * w) / stripes} 0)`} d={`M0 0h${w / stripes}v16a${w / stripes / 2} 7 0 0 1-${w / stripes} 0z`}
           fill={!on ? '#b9bccb' : k % 2 ? '#fff' : RED} stroke={INK} strokeWidth="1.2" />
       )) : (
@@ -233,6 +276,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
   seen.current = now
   const [bw, bh] = L.box
   const people = sim.trips.filter((r) => now.has(r.id))
+  const names = namesToWrite(people, now, skin, tall)
   return (
     <svg viewBox={`0 0 ${bw} ${bh}`} role={onTap ? 'group' : 'img'} aria-label={step.title}>
       {sim.night && (
@@ -246,7 +290,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
       </g>
       <Desk {...{ sim, L, skin }} />
       {L.homes.map((at, i) => <Home key={i} v={sim.visitors[i]} {...{ i, at, L, sim, skin, onTap }} />)}
-      <g pointerEvents="none">{people.map((r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} tall={tall} />)}</g>
+      <g pointerEvents="none">{people.map((r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} tall={tall} talk={sim.talk} named={names.has(r.id)} />)}</g>
     </svg>
   )
 }

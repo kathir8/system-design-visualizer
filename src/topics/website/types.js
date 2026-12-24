@@ -51,7 +51,7 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'A bus timetable on the wall. One board, and everyone reads the same times.', ta: 'Bus stand la irukura time table. Oru board thaan, ellarum adhe time-a paapanga.' },
-          computer: { en: 'A hotel menu that opens with a QR code, a school page, a company page, or this website you are reading now.', ta: 'QR code scan panna open aagura hotel menu, school page, company page. Nee ippo padikura indha website kooda idhe type thaan.' },
+          computer: { en: 'A hotel menu that opens with a QR code, a school page, or a company page that rarely changes.', ta: 'QR code scan panna open aagura hotel menu, school page, illana adikadi maaradha company page.' },
         },
       },
       {
@@ -74,8 +74,8 @@ export const typeGroups = [
             ta: 'Deepavali naal, ellarum ore nerathula kekkuranga. Ovvoru paper-um kaiyala ezhudhanum. So line nikkudhu, ellarum wait pannuranga.',
           },
           computer: {
-            en: 'On a sale day everyone asks at the same time. The server must make each page, so requests wait and pages open slowly.',
-            ta: 'Sale naal, ellarum ore nerathula kekkuranga. Server ovvoru page-aiyum seiyanum. So request ellam wait pannudhu, page slow-a open aagudhu.',
+            en: 'On a sale day everyone asks at the same time. The server must make each page, so everyone waits and pages open slowly.',
+            ta: 'Sale naal, ellarum ore nerathula kekkuranga. Server ovvoru page-aiyum seiyanum. So ellarum wait pannanum, page slow-a open aagudhu.',
           },
         },
         gain: {
@@ -92,20 +92,20 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'A bank passbook. The clerk prints your own entries for you, not the same paper for everyone.', ta: 'Bank passbook. Un entries-a thaan unaku print panni tharuvanga, ellarukum ore paper illa.' },
-          computer: { en: 'Train ticket status, exam results by roll number, and the order page of many online stores.', ta: 'Train ticket status, roll number potta varum exam result, niraya online store oda order page.' },
+          computer: { en: 'Train ticket status, your electricity bill page, and the order page of many online stores.', ta: 'Train ticket status, un current bill page, niraya online store oda order page.' },
         },
       },
       {
         id: 'app', name: 'Frame once, then small notes', tech: 'Single-page app (client-side rendering)',
         good: {
-          sim: { visitors: 3, every: 1.8, parts: ['frame', 'note'], keepFirst: true, own: true, wantsOwn: true, heavy: 2.4, events: [{ at: 16, newDay: true }], loop: 16 },
+          sim: { visitors: 3, every: 1.8, parts: ['frame', 'note'], keepFirst: true, own: true, wantsOwn: true, heavy: 2.4, events: [{ at: 8, newHome: 0 }, { at: 16, newHome: 1 }, { at: 24, newHome: 2 }], loop: 24 },
           shop: {
-            en: 'The first time, the shop sends a big empty frame to your home. After that it sends only a small note, and you put it in the frame. The first time is slow. Every time after that is quick.',
-            ta: 'Mudhal thadava, kadai oru periya kaali frame-a un veetuku anuppum. Adhuku apram chinna note mattum varum, nee adha frame la vechuppa. Mudhal thadava slow, apram ellam fast.',
+            en: 'The first time, the shop sends a big empty frame to your home. After that it sends only a small note, and you put it in the frame. The first time is slow. Every time after that is quick. A new home starts with the frame again.',
+            ta: 'Mudhal thadava, kadai oru periya kaali frame-a un veetuku anuppum. Adhuku apram chinna note mattum varum, nee adha frame la vechuppa. Mudhal thadava slow, apram ellam fast. Pudhu veedu na, marubadiyum frame-la irundhu aarambam.',
           },
           computer: {
-            en: 'The first time, the server sends a small program, and your browser keeps it. After that the browser asks only for the new details and puts them on the page itself. The first time is slow. Every time after that is quick.',
-            ta: 'Mudhal thadava, server oru chinna program anuppum, browser adha vechukum. Adhuku apram pudhu details mattum kettu, browser-e page la podum. Mudhal thadava slow, apram ellam fast.',
+            en: 'The first time, the server sends a big program, and your browser keeps it. After that the browser asks only for the new details and puts them on the page itself. The first time is slow. Every time after that is quick. A new phone starts with the program again.',
+            ta: 'Mudhal thadava, server oru periya program anuppum, browser adha vechukum. Adhuku apram pudhu details mattum kettu, browser-e page la podum. Mudhal thadava slow, apram ellam fast. Pudhu phone na, marubadiyum program-la irundhu aarambam.',
           },
         },
         bad: {

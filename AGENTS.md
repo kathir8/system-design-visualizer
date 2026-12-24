@@ -25,15 +25,15 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 2 | 68 |
+| 70 | 3 | 67 |
 
-**Next topic: Client and server** (level 1, Start from zero)
+**Next topic: IP address and DNS** (level 1, Start from zero)
 
-### Level 1: Start from zero (1 of 7)
+### Level 1: Start from zero (2 of 7)
 
 - [x] What is a website
-- [ ] Client and server (next)
-- [ ] IP address and DNS
+- [x] Client and server
+- [ ] IP address and DNS (next)
 - [ ] Request and response (HTTP)
 - [ ] What is an API
 - [ ] What is a database
@@ -136,6 +136,8 @@ npm install
 npm run dev       start the site
 npm test          run all checks
 npm run build     make the production files in dist/
+npm run check -- cache     decide if the topic "cache" is done (needs Chrome or Edge)
+npm run check     the same for every open topic
 npm run status    update the Status block in this file
 ```
 
@@ -165,10 +167,12 @@ everything again. Repeat this until everything works correctly. Only then is the
 - The picture must match its words **all the time**, not only at some moments. If the text says "nobody
   answers", the picture must never show somebody answering.
 - Watch each picture for longer than one full loop.
+- `npm run check` decides if a topic is done, not the person or AI who built it. If it says NOT DONE, the
+  topic is not done. Never weaken a check, a claim or a rule to make a topic pass. Fix the topic.
 
-**Show it before you publish it.** Show the finished topic to the project owner, and publish only after they
-say yes. Until then, keep the work on its own branch and do not push to `main`. If they ask for changes,
-make them, test everything again, and show it again.
+**Show it before you publish it.** Show the finished topics to the project owner, and publish only after they
+say yes. If they asked for several topics, show them all together at the end. Until then, keep the work on its
+own branch and do not push to `main`. If they ask for changes, make them, test everything again, and show it again.
 
 ### 2. What every topic must answer
 
@@ -212,6 +216,7 @@ If a concept truly has only one type, leave the types section out.
 - Tanglish: Tamil in English letters, the way a friend talks. Keep technical words such as
   server, request and cache in English. Friendly and respectful. No Tamil script.
 - Do not translate word by word. Write each version so that it sounds natural.
+- In Tanglish, people get the respectful form (helper varuvanga, solluvanga). Machines do not (server anuppum).
 
 | | Example |
 |---|---|
@@ -298,6 +303,89 @@ Every topic has code for all three areas, with a switch between two languages:
 - Everything taught must be correct. Simple words are fine. Wrong facts are not.
 - Check tool behaviour in its official documentation when you are not sure.
 
+## When the owner asks for several topics
+
+The owner says only "do the next 5 topics". Everything below is your job. Do not ask the owner to check each
+topic, and do not skip a step because there are many topics. The fifth topic gets the same care as the first.
+
+Finish one topic fully before the next one starts. If different agents build topics at the same time, each
+works in its own copy of the project on its own branch, and builds only one topic.
+
+For **each** topic:
+
+1. **Start fresh.** Read this whole file again. Do not work from memory. If you can start a new agent for each
+   topic, do it, and let it read this file first.
+2. **Write the story first, with no code.** For each step write the heading, what happens in the shop, what it
+   means in the computer, and what the picture shows. Then list every type with its good day and bad day.
+3. **Check the story** with the questions below. If one answer is no, write that part again. Only then write code.
+4. **Build it** with "How to add a topic".
+5. **Run `npm run check -- <topic>`** and fix everything it finds.
+6. **Let a separate checker review it.** This is a new agent that did not build the topic. Give it only
+   this file, the topic's folder and `check-pictures/<topic>/`. It looks for mistakes and does not fix them.
+   After a fix, the same checker may look again. Give each checker its own folder for its test scripts.
+   See "The separate checker".
+7. **Fix every mistake it found.** Then go back to 5. Any change to the topic makes the old review invalid.
+8. When `npm run check -- <topic>` says **DONE**, commit it. Then start the next topic at 1.
+
+At the end run `npm run check` for all topics, and show the owner all new topics together with a short report:
+what each story is about, which mistakes were found and fixed, and anything that could not be tested.
+If a topic cannot reach DONE, say so. Never call it done.
+
+### Is the story good?
+
+- Can a ten-year-old tell the story again after reading it once?
+- Is it one story from start to end, with the same people and the same place?
+- Does it come from daily life in India, and does it feel natural for this concept?
+- Does something go wrong first, so the learner wants the solution?
+- Does each step teach one new idea, and does each step follow from the one before?
+- Can every sentence be seen in the picture?
+- Does the comparison stay true? If the shop works differently from the computer at some point, change the story.
+- Is the story different from the other topics, and not the same story with new names?
+- Does the Tanglish sound like a friend talking, and not like translated English?
+
+### Mistakes that were made before
+
+A checker found these in topics that looked finished. Look for them before the review.
+
+- A picture that shows the idea only a little. If the text says "more people", the learner must see it at once.
+- A label or a message that uses a shop word in Computer view, or a computer word in Shop view. This includes
+  the messages and buttons of "Try it yourself".
+- A thing in the picture that the story never explains, or that belongs to another story, such as a school that
+  looks like a sweet shop.
+- People drawn on top of each other, or a label on top of another label. `npm run check` refuses labels that overlap.
+- A message that asks the learner to do something the page does not allow at that moment.
+- People who give up and leave in the picture, but not in the text. `npm run check` now refuses this.
+- A live message that promises something that does not happen, such as "the line is getting shorter".
+- A live message that changes so often that nobody can read it. Count the changes in a test.
+- A live message that is gone before it can be read, such as "A counter just closed". Test how long it stays.
+- A live message that says "All good" while the picture still shows red faces from before.
+- Something in the picture that happens before its cause, such as a dosa on the stove before the batter comes.
+- Two steps that contradict each other. If people can enter without a helper in step 3, step 8 must say why they cannot.
+- A note that says a tool does something the shown setting does not do.
+- A type whose backend sample has no matching frontend sample.
+- A proof in `claims.js` that only reads a setting. Prove what happens, not what was typed in.
+
+### The separate checker
+
+The checker runs `npm run check -- <topic> --draw`, opens **every** picture in `check-pictures/<topic>/`, and
+reads the words above it. It also reads all the text of the topic. It must try to find mistakes.
+It writes `reviews/<topic>.md`:
+
+```
+# Review of <topic>
+
+Version: <the version that npm run check prints>
+
+| What | Result | What I saw |
+|---|---|---|
+| step 1 | OK | <what the picture shows, and why it matches the words> |
+| step 2 | WRONG | <what is wrong> |
+```
+
+There is one row for each step (`step 1`), each day of each type (`ready good`, `ready bad`), and for `try it`,
+`story`, `english`, `tanglish`, `facts` and `code`. `npm run check` accepts the review only if every row is
+there, every row is OK, and the topic did not change after the review.
+
 ## How the project is organised
 
 ```
@@ -316,12 +404,14 @@ src/
   paint.js               code colouring
   styles.css             all styles
   topics/website/        What is a website
+  topics/client-server/  Client and server
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
-    sim.test.js          proves that each step shows what its text says
+    claims.js            for each step and type: a sentence from the text, and the proof that the picture shows it
+    sim.test.js          more tests of the simulation and of "Try it yourself"
     types.js             every type: good day, bad day, gain, cost, when, real example
-    types.test.js        proves each good day and each bad day
+    types.test.js        more tests of each good day and each bad day
     Stage.jsx            draws the simulation, wide and tall
     LoadBalancer.jsx     joins the shared parts, and has the "Try it yourself" controls
     notes.js             areas, languages and numbered code notes
@@ -330,6 +420,11 @@ src/
     samples/             the code samples as real files
 scripts/status.js        writes the Status block
 scripts/checkNotes.js    the checks every topic's code samples must pass
+scripts/topicRules.js    the rules of this file that a computer can check, for every topic
+scripts/screens.js       opens a topic in a real browser on every size, and draws the pictures for the checker
+scripts/check.js         `npm run check`: decides if a topic is done
+reviews/                 what the separate checker saw in each topic
+check-pictures/          pictures for the checker; made by the check, not saved in git
 ```
 
 How words work: an explanation is `{ en: '...', ta: '...' }` and is shown with `t(...)`.
@@ -340,14 +435,15 @@ A plain string is always English.
 1. Look at "Next topic" in the Status block. Open the Load Balancer page and use it, so you know the standard.
 2. Write down the story, the steps and the one idea of each step before you write code.
 3. Make `src/topics/<topic-name>/` with the same files as `load-balancer`.
-4. Write the simulation first, then tests that prove what each step claims. Then draw it.
+4. Write the simulation first, then `claims.js` with a proof for every step and every type. Then draw it.
 5. Write the English and the Tanglish text.
 6. Write the samples, run them, and add the notes.
 7. Add one line to `pages` in `App.jsx`. The page title and language switch then work by themselves.
 8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
    This opens it on the main page and counts it as done.
-9. Run `npm run status`, `npm test` and `npm run build`.
-10. Test every step and every type fully. Fix what is wrong and test everything again, until all of it works.
+9. Run `npm run status`, then `npm run check -- <topic>`. It runs the tests, the build and every other check.
+10. Test every step and every type fully, with a separate checker. Fix what is wrong and test everything
+    again, until `npm run check` says DONE.
 11. Go through the checklist below, then commit on the topic's own branch.
 12. Show the topic to the project owner. Merge to `main` and push only after they say yes.
 
@@ -369,5 +465,5 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] Checked at 320, 360, 768, 1366 and 1920 pixels wide, and on a sideways phone (740 x 360)
 - [ ] No errors in the browser console
 - [ ] `src/roadmap.js` has the `path`, and `npm run status` was run
-- [ ] `npm test` and `npm run build` pass
+- [ ] A separate checker reviewed every scene, and `npm run check -- <topic>` says DONE
 - [ ] The project owner has seen it and said yes, before it is published

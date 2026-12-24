@@ -11,7 +11,7 @@ import { allTypes, typeGroups, typesIntro } from './types.js'
 import { Stage } from './Stage.jsx'
 import { code } from './code.js'
 
-const mood = (sim) => moods[sim.mood]
+const mood = (sim, skin) => ({ ok: moods[sim.mood].ok, ...moods[sim.mood][skin] })
 const scores = (sim) => [
   { label: labels.served, value: sim.done },
   { label: labels.waiting, value: sim.waiting },
@@ -41,31 +41,31 @@ function Controls({ sim, change, skin, pickType }) {
   return (
     <div className="try">
       <label className="slide">
-        <span>{labels.customers} <b>{sim.rate.toFixed(1)} {labels.perSecond}</b></span>
+        <span>{labels.customers[skin]} <b>{sim.rate.toFixed(1)} {labels.perSecond}</b></span>
         <input type="range" min="0.4" max="6" step="0.2" value={sim.rate} onChange={(e) => change((s) => { s.rate = +e.target.value; s.untilNext = Math.min(s.untilNext, 1 / s.rate) })} />
       </label>
       <div className="row">
-        <span id="n-counters">{labels.counters}</span>
+        <span id="n-counters">{labels.counters[skin]}</span>
         <div className="count" role="group" aria-labelledby="n-counters">
-          <button aria-label={`${labels.counters} -1`} disabled={sim.servers.length <= 1} onClick={() => change((s) => s.setServerCount(s.servers.length - 1))}>−</button>
+          <button aria-label={`${labels.counters[skin]} -1`} disabled={sim.servers.length <= 1} onClick={() => change((s) => s.setServerCount(s.servers.length - 1))}>−</button>
           <output>{sim.servers.length}</output>
-          <button aria-label={`${labels.counters} +1`} disabled={sim.servers.length >= 5} onClick={() => change((s) => s.setServerCount(s.servers.length + 1))}>+</button>
+          <button aria-label={`${labels.counters[skin]} +1`} disabled={sim.servers.length >= 5} onClick={() => change((s) => s.setServerCount(s.servers.length + 1))}>+</button>
         </div>
       </div>
       <div className="row">
-        <span id="n-slow">{labels.slow}</span>
+        <span id="n-slow">{labels.slow[skin]}</span>
         <div className="seg" role="group" aria-labelledby="n-slow">
-          {sim.servers.map(({ speed }, i) => <button key={i} aria-label={`${labels.counter} ${i + 1}`} aria-pressed={speed < 1} onClick={() => change((s) => s.setSlow(i, speed >= 1))}>{i + 1}</button>)}
+          {sim.servers.map(({ speed }, i) => <button key={i} aria-label={`${labels.counter[skin]} ${i + 1}`} aria-pressed={speed < 1} onClick={() => change((s) => s.setSlow(i, speed >= 1))}>{i + 1}</button>)}
         </div>
       </div>
       <label className="row">
-        <span>{labels.helper}</span>
+        <span>{labels.helper[skin]}</span>
         <input type="checkbox" role="switch" checked={sim.lb} onChange={(e) => change((s) => { s.lb = e.target.checked; s.requests = s.requests.filter((r) => r.phase === 'wait' || r.phase === 'serve') })} />
       </label>
       <fieldset disabled={!sim.lb}>
-        <legend>{labels.rule}</legend>
+        <legend>{labels.rule[skin]}</legend>
         <div className="seg four">
-          {allTypes.slice(0, 4).map((a) => <button key={a.id} type="button" aria-pressed={sim.algo === a.id} onClick={() => choose(a.id)}>{a.name}</button>)}
+          {allTypes.slice(0, 4).map((a) => <button key={a.id} type="button" aria-pressed={sim.algo === a.id} onClick={() => choose(a.id)}>{skin === 'shop' ? a.name : a.tech}</button>)}
         </div>
         <p className="hint"><b>Good when:</b> {t(type.when[skin])} <button type="button" onClick={() => { pickType(type.id); showTypes() }}>See its good and bad day</button></p>
       </fieldset>

@@ -22,7 +22,7 @@ export function Live({ sim, playing, skin, step, Stage, scores, mood, change }) 
       <Film {...{ sim, playing, skin, step, Stage, change, onFrame }} />
       {now && <p className={`mood ${now.ok ? 'ok' : 'bad'}`}>{t(now)}</p>}
       <dl className="score">
-        {scores(sim).map((s) => <div key={s.label} className={s.bad ? 'bad' : ''}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+        {scores(sim, skin).map((s) => <div key={s.label} className={s.bad ? 'bad' : ''}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
       </dl>
     </>
   )
