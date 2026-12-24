@@ -1,0 +1,39 @@
+# Part 1: run 3 copies of the server.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: shop
+          image: my-shop:1.0
+          ports:
+            - containerPort: 3000
+          # Ask "Are you OK?" every 5 seconds.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 5
+---
+# Part 2: one address in front of all copies.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  type: LoadBalancer
+  selector:
+    app: shop
+  ports:
+    - port: 80
+      targetPort: 3000

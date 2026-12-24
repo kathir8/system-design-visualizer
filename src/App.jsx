@@ -1,0 +1,36 @@
+import { useEffect, useState } from 'react'
+import { useLang } from './i18n.jsx'
+import { Roadmap } from './Roadmap.jsx'
+import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
+
+const useRoute = () => {
+  const read = () => location.hash.replace(/^#\/?/, '')
+  const [route, setRoute] = useState(read)
+  useEffect(() => {
+    const on = () => { setRoute(read()); window.scrollTo(0, 0) }
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+  return route
+}
+
+export function App() {
+  const route = useRoute()
+  const { lang, setLang } = useLang()
+  const lesson = route === 'load-balancer'
+  useEffect(() => {
+    document.title = lesson ? 'Load balancer: System design in pictures' : 'System design in pictures'
+  }, [lesson])
+  return (
+    <>
+      <header className="bar">
+        <a className="brand" href="#/">System design <span>in pictures</span></a>
+        {lesson && <div className="seg" role="group" aria-label="Explanation language">
+          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+          <button aria-pressed={lang === 'ta'} onClick={() => setLang('ta')}>Tanglish</button>
+        </div>}
+      </header>
+      {lesson ? <LoadBalancer /> : <Roadmap />}
+    </>
+  )
+}

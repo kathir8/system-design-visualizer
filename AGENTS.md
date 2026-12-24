@@ -1,0 +1,273 @@
+# Project instructions
+
+Read this whole file before you change anything. It is written for any person or AI
+that continues this project. The "Status" section says what is done and what to build next.
+
+## Motto
+
+**See it. Break it. Understand it.**
+
+## Purpose
+
+This website teaches system design from zero to advanced. Most system design lessons are
+long text with hard words. Here, every concept is a **moving picture with a simple story**.
+A person with no technical background should understand it.
+
+The visualization is the core of the project. Text supports the picture, not the other way around.
+
+Who it is for: beginners, students, working developers and people preparing for interviews,
+especially Tamil speakers, who can read the explanations in friendly Tanglish.
+
+## Status
+
+This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm run status`.
+
+<!-- status:start -->
+| Total topics | Completed | Pending |
+|---|---|---|
+| 70 | 1 | 69 |
+
+**Next topic: What is a website** (level 1, Start from zero)
+
+### Level 1: Start from zero (0 of 7)
+
+- [ ] What is a website (next)
+- [ ] Client and server
+- [ ] IP address and DNS
+- [ ] Request and response (HTTP)
+- [ ] What is an API
+- [ ] What is a database
+- [ ] Frontend and backend
+
+### Level 2: Handle more people (1 of 8)
+
+- [ ] Latency and throughput
+- [ ] Bigger machine or more machines
+- [x] Load balancer
+- [ ] Stateless servers and sessions
+- [ ] Cache
+- [ ] CDN
+- [ ] Proxy and reverse proxy
+- [ ] Auto scaling
+
+### Level 3: Store data well (0 of 8)
+
+- [ ] SQL and NoSQL
+- [ ] Index
+- [ ] Transactions (ACID)
+- [ ] Replication
+- [ ] Sharding
+- [ ] Consistent hashing
+- [ ] File and object storage
+- [ ] Connection pool
+
+### Level 4: Make systems talk (0 of 10)
+
+- [ ] REST, GraphQL and gRPC
+- [ ] Polling and WebSockets
+- [ ] Webhooks
+- [ ] Message queue
+- [ ] Publish and subscribe
+- [ ] Event streaming
+- [ ] API gateway
+- [ ] Idempotency
+- [ ] Monolith and microservices
+- [ ] Service discovery
+
+### Level 5: Stay open when things break (0 of 8)
+
+- [ ] Rate limiting
+- [ ] Timeouts and retries
+- [ ] Circuit breaker
+- [ ] Heartbeat
+- [ ] Failover
+- [ ] Logs, metrics and tracing
+- [ ] Safe releases
+- [ ] Backup and disaster recovery
+
+### Level 6: Keep it safe (0 of 5)
+
+- [ ] Login and permission
+- [ ] Sessions, tokens and OAuth
+- [ ] HTTPS and encryption
+- [ ] Storing passwords
+- [ ] DDoS protection
+
+### Level 7: Advanced ideas (0 of 13)
+
+- [ ] Capacity estimation
+- [ ] CAP theorem
+- [ ] Strong and eventual consistency
+- [ ] Quorum
+- [ ] Leader election
+- [ ] Consensus (Raft)
+- [ ] Distributed locks
+- [ ] Saga
+- [ ] Event sourcing and CQRS
+- [ ] Logical clocks
+- [ ] Bloom filter
+- [ ] Gossip protocol
+- [ ] Many regions
+
+### Level 8: Design real apps (0 of 11)
+
+- [ ] URL shortener
+- [ ] Chat app
+- [ ] Photo feed
+- [ ] Video streaming
+- [ ] Cab booking
+- [ ] Food delivery
+- [ ] Ticket booking
+- [ ] Payments
+- [ ] Cloud file storage
+- [ ] Search suggestions
+- [ ] Notifications
+<!-- status:end -->
+
+Build topics in the order shown, one topic at a time, unless the project owner asks for another.
+Load balancer was built first, out of order, as the sample that sets the style.
+
+## Run it
+
+Needs Node.js 22.12 or newer.
+
+```
+npm install
+npm run dev       start the site
+npm test          run all checks
+npm run build     make the production files in dist/
+npm run status    update the Status block in this file
+```
+
+## Rules for every topic
+
+These were decided by the project owner. Do not change them without asking.
+
+### 1. Teaching
+
+- Start with a real-life story. Then show the same thing as computers.
+- The same animation must work in both views, **Shop** and **Computer**. Only the drawings and labels change.
+- Use the same shop world when it fits. Use another everyday story only when the shop would confuse people.
+- Go step by step, about 5 to 8 steps. Each step teaches one idea.
+- Show the problem before the solution. The learner should feel why the concept is needed.
+- Name the technical word only after the idea is clear, and say what the word means.
+- End with "Try it yourself", where the learner changes things, breaks things and sees the result.
+- The animation must be a real simulation, not a drawing that pretends. If the text says
+  "the line grows", the simulation must really make the line grow.
+
+### 2. Language
+
+- Explanations exist in two versions: `en` (simple English) and `ta` (Tanglish).
+- **Tanglish is only for explanation text.** Headings, buttons, labels, quiz questions, quiz
+  answers, picture labels, code and the main page are always English.
+- English: very basic words and short sentences. If a ten-year-old would not know the word, change it.
+- Tanglish: Tamil in English letters, the way a friend talks. Keep technical words such as
+  server, request and cache in English. Friendly and respectful. No Tamil script.
+- Do not translate word by word. Write each version so that it sounds natural.
+
+| | Example |
+|---|---|
+| English | Now a helper stands at the door. "You go to 1. You go to 2." |
+| Tanglish | Ippo vaasal la oru helper. "Nee 1 ku po. Nee 2 ku po." |
+
+### 3. Sections of a topic page, in this order
+
+1. Step buttons, then the picture with the explanation, then "Try it yourself" as the last step
+2. **What to remember**: one line, then "Use it when", "Be careful", "Tools people use"
+3. **See it in code**
+4. **Check yourself**: 3 short questions, with a reason for each answer
+
+### 4. Code samples
+
+Every topic has code for all three areas, with a switch between two languages:
+
+| Area | Languages |
+|---|---|
+| Frontend | JavaScript, Angular |
+| Backend | Node.js, C# |
+| DevOps | The two well-known tools that fit the topic best, such as NGINX, Kubernetes, Docker, Terraform or Redis settings |
+
+- Say honestly how much each area uses the concept, with a short label such as "Mainly used here",
+  "Important part" or "Small part". Open the main area first.
+- Keep samples small. Show the concept and nothing else.
+- Each sample has 3 numbered notes in English and Tanglish. They explain the important lines.
+- Samples are real files in `samples/`. Run or compile them before you add them. If you could not
+  run one, say so to the project owner.
+- Samples must agree with each other. For example, the backend answers the same address the frontend calls.
+- Never put real passwords, keys or private addresses in a sample.
+
+### 5. Design
+
+- The header is always on top while scrolling, and has the same height (60px, `--bar`) on every page.
+  It holds only the site name, which links to the topic list, and the language switch on topic pages.
+- Do not add an "All topics" link inside topic pages or an "Open" word on the main page. The owner removed both.
+- The site must work on every device: small phone (320px), phone, sideways phone, tablet, laptop and
+  large screen. Nothing may run off the side.
+- On phones the picture uses a tall layout, and the picture and explanation should start on the same screen.
+- Use the colours and fonts in `src/styles.css`: blue header, yellow for the main action, green for good,
+  red for a problem, Baloo Thambi 2 for headings and Mukta Malar for text.
+- Everything must work with a keyboard and with "reduce motion" turned on.
+- No login, no backend and no tracking. It is a static site.
+
+### 6. Facts
+
+- Everything taught must be correct. Simple words are fine. Wrong facts are not.
+- Check tool behaviour in its official documentation when you are not sure.
+
+## How the project is organised
+
+```
+src/
+  main.jsx, App.jsx      start, header, and which page to show
+  Roadmap.jsx            the main page
+  roadmap.js             all levels and topics; the source for the Status block
+  i18n.jsx               language switch and interface words
+  CodeSamples.jsx        the shared "See it in code" section
+  paint.js               code colouring
+  styles.css             all styles
+  topics/load-balancer/  the reference topic: copy its structure
+    content.js           steps, story text, live messages, recap and quiz
+    sim.js               the simulation, with no drawing code
+    sim.test.js          proves that each step shows what its text says
+    Stage.jsx            draws the simulation, wide and tall
+    LoadBalancer.jsx     the page: steps, picture, try it, recap and quiz
+    notes.js             areas, languages and numbered code notes
+    notes.test.js        checks the notes against the sample files
+    code.js              loads the sample files
+    samples/             the code samples as real files
+scripts/status.js        writes the Status block
+```
+
+How words work: an explanation is `{ en: '...', ta: '...' }` and is shown with `t(...)`.
+A plain string is always English.
+
+## How to add a topic
+
+1. Look at "Next topic" in the Status block. Open the Load Balancer page and use it, so you know the standard.
+2. Write down the story, the steps and the one idea of each step before you write code.
+3. Make `src/topics/<topic-name>/` with the same files as `load-balancer`.
+4. Write the simulation first, then tests that prove what each step claims. Then draw it.
+5. Write the English and the Tanglish text.
+6. Write the samples, run them, and add the notes.
+7. Show the page in `App.jsx`, including its page title and language switch.
+8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
+   This opens it on the main page and counts it as done.
+9. Run `npm run status`, `npm test` and `npm run build`.
+10. Go through the checklist below, then commit.
+
+**Before the second topic:** the step player, recap and quiz are still inside `LoadBalancer.jsx`, and
+`App.jsx` knows only one topic. Move the shared parts into their own files and give `App.jsx` a list
+of topics. Do not copy them. Load Balancer must look and work the same afterwards.
+
+## Checklist: a topic is done when
+
+- [ ] Every step teaches one idea, and the picture really shows it
+- [ ] Shop and Computer views both work
+- [ ] "Try it yourself" lets the learner break something and fix it
+- [ ] English is simple, and Tanglish appears only in explanations
+- [ ] Frontend, Backend and DevOps each have two languages, and the samples were run or compiled
+- [ ] Recap and 3 quiz questions are there
+- [ ] Checked at 320, 360, 768, 1366 and 1920 pixels wide, and on a sideways phone (740 x 360)
+- [ ] No errors in the browser console
+- [ ] `src/roadmap.js` has the `path`, and `npm run status` was run
+- [ ] `npm test` and `npm run build` pass

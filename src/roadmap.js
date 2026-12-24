@@ -1,0 +1,46 @@
+// Zero to advanced. A topic with `path` is ready to open.
+export const levels = [
+  {
+    name: 'Start from zero',
+    about: 'What happens when you open a website.',
+    topics: ['What is a website', 'Client and server', 'IP address and DNS', 'Request and response (HTTP)', 'What is an API', 'What is a database', 'Frontend and backend'],
+  },
+  {
+    name: 'Handle more people',
+    about: 'Keep the website fast when a crowd comes.',
+    topics: ['Latency and throughput', 'Bigger machine or more machines', { name: 'Load balancer', path: 'load-balancer' }, 'Stateless servers and sessions', 'Cache', 'CDN', 'Proxy and reverse proxy', 'Auto scaling'],
+  },
+  {
+    name: 'Store data well',
+    about: 'Save data safely and find it quickly.',
+    topics: ['SQL and NoSQL', 'Index', 'Transactions (ACID)', 'Replication', 'Sharding', 'Consistent hashing', 'File and object storage', 'Connection pool'],
+  },
+  {
+    name: 'Make systems talk',
+    about: 'How one service gives work to another.',
+    topics: ['REST, GraphQL and gRPC', 'Polling and WebSockets', 'Webhooks', 'Message queue', 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
+  },
+  {
+    name: 'Stay open when things break',
+    about: 'Failures will happen. Plan for them.',
+    topics: ['Rate limiting', 'Timeouts and retries', 'Circuit breaker', 'Heartbeat', 'Failover', 'Logs, metrics and tracing', 'Safe releases', 'Backup and disaster recovery'],
+  },
+  {
+    name: 'Keep it safe',
+    about: 'Let the right people in and keep others out.',
+    topics: ['Login and permission', 'Sessions, tokens and OAuth', 'HTTPS and encryption', 'Storing passwords', 'DDoS protection'],
+  },
+  {
+    name: 'Advanced ideas',
+    about: 'When many machines must agree.',
+    topics: ['Capacity estimation', 'CAP theorem', 'Strong and eventual consistency', 'Quorum', 'Leader election', 'Consensus (Raft)', 'Distributed locks', 'Saga', 'Event sourcing and CQRS', 'Logical clocks', 'Bloom filter', 'Gossip protocol', 'Many regions'],
+  },
+  {
+    name: 'Design real apps',
+    about: 'Join all the ideas together.',
+    topics: ['URL shortener', 'Chat app', 'Photo feed', 'Video streaming', 'Cab booking', 'Food delivery', 'Ticket booking', 'Payments', 'Cloud file storage', 'Search suggestions', 'Notifications'],
+  },
+]
+
+export const allTopics = levels.flatMap((l) => l.topics)
+export const topicName = (t) => (typeof t === 'string' ? t : t.name)
