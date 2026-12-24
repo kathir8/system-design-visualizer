@@ -123,23 +123,40 @@ export const steps = [
   },
 ]
 
-export const trySim = { servers: 2, rate: 1.6, lb: true }
-
-export const tryText = {
+export const tryIt = {
+  sim: { servers: 3, rate: 2.2, lb: true },
   title: 'Now you run the shop',
   intro: {
-    en: 'Bring a crowd, add counters, or tap a counter in the picture to close it.',
-    ta: 'Koottatha kootu, counter add pannu, illana picture la counter-a tap panni close pannu.',
+    en: 'Bring a crowd, add counters, or make one slow. Tap a counter in the picture to close it.',
+    ta: 'Koottatha kootu, counter add pannu, illana oru counter-a slow aaku. Picture la counter-a tap panna adhu close aagum.',
   },
 }
 
+// Names of the numbers and controls. Always English.
+export const labels = {
+  served: 'Served',
+  waiting: 'Waiting',
+  lost: 'Lost',
+  time: 'Time each',
+  customers: 'Crowd',
+  perSecond: 'each second',
+  counter: 'Counter',
+  counters: 'Counters',
+  slow: 'Make a counter slow',
+  helper: 'Helper at the door',
+  rule: 'How the helper sends people',
+}
+
+// Live messages in "Try it yourself". `ok` ones are green, the others are red.
 export const moods = {
-  good: { en: 'All good. Everyone is served quickly.', ta: 'Ellam super. Ellarum fast-a mudichutu poranga.' },
-  handled: { en: 'One is closed, but the others are managing the work.', ta: 'Onnu close, aana matha counter ellam samaalikudhu.' },
-  catchingUp: { en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
+  good: { ok: true, en: 'All good. Everyone is served quickly.', ta: 'Ellam super. Ellarum fast-a mudichutu poranga.' },
+  handled: { ok: true, en: 'One is closed, but the others are managing the work.', ta: 'Onnu close, aana matha counter ellam samaalikudhu.' },
+  catchingUp: { ok: true, en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
+  slowLine: { en: 'A slow counter gets the same work as the others, so its line grows. Try “Shortest line”.', ta: 'Slow counter-kum matha counter madhiri same vela pogudhu, so andha line perusa aagudhu. “Shortest line” try pannu.' },
+  slowShared: { ok: true, en: 'The slow counter now gets fewer people, so its line stays short.', ta: 'Slow counter-ku ippo kammi per thaan poranga, so andha line chinnadhave iruku.' },
   tooMany: { en: 'Too many people for the open counters. Add one more counter.', ta: 'Irukura counter-ku koottam romba adhigam. Innoru counter add pannu.' },
   nobodyGuides: { en: 'Everyone stands at Counter 1 because there is no helper. Bring the helper back.', ta: 'Helper illa, adhanala ellarum Counter 1 la nikkuranga. Helper-a thirumba kootitu vaa.' },
-  uneven: { en: 'One line is long, but another counter is free. Try “Shortest line”.', ta: 'Oru line perusa iruku, aana innoru counter free. “Shortest line” try pannu.' },
+  uneven: { en: 'One line is long, but another one is short. Try “Shortest line”.', ta: 'Oru line perusa iruku, aana innonnu chinnadha iruku. “Shortest line” try pannu.' },
   justCrashed: { en: 'A counter just closed. The helper has not noticed yet, so some people are lost.', ta: 'Ippo thaan oru counter close aachu. Helper innum gavanikala, so sila per miss aaguranga.' },
   firstClosed: { en: 'Counter 1 is closed and there is no helper to send people elsewhere.', ta: 'Counter 1 close. Vera edathuku anuppa helper-um illa.' },
   allClosed: { en: 'Every counter is closed. Tap one to open it.', ta: 'Ella counter-um close. Edhavadhu onna tap panni open pannu.' },

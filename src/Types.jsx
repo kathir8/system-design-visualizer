@@ -1,27 +1,34 @@
 import { useMemo, useState } from 'react'
-import { ui, useLang } from '../../i18n.jsx'
+import { ui, useLang } from './i18n.jsx'
 import { calm, Live, makeSim } from './Live.jsx'
-import { allTypes, typeGroups, typesIntro } from './types.js'
 
 const facts = [['gain', 'What you gain'], ['cost', 'What it costs'], ['when', 'Choose it when'], ['real', 'In real life']]
 
+export const showTypes = () => document.getElementById('types').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+
 // Each type is a small story with a good day and a bad day, so its strong and
 // weak sides are seen before they are named. All words follow the Shop / Computer view.
-export function Types({ id, pick, skin, setSkin }) {
+// Every topic with more than one type uses this. The topic gives:
+//   intro     { title, text } on why more than one type exists
+//   groups    [{ title, types: [{ id, name, tech, good, bad, gain, cost, when, real }] }]
+//             good and bad are { sim, shop, computer }, the other four are { shop, computer }
+//   id, pick  the open type, kept by the topic page because the code section follows it too
+//   Sim, Stage, scores, skin, setSkin   the same as for StepPlayer
+export function Types({ intro, groups, id, pick, Sim, Stage, scores, skin, setSkin }) {
   const { t } = useLang()
   const [day, setDay] = useState('good')
   const [round, setRound] = useState(0)
   const [playing, setPlaying] = useState(!calm)
-  const type = allTypes.find((a) => a.id === id)
-  const sim = useMemo(() => makeSim(type[day].sim), [type, day, round])
+  const type = groups.flatMap((g) => g.types).find((a) => a.id === id)
+  const sim = useMemo(() => makeSim(Sim, type[day].sim), [type, day, round])
   const start = (fn) => { fn(); setPlaying(!calm) }
 
   return (
     <section className="types" id="types">
-      <h2>{typesIntro.title}</h2>
-      <p className="types-intro">{t(typesIntro.text)}</p>
+      <h2>{intro.title}</h2>
+      <p className="types-intro">{t(intro.text)}</p>
       <div className="type-groups">
-        {typeGroups.map((g) => (
+        {groups.map((g) => (
           <div key={g.title} role="group" aria-label={g.title}>
             <h3>{g.title}</h3>
             <div className="type-list">
@@ -47,7 +54,7 @@ export function Types({ id, pick, skin, setSkin }) {
               <button onClick={() => { setRound((n) => n + 1); setPlaying(true) }}>{ui.replay}</button>
             </div>
           </div>
-          <Live key={`${id}-${day}-${round}`} sim={sim} playing={playing} skin={skin} t={t} label={`${type.name}, ${day} day`} />
+          <Live key={`${id}-${day}-${round}`} {...{ sim, playing, skin, Stage, scores }} step={{ title: `${type.name}, ${day} day` }} />
         </div>
         <div className="type-story">
           <div aria-live="polite">

@@ -3,6 +3,7 @@
 
 export const TRAVEL = 0.75 // seconds for one hop
 export const SERVICE = 0.9 // seconds a normal server needs per request
+export const SLOW = 0.4 // a slow server works at this part of the normal speed
 export const QUEUE_CAP = 6 // people who can wait at one counter
 export const CHECK_EVERY = 1.5 // seconds between health checks
 export const LB_TAKEOVER = 1.5 // seconds until the backup balancer takes over
@@ -28,7 +29,7 @@ export class Sim {
     this.servers = []
     this.requests = []
     this.setServerCount(cfg.servers)
-    for (const i of cfg.slow ?? []) this.servers[i].speed = 0.4
+    for (const i of cfg.slow ?? []) this.setSlow(i, true)
     for (const i of cfg.strong ?? []) this.makeStrong(i, true)
     for (const i of cfg.broken ?? []) this.servers[i].broken = true
     cfg.only?.forEach((kind, i) => { this.servers[i].only = kind })
@@ -66,12 +67,19 @@ export class Sim {
 
   // A strong server works twice as fast, so its weight is 2.
   makeStrong(i, on) {
-    this.servers[i].speed = on ? 2 : 1
-    this.servers[i].weight = on ? 2 : 1
+    const s = this.servers[i]
+    const slow = s.speed < 1
+    s.weight = on ? 2 : 1
+    this.setSlow(i, slow)
   }
 
   recover(i) {
     this.servers[i].up = true
+  }
+
+  setSlow(i, slow) {
+    const s = this.servers[i]
+    s.speed = slow ? SLOW : s.weight
   }
 
   lose(r) {
@@ -129,8 +137,8 @@ export class Sim {
         if (e.crash !== undefined) this.crash(e.crash)
         if (e.recover !== undefined) this.recover(e.recover)
         if (e.rate !== undefined) this.rate = e.rate
-        if (e.slow !== undefined) this.servers[e.slow].speed = 0.4
-        if (e.normal !== undefined) this.servers[e.normal].speed = this.servers[e.normal].weight
+        if (e.slow !== undefined) this.setSlow(e.slow, true)
+        if (e.normal !== undefined) this.setSlow(e.normal, false)
         if (e.lbDown) {
           this.lbUp = false
           this.lbDownAt = this.time
@@ -268,8 +276,15 @@ export class Sim {
     const usable = this.lb ? up : [this.servers[0]]
     const capacity = usable.reduce((n, s) => n + s.speed / SERVICE, 0)
     if (this.rate > capacity) return !this.lb && this.servers.length > 1 ? 'nobodyGuides' : 'tooMany'
-    if (this.lb && usable.some((s) => s.queue.length > 3) && usable.some((s) => !s.queue.length)) return 'uneven'
+    // With fixed turns, a slow server can get more than it can finish.
+    const turns = up.reduce((n, s) => n + (this.algo === 'weighted' ? s.weight : 1), 0)
+    const share = (s) => (this.rate * (this.algo === 'weighted' ? s.weight : 1)) / turns
+    const tooMuchForSlow = this.lb && up.some((s) => s.speed < 1 && share(s) > s.speed / SERVICE)
+    if (tooMuchForSlow && this.algo === 'turn') return 'slowLine'
+    const lines = usable.map((s) => s.queue.length)
+    if (this.lb && this.algo !== 'shortest' && Math.max(...lines) > 3 && Math.min(...lines) <= 1) return 'uneven'
     if (this.waiting > 4) return 'catchingUp'
+    if (tooMuchForSlow && this.algo === 'shortest') return 'slowShared'
     if (up.length < this.servers.length) return 'handled'
     return 'good'
   }

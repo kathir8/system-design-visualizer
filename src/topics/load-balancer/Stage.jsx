@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { CHECK_EVERY } from './sim.js'
 
 const INK = '#171b3a'
@@ -182,40 +182,10 @@ function Server({ s, i, at, L, skin, onTap }) {
   )
 }
 
-export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
-  const holder = useRef(null)
+export function Stage({ sim, playing, skin, step, tall, change }) {
   const seen = useRef(new Map())
-  const [tall, setTall] = useState(() => window.innerWidth < 620)
-  const [, redraw] = useState(0)
-  const [onScreen, setOnScreen] = useState(true)
-
-  useEffect(() => {
-    const watch = new ResizeObserver(([e]) => setTall(e.contentRect.width < 520))
-    watch.observe(holder.current)
-    return () => watch.disconnect()
-  }, [])
-
-  // Rest while scrolled away, so two pictures on one page stay light.
-  useEffect(() => {
-    const watch = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting))
-    watch.observe(holder.current)
-    return () => watch.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!playing || !onScreen) return
-    let last = performance.now()
-    let id = requestAnimationFrame(function frame(now) {
-      const dt = Math.min(0.05, (now - last) / 1000)
-      last = now
-      sim.step(dt)
-      redraw((n) => n + 1)
-      onFrame?.()
-      id = requestAnimationFrame(frame)
-    })
-    return () => cancelAnimationFrame(id)
-  }, [sim, playing, onScreen, onFrame])
-
+  const checks = change ? sim.lb : step.checks
+  const onTap = change && ((i) => change((s) => (s.servers[i].up ? s.crash(i) : s.recover(i))))
   const L = layout(tall, sim.servers.length, sim.backup)
   const before = seen.current
   const now = new Map()
@@ -236,29 +206,27 @@ export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
   const draw = (r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} byPerson={sim.algo === 'same'} />
 
   return (
-    <div className="stage" ref={holder}>
-      <svg viewBox={`0 0 ${L.box.join(' ')}`} role={onTap ? 'group' : 'img'} aria-label={label}>
-        <g stroke="#b4bdd9" strokeWidth="3" strokeLinecap="round" fill="none">
-          {lbs.map((p, k) => <path key={k} d={`M${L.users.x} ${L.users.y}L${p.x} ${p.y}`} strokeDasharray={k === sim.activeLb ? undefined : '2 9'} />)}
-          {L.servers.map((s, i) => {
-            const from = sim.lb ? active : L.users
-            const end = L.desk(s)
-            const used = sim.lb || i === 0
-            return used && <path key={i} d={`M${from.x} ${from.y}L${end.x} ${end.y}`} strokeDasharray={sim.servers[i].knownUp ? undefined : '2 9'} />
-          })}
-        </g>
-        {checks && ping < 1 && L.servers.map((s, i) => {
-          const p = mix(active, L.desk(s), ping)
-          return <circle key={i} cx={p.x} cy={p.y} r="9" fill="none" stroke={sim.servers[i].up ? '#0f8a67' : '#d6372c'} strokeWidth="3" />
+    <svg viewBox={`0 0 ${L.box.join(' ')}`} role={onTap ? 'group' : 'img'} aria-label={step.title}>
+      <g stroke="#b4bdd9" strokeWidth="3" strokeLinecap="round" fill="none">
+        {lbs.map((p, k) => <path key={k} d={`M${L.users.x} ${L.users.y}L${p.x} ${p.y}`} strokeDasharray={k === sim.activeLb ? undefined : '2 9'} />)}
+        {L.servers.map((s, i) => {
+          const from = sim.lb ? active : L.users
+          const end = L.desk(s)
+          const used = sim.lb || i === 0
+          return used && <path key={i} d={`M${from.x} ${from.y}L${end.x} ${end.y}`} strokeDasharray={sim.servers[i].knownUp ? undefined : '2 9'} />
         })}
-        {/* Everyone else walks behind the helper and the crowd. */}
-        <g>{people.filter((r) => r.phase !== 'lost').map(draw)}</g>
-        <Users at={L.users} skin={skin} />
-        {lbs.map((p, k) => <Balancer key={k} at={p} up={k === 1 || sim.lbUp} on={k === sim.activeLb} second={k === 1} skin={skin} />)}
-        {L.servers.map((at, i) => <Server key={i} s={sim.servers[i]} i={i} at={at} L={L} skin={skin} onTap={onTap} />)}
-        {/* Lost people stay on top so the loss is always visible. */}
-        <g pointerEvents="none">{people.filter((r) => r.phase === 'lost').map(draw)}</g>
-      </svg>
-    </div>
+      </g>
+      {checks && ping < 1 && L.servers.map((s, i) => {
+        const p = mix(active, L.desk(s), ping)
+        return <circle key={i} cx={p.x} cy={p.y} r="9" fill="none" stroke={sim.servers[i].up ? '#0f8a67' : '#d6372c'} strokeWidth="3" />
+      })}
+      {/* Everyone else walks behind the helper and the crowd. */}
+      <g>{people.filter((r) => r.phase !== 'lost').map(draw)}</g>
+      <Users at={L.users} skin={skin} />
+      {lbs.map((p, k) => <Balancer key={k} at={p} up={k === 1 || sim.lbUp} on={k === sim.activeLb} second={k === 1} skin={skin} />)}
+      {L.servers.map((at, i) => <Server key={i} s={sim.servers[i]} i={i} at={at} L={L} skin={skin} onTap={onTap} />)}
+      {/* Lost people stay on top so the loss is always visible. */}
+      <g pointerEvents="none">{people.filter((r) => r.phase === 'lost').map(draw)}</g>
+    </svg>
   )
 }

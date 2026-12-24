@@ -15,7 +15,7 @@ export function LangProvider({ children }) {
 
 export const useLang = () => useContext(Lang)
 
-// Always English.
+// Words every page shares. Always English. Words of one topic stay in its content.js.
 export const ui = {
   step: 'Step',
   of: 'of',
@@ -31,15 +31,6 @@ export const ui = {
   computer: 'Computer',
   inShop: 'In the shop',
   inComputer: 'In the computer',
-  served: 'Served',
-  waiting: 'Waiting',
-  lost: 'Lost',
-  time: 'Time each',
-  customers: 'Crowd',
-  perSecond: 'each second',
-  counters: 'Counters',
-  helper: 'Helper at the door',
-  rule: 'How the helper sends people',
   quiz: 'Check yourself',
   right: 'Correct.',
   wrong: 'Not quite.',
