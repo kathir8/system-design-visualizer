@@ -140,7 +140,7 @@ npm run status    update the Status block in this file
 ```
 
 Live site: https://kathir-learn-sda.vercel.app/. Vercel publishes every push to `main`, so push only
-work that passes the checklist below.
+work that passes the checklist below and that the project owner has approved.
 
 ## Rules for every topic
 
@@ -165,6 +165,10 @@ everything again. Repeat this until everything works correctly. Only then is the
 - The picture must match its words **all the time**, not only at some moments. If the text says "nobody
   answers", the picture must never show somebody answering.
 - Watch each picture for longer than one full loop.
+
+**Show it before you publish it.** Show the finished topic to the project owner, and publish only after they
+say yes. Until then, keep the work on its own branch and do not push to `main`. If they ask for changes,
+make them, test everything again, and show it again.
 
 ### 2. What every topic must answer
 
@@ -344,7 +348,8 @@ A plain string is always English.
    This opens it on the main page and counts it as done.
 9. Run `npm run status`, `npm test` and `npm run build`.
 10. Test every step and every type fully. Fix what is wrong and test everything again, until all of it works.
-11. Go through the checklist below, then commit.
+11. Go through the checklist below, then commit on the topic's own branch.
+12. Show the topic to the project owner. Merge to `main` and push only after they say yes.
 
 The shared parts are used by every topic. Do not copy them into a topic. The comment at the top of
 `StepPlayer.jsx` and `Types.jsx` says what a topic must give them. If you change a shared part, check every finished topic again.
@@ -365,3 +370,4 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] No errors in the browser console
 - [ ] `src/roadmap.js` has the `path`, and `npm run status` was run
 - [ ] `npm test` and `npm run build` pass
+- [ ] The project owner has seen it and said yes, before it is published
