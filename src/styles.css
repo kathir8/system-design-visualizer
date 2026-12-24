@@ -52,6 +52,7 @@ button:disabled { cursor: default; opacity: .4; }
 .s-small { font-size: 13px; font-weight: 600; }
 .stage .s-bad { fill: var(--red); }
 .stage .s-slow { fill: #8a5a00; }
+.stage .s-good { fill: var(--green); }
 .tap { cursor: pointer; }
 .score { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px; }
 .score div { text-align: center; padding: 0 4px; }
@@ -91,12 +92,39 @@ legend { padding: 0 0 6px; }
 fieldset .seg { display: flex; }
 fieldset .seg button { flex: 1; min-height: 44px; }
 
+fieldset .four { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+fieldset .four button { white-space: normal; line-height: 1.2; }
+.hint { margin-top: 10px; }
+.hint button { padding: 6px 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* types: a good day and a bad day for each */
+.types { margin-top: 56px; scroll-margin-top: calc(var(--bar) + 16px); }
+.types h2 { font-size: 1.75rem; margin-bottom: 8px; }
+.types-intro { max-width: 75ch; font-size: 1.125rem; }
+.type-groups { display: grid; grid-template-columns: 2fr 1fr; gap: 16px 24px; margin: 20px 0 16px; }
+.type-groups h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.type-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.type-list button { min-height: 72px; padding: 8px 14px; text-align: left; line-height: 1.25; border-radius: 12px; background: var(--paper); border: 2px solid var(--line); }
+.type-list button:hover { border-color: var(--ink); }
+.type-list b { display: block; font-weight: 600; }
+.type-list span { font-size: .9rem; color: var(--soft); }
+.type-list [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.type-list [aria-pressed='true'] span { color: var(--yellow); }
+.type-story { display: flex; flex-direction: column; gap: 16px; }
+.type-story h3 { font-size: 1.6rem; margin-bottom: 6px; }
+.type-day { font-size: 1.125rem; }
+.type-story dl { display: grid; gap: 12px; }
+.type-story dt, .remember dt { font: 700 1.1rem/1.3 var(--head); color: var(--blue); }
+.type-story .gain dt, .remember .gain dt { color: var(--green); }
+.type-story .cost dt, .remember .cost dt { color: var(--red); }
+.setting { color: var(--soft); }
+.setting code { font: 400 .875rem/1.5 ui-monospace, Consolas, Menlo, monospace; background: var(--paper); color: var(--ink); padding: 3px 8px; border-radius: 6px; font-variant-ligatures: none; }
+
 /* after the story */
 .remember { margin-top: 56px; scroll-margin-top: calc(var(--bar) + 16px); }
 .remember h2, .quiz h2 { font-size: 1.75rem; margin-bottom: 12px; }
 .one-line { background: var(--ink); color: #fff; border-radius: 16px; padding: 24px clamp(20px, 4vw, 40px); font: 600 clamp(1.3rem, 1rem + 1.5vw, 1.9rem)/1.3 var(--head); text-wrap: balance; }
 .remember dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px 32px; margin-top: 24px; }
-.remember dt { font: 700 1.2rem/1.3 var(--head); color: var(--blue); }
 .quiz { margin-top: 56px; }
 .quiz ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
 .quiz h3 { font: 600 1.125rem/1.4 Digits, 'Mukta Malar', system-ui, sans-serif; margin-bottom: 10px; }
@@ -149,7 +177,7 @@ fieldset .seg button { flex: 1; min-height: 44px; }
 .level ul a:hover { background: #ffd65f; }
 
 @media (max-width: 900px) {
-  .play, .code-grid { grid-template-columns: minmax(0, 1fr); }
+  .play, .code-grid, .type-groups { grid-template-columns: minmax(0, 1fr); }
   .notes { position: static; }
   .stage svg { max-height: max(58vh, 340px); }
   .move { position: sticky; bottom: 0; background: var(--ground); padding: 10px 0 max(10px, env(safe-area-inset-bottom)); }
@@ -170,6 +198,11 @@ fieldset .seg button { flex: 1; min-height: 44px; }
   .dots { width: 100%; gap: 4px; }
   .dots button { flex: 1; min-width: 0; padding: 0; height: 36px; border-radius: 8px; }
   .dots button:last-child { flex: 0 0 auto; padding: 0 8px; font-size: .9rem; }
+  .dots button:last-child span { display: none; }
+  .type-list { grid-template-columns: 1fr 1fr; }
+  .type-list button { padding: 8px 10px; }
+  .types .picture-top { flex-wrap: wrap; }
+  .types .controls { width: 100%; justify-content: space-between; }
   .play { gap: 12px; }
   /* Story steps: picture, then words, then scores, so both fit on one phone screen.
      The two explanation cards already switch the picture, so the extra switch is hidden. */

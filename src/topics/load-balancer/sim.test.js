@@ -65,3 +65,8 @@ test('8: the backup helper takes over', () => {
   assert.equal(sim.activeLb, 1)
   assert.equal(sim.lost, six)
 })
+test('9: the ready shop serves the sudden crowd', () => {
+  const { sim, peak } = run(steps[8].sim, 60)
+  assert.equal(sim.lost, 0)
+  assert.ok(sim.done > 100 && Math.max(...peak) <= 3, `done ${sim.done} peak ${peak}`)
+})

@@ -106,6 +106,21 @@ export const steps = [
       ta: 'Oru part ninnu pona ellame ninnudum na, adhu peru single point of failure. Adhanala periya website ellam kammiyadhu rendu load balancer vechirukum.',
     },
   },
+  {
+    sim: {
+      servers: 5, rate: 1.4, lb: true,
+      events: [{ at: 4, rate: 4.6 }, { at: 16, rate: 1.4 }], loop: 21,
+    },
+    title: 'You use this every day',
+    shop: {
+      en: 'It is 10 o’clock and ticket booking opens. In one second, a huge crowd runs in. The owner knew this would happen and kept five counters ready. The helper shares the crowd, and nobody is sent away.',
+      ta: 'Mani 10. Ticket booking open aagudhu. Ore second la periya koottam ulla varudhu. Owner-ku idhu munnadiye theriyum, so anju counter ready-a vechirukanga. Helper koottatha pirichu anuppudhu, yaarum thirumbi pogala.',
+    },
+    computer: {
+      en: 'The same thing happens on exam results day, in a big online sale and in a cricket final. Many people open the same app in the same second. Behind such apps there is almost always a load balancer.',
+      ta: 'Exam results naal, periya online sale, cricket final. Ella edathulayum idhe kadhai thaan. Niraya per ore second la ore app-a open pannuvanga. Andha madhiri app pinnadi mukkalvaasi oru load balancer irukum.',
+    },
+  },
 ]
 
 export const trySim = { servers: 2, rate: 1.6, lb: true }
@@ -124,6 +139,7 @@ export const moods = {
   catchingUp: { en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
   tooMany: { en: 'Too many people for the open counters. Add one more counter.', ta: 'Irukura counter-ku koottam romba adhigam. Innoru counter add pannu.' },
   nobodyGuides: { en: 'Everyone stands at Counter 1 because there is no helper. Bring the helper back.', ta: 'Helper illa, adhanala ellarum Counter 1 la nikkuranga. Helper-a thirumba kootitu vaa.' },
+  uneven: { en: 'One line is long, but another counter is free. Try “Shortest line”.', ta: 'Oru line perusa iruku, aana innoru counter free. “Shortest line” try pannu.' },
   justCrashed: { en: 'A counter just closed. The helper has not noticed yet, so some people are lost.', ta: 'Ippo thaan oru counter close aachu. Helper innum gavanikala, so sila per miss aaguranga.' },
   firstClosed: { en: 'Counter 1 is closed and there is no helper to send people elsewhere.', ta: 'Counter 1 close. Vera edathuku anuppa helper-um illa.' },
   allClosed: { en: 'Every counter is closed. Tap one to open it.', ta: 'Ella counter-um close. Edhavadhu onna tap panni open pannu.' },
@@ -143,7 +159,21 @@ export const recap = {
       },
     },
     {
-      head: 'Be careful',
+      head: 'You may not need it when',
+      body: {
+        en: 'The website is small, one server is enough, and a short break is not a big problem.',
+        ta: 'Website chinnadhu, oru server podhum, konja neram ninnalum paravala na.',
+      },
+    },
+    {
+      head: 'What you gain', tone: 'gain',
+      body: {
+        en: 'More people can use the website. One server can stop and the others carry on. You can add or repair servers while it is open.',
+        ta: 'Niraya per use pannalam. Oru server ninnalum matha server paathukum. Website odum bodhe server add pannalam, repair pannalam.',
+      },
+    },
+    {
+      head: 'What it costs', tone: 'cost',
       body: {
         en: 'It is one more part to pay for and look after. If you have only one, it can also stop everything.',
         ta: 'Idhuvum innoru part. Selavum iruku, paathukavum venum. Onne onnu vechirundha, adhu ninnalum ellam ninnudum.',
@@ -177,6 +207,15 @@ export const quiz = [
     ],
     right: 1,
     why: { en: 'The slow server gets less work, so its line stays short.', ta: 'Slow server-ku kammi vela pogum, so line perusa aagadhu.' },
+  },
+  {
+    q: 'You want only a few people to get the new version of your app first. Which type?',
+    options: [
+      'Strong counter gets more (weighted)',
+      'Same person, same counter (IP hash)',
+    ],
+    right: 0,
+    why: { en: 'You choose the numbers: 95 people to the old one, 5 to the new one.', ta: 'Number-a nee mudivu pannalam: 95 per pazhasuku, 5 per pudhusuku.' },
   },
   {
     q: 'How does a load balancer know that a server stopped?',

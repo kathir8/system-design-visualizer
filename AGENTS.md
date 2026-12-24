@@ -151,14 +151,43 @@ These were decided by the project owner. Do not change them without asking.
 - Start with a real-life story. Then show the same thing as computers.
 - The same animation must work in both views, **Shop** and **Computer**. Only the drawings and labels change.
 - Use the same shop world when it fits. Use another everyday story only when the shop would confuse people.
-- Go step by step, about 5 to 8 steps. Each step teaches one idea.
+- Go step by step, about 5 to 9 steps. Each step teaches one idea.
 - Show the problem before the solution. The learner should feel why the concept is needed.
 - Name the technical word only after the idea is clear, and say what the word means.
 - End with "Try it yourself", where the learner changes things, breaks things and sees the result.
 - The animation must be a real simulation, not a drawing that pretends. If the text says
   "the line grows", the simulation must really make the line grow.
 
-### 2. Language
+### 2. What every topic must answer
+
+A learner must leave with the full picture of the concept. Teach the answers **through the story
+and the picture**. Do not write a dry list called "What, Why, Where, When, How".
+
+| Question | Where the learner finds it |
+|---|---|
+| Why is it needed? | The first steps, where things go wrong without it |
+| What is it? | The step where the solution arrives and gets its name |
+| How does it work? | The next steps, "Try it yourself", and "See it in code" |
+| Where is it used in real life? | A story step with a daily-life event, and a real example for each type |
+| When to use it, and when not? | "What to remember", and "Choose it when" for each type |
+| What is good and bad about it? | "What you gain" and "What it costs", for the concept and for each type |
+| What types are there, and why so many? | The types section |
+
+**Types.** If a concept has more than one type, the topic has a types section:
+
+- Say in simple words why more than one type exists.
+- Cover every type that is commonly used, not only the ones in the story steps.
+- Give each type an everyday name first and its technical name second.
+- Show each type with a **good day** (a case where it works well) and a **bad day** (a case where it
+  has trouble). Both are real simulations, and both have tests.
+- For each type write: what you gain, what it costs, choose it when, and a real-life example.
+- Every type offered in "Try it yourself" must be explained in the types section.
+
+Real-life examples should be things people in India know, such as exam results day, ticket booking,
+online sales and cricket finals. Do not claim how a named company works inside unless it is public and checked.
+If a concept truly has only one type, leave the types section out.
+
+### 3. Language
 
 - Explanations exist in two versions: `en` (simple English) and `ta` (Tanglish).
 - **Tanglish is only for explanation text.** Headings, buttons, labels, quiz questions, quiz
@@ -173,14 +202,16 @@ These were decided by the project owner. Do not change them without asking.
 | English | Now a helper stands at the door. "You go to 1. You go to 2." |
 | Tanglish | Ippo vaasal la oru helper. "Nee 1 ku po. Nee 2 ku po." |
 
-### 3. Sections of a topic page, in this order
+### 4. Sections of a topic page, in this order
 
 1. Step buttons, then the picture with the explanation, then "Try it yourself" as the last step
-2. **What to remember**: one line, then "Use it when", "Be careful", "Tools people use"
-3. **See it in code**
-4. **Check yourself**: 3 short questions, with a reason for each answer
+2. **Types**, each with a good day and a bad day
+3. **What to remember**: one line, then "Use it when", "You may not need it when", "What you gain",
+   "What it costs", "Tools people use"
+4. **See it in code**
+5. **Check yourself**: 3 to 5 short questions, with a reason for each answer
 
-### 4. Code samples
+### 5. Code samples
 
 Every topic has code for all three areas, with a switch between two languages:
 
@@ -199,7 +230,7 @@ Every topic has code for all three areas, with a switch between two languages:
 - Samples must agree with each other. For example, the backend answers the same address the frontend calls.
 - Never put real passwords, keys or private addresses in a sample.
 
-### 5. Design
+### 6. Design
 
 - The header is always on top while scrolling, and has the same height (60px, `--bar`) on every page.
   It holds only the site name, which links to the topic list, and the language switch on topic pages.
@@ -212,7 +243,7 @@ Every topic has code for all three areas, with a switch between two languages:
 - Everything must work with a keyboard and with "reduce motion" turned on.
 - No login, no backend and no tracking. It is a static site.
 
-### 6. Facts
+### 7. Facts
 
 - Everything taught must be correct. Simple words are fine. Wrong facts are not.
 - Check tool behaviour in its official documentation when you are not sure.
@@ -232,8 +263,12 @@ src/
     content.js           steps, story text, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
     sim.test.js          proves that each step shows what its text says
+    types.js             every type: good day, bad day, gain, cost, when, real example
+    types.test.js        proves each good day and each bad day
+    Types.jsx            the types section
     Stage.jsx            draws the simulation, wide and tall
-    LoadBalancer.jsx     the page: steps, picture, try it, recap and quiz
+    Live.jsx             the picture with its scores, used by the steps and the types
+    LoadBalancer.jsx     the page: steps, try it, recap and quiz
     notes.js             areas, languages and numbered code notes
     notes.test.js        checks the notes against the sample files
     code.js              loads the sample files
@@ -258,18 +293,21 @@ A plain string is always English.
 9. Run `npm run status`, `npm test` and `npm run build`.
 10. Go through the checklist below, then commit.
 
-**Before the second topic:** the step player, recap and quiz are still inside `LoadBalancer.jsx`, and
-`App.jsx` knows only one topic. Move the shared parts into their own files and give `App.jsx` a list
-of topics. Do not copy them. Load Balancer must look and work the same afterwards.
+**Before the second topic:** the step player, recap and quiz are still inside `LoadBalancer.jsx`,
+`Types.jsx` and `Live.jsx` are in the topic folder, and `App.jsx` knows only one topic. Move the
+shared parts into their own files and give `App.jsx` a list of topics. Do not copy them.
+Load Balancer must look and work the same afterwards.
 
 ## Checklist: a topic is done when
 
 - [ ] Every step teaches one idea, and the picture really shows it
+- [ ] What, why, how, where, when, gain and cost are all answered through the story
+- [ ] Every common type has a good day, a bad day, gain, cost, when and a real example
 - [ ] Shop and Computer views both work
 - [ ] "Try it yourself" lets the learner break something and fix it
 - [ ] English is simple, and Tanglish appears only in explanations
 - [ ] Frontend, Backend and DevOps each have two languages, and the samples were run or compiled
-- [ ] Recap and 3 quiz questions are there
+- [ ] Recap and 3 to 5 quiz questions are there
 - [ ] Checked at 320, 360, 768, 1366 and 1920 pixels wide, and on a sideways phone (740 x 360)
 - [ ] No errors in the browser console
 - [ ] `src/roadmap.js` has the `path`, and `npm run status` was run

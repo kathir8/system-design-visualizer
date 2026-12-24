@@ -16,6 +16,12 @@ export class Sim {
     this.lb = cfg.lb ?? false
     this.backup = cfg.backup ?? false
     this.algo = cfg.algo ?? 'turn'
+    this.read = cfg.read ?? 0 // seconds the helper needs to read each request
+    this.regular = cfg.regular // one customer (a `look`) who sends most of the requests
+    this.mixed = cfg.only !== undefined // two kinds of request, for special counters
+    this.reading = [] // requests standing in front of a helper who reads
+    this.readLeft = 0
+    this.made = 0
     this.events = cfg.events ?? []
     this.loop = cfg.loop ?? 0
     this.fired = new Set()
@@ -23,6 +29,9 @@ export class Sim {
     this.requests = []
     this.setServerCount(cfg.servers)
     for (const i of cfg.slow ?? []) this.servers[i].speed = 0.4
+    for (const i of cfg.strong ?? []) this.makeStrong(i, true)
+    for (const i of cfg.broken ?? []) this.servers[i].broken = true
+    cfg.only?.forEach((kind, i) => { this.servers[i].only = kind })
     this.lbUp = true
     this.lbDownAt = 0
     this.activeLb = 0
@@ -37,7 +46,7 @@ export class Sim {
 
   setServerCount(n) {
     while (this.servers.length < n) {
-      this.servers.push({ up: true, knownUp: true, speed: 1, queue: [], busy: null, left: 0 })
+      this.servers.push({ up: true, knownUp: true, speed: 1, weight: 1, given: 0, broken: false, only: null, queue: [], busy: null, left: 0 })
     }
     while (this.servers.length > n) {
       const i = this.servers.length - 1
@@ -53,6 +62,12 @@ export class Sim {
     for (const r of [s.busy, ...s.queue]) if (r) this.lose(r)
     s.busy = null
     s.queue = []
+  }
+
+  // A strong server works twice as fast, so its weight is 2.
+  makeStrong(i, on) {
+    this.servers[i].speed = on ? 2 : 1
+    this.servers[i].weight = on ? 2 : 1
   }
 
   recover(i) {
@@ -74,9 +89,10 @@ export class Sim {
     return s.queue.length + (s.busy ? 1 : 0) + onTheWay
   }
 
-  pick() {
+  pick(r) {
     const n = this.servers.length
-    const alive = this.servers.map((s, i) => i).filter((i) => this.servers[i].knownUp)
+    let alive = this.servers.map((s, i) => i).filter((i) => this.servers[i].knownUp)
+    if (this.algo === 'kind') alive = alive.filter((i) => this.servers[i].only === r.kind)
     if (!alive.length) return -1
     if (this.algo === 'shortest') {
       const least = Math.min(...alive.map((i) => this.load(i)))
@@ -85,9 +101,18 @@ export class Sim {
       this.turn = next + 1
       return next
     }
+    // The same person always lands on the same counter.
+    if (this.algo === 'same') return alive[r.look % alive.length]
+    // Everyone gets a turn, but a counter with weight 2 gets two turns.
+    if (this.algo === 'weighted') {
+      for (const i of alive) this.servers[i].given += this.servers[i].weight
+      const best = alive.reduce((a, b) => (this.servers[b].given > this.servers[a].given ? b : a))
+      this.servers[best].given -= alive.reduce((sum, i) => sum + this.servers[i].weight, 0)
+      return best
+    }
     for (let k = 0; k < n; k++) {
       const i = (this.turn + k) % n
-      if (this.servers[i].knownUp) {
+      if (alive.includes(i)) {
         this.turn = i + 1
         return i
       }
@@ -103,6 +128,9 @@ export class Sim {
         this.fired.add(k)
         if (e.crash !== undefined) this.crash(e.crash)
         if (e.recover !== undefined) this.recover(e.recover)
+        if (e.rate !== undefined) this.rate = e.rate
+        if (e.slow !== undefined) this.servers[e.slow].speed = 0.4
+        if (e.normal !== undefined) this.servers[e.normal].speed = this.servers[e.normal].weight
         if (e.lbDown) {
           this.lbUp = false
           this.lbDownAt = this.time
@@ -137,7 +165,10 @@ export class Sim {
     this.untilNext -= dt
     if (this.untilNext <= 0 && this.rate > 0) {
       this.untilNext += (0.8 + Math.random() * 0.4) / this.rate
-      const r = { id: nextId++, phase: 'in1', t: 0, born: this.time, look: nextId % 5, lb: this.activeLb, server: -1 }
+      const r = { id: nextId++, phase: 'in1', t: 0, born: this.time, look: nextId % 5, kind: 0, lb: this.activeLb, server: -1 }
+      this.made++
+      if (this.regular !== undefined && this.made % 4) r.look = this.regular
+      if (this.mixed && [0, 2].includes(this.made % 5)) r.kind = 1
       if (!this.lb) {
         r.phase = 'direct'
         r.server = 0 // nobody guides them, so everyone goes to the first one
@@ -146,20 +177,22 @@ export class Sim {
     }
 
     for (const r of this.requests) {
-      if (r.phase === 'wait' || r.phase === 'serve') continue
+      if (r.phase === 'wait' || r.phase === 'serve' || r.phase === 'read') continue
       r.t += dt / (r.phase === 'direct' || r.phase === 'outDirect' ? TRAVEL * 1.7 : TRAVEL)
       if (r.t < 1) continue
       if (r.phase === 'in1') {
-        const to = this.isLbUp(r.lb) ? this.pick() : -1
-        if (to < 0) this.lose(r)
-        else {
-          r.server = to
-          r.phase = 'in2'
-          r.t = 0
-        }
+        if (this.read && this.isLbUp(r.lb)) {
+          if (this.reading.length > QUEUE_CAP) this.lose(r)
+          else {
+            r.phase = 'read'
+            this.reading.push(r)
+            if (this.reading.length === 1) this.readLeft = this.read
+          }
+        } else this.sendOn(r)
       } else if (r.phase === 'in2' || r.phase === 'direct') {
         const s = this.servers[r.server]
-        if (!s.up || s.queue.length >= QUEUE_CAP) this.lose(r)
+        const wrongCounter = s.only !== null && s.only !== r.kind
+        if (!s.up || wrongCounter || s.queue.length >= QUEUE_CAP) this.lose(r)
         else {
           s.queue.push(r)
           r.phase = 'wait'
@@ -176,10 +209,21 @@ export class Sim {
       }
     }
 
+    if (this.reading.length) {
+      this.readLeft -= dt
+      if (this.readLeft <= 0) {
+        this.sendOn(this.reading.shift())
+        this.readLeft = this.read
+      }
+    }
+
     for (const s of this.servers) {
       if (s.busy) {
         s.left -= dt * s.speed
-        if (s.left <= 0) {
+        if (s.left <= 0 && s.broken) {
+          this.lose(s.busy)
+          s.busy = null
+        } else if (s.left <= 0) {
           s.busy.phase = this.lb ? 'out2' : 'outDirect'
           s.busy.t = 0
           s.busy = null
@@ -188,7 +232,7 @@ export class Sim {
       if (s.up && !s.busy && s.queue.length) {
         s.busy = s.queue.shift()
         s.busy.phase = 'serve'
-        s.left = SERVICE
+        s.left = s.broken ? 0.1 : SERVICE // a broken counter says no at once
       }
     }
 
@@ -197,8 +241,17 @@ export class Sim {
     this.recentLost = this.recentLost.filter((t) => this.time - t < 4)
   }
 
+  // The helper has decided: walk to the chosen counter.
+  sendOn(r) {
+    const to = this.isLbUp(r.lb) ? this.pick(r) : -1
+    if (to === undefined || to < 0) return this.lose(r)
+    r.server = to
+    r.phase = 'in2'
+    r.t = 0
+  }
+
   get waiting() {
-    return this.servers.reduce((n, s) => n + s.queue.length, 0)
+    return this.reading.length + this.servers.reduce((n, s) => n + s.queue.length, 0)
   }
 
   get averageTime() {
@@ -215,6 +268,7 @@ export class Sim {
     const usable = this.lb ? up : [this.servers[0]]
     const capacity = usable.reduce((n, s) => n + s.speed / SERVICE, 0)
     if (this.rate > capacity) return !this.lb && this.servers.length > 1 ? 'nobodyGuides' : 'tooMany'
+    if (this.lb && usable.some((s) => s.queue.length > 3) && usable.some((s) => !s.queue.length)) return 'uneven'
     if (this.waiting > 4) return 'catchingUp'
     if (up.length < this.servers.length) return 'handled'
     return 'good'

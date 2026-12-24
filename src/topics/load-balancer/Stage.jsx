@@ -16,6 +16,12 @@ const words = {
   down: 'Stopped',
   away: 'Away',
   slow: 'Slow',
+  strong: 'Strong',
+  broken: 'Broken',
+  billing: 'Billing only',
+  returns: 'Returns only',
+  pages: 'Pages only',
+  photos: 'Photos only',
 }
 
 // Wide picture for laptops, tall picture for phones. Same story, same parts.
@@ -29,6 +35,7 @@ function layout(tall, n, backup) {
       lbs: backup ? [{ x: 108, y: 150 }, { x: 272, y: 150 }] : [{ x: 190, y: 150 }],
       servers: Array.from({ length: n }, (_, i) => ({ x: 4 + gap * (i + 0.5), y: 346 })),
       slot: (s, i) => ({ x: s.x, y: s.y - 58 - i * 15 }),
+      door: (lb, i) => ({ x: lb.x - 46 - i * 19, y: lb.y }),
       desk: (s) => ({ x: s.x, y: s.y - 41 }),
       lane: { x: 12, y: 0 },
     }
@@ -40,6 +47,7 @@ function layout(tall, n, backup) {
     lbs: backup ? [{ x: 330, y: 150 }, { x: 330, y: 340 }] : [{ x: 330, y: 240 }],
     servers: Array.from({ length: n }, (_, i) => ({ x: 770, y: 240 + gap * (i - (n - 1) / 2) })),
     slot: (s, i) => ({ x: s.x - 116 - i * 24, y: s.y }),
+    door: (lb, i) => ({ x: lb.x - 48 - i * 24, y: lb.y }),
     desk: (s) => ({ x: s.x - 86, y: s.y }),
     lane: { x: 0, y: 15 },
   }
@@ -56,6 +64,7 @@ function target(r, sim, L) {
   const back = { x: -L.lane.x * 1.4, y: -L.lane.y * 1.4 }
   switch (r.phase) {
     case 'in1': return mix(L.users, lb, r.t)
+    case 'read': return L.door(lb, sim.reading.indexOf(r))
     case 'in2': return s && mix(lb, L.slot(s, sim.servers[r.server].queue.length), r.t)
     case 'direct': return s && mix(L.users, L.slot(s, sim.servers[r.server].queue.length), r.t)
     case 'wait': return s && L.slot(s, sim.servers[r.server].queue.indexOf(r))
@@ -67,7 +76,7 @@ function target(r, sim, L) {
   }
 }
 
-function Traveller({ r, x, y, skin }) {
+function Traveller({ r, x, y, skin, byPerson }) {
   const lost = r.phase === 'lost'
   const back = r.phase.startsWith('out')
   const fade = lost ? 1 - Math.max(0, r.t - 0.4) / 0.6 : 1
@@ -77,11 +86,12 @@ function Traveller({ r, x, y, skin }) {
         <>
           <path d="M-8 10a8 9 0 0 1 16 0z" fill={lost ? '#d6372c' : CLOTHES[r.look]} />
           <circle r="5.4" cy="-4" fill="#8d5a3b" stroke="#fff" strokeWidth="1" />
+          {r.kind === 1 && !back && <rect x="3" y="0" width="10" height="10" rx="1.5" fill="#d6372c" stroke="#fff" strokeWidth="1.2" />}
           {back && <path d="M5 2h8l1 9H4z" fill="#ffc931" stroke={INK} strokeWidth="1.2" />}
         </>
       ) : (
         <>
-          <rect x="-9" y="-7" width="18" height="14" rx="3" fill={lost ? '#d6372c' : back ? '#0f8a67' : '#2340c7'} />
+          <rect x="-9" y="-7" width="18" height="14" rx="3" fill={lost ? '#d6372c' : byPerson ? CLOTHES[r.look] : back ? '#0f8a67' : r.kind === 1 ? '#d6372c' : '#2340c7'} />
           {back ? <path d="M-4 0l3 3 5-6" stroke="#fff" strokeWidth="2" fill="none" />
             : !lost && <path d="M-4 0h7M1-3l3 3-3 3" stroke="#fff" strokeWidth="1.8" fill="none" />}
         </>
@@ -138,7 +148,13 @@ function Server({ s, i, at, L, skin, onTap }) {
   const { w, h } = L
   const slow = s.up && s.speed < 1
   const name = `${words[skin === 'shop' ? 'counter' : 'server']} ${i + 1}`
-  const state = !s.up ? words[skin === 'shop' ? 'closed' : 'down'] : slow ? words.slow : ''
+  const shop = skin === 'shop'
+  const state = !s.up ? words[shop ? 'closed' : 'down']
+    : s.broken ? words.broken
+    : slow ? words.slow
+    : s.weight > 1 ? words.strong
+    : s.only === 1 ? words[shop ? 'returns' : 'photos']
+    : s.only === 0 ? words[shop ? 'billing' : 'pages'] : ''
   const tap = onTap && {
     role: 'button', tabIndex: 0, className: 'tap', onClick: () => onTap(i),
     'aria-pressed': !s.up, 'aria-label': `${name}${state ? `, ${state}` : ''}`,
@@ -160,7 +176,7 @@ function Server({ s, i, at, L, skin, onTap }) {
         </g>
       )}
       <text x={w / 2} y={state ? h / 2 + 11 : h / 2 + 16} className={w < 80 ? 's-small' : 's-label'}>{name}</text>
-      {state && <text x={w / 2} y={h / 2 + 27} className={`s-small ${s.up ? 's-slow' : 's-bad'}`}>{state}</text>}
+      {state && <text x={w / 2} y={h / 2 + 27} className={`s-small ${!s.up || s.broken ? 's-bad' : slow ? 's-slow' : 's-good'}`}>{state}</text>}
       {s.up && s.busy && <rect x="8" y={h - 7} height="3.5" rx="1.7" width={Math.max(0, (w - 16) * (1 - s.left / 0.9))} fill="#0f8a67" />}
     </g>
   )
@@ -171,6 +187,7 @@ export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
   const seen = useRef(new Map())
   const [tall, setTall] = useState(() => window.innerWidth < 620)
   const [, redraw] = useState(0)
+  const [onScreen, setOnScreen] = useState(true)
 
   useEffect(() => {
     const watch = new ResizeObserver(([e]) => setTall(e.contentRect.width < 520))
@@ -178,8 +195,15 @@ export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
     return () => watch.disconnect()
   }, [])
 
+  // Rest while scrolled away, so two pictures on one page stay light.
   useEffect(() => {
-    if (!playing) return
+    const watch = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting))
+    watch.observe(holder.current)
+    return () => watch.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!playing || !onScreen) return
     let last = performance.now()
     let id = requestAnimationFrame(function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000)
@@ -190,7 +214,7 @@ export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
       id = requestAnimationFrame(frame)
     })
     return () => cancelAnimationFrame(id)
-  }, [sim, playing, onFrame])
+  }, [sim, playing, onScreen, onFrame])
 
   const L = layout(tall, sim.servers.length, sim.backup)
   const before = seen.current
@@ -209,7 +233,7 @@ export function Stage({ sim, playing, skin, checks, onTap, onFrame, label }) {
   const ping = (sim.time - sim.lastCheck) / (CHECK_EVERY * 0.45)
 
   const people = sim.requests.filter((r) => now.has(r.id))
-  const draw = (r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} />
+  const draw = (r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} byPerson={sim.algo === 'same'} />
 
   return (
     <div className="stage" ref={holder}>

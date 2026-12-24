@@ -1,20 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
 import { ui, useLang } from '../../i18n.jsx'
-import { Sim } from './sim.js'
-import { moods, quiz, recap, steps, tryText, trySim } from './content.js'
-import { Stage } from './Stage.jsx'
+import { calm, Live, makeSim } from './Live.jsx'
+import { Types } from './Types.jsx'
+import { allTypes } from './types.js'
+import { quiz, recap, steps, tryText, trySim } from './content.js'
 import { CodeSamples } from '../../CodeSamples.jsx'
 import { code } from './code.js'
 
 const LAST = steps.length // the index after the last story step is "Try it"
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-function makeSim(cfg) {
-  const sim = new Sim(cfg)
-  // Without motion, start with people already in the picture.
-  if (calm) for (let i = 0; i < 240; i++) sim.step(1 / 60)
-  return sim
-}
 
 export function LoadBalancer() {
   const { t } = useLang()
@@ -24,6 +17,7 @@ export function LoadBalancer() {
   const [skin, setSkin] = useState('shop')
   const [, refresh] = useState(0)
   const top = useRef(null)
+  const [typeId, setTypeId] = useState('turn')
   const trying = at === LAST
   const step = steps[at]
   const sim = useMemo(() => makeSim(trying ? trySim : steps[at].sim), [at, round])
@@ -32,6 +26,10 @@ export function LoadBalancer() {
     setAt(n)
     setPlaying(!calm)
     if (top.current.getBoundingClientRect().top < 60) top.current.scrollIntoView({ block: 'start' })
+  }
+  const showTypes = (id) => {
+    if (id) setTypeId(id)
+    document.getElementById('types').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
   }
   const change = (fn) => { fn(sim); refresh((n) => n + 1) }
   const tapServer = (i) => change((s) => (s.servers[i].up ? s.crash(i) : s.recover(i)))
@@ -45,7 +43,7 @@ export function LoadBalancer() {
           {[...steps, tryText].map((s, i) => (
             <button key={i} className={i < at ? 'past' : ''} aria-current={i === at ? 'step' : undefined}
               aria-label={i === LAST ? t(ui.tryIt) : `${t(ui.step)} ${i + 1}: ${t(s.title)}`} onClick={() => go(i)}>
-              {i === LAST ? t(ui.tryIt) : i + 1}
+              {i === LAST ? <>Try it<span> yourself</span></> : i + 1}
             </button>
           ))}
         </nav>
@@ -79,16 +77,17 @@ export function LoadBalancer() {
               ))
             )}
           </div>
-          {trying && <TryPanel sim={sim} change={change} t={t} />}
+          {trying && <TryPanel sim={sim} change={change} t={t} showTypes={showTypes} />}
           <div className="move">
             <button onClick={() => go(at - 1)} disabled={at === 0}>{t(ui.back)}</button>
             {trying
-              ? <button className="main" onClick={() => document.getElementById('remember').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })}>{t(ui.toRecap)}</button>
+              ? <button className="main" onClick={() => showTypes()}>{t(ui.toTypes)}</button>
               : <button className="main" onClick={() => go(at + 1)}>{t(at === LAST - 1 ? ui.tryIt : ui.next)}</button>}
           </div>
         </section>
       </div>
 
+      <Types id={typeId} pick={setTypeId} skin={skin} setSkin={setSkin} />
       <Recap t={t} />
       <CodeSamples code={code} />
       <Quiz t={t} />
@@ -96,27 +95,10 @@ export function LoadBalancer() {
   )
 }
 
-// Owns the per-frame updates so the text around it does not redraw 60 times a second.
-function Live({ sim, playing, skin, t, label, checks, onTap }) {
-  const [, tick] = useState(0)
-  const count = useRef(0)
-  const onFrame = useRef(() => { if (++count.current % 12 === 0) tick((n) => n + 1) }).current
-  const avg = sim.averageTime
-  return (
-    <>
-      <Stage {...{ sim, playing, skin, checks, onTap, onFrame, label }} />
-      {onTap && <p className={`mood ${['good', 'handled', 'catchingUp'].includes(sim.mood) ? 'ok' : 'bad'}`}>{t(moods[sim.mood])}</p>}
-      <dl className="score">
-        <div><dt>{t(ui.served)}</dt><dd>{sim.done}</dd></div>
-        <div><dt>{t(ui.waiting)}</dt><dd>{sim.waiting}</dd></div>
-        <div className={sim.lost ? 'bad' : ''}><dt>{t(ui.lost)}</dt><dd>{sim.lost}</dd></div>
-        <div><dt>{t(ui.time)}</dt><dd>{avg ? `${avg.toFixed(1)}s` : '0s'}</dd></div>
-      </dl>
-    </>
-  )
-}
-
-function TryPanel({ sim, change, t }) {
+function TryPanel({ sim, change, t, showTypes }) {
+  const type = allTypes.find((a) => a.id === sim.algo)
+  // "Strong counter" needs a strong counter to make sense, so Counter 1 becomes one.
+  const choose = (id) => change((s) => { s.algo = id; s.makeStrong(0, id === 'weighted') })
   return (
     <div className="try">
       <label className="slide">
@@ -137,9 +119,10 @@ function TryPanel({ sim, change, t }) {
       </label>
       <fieldset disabled={!sim.lb}>
         <legend>{t(ui.rule)}</legend>
-        <div className="seg">
-          {['turn', 'shortest'].map((a) => <button key={a} aria-pressed={sim.algo === a} onClick={() => change((s) => { s.algo = a })}>{t(ui[a])}</button>)}
+        <div className="seg four">
+          {allTypes.slice(0, 4).map((a) => <button key={a.id} type="button" aria-pressed={sim.algo === a.id} onClick={() => choose(a.id)}>{a.name}</button>)}
         </div>
+        <p className="hint"><b>Good when:</b> {t(type.when)} <button type="button" onClick={() => showTypes(type.id)}>See its good and bad day</button></p>
       </fieldset>
     </div>
   )
@@ -151,7 +134,7 @@ function Recap({ t }) {
       <h2>{t(ui.toRecap)}</h2>
       <p className="one-line">{t(recap.line)}</p>
       <dl>
-        {recap.points.map((p) => <div key={p.head}><dt>{t(p.head)}</dt><dd>{t(p.body)}</dd></div>)}
+        {recap.points.map((p) => <div key={p.head} className={p.tone}><dt>{t(p.head)}</dt><dd>{t(p.body)}</dd></div>)}
       </dl>
     </section>
   )
