@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useLang } from './i18n.jsx'
 import { Roadmap } from './Roadmap.jsx'
+import { allTopics } from './roadmap.js'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
+
+// One line for each finished topic. The key is its `path` in roadmap.js.
+const pages = {
+  'load-balancer': LoadBalancer,
+}
 
 const useRoute = () => {
   const read = () => location.hash.replace(/^#\/?/, '')
@@ -17,20 +23,21 @@ const useRoute = () => {
 export function App() {
   const route = useRoute()
   const { lang, setLang } = useLang()
-  const lesson = route === 'load-balancer'
+  const topic = allTopics.find((t) => t.path && t.path === route)
+  const Page = topic ? pages[topic.path] : Roadmap
   useEffect(() => {
-    document.title = lesson ? 'Load balancer: System design in pictures' : 'System design in pictures'
-  }, [lesson])
+    document.title = topic ? `${topic.name}: System design in pictures` : 'System design in pictures'
+  }, [topic])
   return (
     <>
       <header className="bar">
         <a className="brand" href="#/">System design <span>in pictures</span></a>
-        {lesson && <div className="seg" role="group" aria-label="Explanation language">
+        {topic && <div className="seg" role="group" aria-label="Explanation language">
           <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
           <button aria-pressed={lang === 'ta'} onClick={() => setLang('ta')}>Tanglish</button>
         </div>}
       </header>
-      {lesson ? <LoadBalancer /> : <Roadmap />}
+      <Page />
     </>
   )
 }
