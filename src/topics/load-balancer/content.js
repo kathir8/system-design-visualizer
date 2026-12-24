@@ -108,9 +108,8 @@ export const steps = [
   },
 ]
 
-export const trySim = { servers: 2, rate: 1.6, lb: true }
-
-export const tryText = {
+export const tryIt = {
+  sim: { servers: 2, rate: 1.6, lb: true },
   title: 'Now you run the shop',
   intro: {
     en: 'Bring a crowd, add counters, or tap a counter in the picture to close it.',
@@ -118,10 +117,26 @@ export const tryText = {
   },
 }
 
+// Names of the numbers and controls. Always English.
+export const labels = {
+  served: 'Served',
+  waiting: 'Waiting',
+  lost: 'Lost',
+  time: 'Time each',
+  customers: 'Crowd',
+  perSecond: 'each second',
+  counters: 'Counters',
+  helper: 'Helper at the door',
+  rule: 'How the helper sends people',
+  turn: 'Turn by turn',
+  shortest: 'Shortest line',
+}
+
+// Live messages in "Try it yourself". `ok` ones are green, the others are red.
 export const moods = {
-  good: { en: 'All good. Everyone is served quickly.', ta: 'Ellam super. Ellarum fast-a mudichutu poranga.' },
-  handled: { en: 'One is closed, but the others are managing the work.', ta: 'Onnu close, aana matha counter ellam samaalikudhu.' },
-  catchingUp: { en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
+  good: { ok: true, en: 'All good. Everyone is served quickly.', ta: 'Ellam super. Ellarum fast-a mudichutu poranga.' },
+  handled: { ok: true, en: 'One is closed, but the others are managing the work.', ta: 'Onnu close, aana matha counter ellam samaalikudhu.' },
+  catchingUp: { ok: true, en: 'There is a line, but it is getting shorter.', ta: 'Line iruku, aana konjam konjama kammi aagudhu.' },
   tooMany: { en: 'Too many people for the open counters. Add one more counter.', ta: 'Irukura counter-ku koottam romba adhigam. Innoru counter add pannu.' },
   nobodyGuides: { en: 'Everyone stands at Counter 1 because there is no helper. Bring the helper back.', ta: 'Helper illa, adhanala ellarum Counter 1 la nikkuranga. Helper-a thirumba kootitu vaa.' },
   justCrashed: { en: 'A counter just closed. The helper has not noticed yet, so some people are lost.', ta: 'Ippo thaan oru counter close aachu. Helper innum gavanikala, so sila per miss aaguranga.' },

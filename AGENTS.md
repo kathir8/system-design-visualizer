@@ -221,19 +221,22 @@ Every topic has code for all three areas, with a switch between two languages:
 
 ```
 src/
-  main.jsx, App.jsx      start, header, and which page to show
+  main.jsx, App.jsx      start, header, and the list of topic pages
   Roadmap.jsx            the main page
   roadmap.js             all levels and topics; the source for the Status block
-  i18n.jsx               language switch and interface words
-  CodeSamples.jsx        the shared "See it in code" section
+  i18n.jsx               language switch and the words every page shares
+  StepPlayer.jsx         shared: step buttons, picture, explanation and "Try it yourself"
+  Recap.jsx              shared: "What to remember"
+  CodeSamples.jsx        shared: "See it in code"
+  Quiz.jsx               shared: "Check yourself"
   paint.js               code colouring
   styles.css             all styles
   topics/load-balancer/  the reference topic: copy its structure
-    content.js           steps, story text, live messages, recap and quiz
+    content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
     sim.test.js          proves that each step shows what its text says
     Stage.jsx            draws the simulation, wide and tall
-    LoadBalancer.jsx     the page: steps, picture, try it, recap and quiz
+    LoadBalancer.jsx     joins the shared parts, and has the "Try it yourself" controls
     notes.js             areas, languages and numbered code notes
     notes.test.js        checks the notes against the sample files
     code.js              loads the sample files
@@ -252,15 +255,14 @@ A plain string is always English.
 4. Write the simulation first, then tests that prove what each step claims. Then draw it.
 5. Write the English and the Tanglish text.
 6. Write the samples, run them, and add the notes.
-7. Show the page in `App.jsx`, including its page title and language switch.
+7. Add one line to `pages` in `App.jsx`. The page title and language switch then work by themselves.
 8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
    This opens it on the main page and counts it as done.
 9. Run `npm run status`, `npm test` and `npm run build`.
 10. Go through the checklist below, then commit.
 
-**Before the second topic:** the step player, recap and quiz are still inside `LoadBalancer.jsx`, and
-`App.jsx` knows only one topic. Move the shared parts into their own files and give `App.jsx` a list
-of topics. Do not copy them. Load Balancer must look and work the same afterwards.
+The shared parts are used by every topic. Do not copy them into a topic. The comment at the top of
+`StepPlayer.jsx` says what a topic must give it. If you change a shared part, check every finished topic again.
 
 ## Checklist: a topic is done when
 
