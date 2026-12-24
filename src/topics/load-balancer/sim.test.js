@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Sim } from './sim.js'
-import { steps } from './content.js'
+import { moods, steps, tryIt } from './content.js'
 
 // Each step's words make a claim. These tests check the animation really shows it.
 const run = (cfg, seconds) => {
@@ -64,4 +64,53 @@ test('8: the backup helper takes over', () => {
   assert.ok(six >= 1)
   assert.equal(sim.activeLb, 1)
   assert.equal(sim.lost, six)
+})
+
+// "Try it yourself": run for some seconds and return the longest line at counter 2 and the last message.
+const tryFor = (sim, seconds) => {
+  let line = 0
+  for (let t = 0; t < seconds; t += 1 / 60) {
+    sim.step(1 / 60)
+    line = Math.max(line, sim.servers[1].queue.length)
+  }
+  return { line, mood: sim.mood }
+}
+
+test('try it: starts calm with either rule', () => {
+  for (const algo of ['turn', 'shortest']) {
+    const sim = new Sim({ ...tryIt.sim, algo })
+    const { line, mood } = tryFor(sim, 60)
+    assert.ok(line <= 2, `${algo} ${line}`)
+    assert.equal(mood, 'good')
+    assert.equal(sim.lost, 0)
+  }
+})
+test('try it: a slow counter shows why the shortest line is better', () => {
+  const sim = new Sim(tryIt.sim)
+  sim.setSlow(1, true)
+  const turn = tryFor(sim, 40)
+  assert.ok(turn.line >= 5 && sim.lost > 0, `line ${turn.line}, lost ${sim.lost}`)
+  assert.equal(turn.mood, 'slowLine')
+
+  sim.algo = 'shortest'
+  tryFor(sim, 20) // the long line gets shorter
+  const lost = sim.lost
+  const shortest = tryFor(sim, 60)
+  assert.ok(shortest.line <= 2, `line ${shortest.line}`)
+  assert.equal(shortest.mood, 'slowShared')
+  assert.equal(sim.lost, lost)
+
+  sim.setSlow(1, false)
+  assert.equal(tryFor(sim, 20).mood, 'good')
+})
+test('every live message has words', () => {
+  for (const algo of ['turn', 'shortest']) for (const lb of [true, false]) for (const rate of [0.4, 2.2, 6]) {
+    for (const change of [() => {}, (s) => s.setSlow(0, true), (s) => s.crash(0), (s) => [0, 1, 2].forEach((i) => s.crash(i))]) {
+      const sim = new Sim({ ...tryIt.sim, algo, lb, rate })
+      change(sim)
+      assert.ok(moods[sim.mood], sim.mood)
+      tryFor(sim, 10)
+      assert.ok(moods[sim.mood], sim.mood)
+    }
+  }
 })
