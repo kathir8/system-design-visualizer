@@ -353,6 +353,8 @@ A checker found these in topics that looked finished. Look for them before the r
 - A thing in the picture that the story never explains, or that belongs to another story, such as a school that
   looks like a sweet shop.
 - People drawn on top of each other, or a label on top of another label. `npm run check` refuses labels that overlap.
+- A label that moves with a person and is cut at the edge of the phone picture for a moment. Test both edges, left
+  and right. `npm run check` now looks at the edges four times in every second.
 - A message that asks the learner to do something the page does not allow at that moment.
 - People who give up and leave in the picture, but not in the text. `npm run check` now refuses this.
 - A live message that promises something that does not happen, such as "the line is getting shorter".
