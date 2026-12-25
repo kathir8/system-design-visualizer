@@ -25,23 +25,23 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 8 | 62 |
+| 70 | 10 | 60 |
 
-**Next topic: What is a database** (level 1, Start from zero)
+**Next topic: Latency and throughput** (level 2, Handle more people)
 
-### Level 1: Start from zero (5 of 7)
+### Level 1: Start from zero (7 of 7)
 
 - [x] What is a website
 - [x] Client and server
 - [x] IP address and DNS
 - [x] Request and response (HTTP)
 - [x] What is an API
-- [ ] What is a database (next)
-- [ ] Frontend and backend
+- [x] What is a database
+- [x] Frontend and backend
 
 ### Level 2: Handle more people (1 of 8)
 
-- [ ] Latency and throughput
+- [ ] Latency and throughput (next)
 - [ ] Bigger machine or more machines
 - [x] Load balancer
 - [ ] Stateless servers and sessions
@@ -411,6 +411,8 @@ src/
   topics/ip-dns/         IP address and DNS
   topics/http/           Request and response (HTTP)
   topics/api/            What is an API
+  topics/database/       What is a database
+  topics/frontend-backend/  Frontend and backend
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

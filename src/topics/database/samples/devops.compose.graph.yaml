@@ -1,0 +1,19 @@
+# Starts a graph database for the tailor shop:  docker compose up -d
+services:
+  database:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/db_login
+    secrets:
+      - db_login
+    volumes:
+      - orders:/data # the data stays when the container goes
+    ports:
+      - "127.0.0.1:7687:7687" # only programs on this computer can reach it
+
+volumes:
+  orders:
+
+secrets:
+  db_login:
+    file: ./db_login.txt # one line: neo4j/PASSWORD. Keep this file out of Git

@@ -1,0 +1,12 @@
+# Starts a key-value database for the tailor shop:  docker compose up -d
+services:
+  database:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes"] # write every change to the disk too
+    volumes:
+      - orders:/data # the data stays when the container goes
+    ports:
+      - "127.0.0.1:6379:6379" # there is no password here, so never open this to the outside
+
+volumes:
+  orders:

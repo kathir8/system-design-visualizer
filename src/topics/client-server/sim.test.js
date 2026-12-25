@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { ALONE, Sim } from './sim.js'
+import { ALONE, Sim, TRAVEL } from './sim.js'
 import { steps, tryIt } from './content.js'
 import { allTypes } from './types.js'
 
@@ -42,13 +42,28 @@ test('6: every order visits the second place before the answer goes home', () =>
   assert.ok(been.size > 15)
 })
 test('7: one client that leaves stops nobody, but a closed kitchen stops everybody', () => {
-  let nobody = false
   let left = 0
-  run(make(7), 26, (s, t) => {
+  let closed = 0
+  let nothing = null // for each table: how often it got nothing since the kitchen closed
+  let before = []
+  run(make(7), 27 * 6, (s, t) => {
     if (t > 5 && t < 11.5) { left++; assert.ok(s.nodes[0].on && !s.clients[1].on && s.lost === 0) }
-    if (!s.nodes[0].on && s.clients.every((c) => c.failed === 'none')) nobody = true
+    if (!s.nodes[0].on) {
+      nothing ??= { since: t, times: s.clients.map(() => 0) }
+      s.clients.forEach((c, i) => {
+        if (c.failed === 'none' && before[i].failed !== 'none') nothing.times[i]++
+        // An answer that was already on its way may still arrive. After that, no food comes.
+        if (c.has && !before[i].has) assert.ok(t - nothing.since <= TRAVEL + 0.05, `food ${t - nothing.since}s after closing`)
+      })
+    } else if (nothing) {
+      assert.ok(nothing.times.every((n) => n > 0), `${nothing.times}`)
+      closed++
+      nothing = null
+    }
+    before = s.clients.map((c) => ({ ...c }))
   })
-  assert.ok(left > 300 && nobody)
+  assert.ok(left > 300)
+  assert.equal(closed, 6)
 })
 test('8: five tables are served without long waits', () => {
   const sim = run(make(8), 90)

@@ -200,8 +200,8 @@ function Node({ node, i, box, sim, skin, tall }) {
   const list = sim.real && !(tall && sim.nodes.length > 1) && (shop ? place === 'kitchen' && sim.nodes.length === 1 : true)
   const working = on && node.busy
   // Without batter there is nothing to cook yet: first the kitchen only reads the order.
-  // A false order is only checked, never cooked.
-  const cooking = working && !node.busy.bad && (sim.places[1] !== 'batter' || node.busy.ready)
+  // A false order is only checked, never cooked. And a table that wants only batter gets batter, not a dosa.
+  const cooking = working && !node.busy.bad && !node.busy.kit && (sim.places[1] !== 'batter' || node.busy.ready)
   const mid = tall ? { x: 48, y: h / 2 + 9 } : { x: w / 2, y: list ? 74 : h / 2 - 12 }
   const stripes = 8
   return (
