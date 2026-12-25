@@ -283,9 +283,13 @@ Every topic has code for all three areas, with a switch between two languages:
 - **Never download or install anything extra for the code samples. This rule is strict.** No package, no tool
   and no program, not even into a temporary folder. Do not ask the owner for it either. Use only what is
   already on this computer.
-- Samples are real files in `samples/`. Run or compile them before you add them, if that works with what is
-  already on this computer. If it does not, check every line of the sample in the official documentation, and
-  tell the project owner which samples never ran.
+- **Never run a DevOps sample. This rule is strict.** Do not start Docker, NGINX, Kubernetes, Terraform, Redis or any
+  other DevOps tool, even if it is already on this computer. Check every line in the official documentation.
+- Samples are real files in `samples/`. Run or compile the Frontend and Backend samples before you add them,
+  if that works with what is already on this computer. If it does not, check every line of the sample in the
+  official documentation, and tell the project owner which of these samples never ran.
+- When you test a Backend sample that opens a port, run a temporary copy that listens on `localhost` only, not on `*`,
+  `0.0.0.0` or "any IP". Otherwise Windows Firewall shows the owner a popup. Do not change the real sample for this.
 - Write a sample without extra packages when that is possible. Use a package only when the concept needs it,
   such as a gRPC library for gRPC. Then the first note says its name.
 - Samples must agree with each other. For example, the backend answers the same address the frontend calls.
@@ -453,7 +457,8 @@ A plain string is always English.
 3. Make `src/topics/<topic-name>/` with the same files as `load-balancer`.
 4. Write the simulation first, then `claims.js` with a proof for every step and every type. Then draw it.
 5. Write the English and the Tanglish text.
-6. Write the samples, run what this computer can run without any download or install, and add the notes.
+6. Write the samples and add the notes. Run the Frontend and Backend samples that this computer can run without any
+   download or install. Never run the DevOps samples.
 7. Add one line to `pages` in `App.jsx`. The page title and language switch then work by themselves.
 8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
    This opens it on the main page and counts it as done.
@@ -476,8 +481,9 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] Shop and Computer views both work
 - [ ] "Try it yourself" lets the learner break something and fix it
 - [ ] English is simple, and Tanglish appears only in explanations
-- [ ] Frontend, Backend and DevOps each have two languages. The samples were run or compiled, or checked in the
-      official documentation, and nothing extra was downloaded or installed
+- [ ] Frontend, Backend and DevOps each have two languages. The Frontend and Backend samples were run or
+      compiled, or checked in the official documentation. The DevOps samples were only checked in the official
+      documentation and never run. Nothing extra was downloaded or installed
 - [ ] Recap and 3 to 5 quiz questions are there
 - [ ] Checked at 320, 360, 768, 1366 and 1920 pixels wide, and on a sideways phone (740 x 360)
 - [ ] No errors in the browser console
