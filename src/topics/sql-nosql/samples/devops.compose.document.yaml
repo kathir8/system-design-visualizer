@@ -1,0 +1,16 @@
+services:
+  database:
+    image: mongo:8
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: kavi
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["trips:/data/db"]
+
+volumes:
+  trips:
+
+secrets:
+  database_password:
+    file: ./database_password.txt

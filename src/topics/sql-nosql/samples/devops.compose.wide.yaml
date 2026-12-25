@@ -1,0 +1,22 @@
+services:
+  first:
+    image: cassandra:5
+    ports: ["127.0.0.1:9042:9042"]
+    volumes: ["first:/var/lib/cassandra"]
+    healthcheck:
+      test: ["CMD", "cqlsh", "-e", "DESCRIBE KEYSPACES"]
+      interval: 15s
+      retries: 20
+
+  second:
+    image: cassandra:5
+    environment:
+      CASSANDRA_SEEDS: first
+    volumes: ["second:/var/lib/cassandra"]
+    depends_on:
+      first:
+        condition: service_healthy
+
+volumes:
+  first:
+  second:

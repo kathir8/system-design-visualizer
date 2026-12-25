@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 6 | 64 |
+| 70 | 7 | 63 |
 
 **Next topic: What is a database** (level 1, Start from zero)
 
@@ -50,9 +50,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
-### Level 3: Store data well (0 of 8)
+### Level 3: Store data well (1 of 8)
 
-- [ ] SQL and NoSQL
+- [x] SQL and NoSQL
 - [ ] Index
 - [ ] Transactions (ACID)
 - [ ] Replication
