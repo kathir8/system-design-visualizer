@@ -7,6 +7,7 @@ import { ClientServer } from './topics/client-server/ClientServer.jsx'
 import { IpDns } from './topics/ip-dns/IpDns.jsx'
 import { Http } from './topics/http/Http.jsx'
 import { Api } from './topics/api/Api.jsx'
+import { Database } from './topics/database/Database.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -16,6 +17,7 @@ const pages = {
   'ip-dns': IpDns,
   'http': Http,
   'api': Api,
+  'database': Database,
   'load-balancer': LoadBalancer,
 }
 

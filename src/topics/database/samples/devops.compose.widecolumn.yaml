@@ -1,0 +1,14 @@
+# Starts one machine of a wide-column database, for practice:  docker compose up -d
+# It needs about a minute until it answers. In real use, many machines work together.
+services:
+  database:
+    image: cassandra:5
+    environment:
+      CASSANDRA_CLUSTER_NAME: tailor # machines with the same name can work together
+    volumes:
+      - orders:/var/lib/cassandra # the data stays when the container goes
+    ports:
+      - "127.0.0.1:9042:9042" # there is no password here, so never open this to the outside
+
+volumes:
+  orders:

@@ -25,19 +25,19 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 6 | 64 |
+| 70 | 7 | 63 |
 
-**Next topic: What is a database** (level 1, Start from zero)
+**Next topic: Frontend and backend** (level 1, Start from zero)
 
-### Level 1: Start from zero (5 of 7)
+### Level 1: Start from zero (6 of 7)
 
 - [x] What is a website
 - [x] Client and server
 - [x] IP address and DNS
 - [x] Request and response (HTTP)
 - [x] What is an API
-- [ ] What is a database (next)
-- [ ] Frontend and backend
+- [x] What is a database
+- [ ] Frontend and backend (next)
 
 ### Level 2: Handle more people (1 of 8)
 
@@ -411,6 +411,7 @@ src/
   topics/ip-dns/         IP address and DNS
   topics/http/           Request and response (HTTP)
   topics/api/            What is an API
+  topics/database/       What is a database
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
