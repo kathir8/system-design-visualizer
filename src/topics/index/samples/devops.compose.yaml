@@ -1,0 +1,24 @@
+services:
+  database:
+    image: postgres:17
+    command:
+      - postgres
+      - -c
+      - log_min_duration_statement=500
+      - -c
+      - shared_preload_libraries=auto_explain
+      - -c
+      - auto_explain.log_min_duration=500
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["books:/var/lib/postgresql/data"]
+
+volumes:
+  books:
+
+secrets:
+  database_password:
+    file: ./database_password.txt
