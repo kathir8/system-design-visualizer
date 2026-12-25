@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 9 | 61 |
+| 70 | 10 | 60 |
 
 **Next topic: Latency and throughput** (level 2, Handle more people)
 
@@ -61,10 +61,10 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] File and object storage
 - [ ] Connection pool
 
-### Level 4: Make systems talk (1 of 10)
+### Level 4: Make systems talk (2 of 10)
 
 - [x] REST, GraphQL and gRPC
-- [ ] Polling and WebSockets
+- [x] Polling and WebSockets
 - [ ] Webhooks
 - [ ] Message queue
 - [ ] Publish and subscribe
@@ -420,6 +420,7 @@ src/
   topics/database/       What is a database
   topics/frontend-backend/  Frontend and backend
   topics/api-styles/     REST, GraphQL and gRPC
+  topics/polling-websockets/  Polling and WebSockets
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
