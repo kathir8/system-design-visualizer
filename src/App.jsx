@@ -11,6 +11,7 @@ import { Database } from './topics/database/Database.jsx'
 import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
 import { ApiStyles } from './topics/api-styles/ApiStyles.jsx'
 import { PollingWebSockets } from './topics/polling-websockets/PollingWebSockets.jsx'
+import { Webhooks } from './topics/webhooks/Webhooks.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -24,6 +25,7 @@ const pages = {
   'frontend-backend': FrontendBackend,
   'api-styles': ApiStyles,
   'polling-websockets': PollingWebSockets,
+  'webhooks': Webhooks,
   'load-balancer': LoadBalancer,
 }
 
