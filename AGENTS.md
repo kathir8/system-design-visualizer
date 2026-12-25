@@ -25,16 +25,16 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 3 | 67 |
+| 70 | 4 | 66 |
 
-**Next topic: IP address and DNS** (level 1, Start from zero)
+**Next topic: Request and response (HTTP)** (level 1, Start from zero)
 
-### Level 1: Start from zero (2 of 7)
+### Level 1: Start from zero (3 of 7)
 
 - [x] What is a website
 - [x] Client and server
-- [ ] IP address and DNS (next)
-- [ ] Request and response (HTTP)
+- [x] IP address and DNS
+- [ ] Request and response (HTTP) (next)
 - [ ] What is an API
 - [ ] What is a database
 - [ ] Frontend and backend
@@ -363,6 +363,7 @@ A checker found these in topics that looked finished. Look for them before the r
 - Two steps that contradict each other. If people can enter without a helper in step 3, step 8 must say why they cannot.
 - A note that says a tool does something the shown setting does not do.
 - A type whose backend sample has no matching frontend sample.
+- A proof that passes only most of the time, because its share is right at the limit. Make the picture clearer, not the proof weaker.
 - A proof in `claims.js` that only reads a setting. Prove what happens, not what was typed in.
 
 ### The separate checker
@@ -405,6 +406,7 @@ src/
   styles.css             all styles
   topics/website/        What is a website
   topics/client-server/  Client and server
+  topics/ip-dns/         IP address and DNS
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

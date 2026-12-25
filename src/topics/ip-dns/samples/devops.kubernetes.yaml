@@ -1,0 +1,15 @@
+# Copies of our server come and go, and each one gets a new IP address.
+# A Service gives them one name and one address that stay the same.
+apiVersion: v1
+kind: Service
+metadata:
+  # Other programs in the same namespace can now call http://address-server
+  name: address-server
+spec:
+  # Every copy with this label belongs to the name.
+  selector:
+    app: address-server
+  ports:
+    # People knock on door 80, the program waits at door 3000.
+    - port: 80
+      targetPort: 3000
