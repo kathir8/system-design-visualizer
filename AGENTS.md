@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 12 | 58 |
+| 70 | 13 | 57 |
 
-**Next topic: Stateless servers and sessions** (level 2, Handle more people)
+**Next topic: Cache** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,13 +39,13 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (3 of 8)
+### Level 2: Handle more people (4 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
-- [ ] Stateless servers and sessions (next)
-- [ ] Cache
+- [x] Stateless servers and sessions
+- [ ] Cache (next)
 - [ ] CDN
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
@@ -415,6 +415,7 @@ src/
   topics/frontend-backend/  Frontend and backend
   topics/latency/        Latency and throughput
   topics/scaling/        Bigger machine or more machines
+  topics/sessions/       Stateless servers and sessions
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/load-balancer/  the reference topic: copy its structure

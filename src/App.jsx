@@ -11,6 +11,7 @@ import { Database } from './topics/database/Database.jsx'
 import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
+import { Sessions } from './topics/sessions/Sessions.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
 import { Index } from './topics/index/Index.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
@@ -26,6 +27,7 @@ const pages = {
   'frontend-backend': FrontendBackend,
   'latency': Latency,
   'scaling': Scaling,
+  'sessions': Sessions,
   'sql-nosql': SqlNosql,
   'index': Index,
   'load-balancer': LoadBalancer,
