@@ -59,7 +59,7 @@ export class Sim {
   }
 
   tank(place, taps, only) {
-    return { place, taps, only, closed: false, spots: Array(taps).fill(null), rest: Array(taps).fill(0), line: [], book: [] }
+    return { place, taps, only, closed: false, spots: Array(taps).fill(null), rest: Array(taps).fill(-1), line: [], book: [] }
   }
 
   get staying() { return this.tanks.filter((t) => !t.going) }

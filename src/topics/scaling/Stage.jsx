@@ -95,6 +95,9 @@ function wayIn(L, c, end, skin) {
     : [{ x: mid - apart(L), y: L.gate }, ...(right ? [{ x: mid + apart(L), y: L.gate }] : []), { x: mid + (right ? 1 : -1) * apart(L), y: L.lane }]
   // The upper tanks on a phone are reached through the middle, each side in its own lane.
   const up = mid + (right ? 9 : -15)
+  // The way to a tank behind the helper goes up beside the helper first, and then over.
+  const behind = skin === 'shop' && !c.below && (right ? end.x < mid + apart(L) : end.x > mid - apart(L))
+  if (behind) return [...first, { x: first.at(-1).x, y: L.lane - 62 * L.s }, end]
   return c.below ? [...first, { x: first.at(-1).x, y: L.lane - 14 }, { x: up, y: L.lane - 46 }, { x: up, y: end.y }, end] : [...first, { x: end.x, y: L.lane }, end]
 }
 // Everybody walks the first half of the way together, all with the same speed.
