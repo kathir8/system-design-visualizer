@@ -25,16 +25,16 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 3 | 67 |
+| 70 | 4 | 66 |
 
 **Next topic: IP address and DNS** (level 1, Start from zero)
 
-### Level 1: Start from zero (2 of 7)
+### Level 1: Start from zero (3 of 7)
 
 - [x] What is a website
 - [x] Client and server
 - [ ] IP address and DNS (next)
-- [ ] Request and response (HTTP)
+- [x] Request and response (HTTP)
 - [ ] What is an API
 - [ ] What is a database
 - [ ] Frontend and backend
@@ -405,6 +405,7 @@ src/
   styles.css             all styles
   topics/website/        What is a website
   topics/client-server/  Client and server
+  topics/http/           Request and response (HTTP)
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

@@ -4,12 +4,14 @@ import { Roadmap } from './Roadmap.jsx'
 import { allTopics } from './roadmap.js'
 import { Website } from './topics/website/Website.jsx'
 import { ClientServer } from './topics/client-server/ClientServer.jsx'
+import { Http } from './topics/http/Http.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
 const pages = {
   'website': Website,
   'client-server': ClientServer,
+  'http': Http,
   'load-balancer': LoadBalancer,
 }
 

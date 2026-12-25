@@ -65,6 +65,8 @@ button:disabled { cursor: default; opacity: .4; }
 .score dd { font: 700 1.5rem/1.2 var(--head); font-variant-numeric: tabular-nums; }
 .score .bad dd { color: var(--red); }
 .mood { padding: 10px 16px; font-weight: 600; min-height: 3.6em; display: flex; align-items: center; }
+/* Room for a longer message that comes later. */
+.mood { scroll-margin-bottom: 28px; }
 .mood.ok { background: #d9f3e9; color: #07543e; }
 .mood.bad { background: #fde3e0; color: #8c1a12; }
 
@@ -99,6 +101,8 @@ fieldset .seg button { flex: 1; min-height: 44px; }
 
 fieldset .four { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 fieldset .four button { white-space: normal; line-height: 1.2; }
+.send { min-height: 52px; border-radius: 12px; background: var(--ink); color: #fff; font: 700 1.2rem/1 var(--head); }
+.send[aria-disabled='true'] { opacity: .5; cursor: default; }
 .hint { margin-top: 10px; }
 .hint button { padding: 6px 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 

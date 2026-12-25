@@ -10,7 +10,7 @@ import { showTypes } from './Types.jsx'
 //   tryIt     { sim, title, shop, computer } for the last step
 //   Sim       the simulation class, with step(seconds)
 //   Stage     draws the simulation as an <svg>
-//   Controls  the sliders and buttons of "Try it yourself"
+//   Controls  the sliders and buttons of "Try it yourself". It can call play() when the picture has to move
 //   scores    (sim, skin) => [{ label, value, bad }], the numbers under the picture
 //   skin, setSkin   'shop' or 'computer', kept by the topic page because the types section follows it too
 //   pickType  (id) => opens a type in the types section. Leave it out if the topic has no types
@@ -77,7 +77,7 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
               ))
             )}
           </div>
-          {trying && <Controls {...{ sim, change, skin, pickType }} />}
+          {trying && <Controls {...{ sim, change, skin, pickType }} play={() => setPlaying(true)} />}
           <div className="move">
             <button onClick={() => go(at - 1)} disabled={at === 0}>{ui.back}</button>
             {trying && pickType ? <button className="main" onClick={showTypes}>{ui.toTypes}</button> : trying
