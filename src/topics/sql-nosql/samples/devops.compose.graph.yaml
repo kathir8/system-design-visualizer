@@ -1,0 +1,16 @@
+services:
+  database:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/database_login
+    secrets: [database_login]
+    # 7687 is for programs. 7474 is a page where you can see the points and lines.
+    ports: ["127.0.0.1:7687:7687", "127.0.0.1:7474:7474"]
+    volumes: ["friends:/data"]
+
+volumes:
+  friends:
+
+secrets:
+  database_login:
+    file: ./database_login.txt

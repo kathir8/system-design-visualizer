@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 11 | 59 |
+| 70 | 15 | 55 |
 
-**Next topic: Latency and throughput** (level 2, Handle more people)
+**Next topic: Stateless servers and sessions** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,21 +39,21 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (1 of 8)
+### Level 2: Handle more people (3 of 8)
 
-- [ ] Latency and throughput (next)
-- [ ] Bigger machine or more machines
+- [x] Latency and throughput
+- [x] Bigger machine or more machines
 - [x] Load balancer
-- [ ] Stateless servers and sessions
+- [ ] Stateless servers and sessions (next)
 - [ ] Cache
 - [ ] CDN
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
-### Level 3: Store data well (0 of 8)
+### Level 3: Store data well (2 of 8)
 
-- [ ] SQL and NoSQL
-- [ ] Index
+- [x] SQL and NoSQL
+- [x] Index
 - [ ] Transactions (ACID)
 - [ ] Replication
 - [ ] Sharding
@@ -426,6 +426,10 @@ src/
   topics/api-styles/     REST, GraphQL and gRPC
   topics/polling-websockets/  Polling and WebSockets
   topics/webhooks/        Webhooks
+  topics/latency/        Latency and throughput
+  topics/scaling/        Bigger machine or more machines
+  topics/sql-nosql/      SQL and NoSQL
+  topics/index/          Index
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

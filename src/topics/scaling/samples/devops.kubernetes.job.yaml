@@ -1,0 +1,73 @@
+# Two groups of copies. Each group has its own job and its own size.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: shop }
+  template:
+    metadata:
+      labels: { app: shop }
+    spec:
+      containers:
+        - name: shop
+          image: example/shop:1.0
+          ports: [{ containerPort: 3000 }]
+          env: [{ name: STORE, value: "http://store" }]
+          resources:
+            requests: { cpu: "1", memory: 1Gi }
+            limits: { cpu: "1", memory: 1Gi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reports
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: reports }
+  template:
+    metadata:
+      labels: { app: reports }
+    spec:
+      containers:
+        - name: reports
+          image: example/reports:1.0
+          ports: [{ containerPort: 3000 }]
+          env: [{ name: STORE, value: "http://store" }]
+          resources:
+            requests: { cpu: "4", memory: 8Gi }
+            limits: { cpu: "4", memory: 8Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reports
+spec:
+  selector: { app: reports }
+  ports: [{ port: 80, targetPort: 3000 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: by-job
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api/reports
+            pathType: Prefix
+            backend: { service: { name: reports, port: { number: 80 } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: shop, port: { number: 80 } } }

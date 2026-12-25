@@ -1,0 +1,18 @@
+# Rules for Prometheus. In prometheus.yml: rule_files: [devops.prometheus.yml]
+groups:
+  - name: iron
+    rules:
+      # Throughput: how many requests are finished in one second.
+      - record: iron:requests:rate1m
+        expr: rate(iron_seconds_count[1m])
+
+      # Latency: 95 of 100 requests are not slower than this.
+      - record: iron:seconds:p95
+        expr: histogram_quantile(0.95, rate(iron_seconds_bucket[1m]))
+
+      # Call a person only if it stays slow, not for one slow moment.
+      - alert: AnswersAreSlow
+        expr: iron:seconds:p95 > 0.3
+        for: 2m
+        annotations:
+          summary: "p95 is {{ $value }} seconds"

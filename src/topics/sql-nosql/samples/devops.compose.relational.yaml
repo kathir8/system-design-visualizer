@@ -1,0 +1,16 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: travel
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["trips:/var/lib/postgresql/data"]
+
+volumes:
+  trips:
+
+secrets:
+  database_password:
+    file: ./database_password.txt

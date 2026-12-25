@@ -8,12 +8,12 @@ export const levels = [
   {
     name: 'Handle more people',
     about: 'Keep the website fast when a crowd comes.',
-    topics: ['Latency and throughput', 'Bigger machine or more machines', { name: 'Load balancer', path: 'load-balancer' }, 'Stateless servers and sessions', 'Cache', 'CDN', 'Proxy and reverse proxy', 'Auto scaling'],
+    topics: [{ name: 'Latency and throughput', path: 'latency' }, { name: 'Bigger machine or more machines', path: 'scaling' }, { name: 'Load balancer', path: 'load-balancer' }, 'Stateless servers and sessions', 'Cache', 'CDN', 'Proxy and reverse proxy', 'Auto scaling'],
   },
   {
     name: 'Store data well',
     about: 'Save data safely and find it quickly.',
-    topics: ['SQL and NoSQL', 'Index', 'Transactions (ACID)', 'Replication', 'Sharding', 'Consistent hashing', 'File and object storage', 'Connection pool'],
+    topics: [{ name: 'SQL and NoSQL', path: 'sql-nosql' }, { name: 'Index', path: 'index' }, 'Transactions (ACID)', 'Replication', 'Sharding', 'Consistent hashing', 'File and object storage', 'Connection pool'],
   },
   {
     name: 'Make systems talk',
