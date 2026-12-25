@@ -10,6 +10,7 @@ export const CHECK = 0.9 // seconds to look into the book
 export const WINDOW = 10 // the shop counts what it finished in the last 10 seconds
 export const LONG = 6 // whoever stands in the line longer than this is not happy
 export const CROWD = 5 // more people than this in the line are too many
+export const READ = 2.7 // seconds a message stays after its reason is gone, so that it can be read
 export const SWAP = 4 // seconds a tank is closed to get another size, in "Try it yourself"
 export const TAPS = 6 // the biggest tank there is
 export const TANKS = 4 // the places in "Try it yourself"
@@ -52,8 +53,10 @@ export class Sim {
       this.size = cfg.start.taps
       this.changed = -9
       this.settling = this.piled = false
-      this.from = 0 // since when the message about too many people is there
-      this.quiet = 0 // seconds since the last time that people had to wait
+      this.from = this.piledAt = 0 // since when too many people come, and since when the line is too long
+      this.quiet = 0 // seconds since the line from before is gone
+      this.cleared = -9 // since when only the new people count for the time in the line
+      this.mark = 0 // whoever came until this moment is one of the people from before
     }
     this.runPlan()
   }
@@ -269,7 +272,8 @@ export class Sim {
     if (!full) return
     this.done++
     if (p.again) this.twice++
-    this.waits = [...this.waits, p.waited].slice(-8)
+    // The long wait of somebody from before says nothing about how it goes now.
+    if (!(p.began <= this.cleared && p.waited > LONG / 2)) this.waits = [...this.waits, p.waited].slice(-8)
     this.finished.push({ at: this.time, kind: p.kind })
   }
 
@@ -310,6 +314,7 @@ export class Sim {
     fn()
     this.changed = this.time
     this.piled = this.over && this.high
+    this.piledAt = this.time
     this.from = this.time
     this.settle()
   }
@@ -335,27 +340,63 @@ export class Sim {
   get high() { return this.waiting >= 6 && this.waitTime > LONG }
   // Two limits, so that the message does not jump back and forth when the line has a few people more or less.
   get crowded() { return this.waiting > CROWD || this.waitTime > LONG }
-  get still() { return this.waiting <= 2 && !this.people.some((p) => p.phase !== 'go' && p.waited > LONG / 2) }
+  // Looks ahead at everybody who is in a line or walks to it: the longest time in the line, and the most people in it.
+  get ahead() {
+    const stays = [] // from when until when somebody stands in the line
+    let longest = 0
+    for (const t of this.tanks) {
+      if (t.closed) continue
+      const free = t.spots.map((o, i) => (o ? o.left + NEXT : Math.max(0, t.rest[i] - this.time)))
+      const walkers = this.people.filter((p) => p.phase === 'come' && p.tank === t).map((p) => ({ p, at: (1 - p.t) * COME })).sort((x, y) => x.at - y.at)
+      for (const { p, at } of [...t.line.map((q) => ({ p: q, at: 0 })), ...walkers]) {
+        const tap = free.indexOf(Math.min(...free))
+        const until = Math.max(at, free[tap])
+        free[tap] = until + p.length + NEXT
+        stays.push([at, until])
+        longest = Math.max(longest, p.waited + until - (p.moved ? 0 : at))
+      }
+    }
+    return { longest, most: Math.max(0, ...stays.map(([at]) => stays.filter(([from, until]) => from <= at && until > at).length)) }
+  }
+  // The line is short and stays short, nobody from before stands in it, and nobody will wait too long.
+  // Whoever fills a pot is not in the line any more.
+  get still() {
+    if (this.waiting >= CROWD || this.people.some((p) => (p.phase === 'line' || (p.phase === 'come' && p.moved)) && p.began <= this.mark && p.waited > LONG / 2)) return false
+    const { longest, most } = this.ahead
+    return longest <= LONG && most < CROWD
+  }
 
-  // The old line is gone. From now on only the new people count for the time in the line.
+  // Something changes, so everybody who is here now is one of the people from before.
   settle() {
+    this.mark = this.time
     this.settling = !this.still
     this.quiet = 0
-    if (this.still && this.waitTime > LONG / 2) this.waits = []
+    if (!this.settling) this.settled()
+  }
+
+  // The old line is gone. From now on only the new people count for the time in the line.
+  settled() {
+    this.settling = false
+    this.quiet = 0
+    this.cleared = this.time
+    if (this.waitTime > LONG / 2) this.waits = []
   }
 
   watchLine(dt) {
     // "Watch the line" stays long enough to read it, before the next message comes.
     if (!this.serving || this.changing || !this.over) this.from = this.time
     const ready = this.time - this.from > 3 || this.from === this.time
-    this.piled = this.over && (this.piled ? this.waiting > 3 : ready && this.high)
+    const piled = this.over && (this.piled ? this.waiting > 3 || this.time - this.piledAt < READ : ready && this.high)
+    if (piled && !this.piled) this.piledAt = this.time
+    this.piled = piled
     // While too many come, the line has its own message. After that, the people from before are still there.
-    if (this.over) { this.settling = true; this.quiet = 0; return }
+    if (this.over) { this.settling = true; this.mark = this.time; this.quiet = 0; return }
     // While a tank changes, another message is there. So start new when that is over.
     if (this.changing || !this.serving) return this.settle()
-    this.quiet = this.still ? this.quiet + dt : 0
-    if (this.settling) { if (this.quiet > 3) this.settle() }
-    else if (this.crowded) this.settling = true
+    if (this.settling) {
+      this.quiet = this.still ? this.quiet + dt : 0
+      if (this.quiet > READ) this.settled()
+    } else if (this.crowded) { this.settling = true; this.mark = this.time; this.quiet = 0 }
   }
 
   get changing() { return this.tanks.some((t) => t.closed === 'change') }

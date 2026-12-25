@@ -42,7 +42,7 @@ export const steps = [
     },
     computer: {
       en: 'On a very busy day a big crowd comes. The app now runs on the biggest server that it can get. All its cores work all the time, and still the line is long. One machine can only grow up to a limit, and the biggest ones cost a lot.',
-      ta: 'Romba busy-aana naal, periya kootam varudhu. App ippo kidaikura romba periya server la odudhu. Ella core-um nikkama velai seiyudhu, aanalum line perusu thaan. Oru machine oru alavuku mela valara mudiyadhu, romba perusu na velaiyum romba jaasthi.',
+      ta: 'Romba busy-aana naal, periya kootam varudhu. App ippo kidaikura romba periya server la odudhu. Ella core-um nikkama velai seiyudhu, aanalum line perusu thaan. Oru machine oru alavuku mela valara mudiyadhu, romba perusu na vilaiyum romba jaasthi.',
     },
   },
   {
@@ -189,8 +189,8 @@ export const moods = {
     ['More people come than these taps can serve, so many stand in line for long. How can you help them?', 'Indha tap-aala mudiyuradha vida jaasthi per varanga, so neraya per romba neram line la nikkuranga. Nee eppadi help pannuva?'],
     ['More requests come than these cores can do, so many stand in line for long. How can you help?', 'Indha core-aala mudiyuradha vida jaasthi request varudhu, so neraya request romba neram line la nikkudhu. Nee eppadi help pannuva?']),
   settling: say(
-    ['Now there are enough taps. But the people from before are still in line, and that can take a while.', 'Ippo tap podhum. Aana munnadi vandhavanga innum line la irukanga, adhuku konjam neram aagum.'],
-    ['Now there are enough cores. But the requests from before are still in line, and that can take a while.', 'Ippo core podhum. Aana munnadi vandha request innum line la iruku, adhuku konjam neram aagum.'], true),
+    ['Now there are enough taps. But the line from before is still there, and it takes a while to get short.', 'Ippo tap podhum. Aana munnadi irundha line innum iruku, adhu koraya konjam neram aagum.'],
+    ['Now there are enough cores. But the line from before is still there, and it takes a while to get short.', 'Ippo core podhum. Aana munnadi irundha line innum iruku, adhu koraya konjam neram aagum.'], true),
 }
 
 export const recap = {
