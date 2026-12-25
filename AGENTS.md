@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 12 | 58 |
+| 70 | 13 | 57 |
 
 **Next topic: Stateless servers and sessions** (level 2, Handle more people)
 
@@ -50,11 +50,11 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
-### Level 3: Store data well (2 of 8)
+### Level 3: Store data well (3 of 8)
 
 - [x] SQL and NoSQL
 - [x] Index
-- [ ] Transactions (ACID)
+- [x] Transactions (ACID)
 - [ ] Replication
 - [ ] Sharding
 - [ ] Consistent hashing
