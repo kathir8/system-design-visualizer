@@ -1,0 +1,25 @@
+# Start with:  docker compose up --build
+services:
+  backend:
+    build: ./backend # no ports, so only programs in here can reach it
+
+  phone:
+    build: ./phone-helper
+    environment:
+      BACKEND: http://backend:3000
+
+  laptop:
+    build: ./laptop-helper
+    environment:
+      BACKEND: http://backend:3000
+
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80" # open http://localhost:8080
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - phone
+      - laptop

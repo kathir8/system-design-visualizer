@@ -1,0 +1,28 @@
+# Review of frontend-backend
+
+Version: ad7c526baf
+
+| What | Result | What I saw |
+|---|---|---|
+| step 1 | OK | One person runs between seats and shelves, the others sit, and 11 of 34 gave up in 120 seconds. In the Computer view only the phone the program works for gets a drawn screen. While the label says "Searching", all others are grey with three dots or dark. In 600 seconds no new screen, no green tick and no red cross appeared during the search. |
+| step 2 | OK | Wall, one salesperson per seat, one worker, a basket on each rope. 54 boxes in 120 seconds and nobody left with nothing. The box on the rope and the box on the table have the same colour. The Computer view has phones and a backend with envelopes. |
+| step 3 | OK | "In red?" and the shoe turns red, with a new colour each time. No basket or envelope ever moves, and the worker never lifts a hand, on wide and on phone pictures. |
+| step 4 | OK | The slip with the size goes to the back, and the box comes back in the colour that was ordered. None of 54 boxes changed its colour on the rope. The customer looks at other colours while waiting, and at arrival the table shows the ordered colour again. The circle on the phone turns until the answer comes. |
+| step 5 | OK | Seat 2 gets "Which size?" (phone: "Size missing") for 1.6 seconds, and only then the slip with a number goes out. No slip without a size was on the rope in 120 seconds. |
+| step 6 | OK | Seat 3 shows "Writes Paid" for 1.3 seconds, the slip says "Paid", and the book turns red with "3: not paid" for 2.1 seconds each time, long enough to read. Then the red cross comes back and seat 3 is sad. 16 times refused and never a box in 120 seconds. |
+| step 7 | OK | The back room gets dark with "No light" or "Stopped", the ropes are dotted, the colours at the seats go on changing, and people leave with "Nothing" or "Try again later". In the Computer view the envelope fades out and no answer comes from the stopped backend. |
+| step 8 | OK | Shop, two stalls and a van with children in yellow caps, and one worker behind them all. Laptop, two phones and a tablet in the Computer view. 71 boxes in 120 seconds, about 3.5 seconds each. |
+| together good | OK | One room without a wall, and the signs now say "Front" and "Back". Both signs change from Sandals to Boots, Runners and Slippers at the same moment, and all 54 people got a box. |
+| together bad | OK | One room with "Front" and "Back". It closes with grey tables and "Closed for painting" or "Starting again", nobody gets anything, and afterwards the front has a new colour. |
+| separate good | OK | The strip of the front, and the top of each phone screen, gets a new colour every 8 seconds. The worker goes on, and all 54 people got a box in 120 seconds. |
+| separate bad | OK | The back changes to a green slip, the front still has the yellow one, and every basket comes back with a red cross. When the front has the green slip too, the boxes come again. It repeats with pink and blue. |
+| helper good | OK | Two helpers, one for families and one for schools, now near the wall on the wide picture too, with baskets on both sides of them. Families get a small box and schools a big carton that appears only after the helper. Laptops get a list and phones a short answer. |
+| helper bad | OK | The price changes in the back and at the first helper, and the second one keeps the old price in red. Only schools get "old" until the second helper hears it. Phones and laptops show the same. All prices can be read at the new place of the helpers. |
+| rented good | OK | Three workers, a violet sign "Rented store", and violet baskets of other shops on their own rope. 71 boxes in 120 seconds and no line in the store. |
+| rented bad | OK | Each third customer asks "With a name?" for 1.3 seconds, the slip says "Name", and they leave with "Not possible" or "Order failed". 23 of 68 left with nothing, the others got a box. |
+| try it | OK | I tried all 8 settings of the three switches and "One person", each after 9 seconds and for one minute. The message fits the picture every time and stays. "Got nothing" now counts the people of seat 3 who are refused, 9 in one minute. After a change all numbers and the line in the book start new. |
+| story | OK | One shoe shop from start to end. It starts with one person who runs, then a wall, small wishes, big wishes, a forgotten size, a false "Paid", no light, and the days before school opens. Each step has one idea and follows from the one before. |
+| english | OK | Short sentences and simple words. Frontend and backend are named only after the wall is clear. No shop word in the Computer texts and no computer word in the Shop texts, also in the messages of "Try it yourself". The new text of the Frontend code area is simple too. |
+| tanglish | OK | The meaning is the same as in English and it sounds like a friend talking. The new sentence about the helper and the rented backend is natural, and "irundha" is now written the same way everywhere. People get the respectful form and machines do not. |
+| facts | OK | Everybody can change the frontend, a secret key belongs only in the backend, a small backend per kind of screen is a BFF, and a ready-made backend is hard to leave. All of it is true. The four quiz answers are right. |
+| code | OK | The text of the Frontend area is now true: with a helper only the address changes, and the rented backend also wants a key and answers in its own way. For the version before this one I ran the Node.js files and built and ran the C# files with 10 kinds of requests, with the same answers in both. The samples did not change. NGINX, Docker Compose, Angular and the browser JavaScript I only read, and their names, ports and paths fit together. |

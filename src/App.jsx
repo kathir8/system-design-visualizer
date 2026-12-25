@@ -8,6 +8,7 @@ import { IpDns } from './topics/ip-dns/IpDns.jsx'
 import { Http } from './topics/http/Http.jsx'
 import { Api } from './topics/api/Api.jsx'
 import { Database } from './topics/database/Database.jsx'
+import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -18,6 +19,7 @@ const pages = {
   'http': Http,
   'api': Api,
   'database': Database,
+  'frontend-backend': FrontendBackend,
   'load-balancer': LoadBalancer,
 }
 
