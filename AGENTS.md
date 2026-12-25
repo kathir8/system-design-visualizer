@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 8 | 62 |
+| 70 | 9 | 61 |
 
 **Next topic: Latency and throughput** (level 2, Handle more people)
 
@@ -61,9 +61,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] File and object storage
 - [ ] Connection pool
 
-### Level 4: Make systems talk (0 of 10)
+### Level 4: Make systems talk (1 of 10)
 
-- [ ] REST, GraphQL and gRPC
+- [x] REST, GraphQL and gRPC
 - [ ] Polling and WebSockets
 - [ ] Webhooks
 - [ ] Message queue
@@ -280,8 +280,14 @@ Every topic has code for all three areas, with a switch between two languages:
   switch between them. Load Balancer does this for NGINX.
 - Keep samples small. Show the concept and nothing else.
 - Each sample has 3 numbered notes in English and Tanglish. They explain the important lines.
-- Samples are real files in `samples/`. Run or compile them before you add them. If you could not
-  run one, say so to the project owner.
+- **Never download or install anything extra for the code samples. This rule is strict.** No package, no tool
+  and no program, not even into a temporary folder. Do not ask the owner for it either. Use only what is
+  already on this computer.
+- Samples are real files in `samples/`. Run or compile them before you add them, if that works with what is
+  already on this computer. If it does not, check every line of the sample in the official documentation, and
+  tell the project owner which samples never ran.
+- Write a sample without extra packages when that is possible. Use a package only when the concept needs it,
+  such as a gRPC library for gRPC. Then the first note says its name.
 - Samples must agree with each other. For example, the backend answers the same address the frontend calls.
 - Never put real passwords, keys or private addresses in a sample.
 
@@ -413,6 +419,7 @@ src/
   topics/api/            What is an API
   topics/database/       What is a database
   topics/frontend-backend/  Frontend and backend
+  topics/api-styles/     REST, GraphQL and gRPC
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
@@ -445,7 +452,7 @@ A plain string is always English.
 3. Make `src/topics/<topic-name>/` with the same files as `load-balancer`.
 4. Write the simulation first, then `claims.js` with a proof for every step and every type. Then draw it.
 5. Write the English and the Tanglish text.
-6. Write the samples, run them, and add the notes.
+6. Write the samples, run what this computer can run without any download or install, and add the notes.
 7. Add one line to `pages` in `App.jsx`. The page title and language switch then work by themselves.
 8. In `src/roadmap.js`, change the topic from `'Cache'` to `{ name: 'Cache', path: 'cache' }`.
    This opens it on the main page and counts it as done.
@@ -468,7 +475,8 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] Shop and Computer views both work
 - [ ] "Try it yourself" lets the learner break something and fix it
 - [ ] English is simple, and Tanglish appears only in explanations
-- [ ] Frontend, Backend and DevOps each have two languages, and the samples were run or compiled
+- [ ] Frontend, Backend and DevOps each have two languages. The samples were run or compiled, or checked in the
+      official documentation, and nothing extra was downloaded or installed
 - [ ] Recap and 3 to 5 quiz questions are there
 - [ ] Checked at 320, 360, 768, 1366 and 1920 pixels wide, and on a sideways phone (740 x 360)
 - [ ] No errors in the browser console
