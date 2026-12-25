@@ -1,0 +1,29 @@
+# One copy of the app, with a lot of power.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shop }
+  template:
+    metadata:
+      labels: { app: shop }
+    spec:
+      containers:
+        - name: shop
+          image: example/shop:1.0
+          ports: [{ containerPort: 3000 }]
+          env: [{ name: STORE, value: "http://store" }]
+          resources:
+            requests: { cpu: "4", memory: 8Gi }
+            limits: { cpu: "4", memory: 8Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 3000 }]

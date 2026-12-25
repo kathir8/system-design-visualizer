@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 7 | 63 |
+| 70 | 8 | 62 |
 
 **Next topic: What is a database** (level 1, Start from zero)
 
@@ -39,10 +39,10 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] What is a database (next)
 - [ ] Frontend and backend
 
-### Level 2: Handle more people (2 of 8)
+### Level 2: Handle more people (3 of 8)
 
 - [x] Latency and throughput
-- [ ] Bigger machine or more machines
+- [x] Bigger machine or more machines
 - [x] Load balancer
 - [ ] Stateless servers and sessions
 - [ ] Cache
@@ -412,6 +412,7 @@ src/
   topics/http/           Request and response (HTTP)
   topics/api/            What is an API
   topics/latency/        Latency and throughput
+  topics/scaling/        Bigger machine or more machines
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
