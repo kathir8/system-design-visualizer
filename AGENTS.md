@@ -25,17 +25,17 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 4 | 66 |
+| 70 | 5 | 65 |
 
-**Next topic: IP address and DNS** (level 1, Start from zero)
+**Next topic: What is an API** (level 1, Start from zero)
 
-### Level 1: Start from zero (3 of 7)
+### Level 1: Start from zero (4 of 7)
 
 - [x] What is a website
 - [x] Client and server
-- [ ] IP address and DNS (next)
+- [x] IP address and DNS
 - [x] Request and response (HTTP)
-- [ ] What is an API
+- [ ] What is an API (next)
 - [ ] What is a database
 - [ ] Frontend and backend
 
@@ -353,6 +353,8 @@ A checker found these in topics that looked finished. Look for them before the r
 - A thing in the picture that the story never explains, or that belongs to another story, such as a school that
   looks like a sweet shop.
 - People drawn on top of each other, or a label on top of another label. `npm run check` refuses labels that overlap.
+- A label that moves with a person and is cut at the edge of the phone picture for a moment. Test both edges, left
+  and right. `npm run check` now looks at the edges four times in every second.
 - A message that asks the learner to do something the page does not allow at that moment.
 - People who give up and leave in the picture, but not in the text. `npm run check` now refuses this.
 - A live message that promises something that does not happen, such as "the line is getting shorter".
@@ -363,6 +365,7 @@ A checker found these in topics that looked finished. Look for them before the r
 - Two steps that contradict each other. If people can enter without a helper in step 3, step 8 must say why they cannot.
 - A note that says a tool does something the shown setting does not do.
 - A type whose backend sample has no matching frontend sample.
+- A proof that passes only most of the time, because its share is right at the limit. Make the picture clearer, not the proof weaker.
 - A proof in `claims.js` that only reads a setting. Prove what happens, not what was typed in.
 
 ### The separate checker
@@ -405,6 +408,7 @@ src/
   styles.css             all styles
   topics/website/        What is a website
   topics/client-server/  Client and server
+  topics/ip-dns/         IP address and DNS
   topics/http/           Request and response (HTTP)
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz

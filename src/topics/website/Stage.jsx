@@ -61,23 +61,28 @@ function target(r, sim, L, skin) {
 const labelOf = (part, skin) => partNames[part]?.[skin === 'shop' ? 'name' : 'tech']
 
 // Where the name of a travelling thing is written, seen from the traveller.
-function labelSpot(r, skin, tall, x, label) {
+// `home` is where this person lives.
+function labelSpot(r, skin, tall, x, label, home) {
   const back = r.phase === 'back'
   if (back && r.part === 'frame') return { x: skin === 'shop' ? 8 : 0, y: 30, anchor: 'middle' } // the frame is big, so its name goes below it
-  const fits = x + 22 + String(label).length * 7.6 < 376 // near the edge of the picture, the name goes to the other side
+  // Near the edge of the picture, the name goes to the other side.
+  const w = String(label).length * 7.6
+  const fits = x + 22 + w < 376
+  // Someone who starts too near the left edge keeps the name on the right, on the way and at the desk, so it does not jump.
+  if (tall && !back && home.x - 28 - w < 4) return { x: 15, y: 5, anchor: 'start' }
   if (tall) return back && fits ? { x: 22, y: 5, anchor: 'start' } : { x: -15, y: 5, anchor: 'end' }
   return { x: 0, y: back ? 27 : -14, anchor: 'middle' }
 }
 
 // Names never cover each other: when two meet, only the first one is written.
-function namesToWrite(people, now, skin, tall) {
+function namesToWrite(people, now, skin, tall, homes) {
   const written = []
   const ids = new Set()
   for (const r of people) {
     const label = labelOf(r.part, skin)
     if (!label || r.t < 0) continue
     const at = now.get(r.id)
-    const spot = labelSpot(r, skin, tall, at.x, label)
+    const spot = labelSpot(r, skin, tall, at.x, label, homes[r.who])
     const w = label.length * 7.6
     const left = at.x + spot.x - (spot.anchor === 'middle' ? w / 2 : spot.anchor === 'end' ? w : 0)
     const y = at.y + spot.y
@@ -88,13 +93,13 @@ function namesToWrite(people, now, skin, tall) {
   return ids
 }
 
-function Traveller({ r, x, y, skin, tall, talk, named }) {
+function Traveller({ r, x, y, skin, tall, talk, named, home }) {
   // A server that is off sends nothing back, so in the computer view the request ends there.
   const lost = Boolean(r.refused) && skin === 'computer'
   const back = r.phase === 'back'
   const nothing = back && !r.found
   const label = named && labelOf(r.part, skin)
-  const spot = labelSpot(r, skin, tall, x, label)
+  const spot = labelSpot(r, skin, tall, x, label, home)
   const color = lost || nothing ? RED : CLOTHES[r.who]
   if (r.t < 0 || (lost && r.t > 0.6)) return null
   return (
@@ -276,7 +281,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
   seen.current = now
   const [bw, bh] = L.box
   const people = sim.trips.filter((r) => now.has(r.id))
-  const names = namesToWrite(people, now, skin, tall)
+  const names = namesToWrite(people, now, skin, tall, L.homes)
   return (
     <svg viewBox={`0 0 ${bw} ${bh}`} role={onTap ? 'group' : 'img'} aria-label={step.title}>
       {sim.night && (
@@ -290,7 +295,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
       </g>
       <Desk {...{ sim, L, skin }} />
       {L.homes.map((at, i) => <Home key={i} v={sim.visitors[i]} {...{ i, at, L, sim, skin, onTap }} />)}
-      <g pointerEvents="none">{people.map((r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} tall={tall} talk={sim.talk} named={names.has(r.id)} />)}</g>
+      <g pointerEvents="none">{people.map((r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} tall={tall} talk={sim.talk} named={names.has(r.id)} home={L.homes[r.who]} />)}</g>
     </svg>
   )
 }

@@ -145,13 +145,30 @@ const drawScene = async ({ path, scene, moments }) => {
     p.style.cssText = 'margin:2px 0;font-size:15px'
     words.append(p)
   }
-  const cut = []
+  const cut = new Set()
+  const known = new Set() // each cut name is told once, with the first moment
+  // No name may be cut at the edge of the picture.
+  const checkEdges = (holder, where, at) => {
+    const edge = holder.querySelector('svg').getBoundingClientRect()
+    for (const t of holder.querySelectorAll('svg text')) {
+      const r = t.getBoundingClientRect()
+      if (r.width && (r.left < edge.left - 1 || r.right > edge.right + 1 || r.top < edge.top - 1 || r.bottom > edge.bottom + 1)) {
+        const name = `${where} ${t.textContent}`
+        if (!known.has(name)) cut.add(`${where}, after ${at.toFixed(1)}s: "${t.textContent}" is cut at the edge of the picture`)
+        known.add(name)
+      }
+    }
+  }
   const grid = document.querySelector('.grid')
   grid.style.cssText = `display:grid;grid-template-columns:repeat(${moments.length / 2},1fr);gap:8px;margin-top:8px`
   for (const [skin, tall] of [['shop', false], ['computer', false], ['shop', true], ['computer', true]]) {
     const sim = new Sim(scene.sim)
     let now = 0
     const film = document.createElement('div')
+    film.className = 'stage'
+    film.style.cssText = `position:absolute;top:0;left:-3000px;display:block;width:${tall ? 380 : 860}px;height:auto`
+    document.body.append(film)
+    const place = `${scene.id}, ${skin}${tall ? ', phone' : ''}`
     const root = createRoot(film)
     const draw = () => flushSync(() => root.render(React.createElement(Stage, { sim, playing: false, skin, step: scene, tall })))
     for (const at of tall ? moments.slice(1, 1 + moments.length / 2) : moments) {
@@ -159,6 +176,8 @@ const drawScene = async ({ path, scene, moments }) => {
         sim.step(1 / 60)
         // The last two seconds are drawn as a film, because a picture can depend on the one before it.
         if (now > at * 60 - 120 && now % 4 === 0) draw()
+        // Names move, so a few saved moments are not enough: look at the edges four times in every second.
+        if (now % 15 === 0) { draw(); checkEdges(film, place, now / 60) }
       }
       draw()
       const box = document.createElement('div')
@@ -166,22 +185,19 @@ const drawScene = async ({ path, scene, moments }) => {
       grid.append(box)
       const holder = box.querySelector('.stage')
       holder.innerHTML = film.innerHTML // keep this moment, the simulation moves on
-      const edge = holder.querySelector('svg').getBoundingClientRect()
-      for (const t of holder.querySelectorAll('svg text')) {
-        const r = t.getBoundingClientRect()
-        if (r.width && (r.left < edge.left - 1 || r.right > edge.right + 1 || r.top < edge.top - 1 || r.bottom > edge.bottom + 1)) cut.push(`${scene.id}, ${skin}${tall ? ', phone' : ''}, after ${at}s: "${t.textContent}" is cut at the edge of the picture`)
-      }
+      checkEdges(holder, place, at)
       // One name may not lie on another. The box of a text is higher than its letters, so it is made smaller first.
       const names = [...holder.querySelectorAll('svg text')].map((t) => ({ text: t.textContent, r: t.getBoundingClientRect() })).filter((t) => t.r.width)
       names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
         const wide = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left)
         const high = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) - Math.min(a.r.height, b.r.height) * 0.4
-        if (wide > 2 && high > 1) cut.push(`${scene.id}, ${skin}${tall ? ', phone' : ''}, after ${at}s: "${a.text}" lies on "${b.text}"`)
+        if (wide > 2 && high > 1) cut.add(`${place}, after ${at}s: "${a.text}" lies on "${b.text}"`)
       }))
     }
     root.unmount()
+    film.remove()
   }
-  return cut
+  return [...cut]
 }
 
 export async function savePictures(browser, url, path) {

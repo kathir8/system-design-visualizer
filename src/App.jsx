@@ -4,6 +4,7 @@ import { Roadmap } from './Roadmap.jsx'
 import { allTopics } from './roadmap.js'
 import { Website } from './topics/website/Website.jsx'
 import { ClientServer } from './topics/client-server/ClientServer.jsx'
+import { IpDns } from './topics/ip-dns/IpDns.jsx'
 import { Http } from './topics/http/Http.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
@@ -11,6 +12,7 @@ import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 const pages = {
   'website': Website,
   'client-server': ClientServer,
+  'ip-dns': IpDns,
   'http': Http,
   'load-balancer': LoadBalancer,
 }
