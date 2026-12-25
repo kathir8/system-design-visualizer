@@ -8,6 +8,7 @@ import { IpDns } from './topics/ip-dns/IpDns.jsx'
 import { Http } from './topics/http/Http.jsx'
 import { Api } from './topics/api/Api.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
+import { Index } from './topics/index/Index.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -18,6 +19,7 @@ const pages = {
   'http': Http,
   'api': Api,
   'sql-nosql': SqlNosql,
+  'index': Index,
   'load-balancer': LoadBalancer,
 }
 
