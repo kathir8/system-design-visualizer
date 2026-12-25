@@ -28,15 +28,18 @@ export function Live({ sim, playing, skin, step, Stage, scores, mood, change }) 
   )
 }
 
+// Up to this page width styles.css puts Pause and Restart on the picture, and only the tall picture keeps that corner free.
+const PHONE = 620
+
 // Moves the simulation forward and draws it again on every frame.
 function Film({ sim, playing, skin, step, Stage, change, onFrame }) {
   const holder = useRef(null)
-  const [tall, setTall] = useState(() => window.innerWidth < 620)
+  const [tall, setTall] = useState(() => window.innerWidth <= PHONE)
   const [onScreen, setOnScreen] = useState(true)
   const [, redraw] = useState(0)
 
   useEffect(() => {
-    const size = new ResizeObserver(([e]) => setTall(e.contentRect.width < 520))
+    const size = new ResizeObserver(([e]) => setTall(e.contentRect.width < 520 || window.innerWidth <= PHONE))
     // Rest while scrolled away, so two pictures on one page stay light.
     const view = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting))
     size.observe(holder.current)
