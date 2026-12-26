@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Sim } from './sim.js'
 import { steps, tryIt } from './content.js'
+import { covered, layout, positions } from './layout.js'
 import { allTypes } from './types.js'
 
 const make = (n) => new Sim(steps[n - 1].sim)
@@ -213,4 +214,22 @@ test('try it: any order of changes never gets stuck', () => {
   assert.ok(sim.done - done > 5)
   assert.equal(sim.lost, lost)
   assert.ok(sim.homes.every((h) => !h.failed))
+})
+
+test('two numbers never lie on each other, and a number is hidden only while somebody passes', () => {
+  const all = [...steps.map((s, i) => [`step ${i + 1}`, s.sim]), ...allTypes.flatMap((t) => [[`${t.id} good`, t.good.sim], [`${t.id} bad`, t.bad.sim]]), ['try it', tryIt.sim]]
+  for (const [name, cfg] of all) for (const tall of [false, true]) for (const skin of ['shop', 'computer']) {
+    let before = new Map()
+    let hidden = 0
+    let papers = 0
+    run(new Sim(cfg), 60, (s, at) => {
+      before = positions(s, layout(tall, s), before, true)
+      const behind = covered(s.trips, before, skin)
+      const seen = s.trips.filter((r) => r.phase !== 'back' && !behind.has(r.id) && before.has(r.id)).map((r) => ({ y: before.get(r.id).y, x: before.get(r.id).x + (skin === 'shop' && ['go', 'line', 'serve'].includes(r.phase) ? 17 : 0) }))
+      hidden += behind.size
+      papers += behind.size + seen.length
+      seen.forEach((a, i) => seen.slice(i + 1).forEach((b) => { if (Math.abs(a.x - b.x) < 19 && Math.abs(a.y - b.y) < 16) assert.fail(`${name} ${tall ? 'phone' : 'laptop'} ${at.toFixed(1)}s: two numbers in one place`) }))
+    })
+    assert.ok(hidden < papers * 0.2, `${name} ${tall ? 'phone' : 'laptop'}: ${hidden} of ${papers} numbers are hidden`)
+  }
 })
