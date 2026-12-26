@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 21 | 49 |
+| 70 | 24 | 46 |
 
-**Next topic: CDN** (level 2, Handle more people)
+**Next topic: Proxy and reverse proxy** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,15 +39,15 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (5 of 8)
+### Level 2: Handle more people (6 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
 - [x] Stateless servers and sessions
 - [x] Cache
-- [ ] CDN (next)
-- [ ] Proxy and reverse proxy
+- [x] CDN
+- [ ] Proxy and reverse proxy (next)
 - [ ] Auto scaling
 
 ### Level 3: Store data well (6 of 8)
@@ -61,13 +61,13 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] File and object storage
 - [ ] Connection pool
 
-### Level 4: Make systems talk (3 of 10)
+### Level 4: Make systems talk (5 of 10)
 
 - [x] REST, GraphQL and gRPC
 - [x] Polling and WebSockets
 - [x] Webhooks
-- [ ] Message queue
-- [ ] Publish and subscribe
+- [x] Message queue
+- [x] Publish and subscribe
 - [ ] Event streaming
 - [ ] API gateway
 - [ ] Idempotency
@@ -124,8 +124,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Notifications
 <!-- status:end -->
 
-Several chats build at the same time, each in its own level. Take the next open topic of **your** level, in the order
-shown, one topic at a time. See "Working in levels".
+One chat in Claude cloud builds the topics in the order shown, with four agents. See "How the work is done".
 Load balancer was built first, out of order, as the sample that sets the style.
 
 ## Run it
@@ -140,6 +139,7 @@ npm run build     make the production files in dist/
 npm run check -- cache     decide if the topic "cache" is done (needs Chrome or Edge)
 npm run check     the same for every open topic
 npm run status    update the Status block in this file
+npm run github    show the result of the newest check on GitHub
 ```
 
 Live site: https://kathir-learn-sda.vercel.app/. Vercel publishes every push to `main`, so push only
@@ -171,7 +171,7 @@ everything again. Repeat this until everything works correctly. Only then is the
 - `npm run check` decides if a topic is done, not the person or AI who built it. If it says NOT DONE, the
   topic is not done. Never weaken a check, a claim or a rule to make a topic pass. Fix the topic.
 
-**Publish without asking.** Topics that are DONE go to `main` by the process in "Working in levels", and the owner looks at
+**Publish without asking.** Topics that are DONE go to `main` by the process in "How the work is done", and the owner looks at
 them on the live site. If the owner asks for a change, make it, test everything again, and publish it.
 
 ### 2. What every topic must answer
@@ -216,7 +216,7 @@ If a concept truly has only one type, leave the types section out.
 - Tanglish: Tamil in English letters, the way a friend talks. Keep technical words such as
   server, request and cache in English. Friendly and respectful. No Tamil script.
 - Do not translate word by word. Write each version so that it sounds natural.
-- When the owner corrects a sentence, the manager chat adds it here as "say this, not that". No corrections yet.
+- When the owner corrects a sentence, add it here as "say this, not that". No corrections yet.
 - In Tanglish, people get the respectful form (helper varuvanga, solluvanga). Machines do not (server anuppum).
 
 | | Example |
@@ -314,96 +314,100 @@ Every topic has code for all three areas, with a switch between two languages:
 - Everything taught must be correct. Simple words are fine. Wrong facts are not.
 - Check tool behaviour in its official documentation when you are not sure.
 
-## Working in levels: how the chats work together
+## How the work is done: one chat and four agents
 
-The owner decided this process on 26 December 2026. Several chats build topics at the same time. A **level** is one of
-the 8 groups in the Status block, and a **topic** is one page. One level belongs to exactly one chat, so no
-work is done twice.
+The owner decided this process on 26 December 2026. **One chat in Claude cloud** does all the work, so that the owner can
+follow it on a phone. The chat itself is the **main chat**. It writes no story and no code. It gives the work to four agents,
+keeps the order, saves the work, publishes it, and talks to the owner. The owner asked for these agents, so start them without asking.
 
-| Level | Chat | Branch |
+| Agent | File | Work |
 |---|---|---|
-| 1 | finished | |
-| 2 | branch 2 | `branch-two` |
-| 3 | branch 3 | `branch-three` |
-| 4 | branch 4 | `branch-one` |
-| 5, 6, 7, 8 | free | |
+| 1. Writer | `.claude/agents/writer.md` | the story and all words, all types, English and Tanglish |
+| 2. Story checker | `.claude/agents/story-checker.md` | tries to prove that the story is wrong |
+| 3. Builder | `.claude/agents/builder.md` | the animation, the tests and the code samples |
+| 4. Final checker | `.claude/agents/final-checker.md` | tries to prove that the finished topic is wrong, and writes the review |
 
-Only the **manager chat** changes this table, on `main`. Build only topics of your own level. Never take a level yourself.
+The old chats on the laptop (branch 2, branch 3 and branch 4) only finish the topic that they are building, publish it, and stop.
+So CDN, Consistent hashing, and Publish and subscribe belong to them. Do not build these three until the owner says so.
 
-### A chat that builds topics
+If your tool does not know these agents by name, start a normal agent and tell it to follow the file.
+Start a new agent for each topic, so that it reads the rules again. For a fix of the same topic, go on with the same agent if you can.
 
-1. Build the next topic of your level with "How to add a topic", until `npm run check -- <topic>` says **DONE**. Commit it.
-2. Before the next topic, look for problems in your earlier topics: problems that the manager sent, and problems you
-   saw yourself. Fix them first, with the same full process. When a fix for a topic that is already on `main` is DONE,
-   publish it at once.
-3. If there is no problem, start the next topic. Do not ask the owner, and do not wait for another chat.
-4. After every **three** new topics, publish them. If your level ends with one or two topics left, publish those too.
-5. After you publish, tell the manager in one message which topics you published. Start the next topic at once, and do
-   not wait for the check on GitHub.
-6. When your level is finished and published, ask the manager for the next level.
+### The two lines of work
 
-If a problem arrives while you build a topic, finish that topic first. Then fix the problem. Then go on.
+The two lines run at the same time. Inside a line, only one agent works at a time, because they share the same files.
+
+- **Line 1, stories:** Writer, then Story checker. Then the Writer starts the next story at once, up to **3 stories** before the Builder.
+- **Line 2, building:** Builder, then Final checker, then publish. Then the Builder takes the next story that passed.
+
+For each part:
+
+1. Take the next open topic of the Status block. Each topic goes through all four agents. None is left out, also not for the last topics.
+2. When a checker finds problems, write its list at the end of `stories/<topic>.md` and give it to the maker. The maker finishes
+   what it is doing, fixes the list **before** it starts a new topic, and the same checker looks again.
+3. A topic goes on only when its checker says PASS. For the Final checker, `npm run check -- <topic>` must also say **DONE**.
+4. After **3 rounds** without a pass, the main chat reads the problem and the rule, and decides. A real mistake is never waved through. If the
+   topic still cannot pass, leave it, tell the owner in one line, and go on with the next topic.
+5. When a mistake could happen again, add one short line to `.claude/lessons/writer.md` or `.claude/lessons/builder.md`. This is how the
+   agents get better. An agent does not remember the last topic, it only reads these files.
+
+### Save the work
+
+Everything that is not on GitHub can be lost. So the work is always saved there.
+
+- Work on the branch `cloud`. If it does not exist, make it from `origin/main`.
+- After every part (a story, a check, a build, a review), change the first line of `stories/<topic>.md` as `stories/README.md` says,
+  commit, and `git push origin cloud`. Only the main chat uses git.
+- When a topic is DONE, delete its file in `stories/`.
+
+### When a chat starts, or the owner writes "continue"
+
+1. `git fetch origin`, go to the branch `cloud`, and join `origin/main` into it.
+2. If `node_modules` is missing, run `npm ci`. These are the packages of the project itself, so this is allowed.
+3. Read `stories/` and the Status block. They say what is finished and what is next. Do not start again from zero.
+4. Run `npm run github`. Give each problem to the agent that must fix it.
+5. Go on with the work.
 
 ### How to publish
 
-The owner gave permission for this. No other yes is needed. Publish only commits whose topics are DONE.
+The owner gave permission for this. No other yes is needed. Publish **each topic** as soon as it is DONE, before the Builder starts the next one.
 
 1. `git fetch origin`, then `git merge origin/main`. Keep the lines of both sides in `src/App.jsx`, `src/roadmap.js` and this file.
 2. `npm run status`, then `npm run build`. A full check is not needed here, because GitHub does it after the push.
-3. If the build has no error, commit, then `git push origin HEAD:main`. If the build has an error, fix it first.
+3. If the build has no error, commit, then `git push origin HEAD:main` and `git push origin cloud`. If the build has an error, fix it first.
 4. If GitHub refuses the push because `main` moved, start again at 1. Never use a force push.
-
-Everything on your branch that is DONE is published together, and the count of three starts again.
 
 ### The check on GitHub
 
 After every push to `main`, GitHub Actions runs `npm run check` for all open topics on GitHub's computers. See
-`.github/workflows/check.yml`. It does not stop the website from being published.
+`.github/workflows/check.yml`. It does not stop the website from being published. Do not wait for it.
 
-### The manager chat
+Read the result with `npm run github` before the next topic is published. If it shows a problem, the Builder finishes its current topic,
+then fixes the problem, and the Final checker looks at it. Publish the fix at once.
 
-1. After a push, read the result of the check on GitHub. Do not run the full check on the owner's laptop.
-2. For each problem, find the chat that built the topic, and send it the topic and the exact problem. If a shared part
-   caused it, send it to the chat that changed that part. Do not wait for the fix. Go on with the other topics.
-3. Read the story, the English and the Tanglish of the new topics. Does the Tanglish sound like a friend talking? Can
-   a ten-year-old tell the story again? Is the story too similar to a topic of another chat? Send problems in the same way.
-4. When a chat finishes its level, give it the next free level and change the table above.
-5. When all topics are done, do one last check of everything and tell the owner the result.
+### What the chat shows the owner
 
-### What a chat shows the owner
+The owner reads this on a phone and wants very few lines. Write **one short message when an agent has finished its part**, and nothing in between:
 
-The owner wants to see only the checklist, with one line above it. Write that line again after each finished step:
-"<Topic>: about N% done, about M minutes left".
+```
+**CDN: 30% done, about 60 minutes left**
+✅ Story and words
+✅ Story checked
+⏳ Animation and code
+⬜ Final check
+Next: Proxy and reverse proxy (writing the story)
+```
 
-Print nothing else, except a question that only the owner can answer, a permission you need, or a serious problem. When a
-topic ends, write one or two lines: its name, DONE or NOT DONE, and anything that was not tested. Keep the output of commands
-small too. Never skip or weaken a test, a check or a review for this. The manager chat may write more.
+Use 20% when the story is written, 30% when it is checked, and 75% when it is built. When a topic is published, write only this:
 
-## When you build several topics
+```
+**CDN: DONE and live. 22 of 70 topics.**
+Not tested: the C# samples were only checked in the documentation.
+```
 
-You have a level, or the owner says only "do the next 5 topics". Everything below is your job. Do not ask the owner to check each
-topic, and do not skip a step because there are many topics. The fifth topic gets the same care as the first.
-
-Finish one topic fully before the next one starts. If different agents build topics at the same time, each
-works in its own copy of the project on its own branch, and builds only one topic at a time.
-
-For **each** topic:
-
-1. **Start fresh.** Read this whole file again. Do not work from memory. If you can start a new agent for each
-   topic, do it, and let it read this file first.
-2. **Write the story first, with no code.** For each step write the heading, what happens in the shop, what it
-   means in the computer, and what the picture shows. Then list every type with its good day and bad day.
-3. **Check the story** with the questions below. If one answer is no, write that part again. Only then write code.
-4. **Build it** with "How to add a topic".
-5. **Run `npm run check -- <topic>`** and fix everything it finds.
-6. **Let a separate checker review it.** This is a new agent that did not build the topic. Give it only
-   this file, the topic's folder and `check-pictures/<topic>/`. It looks for mistakes and does not fix them.
-   After a fix, the same checker may look again. Give each checker its own folder for its test scripts.
-   See "The separate checker".
-7. **Fix every mistake it found.** Then go back to 5. Any change to the topic makes the old review invalid.
-8. When `npm run check -- <topic>` says **DONE**, commit it. Then go on as "Working in levels" says.
-
-If a topic cannot reach DONE, say so. Never call it done.
+Print nothing else: no plan, no "now I do this", no list of small mistakes, no long report, no summary at the end. There are three
+exceptions: a question that only the owner can answer, a permission that you need, or a serious problem that you cannot fix.
+Tell the agents to keep their answers short too. Never skip or weaken a test, a check or a review to write less.
 
 ### Is the story good?
 
@@ -466,6 +470,9 @@ there, every row is OK, and the topic did not change after the review.
 ## How the project is organised
 
 ```
+.claude/agents/          the four agents, one file each
+.claude/lessons/         mistakes that were made, for the makers and the checkers
+stories/                 topics on the way: the plan for the Builder, and how far each one is
 src/
   main.jsx, App.jsx      start, header, and the list of topic pages
   Roadmap.jsx            the main page
@@ -490,10 +497,13 @@ src/
   topics/api-styles/     REST, GraphQL and gRPC
   topics/polling-websockets/  Polling and WebSockets
   topics/webhooks/        Webhooks
+  topics/message-queue/  Message queue
+  topics/pub-sub/        Publish and subscribe
   topics/latency/        Latency and throughput
   topics/scaling/        Bigger machine or more machines
   topics/sessions/       Stateless servers and sessions
   topics/cache/          Cache
+  topics/cdn/            CDN
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/transactions/   Transactions (ACID)
@@ -519,6 +529,7 @@ scripts/topicRules.js    the rules of this file that a computer can check, for e
 scripts/screens.js       opens a topic in a real browser on every size, and draws the pictures for the checker
 scripts/check.js         `npm run check`: decides if a topic is done
 scripts/ci-check.js      runs `npm run check` on GitHub and shows the problems there
+scripts/github.js        `npm run github`: shows the result of the newest check on GitHub
 .github/workflows/       starts that check after every push to `main`
 reviews/                 what the separate checker saw in each topic
 check-pictures/          pictures for the checker; made by the check, not saved in git
@@ -542,8 +553,10 @@ A plain string is always English.
 9. Run `npm run status`, then `npm run check -- <topic>`. It runs the tests, the build and every other check.
 10. Test every step and every type fully, with a separate checker. Fix what is wrong and test everything
     again, until `npm run check` says DONE.
-11. Go through the checklist below, then commit on the topic's own branch.
-12. Publish it with your other new topics, as "Working in levels" says.
+11. Go through the checklist below, then commit.
+12. Publish it, as "How to publish" says.
+
+The Writer does step 2 and step 5, the Builder the other steps up to 9, and the Final checker step 10.
 
 The shared parts are used by every topic. Do not copy them into a topic. The comment at the top of
 `StepPlayer.jsx` and `Types.jsx` says what a topic must give them. If you change a shared part, check every finished topic again.
@@ -566,4 +579,4 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] No errors in the browser console
 - [ ] `src/roadmap.js` has the `path`, and `npm run status` was run
 - [ ] A separate checker reviewed every scene, and `npm run check -- <topic>` says DONE
-- [ ] It is committed, and published as "Working in levels" says
+- [ ] It is committed, and published as "How to publish" says

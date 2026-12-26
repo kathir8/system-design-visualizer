@@ -1,5 +1,5 @@
 # Runs `npm run check` for every open topic on GitHub's computers after each push to main.
-# It does not stop the website from being published. The manager chat reads the result, see AGENTS.md.
+# It does not stop the website from being published. The main chat reads the result with `npm run github`, see AGENTS.md.
 name: Check every topic
 on:
   push:

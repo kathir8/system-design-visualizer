@@ -84,7 +84,7 @@ export const steps = [
     },
     computer: {
       en: 'Behind the app, two servers talk all day long. Above, they send text with every name in it. Below, both have the same small file, so short codes are enough. This style is called gRPC. RPC means remote procedure call: a program uses a function of another program.',
-      ta: 'App-ku pinnadi, rendu server naal full-a pesikudhu. Mela, ella peraiyum ezhudhi text-a anuppudhu. Keela, rendu pakkamum ore chinna file iruku, so short code podhum. Indha style-ku peru gRPC. RPC na remote procedure call: oru program innoru program oda function-a use pannudhu.',
+      ta: 'App-ku pinnadi, rendu server naal full-a pesikudhu. Mela, ella name-aiyum ezhudhi text-a anuppudhu. Keela, rendu pakkamum ore chinna file iruku, so short code podhum. Indha style-ku peru gRPC. RPC na remote procedure call: oru program innoru program oda function-a use pannudhu.',
     },
   },
   {
@@ -182,7 +182,7 @@ export const moods = {
 export const recap = {
   line: {
     en: 'REST, GraphQL and gRPC are three ways to ask a server. REST gives ready sets, GraphQL packs your own list, and gRPC uses short codes between servers.',
-    ta: 'REST, GraphQL, gRPC, moonum server kitta kekkura moonu vazhi. REST ready set kudukum, GraphQL un list padi pack pannum, gRPC server-kulla short code la pesum.',
+    ta: 'REST, GraphQL, gRPC, moonum server kitta kekkura moonu vazhi. REST ready set kudukum, GraphQL un list padi pack pannum, rendu server pesikum bodhu gRPC short code use pannum.',
   },
   points: [
     {

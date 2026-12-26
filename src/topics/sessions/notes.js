@@ -158,9 +158,9 @@ export const areas = [
             note('timeoutSeconds: 3600', 'If nothing comes from you for one hour, Kubernetes may pick another copy.', 'Oru mani neram un kitta irundhu edhuvum varala na, Kubernetes vera copy-a select pannalam.'),
           ]),
           variant('copy', 'Everybody tells everybody', 'devops.kubernetes.copy.yaml', [
-            note('kind: StatefulSet', 'Its copies have fixed names, shop-0 and shop-1, so they can find each other.', 'Idhoda copy-ku maaradha per iruku, shop-0, shop-1. So adhu onna onnu kandupidikum.'),
+            note('kind: StatefulSet', 'Its copies have fixed names, shop-0 and shop-1, so they can find each other.', 'Idhoda copy-ku maaradha peru iruku, shop-0, shop-1. So adhu onna onnu kandupidikum.'),
             note('- name: OTHERS', 'Every copy gets the list of all copies. For a third one you must change this line too.', 'Ovvoru copy-kum ella copy oda list kidaikum. Moonavadhu onnu venum na, indha line-aiyum maathanum.'),
-            note('clusterIP: None', 'This second Service has no shared address. It only gives each copy a name.', 'Indha rendavadhu Service-ku pothuvaana address illa. Ovvoru copy-kum oru per mattum kudukkum.'),
+            note('clusterIP: None', 'This second Service has no shared address. It only gives each copy a name.', 'Indha rendavadhu Service-ku pothuvaana address illa. Ovvoru copy-kum oru peru mattum kudukkum.'),
           ]),
           variant('book', 'One book', 'devops.kubernetes.book.yaml', [
             note('replicas: 3', 'Change this number at any time. The carts are not in the copies.', 'Indha number-a eppa venaalum maathu. Cart ellam copy kulla illa.'),
