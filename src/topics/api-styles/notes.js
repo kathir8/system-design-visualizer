@@ -93,7 +93,7 @@ export const areas = [
     use: 'Small part',
     about: {
       en: 'The settings here open the right door for each style. REST can use a copy near the user. GraphQL needs limits. gRPC stays inside, between our own servers. SOAP is open only for a known partner. In Kubernetes, one file holds the doors of the first three styles.',
-      ta: 'Ovvoru style-kum sariyaana kadhava indha setting thaan thirakum. REST user pakkathula oru copy vechukalam. GraphQL-ku limit venum. gRPC ulla, namma server-kulla mattum irukum. SOAP therinja partner-ku mattum thaan. Kubernetes la, mudhal moonu style oda kadhavum ore file la iruku.',
+      ta: 'Ovvoru style-kum sariyaana kadhava indha setting thaan thirakum. REST user pakkathula oru copy vechukalam. GraphQL-ku limit venum. gRPC veliya varadhu, namma server-ku naduvula mattum thaan irukum. SOAP therinja partner-ku mattum thaan. Kubernetes la, mudhal moonu style oda kadhavum ore file la iruku.',
     },
     samples: [
       {
@@ -111,7 +111,7 @@ export const areas = [
         notes: [
           note('path: /books', 'The door for ready sets. The address /books and everything below it, such as /books/5, goes to the REST program.', 'Ready set-ku irukura kadhavu. /books-um, adhukku keela irukuradhum, /books/5 maari, REST program-ku pogum.'),
           note('path: /graphql', 'The door for lists. It is only this one address, so Exact is enough.', 'List-ku irukura kadhavu. Indha ore address thaan, so Exact podhum.'),
-          note('clusterIP: None', 'gRPC keeps one line open, so a normal Service sends all calls of that line to the same store room. With None, the caller sees them all. It must then share the calls by itself.', 'gRPC oru line-a open-laye vechukum, so saadhaarana Service la andha line oda ella call-um ore store room-ku thaan pogum. None potta, call pannuravanga ellathaiyum paakalam. Apram avangale thaan call-a pirichu anuppanum.'),
+          note('clusterIP: None', 'gRPC keeps one line open, so a normal Service sends all calls of that line to the same store room. With None, the caller sees them all. It must then share the calls by itself.', 'gRPC oru line-a open-laye vechukum, so saadhaarana Service la andha line oda ella call-um ore store room-ku thaan pogum. None potta, call pannura program ellathaiyum paakkum. Apram adhuve thaan call-a pirichu anuppanum.'),
         ],
       },
     ],

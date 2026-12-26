@@ -10,7 +10,7 @@ const real = ['First check the mark, before anything else. A wrong mark gets the
 const once = ['Did we have this number already? Then we only say OK, and write nothing. This is step 6.', 'Indha number munnadiye vandhucha? Appo “OK” mattum sollu, edhuvum ezhudhadha. Idhu thaan step 6.']
 const later = ['The real work starts only now, after the OK. This is the nail from step 4. Here it lives in memory, so a restart would lose it. A real app uses a database or a queue.', 'OK sonna apram thaan unmaiyaana velai aarambikudhu. Step 4 la paatha aani idhu thaan. Inga idhu memory-la iruku, restart panna poidum. Unmaiyaana app database illana queue vechukum.']
 const knock = ['The note brings only the ID of the lorry. So we keep only that, and say OK.', 'Note-la lorry oda ID mattum thaan iruku. So adha mattum vechutu “OK” sollidurom.']
-const goAsk = ['Now we go to the office and ask. The answer is what is true at this moment, not what was true when the note was written.', 'Ippo namma office kitta poi kekkurom. Badhil la varadhu ippo irukura unmai, note ezhudhuna neratha unmai illa.']
+const goAsk = ['Now we go to the office and ask. The answer is what is true at this moment, not what was true when the note was written.', 'Ippo namma office kitta poi kekkurom. Badhil la varradhu ippo irukura unmai, note ezhudhuna neratha unmai illa.']
 const notYet = ['No good answer? Then the ID goes back on the nail, and we ask again in the next round.', 'Nalla badhil varalaya? Andha ID-a marubadi aani la kuthi, adutha round la kekkurom.']
 const bag = ['One request brings a whole list. We keep all of it, and say OK one time.', 'Oru request la oru full list varudhu. Ellathaiyum vechutu, ore oru thadava “OK” sollurom.']
 const each = ['Each note in the bag has its own number. So one repeated note does not stop the others.', 'Bag kulla ovvoru note-kum sondha number iruku. So onnu marubadi vandhaalum, mathadhu nikkadhu.']
@@ -52,7 +52,7 @@ export const areas = [
     use: 'Mainly used here',
     about: {
       en: 'The server has the address, so the webhook knocks here. In all samples it knocks at /hooks. The names of the headers and the way to make the mark follow the open rules called Standard Webhooks. Some services use other names, so read their page first.',
-      ta: 'Address irukuradhu server kitta thaan, so webhook inga thaan kadhava thattum. Ella sample-layum andha kadhavu /hooks. Header per-um mark podura vidhamum Standard Webhooks ngura open rules padi iruku. Sila service vera per vechurukum, so mudhal-la avanga page-a padi.',
+      ta: 'Address irukuradhu server kitta thaan, so webhook inga thaan kadhava thattum. Ella sample-layum andha kadhavu /hooks. Header peru-um mark podura vidhamum Standard Webhooks ngura open rules padi iruku. Sila service vera peru vechurukum, so mudhal-la avanga page-a padi.',
     },
     samples: [
       {
