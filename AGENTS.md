@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 21 | 49 |
+| 70 | 22 | 48 |
 
 **Next topic: CDN** (level 2, Handle more people)
 
@@ -61,13 +61,13 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] File and object storage
 - [ ] Connection pool
 
-### Level 4: Make systems talk (4 of 10)
+### Level 4: Make systems talk (5 of 10)
 
 - [x] REST, GraphQL and gRPC
 - [x] Polling and WebSockets
 - [x] Webhooks
 - [x] Message queue
-- [ ] Publish and subscribe
+- [x] Publish and subscribe
 - [ ] Event streaming
 - [ ] API gateway
 - [ ] Idempotency
@@ -491,6 +491,7 @@ src/
   topics/polling-websockets/  Polling and WebSockets
   topics/webhooks/        Webhooks
   topics/message-queue/  Message queue
+  topics/pub-sub/        Publish and subscribe
   topics/latency/        Latency and throughput
   topics/scaling/        Bigger machine or more machines
   topics/sessions/       Stateless servers and sessions
