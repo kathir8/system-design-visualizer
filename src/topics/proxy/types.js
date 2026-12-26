@@ -18,8 +18,8 @@ export const typeGroups = [
         id: 'named', name: 'The helper you send', tech: 'Forward proxy',
         good: {
           shop: both(
-            'Mani knows each student by name. Anu learns about games in college, so she may use the game shop. When Bala asks for the game shop, he gets nothing. All other slips go out, and everyone gets their things.',
-            'Mani anna-ku ovvoru student-aiyum per solli theriyum. Anu college la game pathi padikuranga, so avanga mattum game kadai use pannalam. Bala game kadai kettaa, avarukku onnum kidaikadhu. Matha slip ellam pogum, ellarukum avanga kettadhu varum.'),
+            'Mani knows each student by name. Anu learns about games in college, so she may use the game shop. When Bala asks for the game shop, he gets nothing. All other slips go out, and those students get their things.',
+            'Mani anna-ku ovvoru student-aiyum per solli theriyum. Anu college la game pathi padikuranga, so avanga mattum game kadai use pannalam. Bala game kadai kettaa, avarukku onnum kidaikadhu. Matha slip ellam pogum, andha students-ku avanga kettadhu varum.'),
           computer: both(
             'Each phone was told to use this proxy, and it logs in with a name. So the proxy can have a rule for each person. Anu may open the game website. The same request from Bala fails. All other requests get an answer.',
             'Indha proxy-a use pannanum nu ovvoru phone layum setting iruku, per solli login pannum. So ovvoruthar-kum thani rule vekkalam. Anu game website open pannalam. Adhe request Bala anuppuna fail aagum. Matha ella request-kum badhil varum.'),
@@ -91,24 +91,24 @@ export const typeGroups = [
             'Each student locks the slip in a box and writes only the shop name on it. Mani carries the box and never opens it. The shop opens it and sends a locked box back. Nobody on the way can read it, not even Mani.',
             'Ovvoru student-um slip-a box la pottu poottuduvanga, veliya kadai peru mattum ezhudhuvanga. Mani anna adha thorakkama kondu povaar. Kadai la thorandhu, badhil-aiyum poottu potta box la anuppuvanga. Vazhila yaarum padika mudiyadhu, Mani anna kooda thaan.'),
           computer: both(
-            'Each phone tells the proxy only which website it wants. The proxy opens a way to it and passes everything along without reading it. The words are locked from the phone to the website. This way is called a tunnel.',
-            'Endha website venum nu mattum phone proxy kitta sollum. Proxy anga oru vazhi thorandhu, edhaiyum padikama apdiye anuppum. Phone la irundhu website varaikum ellam lock-laye irukum. Indha vazhiku peru tunnel.'),
+            'Each phone tells the proxy only which website it wants. The proxy opens a way to it and passes everything along. This way is called a tunnel. The tunnel locks nothing. The phone locks its words with HTTPS, so the proxy cannot read them.',
+            'Endha website venum nu mattum phone proxy kitta sollum. Proxy anga oru vazhi thorandhu, ellathaiyum apdiye anuppum. Indha vazhiku peru tunnel. Tunnel edhaiyum lock pannadhu. Phone thaan HTTPS vechu lock pannudhu, so proxy-aala adha padika mudiyadhu.'),
         },
         bad: {
           shop: both(
             'Today all three students want the same exam paper. One walk and a few copies would be enough. But Mani cannot look inside the boxes, so he does not know. He walks again and again for the same paper.',
             'Innaiku moonu students-kum ore exam paper thaan venum. Oru thadava poi, copy eduthaa podhum. Aana box-kulla enna nu Mani anna-ku theriyadhu. So adhe paper-kaaga marubadi marubadi nadakuraar.'),
           computer: both(
-            'Today all three phones want the same big file. One copy in the proxy would be enough. But the proxy cannot look inside, so it does not know. The same file is fetched again and again.',
-            'Innaiku moonu phone-kum ore periya file thaan venum. Proxy la oru copy irundhaa podhum. Aana ulla enna nu proxy-ku theriyadhu. So adhe file marubadi marubadi varudhu.'),
+            'Today all three phones want the same big file, locked with HTTPS. One copy in the proxy would be enough. But the proxy cannot look inside, so it does not know. The same file is fetched again and again.',
+            'Innaiku moonu phone-kum ore periya file thaan venum, HTTPS lock-oda. Proxy la oru copy irundhaa podhum. Aana ulla enna nu proxy-ku theriyadhu. So adhe file marubadi marubadi varudhu.'),
         },
         gain: {
-          shop: both('Your secret stays secret, also from the one who carries it.', 'Un ragasiyam ragasiyama irukum, kondu poravangaluku kooda theriyadhu.'),
-          computer: both('What you send stays secret, also from the proxy. A SOCKS proxy can carry more than websites, such as mail or chat.', 'Nee anuppuradhu ragasiyama irukum, proxy-ku kooda theriyadhu. SOCKS proxy website mattum illa, mail, chat kooda kondu pogum.'),
+          shop: both('If you lock the box, your secret stays secret, also from the one who carries it.', 'Box-a nee poottina, un ragasiyam ragasiyama irukum, kondu poravangaluku kooda theriyadhu.'),
+          computer: both('With HTTPS, what you send stays secret, also from the proxy. Without it, the proxy can read everything. A SOCKS proxy can carry more than websites, such as mail or chat.', 'HTTPS irundha, nee anuppuradhu ragasiyama irukum, proxy-ku kooda theriyadhu. Adhu illana, proxy ellathaiyum padika mudiyum. SOCKS proxy website mattum illa, mail, chat kooda kondu pogum.'),
         },
         cost: {
           shop: both('Mani cannot keep copies, and he cannot check what is inside. He still knows which shop you use.', 'Mani anna copy vechuka mudiyadhu, ulla enna nu check panna mudiyadhu. Endha kadai nu mattum avarukku theriyum.'),
-          computer: both('The proxy cannot keep copies, and it cannot check what is inside. It still knows which website you use.', 'Proxy copy vechuka mudiyadhu, ulla enna nu check panna mudiyadhu. Endha website nu mattum adhuku theriyum.'),
+          computer: both('When HTTPS locks a request, the proxy cannot keep copies, and it cannot check what is inside. It still knows which website you use.', 'Request-a HTTPS lock panna, proxy copy vechuka mudiyadhu, ulla enna nu check panna mudiyadhu. Endha website nu mattum adhuku theriyum.'),
         },
         when: {
           shop: both('The slip is secret, such as a letter to the bank.', 'Slip ragasiyam na, bank-ku pora letter madhiri.'),
@@ -116,7 +116,7 @@ export const typeGroups = [
         },
         real: {
           shop: both('A courier. He reads the name on the packet, but he does not open it.', 'Courier. Packet mela irukura peru-a padipaar, aana adha thorakka maataar.'),
-          computer: both('Paying with a card from an office laptop. The office proxy knows the name of the shopping website, but not your card number.', 'Office laptop la card vechu pay pannura. Endha shopping website nu office proxy-ku theriyum, un card number theriyadhu.'),
+          computer: both('Paying with a card from your own phone in the office network. The proxy knows the shopping website, but not your card number. An office laptop can be different. The office can set it up so that its proxy opens the lock and reads everything.', 'Office network la un sondha phone la card vechu pay pannura. Endha shopping website nu proxy-ku theriyum, un card number theriyadhu. Office laptop na vera madhiri irukalam. Proxy lock-a thorandhu ellathaiyum padikura madhiri office adhula setting poda mudiyum.'),
         },
       },
       {
@@ -174,7 +174,7 @@ export const typeGroups = [
             'Printing and binding changed places in the night, and nobody told Selvi. Her list is old. She sends the blue and yellow orders to the wrong room, and those people go home with nothing. Only the pink ones are fine.',
             'Raathiri printing-um binding-um edam maaridichu, Selvi akka kitta yaarum sollala. Avanga list pazhasu. Blue, yellow order ellam thappana room-ku pogudhu, avanga verum kaiyoda thirumbi poranga. Pink mattum thaan sariya nadakudhu.'),
           computer: both(
-            'Pages and payments changed addresses in the night, and nobody changed the settings of the reverse proxy. It sends the blue and yellow requests to the wrong server, and they fail. Only the pink ones get an answer.',
+            'Pages and payments swapped addresses in the night, and nobody changed the settings of the reverse proxy. It sends the blue and yellow requests to the wrong server, and they fail. Only the pink ones get an answer.',
             'Raathiri pages-um payments-um address maathikichu, reverse proxy setting-a yaarum maathala. Blue, yellow request ellam thappana server-ku poi fail aagudhu. Pink-ku mattum thaan badhil varudhu.'),
         },
         gain: {
@@ -271,8 +271,8 @@ export const typeGroups = [
             'Every order comes in a locked box, and a lock must be changed from time to time. Today is that day. Selvi changes the one lock at her desk. The three rooms go on working and notice nothing.',
             'Ella order-um poottu potta box la varudhu, poottu-va appo appo maathanum. Innaiku andha naal. Selvi akka desk la irukura ore oru poottu-va maathuranga. Moonu room-um thodarndhu vela seiyudhu, avangaluku onnum theriyala.'),
           computer: both(
-            'Every request comes locked with HTTPS. For this a server needs a certificate, and a certificate gets too old after some time. Today a new one is put into the reverse proxy, only there. The three servers go on working and notice nothing.',
-            'Ella request-um HTTPS lock-oda varudhu. Adhuku oru certificate venum, adhu konja naal la expire aagidum. Innaiku pudhu certificate-a reverse proxy la mattum podurom. Moonu server-um thodarndhu vela seiyudhu, adhuku onnum theriyala.'),
+            'Every request comes locked with HTTPS. For this a server needs a certificate. That is a small file that proves the website is the real one, and it works only until a fixed date. Today a new one is put into the reverse proxy, only there. The three servers go on working and notice nothing.',
+            'Ella request-um HTTPS lock-oda varudhu. Adhuku oru certificate venum. Adhu, idhu unmaiyana website thaan nu kaatura oru chinna file, oru date varaikum thaan sellum. Innaiku pudhu certificate-a reverse proxy la mattum podurom. Moonu server-um thodarndhu vela seiyudhu, adhuku onnum theriyala.'),
         },
         bad: {
           shop: both(
@@ -284,7 +284,7 @@ export const typeGroups = [
         },
         gain: {
           shop: both('One key and one lock to look after. The rooms only do their real work.', 'Oru saavi, oru poottu mattum paathukitta podhum. Room ellam avanga sondha vela mattum paakum.'),
-          computer: both('One place for the certificate. The servers save the work of opening and closing locks.', 'Certificate-ku ore edam. Lock thorandhu moodura vela server-ku illa.'),
+          computer: both('One place for the certificate, the proof that the website is real. The servers save the work of opening and closing locks.', 'Unmaiyana website nu kaatura certificate-ku ore edam. Lock thorandhu moodura vela server-ku illa.'),
         },
         cost: {
           shop: both('Slips are open inside the shop. If the shop is big, lock them again before they go to the rooms.', 'Kadai-kulla slip thorandhu irukum. Periya kadai na, room-ku anuppura munnadi marubadiyum poottanum.'),

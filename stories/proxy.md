@@ -1,5 +1,5 @@
-State: problems
-Round: 1
+State: written
+Round: 2
 
 # Proxy and reverse proxy
 
@@ -8,7 +8,7 @@ Folder: `src/topics/proxy/`. Words: `content.js` and `types.js`. The Builder add
 ## The story
 
 Anu, Bala and Charu live in a hostel, and across the road there are shops. They walk to the shops themselves, so every shop
-writes down their room and sends them ads, until Mani goes for all of them. Then the big print shop has its own trouble,
+writes down which room buys what, until Mani goes for all of them. Then the big print shop has its own trouble,
 two of its three rooms changed doors, until Selvi sits at one desk in front: the same trick, but for the other side.
 
 ## People and places
@@ -21,11 +21,12 @@ two of its three rooms changed doors, until Selvi sits at one desk in front: the
 | Guru, only in the type `open` | open proxy | stands on the road, not at the hostel |
 | The road | the internet | in the middle |
 | Snack shop, book shop, game shop | three websites | steps 1 to 3, and the first group of types |
-| The book of a shop | the list of addresses that a website writes | each line can be read: "Room 1" or "Mani" |
+| The book of a shop | the list of addresses that a website writes | each line can be read: "Room 1: chips" or "Mani: chips" |
 | Print shop: printing (blue), binding (yellow), photos (pink) | servers: pages, payments, photos | steps 4 to 9, and the second group of types |
 | Selvi at the desk, Latha her friend | reverse proxy, second reverse proxy | works at the shop side, after the road |
 | A slip, and the thing that comes back | request and answer | the colour of a slip is the room that it needs |
-| A locked box | HTTPS | closed on the road, open behind the desk |
+| A locked box | HTTPS | closed on the road, open behind the desk. From step 6 on it is in every picture of the print shop: steps 6 to 9, the second group of types, and "Try it yourself". The box has the colour of its order |
+| Selvi's list: which room is behind which inner door | the settings of the reverse proxy | seen at the desk in step 5, in `rooms` and in "Try it yourself" |
 
 Mani carries one slip on each walk. Selvi stays at her desk, only the slip goes to the room and the finished work comes back.
 Choose the speed so that at most two slips wait at Mani and at the desk, except where a table below says that a line grows.
@@ -35,15 +36,15 @@ In Computer view the proxies stand still and only the requests move.
 
 | Step | The one new idea | In the shop, what moves | In the computer | True all the time |
 |---|---|---|---|---|
-| 1 | If you ask yourself, the other side knows who you are | Each student walks to a shop and back. The book of that shop gets a line "Room 1". Then ad papers land at that room. | Requests go straight to three websites. Each writes the IP address. Ads appear on the phones. | Mani is not there. Every line in a book is a room, never "Mani". A room gets ads only after its number is in a book. After 15 seconds at the latest every room has ads. |
-| 2 | Somebody goes for you: a proxy | Students hand slips to Mani. Only Mani crosses the road. | All requests go through one computer. | No student is ever on the road. Every line in every book is "Mani". No ads at the rooms. Everyone gets their thing. |
+| 1 | If you ask yourself, the other side knows who you are | Each student walks to a shop and back. The book of that shop gets a line with the room and the thing, "Room 1: chips". | Requests go straight to three websites. Each writes the IP address and what was opened. | Mani is not there. Every line in a book is a room, never "Mani", and comes only after that student was in the shop. After 15 seconds at the latest every shop has a line. The books only get longer. |
+| 2 | Somebody goes for you: a proxy | Students hand slips to Mani. Only Mani crosses the road. | All requests go through one computer. | No student is ever on the road. Every line in every book is "Mani". Everyone gets their thing. |
 | 3 | The one in the middle can have rules | A slip for the game shop goes back from Mani to the student with a red "no". The others go out. | A request for the blocked website fails at the proxy. | No slip ever reaches the game shop, and its book stays empty. Every other slip is served. A "no" is seen again and again. |
-| 4 | Without a front desk everybody must know every door | Printing and binding have a new sign on each other's door. Mani and people of the town go to the old door, get "wrong door", and go home with empty hands. Pink ones get their photos. | Two servers changed addresses, and requests reach the wrong one and fail. | Three doors to the road, no Selvi. Every blue and yellow order fails, every pink one is served. The doors changed before the first picture. |
-| 5 | One desk hides the rooms: a reverse proxy | One door. Selvi takes the order, the slip goes to the right room, the work comes back to the desk. During the loop two rooms change places, and nothing changes for the people. | One address in front. Servers change addresses behind it. | Nobody from outside is ever in a room. Every order reaches a room of its own colour. Nobody leaves with nothing, also just after a change. |
+| 4 | Without a front desk everybody must know every door | Printing and binding have a new sign on each other's door. Mani and people of the town go to the old door, get "wrong door", and go home with empty hands. Pink ones get their photos. | Two servers swapped addresses, and requests reach the wrong one and fail. | Three doors to the road, no Selvi. Every blue and yellow order fails, every pink one is served. The doors changed before the first picture. |
+| 5 | One desk hides the rooms: a reverse proxy | One door. Selvi takes the order, the slip goes to the right room, the work comes back to the desk. During the loop two rooms change places: they tell Selvi, she changes her list, and nothing changes for the people. | One address in front. Two servers swap addresses behind it, and the settings of the reverse proxy change. | Nobody from outside is ever in a room. Every order reaches a room of its own colour. Nobody leaves with nothing, also just after a change. Her list always shows the true places. |
 | 6 | One job is done once for all rooms: TLS termination | Locked boxes come over the road. At the desk Selvi opens them. Open slips go to the rooms. Locked boxes go out. | Locked requests outside, open ones behind the proxy, locked answers. | On the road every box is closed. Behind the desk every slip is open. Only Selvi has a key. |
-| 7 | Forward or reverse: which side does it work for? | One long way: student, Mani, road, Selvi, room, and back. | Phone, forward proxy, internet, reverse proxy, server, and back. | Every slip passes both. The name on a slip after Mani is "Mani", never a student. What Mani gets comes from the desk, never from a room. No people of the town here. |
-| 8 | The one in the middle can stop everything | Selvi leaves, the desk is empty, people turn back with nothing, rooms stand open and idle. Then Latha sits down and orders move. Then Selvi is back and Latha rests. | The reverse proxy stops, all requests fail, the second one takes over. | While the desk is empty no order reaches a room. While Latha or Selvi sits there, all are served. Never both at work. Suggested loop: away at 3, Latha at 10, Selvi back at 20, end at 24. |
-| 9 | Where you meet it in real life | Many more people, all to the same desk, all three rooms busy. | Many requests, one address, all servers busy. | At least twice as many people as in step 5. Nobody leaves with nothing. After the start all three rooms work. |
+| 7 | Forward or reverse: which side does it work for? | One long way for a locked box: student, Mani, road, Selvi, who opens it, then the open slip to a room, and back. | Phone, forward proxy, internet, reverse proxy, server, and back. | Every box passes both. It is closed until the desk and open behind it. The name outside the box after Mani is "Mani", never a student. What Mani gets comes from the desk, never from a room. No people of the town here. |
+| 8 | The one in the middle can stop everything | Selvi leaves, the desk is empty, people turn back with nothing, rooms stand open and idle. Then Latha sits down and orders move. Then Selvi is back and Latha rests. | The reverse proxy stops, all requests fail, the second one takes over. | While the desk is empty no order reaches a room. While Latha or Selvi sits there, all are served. Never both at work. Boxes on the road are closed. Suggested loop: away at 3, Latha at 10, Selvi back at 20, end at 24. |
+| 9 | Where you meet it in real life | Many more people, all to the same desk, all three rooms busy. | Many requests, one address, all servers busy. | At least twice as many people as in step 5. Nobody leaves with nothing. Boxes on the road are closed. After the start all three rooms work. |
 
 The people who go home with nothing are only in step 3 (the "no"), step 4 and step 8, and the words say it.
 
@@ -57,7 +58,7 @@ Group 1, "Who goes out for you?": hostel and three shops. Group 2, "What does th
 | `named` bad | Those who do not know him walk past | Dev walks to the shops himself, also to the game shop. The others use Mani. | Dev never goes to Mani. Books show "Mani" and "Room 4", no other room. |
 | `gate` good | Nobody has to know him | Mani stands in the only gate. Everybody, Dev too, comes to the gate and hands the slip over. | No student passes the gate. Books show only "Mani". |
 | `gate` bad | He cannot read a locked box | Locked boxes with a shop name outside. Mani brings some boxes back, and chips come out of them in the hostel. | Mani never stops a box. Chips arrive again and again. The learner sees a small red mark inside a box, Mani does not. |
-| `closed` good | He carries without reading | Locked boxes go to the shop, are opened there, and locked boxes come back. | A box is closed all the way, and also while Mani has it. |
+| `closed` good | He carries without reading | Locked boxes go to the shop, are opened there, and locked boxes come back. | A box is closed all the way, and also while Mani has it. The student locks it, not Mani. |
 | `closed` bad | He cannot reuse what he cannot see | Three students want the same paper. Mani walks for every single box. | All papers that arrive are the same. Number of walks = number of papers. There is no pile of copies. |
 | `open` good | The shop does not learn who you are | Anu gives a slip to Guru, he walks, the price list comes back. | The book of the shop never shows Anu or her room. |
 | `open` bad | A stranger knows everything | Guru writes a line in his own book for every slip, "Room 1: snack shop". An ad paper is in every thing he brings. | His book has one line for each slip that he took. Every thing that he gives back has an ad. |
@@ -78,7 +79,7 @@ Scene: the hostel, Mani, the road, Selvi and the print shop with three rooms, as
 |---|---|---|
 | Switch: hostel helper (forward proxy) on or off | Off: the students walk themselves, and the book of the shop fills with room numbers | Turn it on again: from now on only "Mani" is written |
 | Switch: front desk (reverse proxy) on or off | Off alone: everything still works, because everybody knows the doors | |
-| Button: two rooms change places (two servers change addresses) | With the desk: nothing breaks. Without the desk: people go to the old doors and get nothing | Bring the desk back, or change the rooms back |
+| Button: two rooms change places (two servers swap addresses) | With the desk: Selvi's list changes too, and nothing breaks. Without the desk: people go to the old doors and get nothing | Bring the desk back, or change the rooms back |
 | Tap Mani | He is at tea: the students get nothing, although the shop is open | Tap again, or turn the helper off, so that they walk themselves |
 | Tap Selvi | The desk is empty: nobody gets anything, although all rooms are open | Tap again, or turn the desk off |
 
@@ -104,6 +105,7 @@ the search tool, which showed text from the page. "Not seen" means that the page
 | Squid adds the address of the client by default (`forwarded_for on`). So "it hides you" depends on the setting: see the cost of `named`. | https://www.squid-cache.org/Doc/config/forwarded_for/ |
 | A proxy can block websites by name. | https://wiki.squid-cache.org/SquidFaq/SquidAcl |
 | A transparent proxy cannot ask for a login. | https://www.squid-cache.org/Doc/config/acl/ |
+| A tunnel or SOCKS locks nothing, HTTPS between phone and website does. A proxy can still read HTTPS when the phone or laptop was set up to trust the certificate of that proxy. | RFC 9110, 3.7, and https://wiki.squid-cache.org/Features/SslPeekAndSplice (own knowledge for the second part) |
 | With HTTPS a transparent proxy sees the address, and often the name, but not the content, unless it breaks the lock. | https://wiki.squid-cache.org/Features/SslPeekAndSplice |
 | An open proxy lets anybody reach anything and hide who they are. This is dangerous for your network and for the internet. | https://httpd.apache.org/docs/2.4/mod/mod_proxy.html |
 | A reverse proxy hides the address of the servers, shares work, keeps copies and does the work of HTTPS for them. | https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/ |

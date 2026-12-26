@@ -6,23 +6,23 @@ export const steps = [
   {
     title: 'Every shop knows your room',
     shop: {
-      en: 'Anu, Bala and Charu live in a hostel. When they need something, each of them walks to a shop across the road. Every shop writes the room number in its book. Soon papers with ads lie in front of every room.',
-      ta: 'Anu, Bala, Charu moonu perum oru hostel la irukanga. Edhavadhu venum na, avangavange road-a cross panni kadai-ku nadandhu poranga. Ovvoru kadai-yum room number-a than book la ezhudhi vechukudhu. Konja naal la ella room vaasal layum vilambara paper kedakudhu.',
+      en: 'Anu, Bala and Charu live in a hostel. When they need something, each of them walks to a shop across the road. Every shop writes the room number and the thing in its book. Soon every shop knows what each room buys.',
+      ta: 'Anu, Bala, Charu moonu perum oru hostel la irukanga. Edhavadhu venum na, avangavanga road-a cross panni kadai-ku nadandhu poranga. Ovvoru kadai-yum room number-aiyum, vaanguna porul-aiyum than book la ezhudhi vechukudhu. Konja nerathula endha room enna vaangudhu nu ella kadai-kum theriyum.',
     },
     computer: {
-      en: 'Three phones open websites by themselves. Every website sees the address that a request comes from, the IP address, and can write it down. With it, the website can guess that the same phone came back. Soon every phone gets ads that were chosen for it.',
-      ta: 'Moonu phone-um thaanave website open pannudhu. Request endha address la irundhu varudhu nu ella website-kum theriyum, adhu thaan IP address. Adha website ezhudhi vechuka mudiyum. Adha vechu, adhe phone marubadiyum vandhuduchu nu website-aala oralavu kandupidika mudiyum. Konja nerathula ovvoru phone-kum adhukaagave select panna vilambaram varudhu.',
+      en: 'Three phones open websites directly, with nobody in between. Every website sees the address that a request comes from, the IP address, and can write it down. With it, the website can guess that the same phone came back, and what it looked at before.',
+      ta: 'Moonu phone-um neraa website open pannudhu, naduvula yaarum illa. Request endha address la irundhu varudhu nu ella website-kum theriyum, adhu thaan IP address. Adha website ezhudhi vechuka mudiyum. Adha vechu, adhe phone marubadiyum vandhuduchu, munnadi enna paathuchu nu website-aala oralavu kandupidika mudiyum.',
     },
   },
   {
     title: 'One helper goes for everyone',
     shop: {
-      en: 'Now the students give a slip to Mani, the hostel helper. He walks to the shop and brings the thing back. The shops write only “Mani” in their books. No shop knows the room, so no ads come to the rooms.',
-      ta: 'Ippo students, hostel helper Mani anna kitta oru slip kudukuranga. Avar kadai-ku poi porul-a vaangitu varuvaar. Kadai book la “Mani” nu mattum thaan iruku. Endha room nu yaarukum theriyadhu, so room-ku vilambarame varadhu.',
+      en: 'Now the students give a slip to Mani, the hostel helper. He walks to the shop and brings the thing back. The shops write only “Mani” in their books. No shop knows which room asked.',
+      ta: 'Ippo students, hostel helper Mani anna kitta oru slip kudukuranga. Avar kadai-ku poi porul-a vaangitu varuvaar. Kadai book la “Mani” nu mattum thaan iruku. Endha room kettadhu nu endha kadai-kum theriyadhu.',
     },
     computer: {
-      en: 'Now the phones send every request to one computer first. It asks the website for them and brings the answer back. The websites see only the address of this computer. It is called a proxy. Proxy means someone who does a thing for you.',
-      ta: 'Ippo phone ellam mudhalla oru computer-ku request anuppudhu. Adhu avangalukaaga website kitta kettu, badhil-a kondu varudhu. Website-ku indha computer oda address mattum thaan theriyum. Idhuku peru proxy. Proxy na, unakaaga oru velaiya seiyuravanga nu artham.',
+      en: 'Now the phones send every request to one computer first. It asks the website for them and brings the answer back. The websites see only the address of this computer. But if you log in, a website still knows you. This computer is called a proxy. Proxy means someone who does a thing for you.',
+      ta: 'Ippo phone ellam mudhalla oru computer-ku request anuppudhu. Adhu avangalukaaga website kitta kettu, badhil-a kondu varudhu. Website-ku indha computer oda address mattum thaan theriyum. Aana nee login panna, nee yaaru nu website-ku theriyum. Indha computer-ku peru proxy. Proxy na, unakaaga oru velaiya seiyuravanga nu artham.',
     },
   },
   {
@@ -33,7 +33,7 @@ export const steps = [
     },
     computer: {
       en: 'A proxy can have rules. It looks at the website name in every request. A request for a blocked website fails at the proxy and never goes out. All other requests pass. Many schools and offices use a proxy for this.',
-      ta: 'Proxy-ku rule vekkalam. Ovvoru request layum website peru-a adhu paakum. Block panna website na, request proxy layae fail aagidum, veliya pogave pogadhu. Matha request ellam pogum. Niraya school, office idhukaaga thaan proxy vechirukanga.',
+      ta: 'Proxy-ku rule vekkalam. Ovvoru request layum website peru-a adhu paakum. Block panna website na, request proxy laye fail aagidum, veliya pogave pogadhu. Matha request ellam pogum. Niraya school, office idhukaaga thaan proxy vechirukanga.',
     },
   },
   {
@@ -43,19 +43,19 @@ export const steps = [
       ta: 'Ippo road-ku andha pakkam irukura periya print kadai-a paaru. Anga moonu room: printing, binding, photos. Ovvoru room-kum road pakkam thani kadhavu. Innaiku printing-um binding-um edam maaridichu. Mani anna-vum oor makkalum innum pazhaya kadhavuku thaan poranga, niraya per verum kaiyoda thirumbi poranga.',
     },
     computer: {
-      en: 'This website has three servers: pages, payments and photos. Each server has its own address, and every app must know all three. Today pages and payments changed their addresses. The apps still use the old ones, so many requests reach the wrong server and fail.',
+      en: 'This website has three servers: pages, payments and photos. Each server has its own address, and every app must know all three. Today pages and payments swapped their addresses. The apps still use the old ones, so many requests reach the wrong server and fail.',
       ta: 'Indha website-ku moonu server: pages, payments, photos. Ovvonnukum thani address, ella app-um moonaiyum therinju vechukanum. Innaiku pages-um payments-um address maathikichu. App ellam innum pazhaya address thaan use pannudhu, so niraya request thappana server-ku poi fail aagudhu.',
     },
   },
   {
     title: 'One desk in front of all rooms',
     shop: {
-      en: 'Now the shop has only one door to the road, and Selvi sits there at a desk. She takes every order and sends it to the right room. The finished work comes back to her desk. The rooms change places again, but nobody outside notices, and everyone gets their work.',
-      ta: 'Ippo kadai-ku road pakkam ore oru kadhavu thaan, anga desk la Selvi akka irukanga. Ella order-aiyum avanga vaangi, sariyana room-ku anuppuvanga. Mudicha vela thirumba avanga desk-ku varum. Room ellam marubadiyum edam maarudhu, aana veliya yaarukum adhu theriyave theriyadhu. Ellarukum vela mudinju kaiku varudhu.',
+      en: 'Now the shop has only one door to the road, and Selvi sits there at a desk. She takes every order and sends it to the right room. The finished work comes back to her desk. The rooms change places again. They tell only Selvi, and she changes her list. Nobody outside notices, and everyone gets their work.',
+      ta: 'Ippo kadai-ku road pakkam ore oru kadhavu thaan, anga desk la Selvi akka irukanga. Ella order-aiyum avanga vaangi, sariyana room-ku anuppuvanga. Mudicha vela thirumba avanga desk-ku varum. Room ellam marubadiyum edam maarudhu. Selvi akka kitta mattum solluvanga, avanga than list-a maathiduvanga. Veliya yaarukum adhu theriyave theriyadhu. Ellarukum vela mudinju kaiku varudhu.',
     },
     computer: {
-      en: 'Now one more server stands in front. The apps know only its address. It sends every request to the right server and passes the answer back. The servers behind it change their addresses again, but no app notices. This server in front is called a reverse proxy.',
-      ta: 'Ippo munnadi innoru server nikkudhu. App-ku adhoda address mattum therinja podhum. Adhu ovvoru request-aiyum sariyana server-ku anuppi, badhil-a thirupi kudukum. Pinnadi irukura server marubadiyum address maathudhu, aana endha app-kum adhu theriyadhu. Munnadi nikkura indha server-ku peru reverse proxy.',
+      en: 'Now one more server stands in front. The apps know only its address. It sends every request to the right server and passes the answer back. The servers behind it swap their addresses again. Only the settings of this server in front are changed, and no app notices. This server in front is called a reverse proxy.',
+      ta: 'Ippo munnadi innoru server nikkudhu. App-ku adhoda address mattum therinja podhum. Adhu ovvoru request-aiyum sariyana server-ku anuppi, badhil-a thirupi kudukum. Pinnadi irukura server marubadiyum address maathikudhu. Munnadi irukura server oda setting-a mattum maathuna podhum, endha app-kum adhu theriyadhu. Munnadi nikkura indha server-ku peru reverse proxy.',
     },
   },
   {
@@ -72,12 +72,12 @@ export const steps = [
   {
     title: 'Two helpers, two sides',
     shop: {
-      en: 'Follow one slip. A student gives it to Mani, Mani gives it to Selvi, and Selvi gives it to a room. Mani works for the students, so the shop never sees which student asked. Selvi works for the shop, so Mani never sees which room did the work.',
-      ta: 'Oru slip-a mattum follow pannu. Student Mani anna kitta kudupanga, avar Selvi akka kitta, avanga oru room-ku. Mani anna students pakkam, so endha student kettanga nu kadai-ku theriyadhu. Selvi akka kadai pakkam, so endha room vela senjadhu nu Mani anna-ku theriyadhu.',
+      en: 'Follow one locked box. A student gives it to Mani, and Mani gives it to Selvi. She opens it and gives the slip to a room. Mani works for the students, so the shop never sees which student asked. Selvi works for the shop, so Mani never sees which room did the work.',
+      ta: 'Oru poottu potta box-a mattum follow pannu. Student adha Mani anna kitta kudupanga, avar Selvi akka kitta kudupaar. Avanga adha thorandhu, slip-a oru room-ku kudupanga. Mani anna students pakkam, so endha student kettanga nu kadai-ku theriyadhu. Selvi akka kadai pakkam, so endha room vela senjadhu nu Mani anna-ku theriyadhu.',
     },
     computer: {
-      en: 'Follow one request. It goes through two proxies. The first one works for the phones and hides them. It is a forward proxy. The second one works for the servers and hides them. It is a reverse proxy. Ask only this: which side does it work for?',
-      ta: 'Oru request-a mattum follow pannu. Adhu rendu proxy vazhiya pogudhu. Mudhal proxy phone pakkam, phone ellathaiyum maraikum. Adhu forward proxy. Rendavadhu server pakkam, server ellathaiyum maraikum. Adhu reverse proxy. Idha mattum kelu: adhu yaaru pakkam vela seiyudhu?',
+      en: 'Follow one locked request. It goes through two proxies. The first one works for the phones and hides them. It is a forward proxy. The second one works for the servers and hides them. It is a reverse proxy. Ask only this: which side does it work for?',
+      ta: 'Lock panna oru request-a mattum follow pannu. Adhu rendu proxy vazhiya pogudhu. Mudhal proxy phone pakkam, phone ellathaiyum maraikum. Adhu forward proxy. Rendavadhu server pakkam, server ellathaiyum maraikum. Adhu reverse proxy. Idha mattum kelu: adhu yaaru pakkam vela seiyudhu?',
     },
   },
   {
@@ -94,8 +94,8 @@ export const steps = [
   {
     title: 'You use this every day',
     shop: {
-      en: 'Tomorrow is the last day for college projects. Mani brings slips from the hostel, and many more people come from the town. Everyone goes to the same desk. Selvi sends each order to its room, all three rooms are busy, and nobody goes home without their work.',
-      ta: 'College project kudukka naalaiku thaan kadaisi naal. Mani anna hostel la irundhu slip kondu varaar, oor la irundhum niraya per varanga. Ellarum ore desk-ku thaan poranga. Selvi akka ovvoru order-aiyum adhoda room-ku anuppuranga. Moonu room-um busy, aana yaarum vela mudiyama thirumbala.',
+      en: 'Tomorrow is the last day for college projects. Mani brings locked boxes from the hostel, and many more people come from the town. Everyone goes to the same desk. Selvi sends each order to its room, all three rooms are busy, and nobody goes home without their work.',
+      ta: 'College project kudukka naalaiku thaan kadaisi naal. Mani anna hostel la irundhu poottu potta box kondu varaar, oor la irundhum niraya per varanga. Ellarum ore desk-ku thaan poranga. Selvi akka ovvoru order-aiyum adhoda room-ku anuppuranga. Moonu room-um busy, aana yaarum vela mudiyama thirumbala.',
     },
     computer: {
       en: 'You book a train ticket, or you buy something in an online sale. Many people do the same, and all their apps know only one address. Behind it, all the servers are busy. Big websites usually have a reverse proxy there. In a school or an office, your request may pass a forward proxy first.',
@@ -111,7 +111,7 @@ export const tryIt = {
     ta: 'Mani anna illama vittu, kadai book-a paaru. Desk-a eduthutu, rendu room-a edam maathi paaru. Illana picture la Mani anna-vaiyo Selvi akka-vaiyo tap panni tea kudika anuppu.',
   },
   computer: {
-    en: 'Turn the forward proxy off and look at the list of addresses. Turn the reverse proxy off and let two servers change addresses. Or tap a proxy in the picture to stop it.',
+    en: 'Turn the forward proxy off and look at the list of addresses. Turn the reverse proxy off and let two servers swap addresses. Or tap a proxy in the picture to stop it.',
     ta: 'Forward proxy-a off panni, address list-a paaru. Reverse proxy-a off panni, rendu server oda address-a maathi paaru. Illana picture la oru proxy-a tap panni niruthu.',
   },
 }
@@ -177,7 +177,7 @@ export const quiz = [
       'Every app that uses the website',
     ],
     right: 0,
-    why: { en: 'In step 5 the rooms changed places, and nobody outside noticed.', ta: 'Step 5 la room ellam edam maarichu, aana veliya yaarukum theriyala.' },
+    why: { en: 'In step 5 only Selvi changed her list. Nobody outside had to know.', ta: 'Step 5 la Selvi akka mattum than list-a maathunanga. Veliya yaarukum theriya vendi illa.' },
   },
   {
     q: 'A free proxy on the internet lets anybody use it. What is the danger?',
