@@ -188,7 +188,7 @@ export const moods = {
 export const recap = {
   line: {
     en: 'Replication keeps the same data in more than one place. More people can ask at the same time, and one broken machine is not the end. But a copy can be a little late.',
-    ta: 'Replication na ore data-va onnuku mela pattha edathula vechukuradhu. Neraya per ore nerathula kekalam, oru machine odanjaalum ellam mudinjudadhu. Aana oru copy konjam late-a irukalam.',
+    ta: 'Replication na ore data-va onnuku melpatta edathula vechukuradhu. Neraya per ore nerathula kekalam, oru machine odanjaalum ellam mudinjudadhu. Aana oru copy konjam late-a irukalam.',
   },
   points: [
     {
