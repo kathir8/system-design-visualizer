@@ -10,7 +10,7 @@ export const steps = [
       ta: 'Kavitha valayal vikkuranga. Stock ellam moonavadhu maadi la, Raju kitta iruku. Ovvoru customer-kum helper oru bell adikuranga. Raju “Yaaru?” nu kettu, avanga list la pera paathu, oru kayira katti keezha viduranga. Apram thaan slip koodai la mela pogudhu, valayal keezha varudhu. Udane Raju kayira thirumba mela izhuthuduranga. Valayal-a vida kayiruku thaan romba neram aagudhu!',
     },
     computer: {
-      en: 'An app keeps its data in a database, on another computer. For each request the app first opens a connection. Only with a connection the two can talk. The database asks for the name and the password, and checks them. Only now the question goes out, and the answer comes back. Then the connection is closed again. Connecting takes much longer than this small question!',
+      en: 'An app keeps its data in a database, on another computer. For each request the app first opens a connection. Without a connection, the two cannot talk. The database asks for the name and the password, and checks them. Only now the question goes out, and the answer comes back. Then the connection is closed again. Connecting takes much longer than this small question!',
       ta: 'Oru app adhoda data-va vera oru computer la irukura database la vechuruku. Ovvoru request-kum app mudhalla oru connection open pannudhu. Connection irundha thaan rendum pesika mudiyum. Database peru, password kettu check pannudhu. Apram thaan kelvi pogudhu, badhil varudhu. Udane connection-a close pannidudhu. Indha chinna kelviya vida connect panna thaan romba neram aagudhu!',
     },
   },
@@ -33,7 +33,7 @@ export const steps = [
     },
     computer: {
       en: 'At the start the app opens three connections and keeps them open. A request borrows a free one, asks its question, and gives it back. The next request uses the same connection. This is called a connection pool. A pool is a group of things that are ready and shared. Nobody has to log in again, and no request fails. As many requests come as before, but now three connections are enough.',
-      ta: 'Aarambathulaye app moonu connection open panni, adha open-ave vechukudhu. Oru request free-a irukura onna kadan vaangi, kelviya kettutu, thirumba kudukudhu. Adutha request adhe connection-a use pannudhu. Idhuku peru connection pool. Pool na ready-a vechu, ellarum pangu pottu use pannura oru kootam. Marubadi login vendam, endha request-um fail aagala. Request munna vandha alavu thaan, aana ippo moonu connection podhum.',
+      ta: 'Aarambathulaye app moonu connection open panni, adha open-ave vechukudhu. Oru request free-a irukura onna kadan vaangi, kelviya kettutu, thirumba kudukudhu. Adutha request adhe connection-a use pannudhu. Idhuku peru connection pool. Pool na ready-a irukura, ellarum pangu pottu use pannura konjam porul. Marubadi login vendam, endha request-um fail aagala. Request munna vandha alavu thaan, aana ippo moonu connection podhum.',
     },
   },
   {
@@ -83,12 +83,12 @@ export const steps = [
   {
     title: 'Three shops, still six hooks',
     shop: {
-      en: 'Kavitha opens two more shops in the same house. Each shop wants its own three ropes. The first two shops get them, and now all six hooks are taken. The third shop gets no rope, and its customers leave with nothing. So Kavitha counts for all shops together, and gives two ropes to each. The shops are rarely full at the same time, so two are enough.',
-      ta: 'Kavitha adhe building la innum rendu kadai thorakuranga. Ovvoru kadai-kum thani thaniya moonu kayiru venum. Mudhal rendu kadai-ku kidaikudhu, ippo aaru hook-um full. Moonavadhu kadai-ku kayire illa, anga vandhavanga verum kaiyoda poranga. So Kavitha ella kadai-aiyum serthu kanakku pottu, ovvonnukum rendu kayiru kudukuranga. Moonu kadai-um ore nerathula full aaguradhu romba kammi, so rendu podhum.',
+      en: 'Kavitha opens two more shops in the same house. Each shop wants its own three ropes. The first two shops get them, and now all six hooks are taken. The third shop gets no rope, and its customers leave with nothing. So Kavitha counts for all shops together, and gives two ropes to each. Today only a few people come to each shop, so two ropes are enough there. And rarely more than three of the six baskets move at the same time, so Raju can do it with his two hands.',
+      ta: 'Kavitha adhe building la innum rendu kadai thorakuranga. Ovvoru kadai-kum thani thaniya moonu kayiru venum. Mudhal rendu kadai-ku kidaikudhu, ippo aaru hook-um full. Moonavadhu kadai-ku kayire illa, anga vandhavanga verum kaiyoda poranga. So Kavitha ella kadai-aiyum serthu kanakku pottu, ovvonnukum rendu kayiru kudukuranga. Inaiku ovvoru kadai-kum konjam per thaan varanga, so anga rendu kayiru podhum. Aaru koodai la moonuku mela ore nerathula poradhu romba kammi, so Raju rendu kai vechu samaalikuranga.',
     },
     computer: {
-      en: 'The app now runs on three servers. Each server has its own pool, and wants three connections. The first two servers get them, and now all six are taken. The third server gets no connection, and its requests fail. So the team counts for all servers together, and gives two connections to each. The servers are rarely full at the same time, so two are enough.',
-      ta: 'App ippo moonu server la odudhu. Ovvoru server-kum thani pool, adhuku moonu connection venum. Mudhal rendu server-ku kidaikudhu, ippo aarum pochu. Moonavadhu server-ku connection-e illa, anga vara request ellam fail aagudhu. So team ella server-aiyum serthu kanakku pottu, ovvonnukum rendu connection kudukuranga. Moonu server-um ore nerathula full aaguradhu romba kammi, so rendu podhum.',
+      en: 'The app now runs on three servers. Each server has its own pool, and wants three connections. The first two servers get them, and now all six are taken. The third server gets no connection, and its requests fail. So the team counts for all servers together, and gives two connections to each. Today only a few requests come to each server, so two connections are enough there. And rarely more than three of the six are busy at the same time, so the database can do it with its two cores.',
+      ta: 'App ippo moonu server la odudhu. Ovvoru server-kum thani pool, adhuku moonu connection venum. Mudhal rendu server-ku kidaikudhu, ippo aarum pochu. Moonavadhu server-ku connection-e illa, anga vara request ellam fail aagudhu. So team ella server-aiyum serthu kanakku pottu, ovvonnukum rendu connection kudukuranga. Inaiku ovvoru server-kum konjam request thaan varudhu, so anga rendu connection podhum. Aaru connection la moonuku mela ore nerathula busy aaguradhu romba kammi, so database rendu core vechu samaalikudhu.',
     },
   },
   {
@@ -139,8 +139,8 @@ export const recap = {
     {
       head: 'What you gain', tone: 'gain',
       body: {
-        en: 'No request loses time with a new login. The database never gets more open connections than you allowed. When many people come at once, they wait a moment in the app, and the database can work in peace.',
-        ta: 'Endha request-kum pudhu login-ku neram pogaadhu. Nee sonna alavuku mela database-ku connection pogaadhu. Neraya per onna vandha, avanga app la konja neram wait pannuvanga, database nimmadhiya vela seiyum.',
+        en: 'Most requests lose no time with a new login. The database never gets more open connections than you allowed. When many people come at once, they wait a moment in the app, and the database can work in peace.',
+        ta: 'Mukkalvaasi request-ku pudhu login-ku neram pogaadhu. Nee sonna alavuku mela database-ku connection pogaadhu. Neraya per onna vandha, avanga app la konja neram wait pannuvanga, database nimmadhiya vela seiyum.',
       },
     },
     {

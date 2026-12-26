@@ -34,7 +34,7 @@ export const typeGroups = [
         },
         gain: {
           shop: words('It is the shortest way, and nobody extra is needed.', 'Idhu thaan romba kitta irukura vazhi. Vera aalum thevai illa.'),
-          computer: words('It is the shortest way, and there is no extra program to run. Most database libraries have it built in.', 'Idhu thaan romba kitta irukura vazhi. Vera program odanum nu illa. Neraya database library la idhu munnadiye iruku.'),
+          computer: words('It is the shortest way, and there is no extra program to run. Many database libraries have it built in.', 'Idhu thaan romba kitta irukura vazhi. Vera program odanum nu illa. Neraya database library la idhu munnadiye iruku.'),
         },
         cost: {
           shop: words('A quiet shop cannot give its ropes to a full one. And with each new shop, more hooks are taken.', 'Kootam illadha kadai, full-a irukura kadai-ku kayiru kuduka mudiyadhu. Pudhu kadai varum bodhu ellam, innum hook pogum.'),
@@ -93,11 +93,11 @@ export const typeGroups = [
         id: 'session', name: 'Keep it until you leave', tech: 'Session pooling',
         good: {
           shop: words(
-            'Here each customer holds the rope until the end. This one first calls up, “Everything in size 2.6, please”, and Raju ties a note to the rope. Then slip after slip goes up without a break, and all bangles come in the right size. When the customer leaves, Raju takes the note off, and the next one gets the rope.',
-            'Inga ovvoru customer-um kadaisi varaikum kayira vechupanga. Indha customer mudhalla “Ellame size 2.6 la venum” nu solluranga, Raju andha kayiru la oru note katturanga. Apram onnu pinnadi onna slip mela pogudhu, ella valayal-um correct size la varudhu. Customer pona odane Raju note-a eduthuduranga, kayiru adutha aalukku pogudhu.'),
+            'Here each customer holds the rope until the end. This one first calls up, “Everything in size 2.6, please”, and Raju ties a note to the rope. Then slip after slip goes up without a break, and all bangles come in the right size. When the customer leaves, Shanthi at the stand calls up, “Take the note off!”, and then the next one gets the rope.',
+            'Inga ovvoru customer-um kadaisi varaikum kayira vechupanga. Indha customer mudhalla “Ellame size 2.6 la venum” nu solluranga, Raju andha kayiru la oru note katturanga. Apram onnu pinnadi onna slip mela pogudhu, ella valayal-um correct size la varudhu. Customer pona odane stand la irukura Shanthi “Andha note-a eduthudunga!” nu mela solluranga, apram kayiru adutha aalukku pogudhu.'),
           computer: words(
-            'Here each app holds the connection until it logs out. This one first says, “I only want data of the Madurai branch”, and the database remembers it for this connection. Then question after question goes out without a break, and all answers are from Madurai. When the app logs out, the pool clears this setting, and the next one gets the connection.',
-            'Inga ovvoru app-um logout varaikum connection-a vechukum. Indha app mudhalla “Madurai branch data mattum venum” nu solludhu, database indha connection-ku adha nyabagam vechukudhu. Apram onnu pinnadi onna kelvi pogudhu, ella badhilum Madurai data thaan. App logout aana odane pool andha setting-a clear pannidudhu, connection adutha app-ku pogudhu.'),
+            'Here each app holds the connection until it logs out. This one first says, “I only want data of the Madurai branch”, and the database remembers it for this connection. Then question after question goes out without a break, and all answers are from Madurai. When the app logs out, the pool tells the database, “Clear this setting”, and then the next one gets the connection.',
+            'Inga ovvoru app-um logout varaikum connection-a vechukum. Indha app mudhalla “Madurai branch data mattum venum” nu solludhu, database indha connection-ku adha nyabagam vechukudhu. Apram onnu pinnadi onna kelvi pogudhu, ella badhilum Madurai data thaan. App logout aana odane pool “Andha setting-a clear pannu” nu database kitta solludhu, apram connection adutha app-ku pogudhu.'),
         },
         bad: {
           shop: words(
@@ -156,7 +156,7 @@ export const typeGroups = [
         },
         real: {
           shop: words('The one pen on a string in a post office. You fill in your whole form, and then the next person writes.', 'Post office la nool la kattina ore pen. Nee un form-a muzhusa ezhudhi mudi, apram adutha aal ezhudhuvanga.'),
-          computer: words('A food ordering app at lunch time. Thousands of people look at the menu, but only for a moment each one needs the database.', 'Mathiyanam food order pannura app. Aayira kanakkula per menu paakuranga, aana ovvoruthar-kum oru nodi thaan database thevai.'),
+          computer: words('A food ordering app at lunch time. Thousands of people look at the menu, but each one needs the database only for a moment.', 'Mathiyanam food order pannura app. Aayira kanakkula per menu paakuranga, aana ovvoruthar-kum oru nodi thaan database thevai.'),
         },
       },
       {
@@ -218,8 +218,8 @@ export const typeGroups = [
             'Request kammiya irukura naal la oru connection podhum-a irundhuchu. So pool oda size sariya onnu. Aana inaiku neraya request varudhu. Database innum anju connection eduthukum, adhoda rendu core la onnu free. Aanalum andha onnu thaan. Request serndhutte pogudhu, sila fail aagudhu.'),
         },
         gain: {
-          shop: words('Nobody ever waits for a new rope, and Raju always knows how much can come.', 'Pudhu kayiru-kaaga yaarum wait panna vendam. Maximum evlo varum nu Raju-kum theriyum.'),
-          computer: words('No request waits for a new connection, and the database always knows how much can come.', 'Pudhu connection-kaaga endha request-um wait panna vendam. Maximum evlo varum nu munnadiye theriyum.'),
+          shop: words('When a crowd comes, nobody waits for more ropes to be tied, and Raju always knows how much can come.', 'Kootam vandha, innum kayiru kattura varaikum yaarum wait panna vendam. Maximum evlo varum nu Raju-kum theriyum.'),
+          computer: words('When many requests come, none waits for more connections to open, and the database always knows how much can come.', 'Neraya request vandha, innum connection open aagura varaikum edhuvum wait panna vendam. Maximum evlo varum nu munnadiye theriyum.'),
         },
         cost: {
           shop: words('In quiet hours the ropes hang still and take hooks. And if you choose too few, nobody adds one.', 'Kootam illadha nerathula kayiru summa thonguthu, hook-aiyum pudichukudhu. Kammiya vechuta, thaanave koodadhu.'),
