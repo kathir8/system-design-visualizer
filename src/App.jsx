@@ -9,6 +9,9 @@ import { Http } from './topics/http/Http.jsx'
 import { Api } from './topics/api/Api.jsx'
 import { Database } from './topics/database/Database.jsx'
 import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
+import { ApiStyles } from './topics/api-styles/ApiStyles.jsx'
+import { PollingWebSockets } from './topics/polling-websockets/PollingWebSockets.jsx'
+import { Webhooks } from './topics/webhooks/Webhooks.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
 import { Sessions } from './topics/sessions/Sessions.jsx'
@@ -26,6 +29,9 @@ const pages = {
   'api': Api,
   'database': Database,
   'frontend-backend': FrontendBackend,
+  'api-styles': ApiStyles,
+  'polling-websockets': PollingWebSockets,
+  'webhooks': Webhooks,
   'latency': Latency,
   'scaling': Scaling,
   'sessions': Sessions,

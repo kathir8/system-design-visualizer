@@ -67,7 +67,7 @@ export const areas = [
       {
         name: 'Terraform', file: 'devops.terraform.tf', comment: '#',
         notes: [
-          { line: 'ttl     = 300', en: 'Others may keep this answer for 300 seconds, which is 5 minutes. Make it smaller before you move, as step 7 shows why.', ta: 'Indha badhil-a mathavanga 300 seconds, adhavadhu 5 nimisham vechukalam. Server maathura munnadi idha kammi pannu, yaen nu step 7 la paatha.' },
+          { line: 'ttl     = 300', en: 'Others may keep this answer for 300 seconds, which is 5 minutes. Make it smaller before you move. Step 7 shows why.', ta: 'Indha badhil-a mathavanga 300 seconds, adhavadhu 5 nimisham vechukalam. Server maathura munnadi idha kammi pannu, yaen nu step 7 la paatha.' },
           { line: 'records = ["203.0.113.24"]', en: 'The number of the server. When the server moves, you change only this line.', ta: 'Server-oda number. Server maarina, indha line mattum maathina podhum.' },
           { line: 'type    = "CNAME"', en: 'www has no number of its own. It says “same as example.com”.', ta: 'www-ku sondha number illa. “example.com madhiriye” nu solludhu.' },
         ],
