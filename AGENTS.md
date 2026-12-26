@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 13 | 57 |
+| 70 | 14 | 56 |
 
 **Next topic: Stateless servers and sessions** (level 2, Handle more people)
 
@@ -50,12 +50,12 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
-### Level 3: Store data well (3 of 8)
+### Level 3: Store data well (4 of 8)
 
 - [x] SQL and NoSQL
 - [x] Index
 - [x] Transactions (ACID)
-- [ ] Replication
+- [x] Replication
 - [ ] Sharding
 - [ ] Consistent hashing
 - [ ] File and object storage
@@ -427,6 +427,8 @@ src/
   topics/scaling/        Bigger machine or more machines
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
+  topics/transactions/   Transactions (ACID)
+  topics/replication/    Replication
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
