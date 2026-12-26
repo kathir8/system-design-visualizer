@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 17 | 53 |
+| 70 | 18 | 52 |
 
-**Next topic: CDN** (level 2, Handle more people)
+**Next topic: Proxy and reverse proxy** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,15 +39,15 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (5 of 8)
+### Level 2: Handle more people (6 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
 - [x] Stateless servers and sessions
 - [x] Cache
-- [ ] CDN (next)
-- [ ] Proxy and reverse proxy
+- [x] CDN
+- [ ] Proxy and reverse proxy (next)
 - [ ] Auto scaling
 
 ### Level 3: Store data well (2 of 8)
@@ -494,6 +494,7 @@ src/
   topics/scaling/        Bigger machine or more machines
   topics/sessions/       Stateless servers and sessions
   topics/cache/          Cache
+  topics/cdn/            CDN
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/load-balancer/  the reference topic: copy its structure
