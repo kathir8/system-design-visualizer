@@ -1,5 +1,5 @@
-State: written
-Round: 0
+State: problems
+Round: 1
 
 # Proxy and reverse proxy
 
@@ -110,3 +110,17 @@ the search tool, which showed text from the page. "Not seen" means that the page
 | NGINX passes requests on by path with `proxy_pass` in a `location`. | https://nginx.org/en/docs/http/ngx_http_proxy_module.html |
 | After TLS termination the traffic behind it is open, so the network must be safe, or it must be locked again. | https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-tcp/ and `/securing-tcp-traffic-upstream/` |
 | Not seen: a page for one user must not be kept for others; a certificate has an end date; Envoy, Traefik and Caddy are reverse proxies. | RFC 9111 (caching), RFC 5280 (certificates), the home pages of the tools |
+
+## Problems of the Story checker, round 1
+
+1. `types.js`, `closed` good and gain, computer, en and ta. Facts. "What you send stays secret, also from the proxy. A SOCKS proxy can carry more than websites" and "The words are locked from the phone to the website. This way is called a tunnel." CONNECT and SOCKS lock nothing. HTTPS between phone and website does the locking. Without HTTPS the proxy can read everything, also through SOCKS. HTTPS is not named in this type.
+2. `types.js`, `closed` real, computer, en and ta. Facts. "The office proxy knows the name of the shopping website, but not your card number." Many offices install their own certificate on office laptops, and then the proxy opens and reads HTTPS. The fact table says "unless it breaks the lock", but the text leaves it out.
+3. `content.js` step 5, shop and computer, and quiz question 2. "How does it work?", and two parts that contradict each other. "The rooms change places again, but nobody outside notices." It never says that Selvi (the reverse proxy) is told the new places. Type `rooms` bad shows the same change and everything fails because "nobody told Selvi". The right answer of quiz question 2, "Only the reverse proxy", is taught nowhere.
+4. `stories/proxy.md` step 7, 8 and 9, against `content.js` step 6. Contradiction. Step 6: "So every order comes in a locked box." From step 7 the plan shows open slips on the road again. No word says why.
+5. `content.js` step 2 and the plan of step 2. Facts, and a thing in the picture that is not explained. "No shop knows the room, so no ads come to the rooms." In Computer view the ads vanish too, without a word. The learner concludes that a proxy removes ads. The website still shows ads and can know people by login or cookie. Only the address is hidden.
+6. `content.js` step 4 computer, and `types.js` `rooms` bad computer, en. English and Tanglish differ, and facts. "changed their addresses. The apps still use the old ones, so many requests reach the wrong server." An old address reaches the wrong server only if the servers swapped addresses. The Shop view and the Tanglish say that. The English does not.
+7. `types.js`, `named` good, shop, en and ta. Picture and words. "When Bala asks for the game shop, he gets nothing. All other slips go out, and everyone gets their things." Bala does not, so "everyone" ("ellarukum") is false.
+8. `content.js` step 1 computer, en and ta. Language. "Three phones open websites by themselves." / "thaanave" means automatically. Meant is: directly, with nobody in between.
+9. `types.js`, `lock` good computer, en and ta, and again in gain. "Say what the word means." The word "certificate" is never explained.
+10. `content.js` step 1 shop, ta. Spelling. "avangavange road-a cross panni" must be "avangavanga" or "avangale".
+11. `content.js` step 3 computer, ta. Spelling. "proxy layae" must be "laye", as everywhere else in this topic.
