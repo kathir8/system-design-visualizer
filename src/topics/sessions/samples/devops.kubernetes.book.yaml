@@ -1,0 +1,33 @@
+# Three copies and one shared store.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: shop }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: shop } }
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      containers:
+        - name: shop
+          image: example/shop:1
+          ports: [{ containerPort: 3000 }]
+          env: [{ name: STORE, value: /sessions }]
+          volumeMounts: [{ name: store, mountPath: /sessions }]
+      volumes:
+        - name: store
+          persistentVolumeClaim: { claimName: sessions }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: sessions }
+spec:
+  accessModes: [ReadWriteMany] # all copies may read and write
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: shop }
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 3000 }]

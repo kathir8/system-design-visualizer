@@ -1,0 +1,32 @@
+# Two copies that know each other by name.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: shop }
+spec:
+  replicas: 2
+  serviceName: shop-names
+  selector: { matchLabels: { app: shop } }
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      containers:
+        - name: shop
+          image: example/shop:1
+          ports: [{ containerPort: 3000 }]
+          env:
+            - name: OTHERS
+              value: "http://shop-0.shop-names:3000,http://shop-1.shop-names:3000"
+---
+apiVersion: v1
+kind: Service
+metadata: { name: shop }
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: shop-names }
+spec:
+  clusterIP: None # no shared address, only a name for each copy
+  selector: { app: shop }

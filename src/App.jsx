@@ -15,8 +15,13 @@ import { Webhooks } from './topics/webhooks/Webhooks.jsx'
 import { MessageQueue } from './topics/message-queue/MessageQueue.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
+import { Sessions } from './topics/sessions/Sessions.jsx'
+import { Cache } from './topics/cache/Cache.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
 import { Index } from './topics/index/Index.jsx'
+import { Transactions } from './topics/transactions/Transactions.jsx'
+import { Replication } from './topics/replication/Replication.jsx'
+import { Sharding } from './topics/sharding/Sharding.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -34,8 +39,13 @@ const pages = {
   'message-queue': MessageQueue,
   'latency': Latency,
   'scaling': Scaling,
+  'sessions': Sessions,
+  'cache': Cache,
   'sql-nosql': SqlNosql,
   'index': Index,
+  'transactions': Transactions,
+  'replication': Replication,
+  'sharding': Sharding,
   'load-balancer': LoadBalancer,
 }
 

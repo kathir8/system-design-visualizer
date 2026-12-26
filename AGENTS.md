@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 16 | 54 |
+| 70 | 21 | 49 |
 
-**Next topic: Stateless servers and sessions** (level 2, Handle more people)
+**Next topic: CDN** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,24 +39,24 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (3 of 8)
+### Level 2: Handle more people (5 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
-- [ ] Stateless servers and sessions (next)
-- [ ] Cache
-- [ ] CDN
+- [x] Stateless servers and sessions
+- [x] Cache
+- [ ] CDN (next)
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
-### Level 3: Store data well (2 of 8)
+### Level 3: Store data well (5 of 8)
 
 - [x] SQL and NoSQL
 - [x] Index
-- [ ] Transactions (ACID)
-- [ ] Replication
-- [ ] Sharding
+- [x] Transactions (ACID)
+- [x] Replication
+- [x] Sharding
 - [ ] Consistent hashing
 - [ ] File and object storage
 - [ ] Connection pool
@@ -493,8 +493,13 @@ src/
   topics/message-queue/  Message queue
   topics/latency/        Latency and throughput
   topics/scaling/        Bigger machine or more machines
+  topics/sessions/       Stateless servers and sessions
+  topics/cache/          Cache
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
+  topics/transactions/   Transactions (ACID)
+  topics/replication/    Replication
+  topics/sharding/       Sharding
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code
