@@ -30,7 +30,7 @@ export const typeGroups = [
             'Ippo Room 2 kum per vandhu register pathi kekuranga. Aana cupboard-a Room 1 la irundhu mattum thaan thorakka mudiyum. So ovvoru kelvikum Room 2 helper, Room 1 helper kitta kekanum. Badhil kidaikudhu, aana ippo rendu room velaiyum Room 1 thaan seiyudhu. Romba neraya per varanga, line perusa aagudhu, sila per kaduppu aagi kelambidranga.'),
           computer: words(
             'Now requests also come to Server 2, and they need the same data. But this disk is connected to Server 1 only. So for every request, Server 2 must ask the database on Server 1. That works, but now Server 1 does the work for both. Too many requests come, they pile up, and some fail.',
-            'Ippo Server 2 kum request varudhu, adhukum adhe data venum. Aana indha disk Server 1 oda mattum thaan connect aagi iruku. So ovvoru request-kum Server 2, Server 1 la irukura database kitta kekanum. Badhil kidaikudhu, aana ippo rendu perukum Server 1 thaan vela seiyudhu. Romba neraya request varudhu, serndhutte pogudhu, sila fail aagudhu.'),
+            'Ippo Server 2 kum request varudhu, adhukum adhe data venum. Aana indha disk Server 1 oda mattum thaan connect aagi iruku. So ovvoru request-kum Server 2, Server 1 la irukura database kitta kekanum. Badhil kidaikudhu, aana ippo rendu server velaiyum Server 1 thaan seiyudhu. Romba neraya request varudhu, serndhutte pogudhu, sila fail aagudhu.'),
         },
         gain: {
           shop: words('It is very quick, and you can change one small part and leave the rest alone.', 'Romba vegam. Oru chinna part-a mattum maathalam, matha edhaiyum thoda vendam.'),
