@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CROWD, EACH, FEW, LONG, MOST, Sim, SWAP, TANKS, TAPS, WINDOW } from './sim.js'
+import { CROWD, EACH, FEW, LONG, MOST, READ, Sim, SWAP, TANKS, TAPS, WINDOW } from './sim.js'
 import { moods, steps, tryIt } from './content.js'
 import { allTypes } from './types.js'
 
@@ -285,6 +285,60 @@ test('try it: a short new size does not send people around, and they are served 
   })
   run(sim, 1)
   assert.ok(sim.tanks.every((t) => t.spots.every(Boolean) || t.rest.some((r) => r > sim.time - 0.1)))
+})
+test('try it: the words about the people from before go in time, and do not come back', () => {
+  // These lines get short very slowly, because one tap serves everybody.
+  const slow = [
+    [{ tanks: 1, taps: 1, send: 6 }, (s) => s.setSend(FEW)],
+    [{ tanks: 2, taps: 1, send: 22 }, (s) => { s.setCount(1); s.setSend(FEW) }],
+    [{ tanks: 3, taps: 1, send: 22 }, (s) => { s.setCount(1); s.setSend(FEW) }],
+    [{ tanks: 1, taps: 1, send: 14 }, (s) => { s.setCount(4); s.setSend(6) }],
+    [{ tanks: 1, taps: 1, send: 34 }, (s) => { s.setCount(2); s.setSend(FEW) }],
+  ]
+  for (const [first, change] of slow) for (let round = 0; round < 8; round++) {
+    const sim = run(start(first), 20 + round * 0.3)
+    change(sim)
+    const now = sim.time
+    let alone = 0
+    let gone = false
+    run(sim, 100, (s) => {
+      const old = s.people.some((p) => p.began <= now && (p.phase === 'line' || (p.phase === 'come' && p.moved)))
+      const red = s.people.some((p) => s.sad(p))
+      // New people who stood behind the old line can still get a red face. The next one is at the tap 2.5 seconds later.
+      alone = s.mood === 'settling' && !old && !red && s.waiting <= 2 ? alone + 1 / 60 : 0
+      assert.ok(alone < EACH + READ + 0.1, `${JSON.stringify(first)}: nobody from before, no red face, message for ${alone.toFixed(1)}s`)
+      // And no green words about a good shop while somebody has a red face.
+      if (GREEN.includes(s.mood) && s.mood !== 'settling') { gone = true; assert.ok(!red, s.mood) }
+      assert.ok(!gone || s.mood !== 'settling', `${JSON.stringify(first)}: the message came back`)
+    })
+  }
+})
+test('try it: a click after the line is gone does not bring the words about it back', () => {
+  for (const first of [{ tanks: 1, taps: 2, send: 18 }, { tanks: 1, taps: 3, send: 26 }, { tanks: 2, taps: 1, send: 18 }]) for (let round = 0; round < 16; round++) {
+    const sim = run(start(first), 18)
+    sim.setSend(FEW)
+    for (let i = 0; i < 90 * 60 && (i < 60 || sim.waiting); i++) sim.step(1 / 60)
+    assert.equal(sim.waiting, 0)
+    run(sim, (round % 8) * 0.25)
+    sim.setCount(first.tanks + 1)
+    const done = sim.done
+    const busy = sim.busy
+    let gone = false
+    run(sim, 30, (s) => {
+      gone ||= GREEN.includes(s.mood) && s.mood !== 'settling'
+      assert.ok(!gone || s.mood !== 'settling', `${JSON.stringify(first)} ${round}: the message came back`)
+    })
+    assert.ok(sim.done >= done + busy)
+  }
+})
+test('try it: every pot counts as done, also the pots of the people from before', () => {
+  const sim = run(start({ tanks: 1, taps: 2, send: 30 }), 20)
+  let made = sim.done
+  sim.setCount(4)
+  sim.setSend(FEW)
+  run(sim, 60, (s) => {
+    if (s.done > made) { assert.ok(s.finished.length > 0 && s.time - s.finished.at(-1).at < 0.02); made = s.done }
+  })
 })
 test('try it: the words about the people from before go away soon after their line is gone', () => {
   const pick = (list) => list[Math.floor(Math.random() * list.length)]

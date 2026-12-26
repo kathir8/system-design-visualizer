@@ -53,7 +53,8 @@ function Film({ sim, playing, skin, step, Stage, change, onFrame }) {
     let id = requestAnimationFrame(function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
-      sim.step(dt)
+      // The first frame can carry a time from just before the start. Time must never go backwards.
+      if (dt > 0) sim.step(dt)
       redraw((n) => n + 1)
       onFrame()
       id = requestAnimationFrame(frame)

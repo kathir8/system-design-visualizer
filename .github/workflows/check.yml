@@ -1,0 +1,30 @@
+# Runs `npm run check` for every open topic on GitHub's computers after each push to main.
+# It does not stop the website from being published. The manager chat reads the result, see AGENTS.md.
+name: Check every topic
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# A newer push has everything the older one had, so only the newest one is checked.
+concurrency:
+  group: check-main
+  cancel-in-progress: true
+jobs:
+  check:
+    name: Topics, part ${{ matrix.part }} of 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false # one broken topic must not hide the others
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/ci-check.js ${{ matrix.part }} 4

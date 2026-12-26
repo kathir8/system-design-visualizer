@@ -8,7 +8,7 @@ export const levels = [
   {
     name: 'Handle more people',
     about: 'Keep the website fast when a crowd comes.',
-    topics: [{ name: 'Latency and throughput', path: 'latency' }, { name: 'Bigger machine or more machines', path: 'scaling' }, { name: 'Load balancer', path: 'load-balancer' }, 'Stateless servers and sessions', 'Cache', 'CDN', 'Proxy and reverse proxy', 'Auto scaling'],
+    topics: [{ name: 'Latency and throughput', path: 'latency' }, { name: 'Bigger machine or more machines', path: 'scaling' }, { name: 'Load balancer', path: 'load-balancer' }, { name: 'Stateless servers and sessions', path: 'sessions' }, { name: 'Cache', path: 'cache' }, 'CDN', 'Proxy and reverse proxy', 'Auto scaling'],
   },
   {
     name: 'Store data well',
@@ -18,7 +18,7 @@ export const levels = [
   {
     name: 'Make systems talk',
     about: 'How one service gives work to another.',
-    topics: ['REST, GraphQL and gRPC', 'Polling and WebSockets', 'Webhooks', 'Message queue', 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
+    topics: [{ name: 'REST, GraphQL and gRPC', path: 'api-styles' }, { name: 'Polling and WebSockets', path: 'polling-websockets' }, { name: 'Webhooks', path: 'webhooks' }, 'Message queue', 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
   },
   {
     name: 'Stay open when things break',

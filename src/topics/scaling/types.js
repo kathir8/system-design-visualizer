@@ -35,7 +35,7 @@ export const typeGroups = [
         },
         cost: {
           shop: words('There is a biggest tank. While it is changed or repaired, nobody gets water.', 'Oru alavuku mela periya tank kidaikadhu. Adha maathumbodhum repair pannumbodhum yaarukum thanni illa.'),
-          computer: words('There is a biggest machine, and it is costly. While it changes or breaks, the app usually stops.', 'Oru alavuku mela periya machine kidaikadhu, velaiyum jaasthi. Adhu maarumbodhum odayumbodhum app usual-a nikkum.'),
+          computer: words('There is a biggest machine, and it is costly. While it changes or breaks, the app usually stops.', 'Oru alavuku mela periya machine kidaikadhu, vilaiyum jaasthi. Adhu maarumbodhum odayumbodhum app usual-a nikkum.'),
         },
         when: {
           shop: words('The shop is still small, or everything must stay in one book, and a short break is fine.', 'Kadai innum chinnadhu, illana ellam ore book la irukanum, konja neram moodinaalum paravailla na.'),

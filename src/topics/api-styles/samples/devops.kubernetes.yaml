@@ -1,0 +1,40 @@
+# The doors for all three styles. The programs behind them are Deployments with the labels books, lists and store.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: school-shop
+spec:
+  rules:
+    - http:
+        paths:
+          # REST and GraphQL are open for the homes.
+          - path: /books
+            pathType: Prefix
+            backend: { service: { name: books, port: { number: 3000 } } }
+          - path: /graphql
+            pathType: Exact
+            backend: { service: { name: lists, port: { number: 3000 } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: books }
+spec:
+  selector: { app: books }
+  ports: [{ port: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: lists }
+spec:
+  selector: { app: lists }
+  ports: [{ port: 3000 }]
+---
+# gRPC is not in the list of doors above, so only our own servers inside can reach the store room.
+apiVersion: v1
+kind: Service
+metadata: { name: store }
+spec:
+  # gRPC keeps one line open. With None, the caller sees every store room and can share the calls.
+  clusterIP: None
+  selector: { app: store }
+  ports: [{ port: 50051 }]

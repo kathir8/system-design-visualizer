@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 15 | 55 |
+| 70 | 20 | 50 |
 
-**Next topic: Stateless servers and sessions** (level 2, Handle more people)
+**Next topic: CDN** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,14 +39,14 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (3 of 8)
+### Level 2: Handle more people (5 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
-- [ ] Stateless servers and sessions (next)
-- [ ] Cache
-- [ ] CDN
+- [x] Stateless servers and sessions
+- [x] Cache
+- [ ] CDN (next)
 - [ ] Proxy and reverse proxy
 - [ ] Auto scaling
 
@@ -61,11 +61,11 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] File and object storage
 - [ ] Connection pool
 
-### Level 4: Make systems talk (0 of 10)
+### Level 4: Make systems talk (3 of 10)
 
-- [ ] REST, GraphQL and gRPC
-- [ ] Polling and WebSockets
-- [ ] Webhooks
+- [x] REST, GraphQL and gRPC
+- [x] Polling and WebSockets
+- [x] Webhooks
 - [ ] Message queue
 - [ ] Publish and subscribe
 - [ ] Event streaming
@@ -124,7 +124,8 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Notifications
 <!-- status:end -->
 
-Build topics in the order shown, one topic at a time, unless the project owner asks for another.
+Several chats build at the same time, each in its own level. Take the next open topic of **your** level, in the order
+shown, one topic at a time. See "Working in levels".
 Load balancer was built first, out of order, as the sample that sets the style.
 
 ## Run it
@@ -142,7 +143,7 @@ npm run status    update the Status block in this file
 ```
 
 Live site: https://kathir-learn-sda.vercel.app/. Vercel publishes every push to `main`, so push only
-work that passes the checklist below and that the project owner has approved.
+work that passes the checklist below. See "How to publish".
 
 ## Rules for every topic
 
@@ -170,9 +171,8 @@ everything again. Repeat this until everything works correctly. Only then is the
 - `npm run check` decides if a topic is done, not the person or AI who built it. If it says NOT DONE, the
   topic is not done. Never weaken a check, a claim or a rule to make a topic pass. Fix the topic.
 
-**Show it before you publish it.** Show the finished topics to the project owner, and publish only after they
-say yes. If they asked for several topics, show them all together at the end. Until then, keep the work on its
-own branch and do not push to `main`. If they ask for changes, make them, test everything again, and show it again.
+**Publish without asking.** Topics that are DONE go to `main` by the process in "Working in levels", and the owner looks at
+them on the live site. If the owner asks for a change, make it, test everything again, and publish it.
 
 ### 2. What every topic must answer
 
@@ -216,6 +216,7 @@ If a concept truly has only one type, leave the types section out.
 - Tanglish: Tamil in English letters, the way a friend talks. Keep technical words such as
   server, request and cache in English. Friendly and respectful. No Tamil script.
 - Do not translate word by word. Write each version so that it sounds natural.
+- When the owner corrects a sentence, the manager chat adds it here as "say this, not that". No corrections yet.
 - In Tanglish, people get the respectful form (helper varuvanga, solluvanga). Machines do not (server anuppum).
 
 | | Example |
@@ -313,13 +314,78 @@ Every topic has code for all three areas, with a switch between two languages:
 - Everything taught must be correct. Simple words are fine. Wrong facts are not.
 - Check tool behaviour in its official documentation when you are not sure.
 
-## When the owner asks for several topics
+## Working in levels: how the chats work together
 
-The owner says only "do the next 5 topics". Everything below is your job. Do not ask the owner to check each
+The owner decided this process on 26 December 2026. Several chats build topics at the same time. A **level** is one of
+the 8 groups in the Status block, and a **topic** is one page. One level belongs to exactly one chat, so no
+work is done twice.
+
+| Level | Chat | Branch |
+|---|---|---|
+| 1 | finished | |
+| 2 | branch 2 | `branch-two` |
+| 3 | branch 3 | `branch-three` |
+| 4 | branch 4 | `branch-one` |
+| 5, 6, 7, 8 | free | |
+
+Only the **manager chat** changes this table, on `main`. Build only topics of your own level. Never take a level yourself.
+
+### A chat that builds topics
+
+1. Build the next topic of your level with "How to add a topic", until `npm run check -- <topic>` says **DONE**. Commit it.
+2. Before the next topic, look for problems in your earlier topics: problems that the manager sent, and problems you
+   saw yourself. Fix them first, with the same full process. When a fix for a topic that is already on `main` is DONE,
+   publish it at once.
+3. If there is no problem, start the next topic. Do not ask the owner, and do not wait for another chat.
+4. After every **three** new topics, publish them. If your level ends with one or two topics left, publish those too.
+5. After you publish, tell the manager in one message which topics you published. Start the next topic at once, and do
+   not wait for the check on GitHub.
+6. When your level is finished and published, ask the manager for the next level.
+
+If a problem arrives while you build a topic, finish that topic first. Then fix the problem. Then go on.
+
+### How to publish
+
+The owner gave permission for this. No other yes is needed. Publish only commits whose topics are DONE.
+
+1. `git fetch origin`, then `git merge origin/main`. Keep the lines of both sides in `src/App.jsx`, `src/roadmap.js` and this file.
+2. `npm run status`, then `npm run build`. A full check is not needed here, because GitHub does it after the push.
+3. If the build has no error, commit, then `git push origin HEAD:main`. If the build has an error, fix it first.
+4. If GitHub refuses the push because `main` moved, start again at 1. Never use a force push.
+
+Everything on your branch that is DONE is published together, and the count of three starts again.
+
+### The check on GitHub
+
+After every push to `main`, GitHub Actions runs `npm run check` for all open topics on GitHub's computers. See
+`.github/workflows/check.yml`. It does not stop the website from being published.
+
+### The manager chat
+
+1. After a push, read the result of the check on GitHub. Do not run the full check on the owner's laptop.
+2. For each problem, find the chat that built the topic, and send it the topic and the exact problem. If a shared part
+   caused it, send it to the chat that changed that part. Do not wait for the fix. Go on with the other topics.
+3. Read the story, the English and the Tanglish of the new topics. Does the Tanglish sound like a friend talking? Can
+   a ten-year-old tell the story again? Is the story too similar to a topic of another chat? Send problems in the same way.
+4. When a chat finishes its level, give it the next free level and change the table above.
+5. When all topics are done, do one last check of everything and tell the owner the result.
+
+### What a chat shows the owner
+
+The owner wants to see only the checklist, with one line above it. Write that line again after each finished step:
+"<Topic>: about N% done, about M minutes left".
+
+Print nothing else, except a question that only the owner can answer, a permission you need, or a serious problem. When a
+topic ends, write one or two lines: its name, DONE or NOT DONE, and anything that was not tested. Keep the output of commands
+small too. Never skip or weaken a test, a check or a review for this. The manager chat may write more.
+
+## When you build several topics
+
+You have a level, or the owner says only "do the next 5 topics". Everything below is your job. Do not ask the owner to check each
 topic, and do not skip a step because there are many topics. The fifth topic gets the same care as the first.
 
 Finish one topic fully before the next one starts. If different agents build topics at the same time, each
-works in its own copy of the project on its own branch, and builds only one topic.
+works in its own copy of the project on its own branch, and builds only one topic at a time.
 
 For **each** topic:
 
@@ -335,10 +401,8 @@ For **each** topic:
    After a fix, the same checker may look again. Give each checker its own folder for its test scripts.
    See "The separate checker".
 7. **Fix every mistake it found.** Then go back to 5. Any change to the topic makes the old review invalid.
-8. When `npm run check -- <topic>` says **DONE**, commit it. Then start the next topic at 1.
+8. When `npm run check -- <topic>` says **DONE**, commit it. Then go on as "Working in levels" says.
 
-At the end run `npm run check` for all topics, and show the owner all new topics together with a short report:
-what each story is about, which mistakes were found and fixed, and anything that could not be tested.
 If a topic cannot reach DONE, say so. Never call it done.
 
 ### Is the story good?
@@ -423,8 +487,13 @@ src/
   topics/api/            What is an API
   topics/database/       What is a database
   topics/frontend-backend/  Frontend and backend
+  topics/api-styles/     REST, GraphQL and gRPC
+  topics/polling-websockets/  Polling and WebSockets
+  topics/webhooks/        Webhooks
   topics/latency/        Latency and throughput
   topics/scaling/        Bigger machine or more machines
+  topics/sessions/       Stateless servers and sessions
+  topics/cache/          Cache
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/transactions/   Transactions (ACID)
@@ -448,6 +517,8 @@ scripts/checkNotes.js    the checks every topic's code samples must pass
 scripts/topicRules.js    the rules of this file that a computer can check, for every topic
 scripts/screens.js       opens a topic in a real browser on every size, and draws the pictures for the checker
 scripts/check.js         `npm run check`: decides if a topic is done
+scripts/ci-check.js      runs `npm run check` on GitHub and shows the problems there
+.github/workflows/       starts that check after every push to `main`
 reviews/                 what the separate checker saw in each topic
 check-pictures/          pictures for the checker; made by the check, not saved in git
 ```
@@ -471,7 +542,7 @@ A plain string is always English.
 10. Test every step and every type fully, with a separate checker. Fix what is wrong and test everything
     again, until `npm run check` says DONE.
 11. Go through the checklist below, then commit on the topic's own branch.
-12. Show the topic to the project owner. Merge to `main` and push only after they say yes.
+12. Publish it with your other new topics, as "Working in levels" says.
 
 The shared parts are used by every topic. Do not copy them into a topic. The comment at the top of
 `StepPlayer.jsx` and `Types.jsx` says what a topic must give them. If you change a shared part, check every finished topic again.
@@ -494,4 +565,4 @@ The shared parts are used by every topic. Do not copy them into a topic. The com
 - [ ] No errors in the browser console
 - [ ] `src/roadmap.js` has the `path`, and `npm run status` was run
 - [ ] A separate checker reviewed every scene, and `npm run check -- <topic>` says DONE
-- [ ] The project owner has seen it and said yes, before it is published
+- [ ] It is committed, and published as "Working in levels" says
