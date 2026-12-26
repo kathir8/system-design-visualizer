@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # File and object storage
@@ -136,3 +136,17 @@ Things that are simpler than in real life, on purpose:
 - Real object storage often keeps parts of a file with extra check parts, not three full copies. The result is the same: one building can be lost.
 - A database also writes a small note in its log for each change, not only the block with the row.
 - Very big files are sent in several parts, but the object is still made as a whole.
+
+## Problems of the Story checker, round 1
+
+1. `types.js`, `hot` good and gain, en and ta. Facts. "reading them costs very little. So it does not matter how many requests come." Hot storage has no reading fee, but data sent out to the internet is paid per GB (AWS and Azure say so), so the bill grows with the readers. The recap ("What it costs") does not say it either, and the topic CDN says "You pay for the data that it sends". The words must say that the way out costs extra.
+2. `types.js`, `block` bad, both views. Contradiction. "Everybody in Room 2 goes home with nothing" / "Every request on Server 2 fails." In step 2 the helper of Room 2 reads that same register, and Server 2 asks that same database. The learner would think that a second server cannot use a database whose disk is on another server. Only the disk cannot be shared.
+3. `types.js`, `object` bad, shop, and its plan row. Comparison. "the whole long picture comes out, gets its dot, and is carried back again". In step 6 Mala takes a copy and the old one stays, and the plan says "The painting always stays". A real object also stays and can be read while a new version is sent.
+4. `content.js` step 5. How does it work? Nothing says how the workers find boat-17 when it can lie anywhere. Missing: the storehouse (the storage) keeps its own list of which name lies where.
+5. `content.js` steps 7 and 9. A thing that is not explained. In step 9 new paintings are sent with a slip (a signed link for saving), but step 7 explains the slip only for getting a painting. Say that a slip is also good for bringing (saving).
+6. `content.js` step 8 and its plan row. Picture and words. "Every painting is copied for all three, and only then the workers say Done." The plan gives "Done" with only two copies while Building 2 is empty. Allow only one behaviour in the plan, or let the words say what happens during the repair.
+7. `content.js` quiz 2. Contradiction. The right answer is "The key and a few facts about the photo", but the recap says "The database keeps only the name", and step 5 says that the few facts are kept in the object.
+8. `content.js` step 1, computer. Not the same in both views. In the shop, families come for a colour copy. The computer text does not name the requests that fetch a photo, but they are in the picture.
+9. Plan, step 6. Picture and words. The words have only one change, a sun. The plan adds a bird and a flag that no sentence names.
+10. `content.js` step 6 shop and quiz 3, en. "gives in the whole painting" is the wrong word. Say "hands in" or "brings back".
+11. `content.js` step 7 shop, ta. "Ravi nethu vaangina slip-oda varan." Use the respectful form: "varanga".
