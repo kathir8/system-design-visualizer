@@ -8,7 +8,7 @@ export const steps = [
     title: 'Everyone waits for one photo',
     shop: {
       en: 'Selvi stands at the counter of a photo shop. Selvi takes an order, gives it to the print room, and waits until the photo is ready. Only then the next customer can come. So the line is long, and some people give up and go home.',
-      ta: 'Selvi oru photo shop counter la nikkuranga. Order vaangi, print room kitta kudhuthu, photo ready aagura varaikum wait pannuranga. Apram thaan adutha customer vara mudiyum. So line neelama iruku, sila per porumai illama veetuku kelambi poiduranga.',
+      ta: 'Selvi oru photo shop counter la nikkuranga. Order vaangi, print room kitta kuduthu, photo ready aagura varaikum wait pannuranga. Apram thaan adutha customer vara mudiyum. So line neelama iruku, sila per porumai illama veetuku kelambi poiduranga.',
     },
     computer: {
       en: 'A ticket app has the same trouble. Somebody books, and the web server asks another server to make the ticket. It waits until the ticket is ready, and only then answers. So everybody waits, and some people give up.',

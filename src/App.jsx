@@ -13,6 +13,7 @@ import { ApiStyles } from './topics/api-styles/ApiStyles.jsx'
 import { PollingWebSockets } from './topics/polling-websockets/PollingWebSockets.jsx'
 import { Webhooks } from './topics/webhooks/Webhooks.jsx'
 import { MessageQueue } from './topics/message-queue/MessageQueue.jsx'
+import { PubSub } from './topics/pub-sub/PubSub.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
 import { Sessions } from './topics/sessions/Sessions.jsx'
@@ -37,6 +38,7 @@ const pages = {
   'polling-websockets': PollingWebSockets,
   'webhooks': Webhooks,
   'message-queue': MessageQueue,
+  'pub-sub': PubSub,
   'latency': Latency,
   'scaling': Scaling,
   'sessions': Sessions,
