@@ -18,11 +18,13 @@ import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
 import { Sessions } from './topics/sessions/Sessions.jsx'
 import { Cache } from './topics/cache/Cache.jsx'
+import { Cdn } from './topics/cdn/Cdn.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
 import { Index } from './topics/index/Index.jsx'
 import { Transactions } from './topics/transactions/Transactions.jsx'
 import { Replication } from './topics/replication/Replication.jsx'
 import { Sharding } from './topics/sharding/Sharding.jsx'
+import { ConsistentHashing } from './topics/consistent-hashing/ConsistentHashing.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
 // One line for each finished topic. The key is its `path` in roadmap.js.
@@ -43,11 +45,13 @@ const pages = {
   'scaling': Scaling,
   'sessions': Sessions,
   'cache': Cache,
+  'cdn': Cdn,
   'sql-nosql': SqlNosql,
   'index': Index,
   'transactions': Transactions,
   'replication': Replication,
   'sharding': Sharding,
+  'consistent-hashing': ConsistentHashing,
   'load-balancer': LoadBalancer,
 }
 

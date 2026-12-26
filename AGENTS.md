@@ -25,9 +25,9 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 22 | 48 |
+| 70 | 24 | 46 |
 
-**Next topic: CDN** (level 2, Handle more people)
+**Next topic: Proxy and reverse proxy** (level 2, Handle more people)
 
 ### Level 1: Start from zero (7 of 7)
 
@@ -39,25 +39,25 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (5 of 8)
+### Level 2: Handle more people (6 of 8)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
 - [x] Stateless servers and sessions
 - [x] Cache
-- [ ] CDN (next)
-- [ ] Proxy and reverse proxy
+- [x] CDN
+- [ ] Proxy and reverse proxy (next)
 - [ ] Auto scaling
 
-### Level 3: Store data well (5 of 8)
+### Level 3: Store data well (6 of 8)
 
 - [x] SQL and NoSQL
 - [x] Index
 - [x] Transactions (ACID)
 - [x] Replication
 - [x] Sharding
-- [ ] Consistent hashing
+- [x] Consistent hashing
 - [ ] File and object storage
 - [ ] Connection pool
 
@@ -327,8 +327,7 @@ keeps the order, saves the work, publishes it, and talks to the owner. The owner
 | 3. Builder | `.claude/agents/builder.md` | the animation, the tests and the code samples |
 | 4. Final checker | `.claude/agents/final-checker.md` | tries to prove that the finished topic is wrong, and writes the review |
 
-The old chats on the laptop (branch 2, branch 3 and branch 4) only finish the topic that they are building, publish it, and stop.
-So CDN, Consistent hashing, and Publish and subscribe belong to them. Do not build these three until the owner says so.
+The old chats on the laptop (branch 2, branch 3 and branch 4) are finished. All their topics are on `main`.
 
 If your tool does not know these agents by name, start a normal agent and tell it to follow the file.
 Start a new agent for each topic, so that it reads the rules again. For a fix of the same topic, go on with the same agent if you can.
@@ -503,11 +502,13 @@ src/
   topics/scaling/        Bigger machine or more machines
   topics/sessions/       Stateless servers and sessions
   topics/cache/          Cache
+  topics/cdn/            CDN
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/transactions/   Transactions (ACID)
   topics/replication/    Replication
   topics/sharding/       Sharding
+  topics/consistent-hashing/  Consistent hashing
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

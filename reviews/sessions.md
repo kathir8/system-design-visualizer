@@ -1,30 +1,32 @@
 # Review of sessions
 
-Version: 5cda114a1e
+Version: adf1b3150d
+
+After the last review only three Tanglish words changed, from "per" to "peru". Nothing that moves or is drawn changed. For this version I opened every picture again, read all text again, ran the tests and the proofs, and ran each picture for 150 seconds.
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | One counter, all counts in one head, Anu 1 and Ravi 2 at the start like the text. In 150 seconds 22 free teas and none lost. Computer view shows memory, carts and "Bought!". |
-| step 2 | OK | Each time Ravi has two teas a new tea master with another shirt and an empty head comes. Ravi gets a red card, never a free tea. 6 free, 14 lost in 150 seconds. |
-| step 3 | OK | Two heads, each with only a part of the counts. Nobody gets a free tea: 0 free, 43 lost in 150 seconds. |
-| step 4 | OK | Watched for 240 seconds: Counter 2 closed 7 times (9, 42, 75, 108, 141, 174, 207 s). Each time 3 counts were in that head, and exactly 3 counts were lost at Counter 1. Then Counter 2 opens again with a new shirt and an empty head, as the new last sentence says. |
-| step 5 | OK | Heads show "Nothing", all counts are in the book, and any counter finds them. 40 free, none lost. |
-| step 6 | OK | Counter 2 closes and opens again with a new shirt, its people go to the other counters. 36 free, none lost. |
-| step 7 | OK | The card moves with each person, there is no book, and any counter reads the card. 40 free, none lost. |
-| step 8 | OK | Few people first, then more people and more counters, then fewer again. The book keeps all counts: 24 free, none lost. |
-| head good | OK | One counter, four people, every count in one head. 29 free, none lost. |
-| head bad | OK | Three heads, each with only its own teas. "Who are you?" and red cards: 0 free, 43 lost. |
-| same good | OK | Each counter always has the same two people. 43 free, none lost, nobody waits. |
-| same bad | OK | The counters change one after the other, with new shirts and empty heads. People stay with their own counter and lose counts at every change: 5 free, 33 lost. |
-| copy good | OK | A small arrow runs to the other counter after each tea. Counter 2 closes, and Counter 1 already has all counts: 29 free, none lost. No error in the browser console at 1366 and 360 wide. |
-| copy bad | OK | Four counters, "Telling..." or "Copying..." again and again, arrows in both directions, the same counts in all heads. None lost. No error in the browser console any more. |
-| book good | OK | Counters change shift one after the other, the book stays. 34 free, none lost, longest wait 5.6 seconds, and the text now says that you wait a moment. |
-| book bad | OK | After the book is gone, all six people stand at the three counters and nobody gets a tea. The counters are open and red lines go to the empty place. |
-| card good | OK | Counter 2 closes, people show the same card at another counter. 35 free, none lost. |
-| card bad | OK | Mani has a full card with a red edge every time and gets a free tea every time. In Computer view it is a signed note for a gift, and the server says "A gift!". |
-| try it | OK | 1500 random learners: no message contradicts the picture. With copies and only one open counter it now says that there is not much to see and asks for more counters. A message changes faster than 2.5 seconds only when the learner clicks again. No console error. |
-| story | OK | One tea shop, the same people, one new idea in each step, and the problem comes before the solution. Step 4 now stays true for the whole time. |
-| english | OK | I read all text again, the changed sentences too. Short sentences and simple words. |
-| tanglish | OK | I read all text again. It sounds like a friend, people get the respectful form and machines do not. The changed words in steps 4, 7 and 8, book good and quiz 4 are fine. |
-| facts | OK | Sticky sessions, replication, shared store and signed tokens are explained correctly, also that a signed token can be read and can be used again. |
-| code | OK | I ran all 5 Node.js and all 5 C# backend samples on two ports, with curl as in the "Try it" line, and copy with OTHERS=http://localhost:... too. Head and same give two separate carts. Copy, book and card give one cart on both servers. The first copy was right in 12 of 12 Node.js runs and 6 of 6 C# runs. Angular, NGINX and Kubernetes I only read. |
+| step 1 | OK | One counter, all counts in one head, Anu 1 and Ravi 2 at the start like the text. 22 free teas and none lost in 150 seconds. Computer view shows memory, carts and "Bought!". |
+| step 2 | OK | New tea masters with other shirts come, and the head is empty. Ravi has two teas and then gets a red card, never the free tea. 14 counts lost. |
+| step 3 | OK | Two heads, each with a part of the counts. Anu has one tea in each head, and "Only 1" and red cards come. No free tea, 43 counts lost. |
+| step 4 | OK | People stay with their counter and get free teas. Then Counter 2 is closed, its people stand at Counter 1, and it says "Who are you?". Later Counter 2 is open again with another shirt. |
+| step 5 | OK | Both heads say "Nothing", all counts are in the book, and any counter finds them. 40 free teas, none lost. The changed sentence "vechukaadha server-ku peru thaan stateless" is right and natural. |
+| step 6 | OK | Counter 2 is closed, people go to Counters 1 and 3, a line runs to the book. Later it is open again with a new shirt. None lost. |
+| step 7 | OK | No book, both heads say "Nothing", and each person carries a small card with the dots. 40 free teas, none lost. |
+| step 8 | OK | One counter and two people, then four counters before the crowd comes with the sign "Cricket final" or "Big online sale", then one counter again. None lost. |
+| head good | OK | One counter, four people, every count in one head. 29 free teas, none lost. |
+| head bad | OK | Three heads, each only with its own teas. "Who are you?" and red cards, no free tea, 43 counts lost. |
+| same good | OK | Two people belong to each counter, and the heads show only these two. 43 free teas, none lost. |
+| same bad | OK | "Shift change" at one counter and then at the other, new shirts, empty heads, and people still go to their own counter. 33 counts lost. |
+| copy good | OK | Small arrows run between the two heads. Counter 2 is closed, and Counter 1 has all counts. 29 free teas, none lost. |
+| copy bad | OK | Four counters with nearly the same counts in all heads, "Telling..." or "Copying..." again and again, and arrows in both directions. The counts were told 370 times for 125 teas. |
+| book good | OK | The counters change shift one after the other, people wait there a moment, and the book stays. 34 free teas, none lost. |
+| book bad | OK | "The book is gone", red lines run to the empty place, two people stand at each open counter, and nobody is served any more. |
+| card good | OK | Counter 2 is closed, and people show their cards at the other counters. 35 free teas, none lost. |
+| card bad | OK | Mani always has a full card with red edges, and the card on the bench stays full and green. In Computer view it is a gift, and the server says "A gift!". 19 free by a copy. |
+| try it | OK | The picture starts with one counter and free places, and the green message says to open a second counter. The controls are there on phone and laptop. The many ways to use it were tested in the older review. Nothing changed there, and its tests passed again. |
+| story | OK | One tea shop, the same six people, one new idea in each step, and the problem comes before the solution. |
+| english | OK | I read all text again: steps, types, live messages, recap, quiz and notes. Short sentences and simple words. The English did not change. |
+| tanglish | OK | I read all text again. All three changed places are right. The "per" that is left means people, or your own name in the book ("un per la"). It sounds like a friend, people get the respectful form and machines do not. |
+| facts | OK | Session, sticky session, replication, shared store and signed token are explained right, also that a token can be read and copied. These texts did not change. |
+| code | OK | No sample changed. I read all notes again, and the test that compares them with the sample files passed. The two changed notes fit the Kubernetes sample: the names shop-0 and shop-1, and a Service without an address. I did not run the samples again. The Node.js and C# samples ran in the older review. |

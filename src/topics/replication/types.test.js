@@ -45,3 +45,8 @@ test('write to all, ask two: an old book does not matter, but one shop alone can
   assert.ok(good.old === 0 && good.fixed > 0 && good.lost === 0)
   assert.ok(day('leaderless', 'bad').s.lost > 20)
 })
+test('no main shop: when a shop closes, who waited for its answer asks another shop', () => {
+  const s = new Sim(allTypes.find((t) => t.id === 'leaderless').good.sim)
+  while (s.time < 900) s.step(1 / 30)
+  assert.equal(s.lost + s.gaveUp, 0)
+})

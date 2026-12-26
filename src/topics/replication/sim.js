@@ -442,7 +442,12 @@ export class Sim {
       return others.forEach((x) => this.send(s, x, c))
     }
     this.speak(s, p, 'both')
-    // The second shop is not always the same one. A shop whose book is old gets asked too.
+    this.askSecond(s, p)
+  }
+  // The second shop is not always the same one. A shop whose book is old gets asked too.
+  askSecond(s, p) {
+    const others = this.shops.filter((x) => x !== s && this.open(x))
+    if (!others.length) { p.nobody = true; this.speak(s, p, 'alone'); return }
     const x = others.find((o) => this.oldRow(o, p.h)) ?? others[this.turn % others.length]
     this.send(s, x, { person: p, h: p.h }, 'ask')
   }
@@ -468,12 +473,15 @@ export class Sim {
     if (this.news?.kind === 'main') this.news = null
     s.say = null
     // What has not left yet is lost with the shop. Who is on the way still arrives.
+    const asked = this.rides.filter((r) => (r.kind === 'ask' && r.to === s.i) || (r.kind === 'reply' && r.from === s.i && r.wait > 0))
     this.rides = this.rides.filter((r) => !(r.from === s.i && r.wait > 0) && !(r.to === s.i && r.kind !== 'change'))
     for (const row of s.book) if (row.next) { this.drop(row.next); row.next.dead = true; delete row.next }
     if (this.single && s.i === this.main) { this.noMain = 0; this.noMainEver = true }
     for (const p of s.aside) p.change = null
     // Questions go to another shop at once. Changes must wait for a new main shop.
     for (const p of [...s.line, ...s.aside]) if (p.kind === 'read' || !this.single) { const to = this.openShops[this.turn++ % Math.max(1, this.openShops.length)]; if (to) this.walkTo(p, s, to) }
+    // Who waited for the answer of this shop asks another one.
+    for (const { change: { person: p } } of asked) if (p.phase === 'aside' && this.shops[p.shop].up) this.askSecond(this.shops[p.shop], p)
   }
   reopen(s) {
     if (s.up) return

@@ -28,7 +28,7 @@ export const typeGroups = [
         bad: {
           sim: { every: 0.75, tray: 3, ttl: 6, wants: [T], show: 'walks' },
           shop: words('Everybody wants the Timetable. When the time of its copy is over, all three helpers see an empty place, and all three walk for the same paper. The line grows, only because one copy is gone.', 'Ellarukum Timetable thaan venum. Adhoda copy neram mudinja, moonu helpers-um edam kaali nu paapanga, moonu perum adhe paper-kaaga nadapanga. Ore oru copy ponadhala line perusa aagudhu.'),
-          computer: words('Everybody wants the Timetable. When the time of its copy is over, three requests miss it, and all three ask the database for the same thing. With a thousand requests this can stop a database. It is called a cache stampede.', 'Ellarukum Timetable thaan venum. Adhoda copy neram mudinja, moonu request-ku adhu kidaikala, moonume adhe vishayatha database kitta kekudhu. Aayiram request na database-e ninnudalam. Idhuku per cache stampede.'),
+          computer: words('Everybody wants the Timetable. When the time of its copy is over, three requests miss it, and all three ask the database for the same thing. With a thousand requests this can stop a database. It is called a cache stampede.', 'Ellarukum Timetable thaan venum. Adhoda copy neram mudinja, moonu request-ku adhu kidaikala, moonume adhe vishayatha database kitta kekudhu. Aayiram request na database-e ninnudalam. Idhuku peru cache stampede.'),
         },
         gain: {
           shop: words('It is simple, and only papers that somebody wants are on the tray. If the tray breaks, the helpers can still walk to the office.', 'Idhu simple, yaaravadhu ketta paper mattum thaan tray la irukum. Tray odanjaalum, helpers office ku nadandhu poga mudiyum.'),

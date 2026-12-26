@@ -23,7 +23,7 @@ export const steps = [
       'Mukkalvaasi students-ku adhe sila paper thaan venum. So helper ippo innoru copy eduthu kadai la oru tray la vekuranga. Adhe paper kekura aduththa student-ku tray la irundhe kudukuranga. Mudhal konjam nadaikku apram, yaarum nadakka vendam.'),
     computer: words(
       'Most users want the same few things. So the server now keeps a copy of each answer in a place that is close and fast. The next request gets the copy, and the database has nothing to do. This place for copies is called a cache.',
-      'Mukkalvaasi users-ku adhe sila vishayam thaan venum. So server ippo ovvoru badhiloda copy-aiyum pakkathulaye, vegamaana oru edathula vechukudhu. Aduththa request-ku andha copy pogudhu, database-ku velaiye illa. Copy vekura indha edathuku per thaan cache.'),
+      'Mukkalvaasi users-ku adhe sila vishayam thaan venum. So server ippo ovvoru badhiloda copy-aiyum pakkathulaye, vegamaana oru edathula vechukudhu. Aduththa request-ku andha copy pogudhu, database-ku velaiye illa. Copy vekura indha edathuku peru thaan cache.'),
   },
   {
     sim: { every: 1.4, tray: 3, wants: [T, M, T, H, T, M, T, C], show: 'walks' },
@@ -43,7 +43,7 @@ export const steps = [
       'Pudhu copy varudhu, aana tray full. So oru copy veliya poganum. Edhu? Romba nerama yaarum kekkaadha copy thaan. Timetable-um Maths-um thirumba thirumba kekuranga, so adhu rendum tray laye irukum.'),
     computer: words(
       'A new copy comes, but the cache is full. So one copy must go. The cache drops the one that was not used for the longest time. This rule is called LRU, least recently used. The Timetable and Maths are used again and again, so they stay.',
-      'Pudhu copy varudhu, aana cache full. So oru copy veliya poganum. Romba nerama use aagaadha copy-a cache thooki podum. Indha rule-ku per LRU, least recently used. Timetable-um Maths-um thirumba thirumba use aagudhu, so adhu rendum irukum.'),
+      'Pudhu copy varudhu, aana cache full. So oru copy veliya poganum. Romba nerama use aagaadha copy-a cache thooki podum. Indha rule-ku peru LRU, least recently used. Timetable-um Maths-um thirumba thirumba use aagudhu, so adhu rendum irukum.'),
   },
   {
     sim: { every: 1.2, tray: 3, wants: usual, changes: { paper: T, first: 8, every: 30 }, show: 'old' },
@@ -53,7 +53,7 @@ export const steps = [
       'Office la Timetable-a maathitaanga, adhu mela irukura number yerudhu. Pudhusu office la iruku, aana kadai-ku yaarum sollala. Pazhaya copy innum tray laye iruku. So students-ku seekiram kidaikudhu, aana thappana exam date-oda veetuku poranga.'),
     computer: words(
       'The Timetable changes in the database, and its number goes up. But nobody tells the cache, and the old copy is still there. So the answers are fast, but they are wrong. An old copy like this is called stale.',
-      'Database la Timetable maaridhu, adhoda number yerudhu. Aana cache-ku yaarum sollala, pazhaya copy innum anga iruku. So badhil vegama varudhu, aana thappa iruku. Indha maari pazhaya copy-ku per stale.'),
+      'Database la Timetable maaridhu, adhoda number yerudhu. Aana cache-ku yaarum sollala, pazhaya copy innum anga iruku. So badhil vegama varudhu, aana thappa iruku. Indha maari pazhaya copy-ku peru stale.'),
   },
   {
     sim: { every: 1.4, tray: 3, ttl: 10, wants: usual, changes: { paper: T, first: 7, every: 12, fresh: 2 }, show: 'old' },
@@ -63,7 +63,7 @@ export const steps = [
       'Ippo tray la irukura ovvoru copy-kum oru chinna clock. Neram mudinja, andha copy-a thooki poduvanga, helper pudhusa oru copy-ku nadandhu povanga. Paper maarina apram kooda sila students-ku pazhaya paper kidaikum, aana konja neram mattum thaan.'),
     computer: words(
       'Now every copy in the cache has a time limit. When its time is over, the copy is deleted, and the server asks the database again. This limit is called TTL, time to live. After a change, some answers are still old, but only for a short time.',
-      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum, server marubadiyum database-a kekum. Indha limit-ku per TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
+      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum, server marubadiyum database-a kekum. Indha limit-ku peru TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
   },
   {
     sim: { every: 1.3, tray: 3, call: true, wants: usual, changes: { paper: T, first: 8, every: 14 }, show: 'old' },
@@ -73,7 +73,7 @@ export const steps = [
       'Ippo oru paper maarina, office udane kadai-ku phone pannuvanga. Kadai la andha copy-a thooki poduvanga. Aduththa student oru nadaikku wait pannanum, aana pudhu paper kidaikum. Yaarum pazhaya paper-oda pogala.'),
     computer: words(
       'Now the cache hears at once when the data changes, and deletes this copy. The next request must wait for the database, but its answer is new. Nobody gets an old answer. This is called invalidation. It is not easy, because no change may be forgotten.',
-      'Ippo data maarina udane cache-ku theriyum, andha copy-a delete pannidum. Aduththa request database-kaaga wait pannanum, aana badhil pudhusa irukum. Yaarukum pazhaya badhil varala. Idhuku per invalidation. Idhu easy illa, yen na oru maatratha kooda marakka koodaadhu.'),
+      'Ippo data maarina udane cache-ku theriyum, andha copy-a delete pannidum. Aduththa request database-kaaga wait pannanum, aana badhil pudhusa irukum. Yaarukum pazhaya badhil varala. Idhuku peru invalidation. Idhu easy illa, yen na oru maatratha kooda marakka koodaadhu.'),
   },
   {
     sim: { every: 0.8, tray: 3, yesterday: [[T, 1], [M, 1], [P, 1]], wants: [T, T, M, T, T, T, P, T], sign: true, show: 'walks' },
