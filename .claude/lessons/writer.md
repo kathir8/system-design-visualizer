@@ -17,3 +17,6 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - What was introduced in one step, such as a locked box, stays in the later steps, or the words say why not.
 - If something is secret in the words, also its colour and its label must not show it.
 - If WebFetch cannot open a page of the official documentation, try it with `curl -sSL` before you say that it is blocked.
+- "All", "always" and "everyone" must be true for every person in the picture. Often "most" or a number is right.
+- "One after another" is "oruthar pinnadi oruthar" for people, "onnu pinnadi onna" for things.
+- If a problem gets its name in a step, the learner must see that problem in that step, not only read about it.
