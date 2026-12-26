@@ -7,7 +7,7 @@ const WISHES = [[[0, 'chips'], [1, 'pen'], [2, 'ludo']], [[1, 'book'], [2, 'ludo
 
 export const steps = [
   {
-    sim: { scene: 'shops', students: 3, rest: 3, wishes: WISHES },
+    sim: { scene: 'shops', students: 3, rest: 2, wishes: WISHES },
     title: 'Every shop knows your room',
     shop: {
       en: 'Anu, Bala and Charu live in a hostel. When they need something, each of them walks to a shop across the road. Every shop writes the room number and the thing in its book. Soon every shop knows what each room buys.',
@@ -93,7 +93,7 @@ export const steps = [
   {
     sim: {
       scene: 'print', students: 3, helper: 'mani', rest: 8, town: [1, 3, 6], desk: true, box: true, forward: true, second: true,
-      events: [{ at: 3, keeper: null }, { at: 10, keeper: 'latha' }, { at: 20, keeper: 'selvi' }], loop: 24,
+      events: [{ at: 3, keeper: null }, { at: 10, keeper: 'latha' }, { at: 20, keeper: 'selvi' }], loop: 28,
     },
     title: 'The desk is empty',
     shop: {
@@ -106,7 +106,7 @@ export const steps = [
     },
   },
   {
-    sim: { scene: 'print', students: 3, helper: 'mani', rest: 4, town: [0, 4, 2, 6, 1, 5, 3, 7], gap: 0.45, pause: 0.5, work: 3.6, desk: true, box: true, forward: true },
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 4, town: [0, 4, 2, 6, 1, 5, 3, 7], gap: 0.45, pause: 0.5, work: 3.8, desk: true, box: true, forward: true },
     title: 'You use this every day',
     shop: {
       en: 'Tomorrow is the last day for college projects. Mani brings locked boxes from the hostel, and many more people come from the town. Everyone goes to the same desk. Selvi sends each order to its room, all three rooms are busy, and nobody goes home without their work.',
@@ -141,6 +141,8 @@ export const labels = {
   keys: { shop: 'Keys', computer: 'Certificates' },
   waiting: { shop: 'In the line', computer: 'Waiting' },
   walks: { shop: 'Walks of Mani', computer: 'Times fetched' },
+  walksGuru: { shop: 'Walks of Guru', computer: 'Times fetched' },
+  knowAll: { shop: 'Shops that know every room', computer: 'Sites that know every phone' },
   notes: { shop: 'Lines Guru wrote', computer: 'Lines it wrote' },
   worked: { shop: 'Made by the rooms', computer: 'Done by the servers' },
   read: { shop: 'Read by the thief', computer: 'Read by the bad program' },

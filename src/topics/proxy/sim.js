@@ -25,6 +25,7 @@ export class Sim {
     this.done = 0
     this.lost = 0
     this.lostAt = -Infinity
+    this.sadAt = -Infinity // when somebody was last seen with nothing
     this.orders = []
     this.nextId = 1
 
@@ -45,6 +46,7 @@ export class Sim {
     this.rooms = this.at.map(() => ({ busy: null, left: 0, made: 0, sent: 0 }))
     this.book = [] // what the print shop writes down
     this.keeper = 'selvi' // who sits at the desk: selvi, latha or nobody
+    this.nextKeeper = null
     this.pile = [] // copies at the desk
     this.lockAt = -Infinity
     this.locks = 0
@@ -148,6 +150,15 @@ export class Sim {
     return [...this.books.flat(), ...this.book].filter((l) => l.room !== null).length
   }
 
+  // Shops that have written down every room.
+  get knowAll() {
+    return this.books.filter((b) => new Set(b.map((l) => l.room)).size >= this.cfg.students).length
+  }
+
+  get madeAll() {
+    return this.rooms.reduce((n, r) => n + r.made, 0)
+  }
+
   // ---- what the learner and the story can do
 
   swap() {
@@ -207,7 +218,7 @@ export class Sim {
       if (t < e.at || this.fired.has(n)) return
       this.fired.add(n)
       if (e.swap) this.swap()
-      if (e.keeper !== undefined) this.setKeeper(e.keeper)
+      if (e.keeper !== undefined) { if (this.keeper && e.keeper) this.nextKeeper = e.keeper; else this.setKeeper(e.keeper) }
       if (e.lock) this.changing = LOCK
       if (e.room) { this.at.push(3); this.rooms.push({ busy: null, left: 0, made: 0, sent: 0 }) }
       if (e.line) { this.list = [...this.at]; this.listAt = this.time }
@@ -242,6 +253,7 @@ export class Sim {
     this.workRooms(dt)
     this.orders = this.orders.filter((o) => o.phase !== 'gone')
     if (this.cfg.file) this.moveLine(dt)
+    if (this.sad) this.sadAt = this.time
   }
 
   // Everybody wants the same work, and nobody lives in the picture: they come from outside.
@@ -296,8 +308,7 @@ export class Sim {
       case 'pack':
       case 'drop': return this.go(o, 'back')
       case 'back':
-        if (o.helped && o.got) return this.go(o, 'take')
-        if (o.helped) { this.carrying = null; return this.go(o, 'home') }
+        if (o.helped) return this.go(o, 'take')
         return this.finish(o)
       case 'take':
         this.carrying = null
@@ -339,8 +350,7 @@ export class Sim {
     if (badShop || badThing) {
       o.no = true
       this.fail(o)
-      this.carrying = null
-      return this.go(o, 'home')
+      return this.go(o, 'take') // the student takes the slip back
     }
     if (this.cfg.notes) this.notes.push({ room: o.who.i + 1, need: o.need, at: this.time })
     if (this.cfg.ads) o.ad = true
@@ -387,6 +397,12 @@ export class Sim {
   }
 
   workDesk() {
+    // The one at the desk first finishes what she began. Then the other one sits down.
+    if (this.nextKeeper) {
+      if (this.orders.some((o) => INSIDE.includes(o.phase))) return
+      this.keeper = this.nextKeeper
+      this.nextKeeper = null
+    }
     const line = this.orders.filter((o) => o.phase === 'line').sort((a, b) => b.wait - a.wait)
     if (!this.keeper) {
       for (const o of line) if (o.wait > WAITS) { this.fail(o); this.go(o, 'back') }
@@ -455,13 +471,18 @@ export class Sim {
     return this.at.every((place, kind) => place === this.known[kind])
   }
 
+  get sad() {
+    return this.orders.some((o) => o.failed) || this.askers.some((a) => a.has && !a.has.got) || this.time - this.lostAt < 4
+  }
+
   get mood() {
     if (this.helper && !this.helperUp) return 'helperAway'
     if (this.desk && !this.keeper) return 'deskEmpty'
     if (!this.desk && !this.doorsRight) return 'wrongDoors'
     // Somebody is still on the way home with nothing.
-    if (this.orders.some((o) => o.failed) || this.askers.some((a) => a.has && !a.has.got) || this.time - this.lostAt < 4) return 'backAgain'
-    if (this.desk && this.time - this.movedAt < 12) return 'moved'
+    if (this.sad) return 'backAgain'
+    // This message is not shown when only a moment of it is left.
+    if (this.desk && this.time - this.movedAt < 12 && this.sadAt < this.movedAt + 8) return 'moved'
     if (!this.desk) return this.helper ? 'allDoors' : 'allDoorsKnown'
     return this.helper ? 'good' : 'knows'
   }

@@ -437,16 +437,17 @@ export function Stage({ sim, skin, step, tall, change }) {
 
   // Red faces are only for people who got nothing.
   const sad = (p) => (p.helper ? p.order?.failed && p.order.phase === 'back' : p.order ? p.order.failed : p.who.has && !p.who.has.got)
-  const nothing = (o) => o.failed && ['back', 'home'].includes(o.phase)
+  const nothing = (o) => o.failed && ['back', 'take', 'home'].includes(o.phase)
   const near = (s) => slips.some((x) => x !== s && x.key < s.key && Math.abs(x.x - s.x) < 40 * k && Math.abs(x.y - s.y) < 25 * k)
-  const deskWork = slips.filter((s) => machine && (s.order.phase === 'desk' ? s.order.t > 0.45 : s.order.phase === 'pack' && sim.desk && s.order.t < 0.45))
+  const atEdge = (s) => s.x < (tall ? 17 : 21) || s.y < 24 || s.x > L.W - 17 // somebody who only just comes into the picture, or leaves it
+  const deskWork = slips.filter((s) => machine && (s.order.phase === 'desk' ? s.order.t > 0.45 : s.order.phase === 'pack' && sim.desk && !s.order.copied && s.order.t < 0.45))
   const drawSlip = (s) => {
     const { order: o } = s
-    if (o.no && o.phase === 'home') return <Nothing machine={machine} no skin={skin} />
+    if (o.no && ['take', 'home'].includes(o.phase)) return <Nothing machine={machine} no skin={skin} />
     if (nothing(o)) return <Nothing machine={machine} skin={skin} />
-    if (o.phase === 'drop') return <g opacity={1 - o.t * 0.7}><Slip {...{ o: { ...o, failed: false }, sim, skin, tall }} hideName /><Cross r={11} w={5} /></g>
+    if (o.phase === 'drop') return <g opacity={1 - o.t * 0.7}><Slip {...{ o: { ...o, ...o.lostIn, failed: false }, sim, skin, tall }} hideName /><Cross r={11} w={5} /></g>
     if (o.failed && ['ret', 'pack'].includes(o.phase)) return <g><Slip {...{ o, sim, skin, tall, hideName: near(s) }} /><Cross r={8} /></g>
-    return <Slip {...{ o, sim, skin, tall, mark: o.box && cfg.rule?.thing !== undefined && cfg.rule.thing === o.thing, hideName: near(s) }} />
+    return <Slip {...{ o, sim, skin, tall, mark: o.box && cfg.rule?.thing !== undefined && cfg.rule.thing === o.thing, hideName: near(s) || atEdge(s) || (machine && ['desk', 'pack'].includes(o.phase)) }} />
   }
   const tag = cfg.single && slips.find((s) => sim.isClosed(s.order) && !['desk', 'pack'].includes(s.order.phase))
 
@@ -532,8 +533,10 @@ function Tag({ s, L, skin }) {
   const w = L.tall ? 104 : 132
   const h = L.tall ? 34 : 42
   const lower = L.tall ? 0 : Math.min(1, Math.max(0, (s.y - 120) / 48)) * 36 * (s.x < L.base.x ? 1 : 0)
-  const x = Math.min(L.W - w - 3, s.x + (L.tall ? 24 : 28))
-  const y = s.y - h / 2 + 8 + lower
+  // Near the shop the names go below the box, so that they do not cover the list of the desk.
+  const under = L.tall ? 0 : Math.min(1, Math.max(0, (s.x - L.base.x - 20) / 70))
+  const x = Math.min(L.W - w - 3, s.x + (L.tall ? 24 : 28) - under * 100)
+  const y = s.y - h / 2 + 8 + lower + under * 48
   return (
     <g transform={`translate(${x} ${y})`} pointerEvents="none">
       <rect width={w} height={h} rx="5" fill="#fff" stroke={INK} strokeWidth="1.8" />

@@ -65,8 +65,8 @@ export function layout(tall, sim, skin) {
       },
       doorSpot: (p, who) => P(placeX(p) + (who === 'helper' ? -21 : typeof who === 'number' ? (who - 1) * 39 : 21), 308),
       front, building: { x: 4, y: front, w: 372, h: 184 },
-      desk: P(cx, 362), trayIn: P(cx - 29, 354), trayOut: P(cx + 29, 354), deskName: cfg.share || cfg.second ? P(80, 366) : P(machine ? 112 : 138, 418), second: P(326, 362), secondName: P(326, 408),
-      list: { x: 8, y: 338, w: 118, h: 62 }, book: { x: 256, y: 338, w: 116, h: 62 }, pile: P(62, 372), keyAt: P(236, 366),
+      desk: P(cx, 362), trayIn: P(cx - 29, 354), trayOut: P(cx + 29, 354), deskName: many === 4 ? P(304, 372) : cfg.share || cfg.second ? P(80, 366) : P(machine ? 112 : 138, 418), second: P(326, 362), secondName: P(326, 408),
+      list: { x: 8, y: 338, w: 118, h: many === 4 ? 88 : 62 }, book: { x: 256, y: 338, w: 116, h: 62 }, pile: P(62, 372), keyAt: P(236, 366),
       thief: P(cx, 424), knows: { x: 282, y: 68, w: 94, h: 62 },
       places: Array.from({ length: many }, (_, p) => (wideRooms
         ? { x: placeX(p) - roomW / 2, y: front, w: roomW, h: 184, name: P(placeX(p), 372), work: P(placeX(p), 412), entry: P(placeX(p), front + 10), key: P(placeX(p) + 38, 412), book: { x: placeX(p) - 54, y: 438, w: 108, h: 72 } }
@@ -187,7 +187,7 @@ export function placesOf(sim, tall, skin) {
     const lane = (side) => { const v = L.via; const d = tall ? { x: side * 11, y: 0 } : { x: 0, y: side * 14 }; return { x: v.x + d.x, y: v.y + d.y } }
     if (o.phase === 'in') return along([trayIn, lane(-1), p.entry], o.t)
     if (o.phase === 'queue') return { x: p.entry.x, y: p.entry.y + (tall ? -1 : -12) * queue }
-    if (o.phase === 'work') return sim.desk ? mix(p.entry, p.work, clamp(o.done / 0.25)) : mix(p.entry, p.work, clamp(Math.min(o.done, o.need4 - o.done) / 0.25))
+    if (o.phase === 'work') return sim.desk ? mix(p.entry, p.work, clamp(o.done / 0.25)) : (o.done < 0.35 ? along([o.helped ? helper(o) : person(o), p.entry, p.work], o.done / 0.35) : mix(p.entry, p.work, clamp((o.need4 - o.done) / 0.25)))
     return along([p.work, lane(1), trayOut], o.t)
   }
   const slip = (o) => {
@@ -200,11 +200,12 @@ export function placesOf(sim, tall, skin) {
       case 'out': case 'line': case 'back': return o.helped ? helper(o) : hand
       case 'buy': return spotOf(o)
       case 'desk': return mix(spotOf(o), trayIn, clamp(o.t / 0.45))
-      case 'pack': { const to = o.helped ? helper(o) : hand; return mix(sim.desk ? trayOut : L.places[o.place].entry, to, clamp((o.t - 0.45) / 0.55)) }
-      case 'drop': {
-        const was = o.lostIn
-        return ['desk', 'pack'].includes(was.phase) ? trayIn : inside({ ...o, phase: was.phase, t: was.t, done: o.done ?? 0 })
+      case 'pack': {
+        const to = o.helped ? helper(o) : hand
+        if (o.copied && o.t < 0.45) return mix(L.pile, trayOut, o.t / 0.45) // a copy from the pile
+        return mix(sim.desk ? trayOut : L.places[o.place].entry, to, clamp((o.t - 0.45) / 0.55))
       }
+      case 'drop': return slip({ ...o, ...o.lostIn }) // where it was when the desk became empty
       default: return inside(o)
     }
   }

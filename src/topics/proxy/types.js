@@ -281,7 +281,7 @@ export const typeGroups = [
       {
         id: 'lock', name: 'Opens every lock', tech: 'TLS termination proxy',
         good: {
-          sim: { scene: 'print', town: [0, 5, 3, 7, 1, 4], gap: 0.6, work: 2.4, desk: true, box: true, lock: true, events: [{ at: 5, lock: true }], loop: 16 },
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1, 4, 2, 6], gap: 0.6, work: 3.4, desk: true, box: true, lock: true, events: [{ at: 5, lock: true }], loop: 16 },
           shop: both(
             'Every order comes in a locked box, and a lock must be changed from time to time. Today is that day. Selvi changes the one lock at her desk. The three rooms go on working and notice nothing.',
             'Ella order-um poottu potta box la varudhu, poottu-va appo appo maathanum. Innaiku andha naal. Selvi akka desk la irukura ore oru poottu-va maathuranga. Moonu room-um thodarndhu vela seiyudhu, avangaluku onnum theriyala.'),

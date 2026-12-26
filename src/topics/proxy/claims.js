@@ -30,7 +30,7 @@ export const claims = {
     [
       { says: 'each of them walks to a shop across the road', test: (s) => !s.helper && s.orders.every((o) => !o.helped) },
       { says: 'Every shop writes the room number and the thing in its book.', test: (s) => lines(s).every((l) => l.room >= 1 && l.thing) && lines(s).length === s.done + s.orders.filter((o) => o.phase === 'back').length },
-      { says: 'Soon every shop knows what each room buys.', from: 15, test: (s) => s.books.every((b) => new Set(b.map((l) => l.room)).size === 3) },
+      { says: 'Soon every shop knows what each room buys.', from: 17, test: (s) => s.books.every((b) => new Set(b.map((l) => l.room)).size === 3) },
     ],
     [
       { says: 'He walks to the shop and brings the thing back.', test: (s) => nobodyWalks(s) && s.orders.filter((o) => walking.includes(o.phase)).length <= 1 && s.orders.every((o) => !walking.includes(o.phase) || o === s.carrying) },
@@ -68,9 +68,9 @@ export const claims = {
     ],
     [
       { says: 'nobody can reach them without her', test: (s) => !empty(s) || s.orders.every((o) => !INSIDE.includes(o.phase) || o.phase === 'drop') },
-      { says: 'so people go home with nothing', from: 8, test: (s) => s.lost >= 3 && s.orders.every((o) => !o.failed || ['drop', 'back', 'home'].includes(o.phase)) },
+      { says: 'so people go home with nothing', from: 8, test: (s) => s.lost >= 3 && s.orders.every((o) => !o.failed || ['drop', 'back', 'take', 'home'].includes(o.phase)) },
       { says: 'Then her friend Latha sits down at the desk, and the orders move again.', test: (s) => s.keeper !== 'latha' || s.time - s.round < 14.5 || s.orders.every((o) => !o.failed) },
-      { says: 'When Selvi is back, Latha rests.', test: (s) => (s.keeper === 'selvi') === (s.time - s.round < 3 || s.time - s.round >= 20) || s.time < 0.1 },
+      { says: 'When Selvi is back, Latha rests.', test: (s) => { const t = s.time - s.round; return t < 2.9 || t > 24 ? s.keeper === 'selvi' : t > 3.1 && t < 9.9 ? empty(s) : t > 10.1 && t < 20 ? s.keeper === 'latha' : true } },
     ],
     [
       { says: 'many more people come from the town', test: (s) => s.askers.length > 10 && s.orders.length <= s.askers.length },
@@ -164,7 +164,7 @@ export const claims = {
       good: [
         { says: 'Every order comes in a locked box', test: roadClosed },
         { says: 'Selvi changes the one lock at her desk.', from: 8, test: (s) => s.locks >= 1 && s.desk && openInside(s) },
-        { says: 'The three rooms go on working and notice nothing.', from: 5, share: 0.97, because: 'between two slips, all rooms can be empty for a blink', test: (s) => s.rooms.some((r) => r.busy) && served(s) },
+        { says: 'The three rooms go on working and notice nothing.', from: 6, test: (s) => s.rooms.some((r) => r.busy) && served(s) },
       ],
       bad: [
         { says: 'Behind the desk every slip is open.', test: (s) => openInside(s) && roadClosed(s) },
