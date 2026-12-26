@@ -12,6 +12,7 @@ import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
 import { Sessions } from './topics/sessions/Sessions.jsx'
+import { Cache } from './topics/cache/Cache.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
 import { Index } from './topics/index/Index.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
@@ -28,6 +29,7 @@ const pages = {
   'latency': Latency,
   'scaling': Scaling,
   'sessions': Sessions,
+  'cache': Cache,
   'sql-nosql': SqlNosql,
   'index': Index,
   'load-balancer': LoadBalancer,
