@@ -1,28 +1,28 @@
 # Review of api-styles
 
-Version: 3e247a686f
+Version: 48e2199db3
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | Three counters with a bell, a slip and a call. Everyone comes back once with nothing, walks again and then gets a set. In Computer view it is the 404. Nobody leaves the picture at the top any more, measured for 100 seconds and in the browser. |
-| step 2 | OK | All counters look the same, every person walks once and gets a packed set of four. Sent back stays 0. The way home of Home 1 is now fully inside the wide picture. |
-| step 3 | OK | Each home needs one thing and four come. The other three lie grey in the red box, and the number Not needed grows by three for each order. |
-| step 4 | OK | Each home visits Books, Pens and Colours, one after the other, so three trips and nine extra things for each order. All people stay inside the picture on the way back. |
-| step 5 | OK | One counter, a person with a small list, and the worker puts just the three things on the table. One trip, extra stays 0, and nobody looks sad. |
-| step 6 | OK | Home 3 brings the long list, the table counts up to 14, and the others stand behind it with sad faces after a while. The requests in Computer view wait in the same way. |
-| step 7 | OK | Above, the full sentence is written line by line and read slowly. Below, P20 or 08 02 10 14 flies and many more orders are done: 21 against 11 after 70 seconds. |
-| step 8 | OK | A set of books and a list at two counters. After each sale the store room gets a code for just the sold things: B4, P1, C1, or 08 01 10 04 in Computer view, and the same things come back. Readable at 1366 and 360 wide. |
-| rest good | OK | Three homes take packed book sets with one trip each and nothing extra. The returning person is inside the picture and does not walk over the arriving one in the wide picture. |
-| rest bad | OK | Every home walks three times and nine things that nobody needs lie in the red box. All of it stays inside the picture now. |
-| graphql good | OK | The homes ask for one, three and two things with a list, walk once and get just that. Not needed stays 0 and nobody is sad. |
-| graphql bad | OK | The worker picks the same four books again for each list, and after the start there is always somebody in the line. Sad faces come when the waiting is long. |
-| grpc good | OK | Two shops and one store room. Often more than one note is on the wire, and the new text gives just this as the reason why many orders get done. |
-| grpc bad | OK | Home 1 and Home 2 walk with a question mark, are not understood and come home with nothing. Only the shop with the blue roof gets its set. In Computer view the two web pages show Call failed. |
-| soap good | OK | Every line of the form gets a green tick. School 3 has an empty circle in place of the stamp, sees No stamp and goes home with nothing. The other two get their books. |
-| soap bad | OK | Each school wants one small thing, but the worker ticks the whole long form, so people always stand in the line and some faces are sad. |
-| try it | OK | All settings ran for 100 seconds, and 30 changes of style with a switch set before. After each change the numbers and the message are the same as from a clean start. The first try costs 2 trips, or 6 for One of each. |
-| story | OK | One school shop from the first to the last step, first the trouble, then the fix, and each step follows from the one before. June and the school opening fit daily life in India. |
-| english | OK | Short and simple sentences. The new messages say only what the picture shows: one quick trip for ready sets, and the others do not wait long with the limit. |
-| tanglish | OK | Sounds like a friend talking. The three corrected words read well, and Tamil script and Tanglish labels do not appear. Workers and customers get the respectful form. |
-| facts | OK | REST is now usually, not always, for strangers. Many calls on one HTTP/2 connection, the bytes of the protobuf message, 404, gRPC-Web and WSDL are all right. |
-| code | OK | The module name for AddTypes is set in the file and explained, the Kubernetes note says /books and everything below it, and http2 on names NGINX 1.25.1. The samples use the same addresses. |
+| step 1 | OK | A bell, a slip and a call. People use the wrong one, come back with a red cross and "Wrong way!", and walk again. Computer view shows Error 404. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 2 | OK | All counters look the same, people walk once and bring a packed set of four, and nobody has a red cross. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 3 | OK | One thing lies on the table of the home and three grey ones lie in the red box, in both views and on the phone. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 4 | OK | Each home collects a book, a pen and a colour box one after the other, with "1 of 3" and "2 of 3", and nine grey things at the end. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 5 | OK | One counter, a small list, and the worker counts to 3. The bag has just these three things, and there is no red box. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 6 | OK | The table shows "11 of 14" while two others stand in the line, one of them sad. The requests in Computer view wait in the same way. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 7 | OK | Above, the sentence is written line by line. Below, P20 or 08 02 10 14 flies. After 70 s there are 21 orders done below and 11 above. "Ella name-aiyum ezhudhi text-a anuppudhu" fits the names "item" and "count" in the text above. Only Tanglish words changed since the last full review, so its measured result stays. |
+| step 8 | OK | One home brings a set, the other a list, and codes such as B4, P1 and C1 go to the store room, or 08 01 10 04 in Computer view. Only Tanglish words changed since the last full review, so its measured result stays. |
+| rest good | OK | Three homes take a set of four books with one walk, and no red box appears. Only Tanglish words changed since the last full review, so its measured result stays. |
+| rest bad | OK | Every home walks three times, and nine grey things lie in its red box. Only Tanglish words changed since the last full review, so its measured result stays. |
+| graphql good | OK | The bags hold one, two or three things, just as the lists ask, and nothing grey is left over. Only Tanglish words changed since the last full review, so its measured result stays. |
+| graphql bad | OK | The worker picks the same four books again and again. I measured 8 runs of 150 s: after the first 8 s there was always somebody in the line, so "eppovum" is true too. Only Tanglish words changed since the last full review, so its measured result stays. |
+| grpc good | OK | Two shops and one store room, with several codes and parcels on the wire at once, and 68 orders done for each after 70 s. Only Tanglish words changed since the last full review, so its measured result stays. |
+| grpc bad | OK | Home 1 and Home 2 walk with a question mark and end with "Not understood". Only the shop with the blue roof gets its set. In Computer view it is "Call failed". Only Tanglish words changed since the last full review, so its measured result stays. |
+| soap good | OK | The lines get green ticks. School 3 has an empty circle and gets "No stamp", and the others get their books. Only Tanglish words changed since the last full review, so its measured result stays. |
+| soap bad | OK | The whole form is ticked for one pen, and people stand in the line, some of them sad. In 8 runs of 150 s the line was never empty after the first 8 s. Only Tanglish words changed since the last full review, so its measured result stays. |
+| try it | OK | The first message, three walks and too many things, fits the picture and the number 9. I did not click through the settings again. Only Tanglish words changed since the last full review, so its measured result stays. |
+| story | OK | One school shop from the first to the last step, first the trouble and then the fix. I read it all again and agree with the last review. |
+| english | OK | A script compared the old and the new files: everything except the Tanglish is exactly the same. I read the English again and found nothing wrong. |
+| tanglish | OK | I read every Tanglish line of the three text files. The new sentences about gRPC in the recap and in notes.js sound natural and mean the same as the English. The mistake from my last look is gone: in the note for "clusterIP: None" the caller is now "call pannura program", with "paakkum" and "adhuve", so a machine no longer gets the form for people. "Ella name-aiyum" in step 7 is clear. "Per" is only used for people, and headings, labels and the quiz are English. |
+| facts | OK | No fact changed. The new line about gRPC is right for the sample: the store room is not in the list of open doors, so only our own servers reach it. I did not open the official pages again. |
+| code | OK | No sample and no English note changed, and the notes still point to their lines in the tests. I did not run the samples again, and no DevOps sample was run. |

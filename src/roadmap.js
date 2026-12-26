@@ -13,12 +13,12 @@ export const levels = [
   {
     name: 'Store data well',
     about: 'Save data safely and find it quickly.',
-    topics: [{ name: 'SQL and NoSQL', path: 'sql-nosql' }, { name: 'Index', path: 'index' }, 'Transactions (ACID)', 'Replication', 'Sharding', 'Consistent hashing', 'File and object storage', 'Connection pool'],
+    topics: [{ name: 'SQL and NoSQL', path: 'sql-nosql' }, { name: 'Index', path: 'index' }, { name: 'Transactions (ACID)', path: 'transactions' }, { name: 'Replication', path: 'replication' }, { name: 'Sharding', path: 'sharding' }, 'Consistent hashing', 'File and object storage', 'Connection pool'],
   },
   {
     name: 'Make systems talk',
     about: 'How one service gives work to another.',
-    topics: [{ name: 'REST, GraphQL and gRPC', path: 'api-styles' }, { name: 'Polling and WebSockets', path: 'polling-websockets' }, { name: 'Webhooks', path: 'webhooks' }, 'Message queue', 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
+    topics: [{ name: 'REST, GraphQL and gRPC', path: 'api-styles' }, { name: 'Polling and WebSockets', path: 'polling-websockets' }, { name: 'Webhooks', path: 'webhooks' }, { name: 'Message queue', path: 'message-queue' }, { name: 'Publish and subscribe', path: 'pub-sub' }, 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
   },
   {
     name: 'Stay open when things break',

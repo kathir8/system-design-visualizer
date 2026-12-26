@@ -1,0 +1,25 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: ticket-workers
+spec:
+  scaleTargetRef:
+    name: ticket-worker # the Deployment with the workers
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  triggers:
+    - type: aws-sqs-queue
+      authenticationRef:
+        name: sqs-access
+      metadata:
+        queueURL: orders
+        queueLength: "5"
+        awsRegion: ap-south-1
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: sqs-access
+spec:
+  podIdentity:
+    provider: aws # a role, so no password stands here

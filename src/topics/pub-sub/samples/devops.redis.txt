@@ -1,0 +1,11 @@
+# Window 1: the stock service listens to one topic.
+SUBSCRIBE orders.new
+
+# Window 2: the report service listens to every topic that begins with "orders."
+PSUBSCRIBE orders.*
+
+# Window 3: the order app sends one message.
+PUBLISH orders.new '{"id":7,"city":"Chennai"}'
+
+# If a reader is so slow that too much waits for it, Redis closes its connection.
+CONFIG SET client-output-buffer-limit "pubsub 32mb 8mb 60"

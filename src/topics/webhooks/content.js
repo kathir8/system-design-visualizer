@@ -12,7 +12,7 @@ export const steps = [
     },
     computer: {
       en: 'Three apps wait for payments. Only the payment server knows when somebody pays. So each app asks it again and again: “Paid?” Most answers are “Not yet”. When somebody does pay, the app learns it only with its next question. This way of asking is called polling.',
-      ta: 'Moonu app payment-ku wait pannudhu. Yaaravadhu kaasu katnaangala nu payment server-ku mattum thaan theriyum. So ovvoru app-um marubadi marubadi kekkudhu: “Paid aa?” Mukkalvaasi badhil “Innum illa” thaan. Yaaravadhu katna kooda, app adutha thadava kekkum bodhu thaan theriyudhu. Ippadi kekkuradhuku per polling.',
+      ta: 'Moonu app payment-ku wait pannudhu. Yaaravadhu kaasu katnaangala nu payment server-ku mattum thaan theriyum. So ovvoru app-um marubadi marubadi kekkudhu: “Paid aa?” Mukkalvaasi badhil “Innum illa” thaan. Yaaravadhu katna kooda, app adutha thadava kekkum bodhu thaan theriyudhu. Ippadi kekkuradhuku peru polling.',
     },
   },
   {
@@ -24,7 +24,7 @@ export const steps = [
     },
     computer: {
       en: 'Now each app gives its web address to the payment server, only once. When somebody pays, the payment server sends a request to that address, and the app answers “OK”. This is a webhook: the other server calls you when something happens. The thing that happened is called an event.',
-      ta: 'Ippo ovvoru app-um than web address-a payment server kitta ore oru thadava kuduthuduchu. Yaaravadhu kaasu katna udane, payment server andha address-ku oru request anuppum, app “OK” nu badhil sollum. Idhu thaan webhook: edhavadhu nadandha, andha server-e unna koopidum. Nadandha vishayathuku per event.',
+      ta: 'Ippo ovvoru app-um than web address-a payment server kitta ore oru thadava kuduthuduchu. Yaaravadhu kaasu katna udane, payment server andha address-ku oru request anuppum, app “OK” nu badhil sollum. Idhu thaan webhook: edhavadhu nadandha, andha server-e unna koopidum. Nadandha vishayathuku peru event.',
     },
   },
   {
@@ -36,7 +36,7 @@ export const steps = [
     },
     computer: {
       en: 'These apps take the message and do all the work first. They answer only at the end. But the payment server waits only a few seconds. Then it gives up on this answer, and that is called a timeout. It sends the same message again, three times in all. So the same payment is in the list again and again.',
-      ta: 'Indha app message-a vaangi, mudhal-la ella velaiyum mudikudhu. Kadaisiya thaan badhil solludhu. Aana payment server konja second thaan wait pannum. Apram badhil varadhu nu vitrum, idhuku per timeout. Adhe message-a marubadi anuppum, mothama moonu thadava. So adhe payment list la thirumba thirumba yerudhu.',
+      ta: 'Indha app message-a vaangi, mudhal-la ella velaiyum mudikudhu. Kadaisiya thaan badhil solludhu. Aana payment server konja second thaan wait pannum. Apram badhil varadhu nu vitrum, idhuku peru timeout. Adhe message-a marubadi anuppum, mothama moonu thadava. So adhe payment list la thirumba thirumba yerudhu.',
     },
   },
   {
@@ -48,7 +48,7 @@ export const steps = [
     },
     computer: {
       en: 'Now the apps do it the other way round. They keep the message in a waiting line, and answer “OK” at once. The waiting line is called a queue, and the “OK” is the number 200. Then the app does the work, one message after the other. The payment is in the list only once.',
-      ta: 'Ippo app adha thiruppi pannudhu. Message-a oru waiting line la vechutu, udane “OK” nu badhil sollum. Andha line-ku per queue, andha “OK” oda number 200. Apram thaan velai, oru message mudinja apram adutha message. Payment list la ore oru thadava thaan yerudhu.',
+      ta: 'Ippo app adha thiruppi pannudhu. Message-a oru waiting line la vechutu, udane “OK” nu badhil sollum. Andha line-ku peru queue, andha “OK” oda number 200. Apram thaan velai, oru message mudinja apram adutha message. Payment list la ore oru thadava thaan yerudhu.',
     },
   },
   {
@@ -60,7 +60,7 @@ export const steps = [
     },
     computer: {
       en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. When the app is back, all its news still comes. After some hours or days, many services give up.',
-      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku per retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. App thirumba vandha apram, ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum.',
+      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. App thirumba vandha apram, ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum.',
     },
   },
   {
@@ -84,7 +84,7 @@ export const steps = [
     },
     computer: {
       en: 'Anybody on the internet can send a message to your address. Here a stranger sends fake news: “Paid!” App 1 believes it, and its list is wrong. App 2 and the payment server share a secret. With it, the server marks each message. This mark is called a signature, and App 2 checks it.',
-      ta: 'Internet la irukura yaaru venalum un address-ku message anuppalam. Inga theriyaadha oruthar poi news anuppuraru: “Paid!” App 1 adha nambidudhu, so list thappu. App 2-kum payment server-kum mattum oru ragasiyam theriyum. Adha vechu server ovvoru message-layum oru mark podum. Andha mark-ku per signature, App 2 adha check pannum.',
+      ta: 'Internet la irukura yaaru venalum un address-ku message anuppalam. Inga theriyaadha oruthar poi news anuppuraru: “Paid!” App 1 adha nambidudhu, so list thappu. App 2-kum payment server-kum mattum oru ragasiyam theriyum. Adha vechu server ovvoru message-layum oru mark podum. Andha mark-ku peru signature, App 2 adha check pannum.',
     },
   },
   {
