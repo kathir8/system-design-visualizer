@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 3
 
 # Proxy and reverse proxy
@@ -118,9 +118,8 @@ the search tool, which showed text from the page. "Not seen" means that the page
 | After TLS termination the traffic behind it is open, so the network must be safe, or it must be locked again. | https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-tcp/ and `/securing-tcp-traffic-upstream/` |
 | Not seen: a page for one user must not be kept for others; a certificate has an end date; Envoy, Traefik and Caddy are reverse proxies. | RFC 9111 (caching), RFC 5280 (certificates), the home pages of the tools |
 
-## Problems of the Story checker, round 2
+## For the Builder
 
-All 11 problems of round 1 are fixed. Two new ones, both only in this plan:
-
-1. "People and places", row "A locked box" (steps 6 to 9, second group of types, Try it yourself). Picture and words, and facts. "The box has the colour of its order." The colour says which room (which page) is wanted, so everybody on the road can see what is asked. This breaks step 6 ("Nobody on the road should read an order"). With HTTPS only the name of the website can be seen, not the part that is asked for. The colour may be seen only after Selvi opens the box, and on the way back only until she locks it again.
-2. "Try it yourself", rows "front desk on or off" and "two rooms change places". Contradiction. "Off alone: everything still works, because everybody knows the doors." Step 6 says that only Selvi has the key. The plan does not say who opens the boxes when the desk is off, and no live message explains it. Say what the learner sees, for example that each room (each server) must open its own locks.
+The Story checker said PASS in round 3 (11 problems in round 1, 2 in round 2, all fixed).
+- The box in step 7 needs two names: to "Print shop", from "Mani". In Computer view these are the website and the address that the request comes from.
+- The facts marked "Not seen", and most others, were read only in search results. nginx.org, kubernetes.io and other pages were blocked in Claude cloud. Open the official pages before the code samples are written.
