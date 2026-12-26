@@ -17,6 +17,7 @@ export const typeGroups = [
       {
         id: 'named', name: 'The helper you send', tech: 'Forward proxy',
         good: {
+          sim: { scene: 'shops', students: 3, helper: 'mani', forward: true, rest: 5, rule: { shop: 2, may: [0] }, wishes: [[[2, 'ludo'], [0, 'chips'], [1, 'pen']], [[2, 'ludo'], [1, 'book']], [[1, 'pen'], [0, 'bun']]] },
           shop: both(
             'Mani knows each student by name. Anu learns about games in college, so she may use the game shop. When Bala asks for the game shop, he gets nothing. All other slips go out, and those students get their things.',
             'Mani anna-ku ovvoru student-aiyum per solli theriyum. Anu college la game pathi padikuranga, so avanga mattum game kadai use pannalam. Bala game kadai kettaa, avarukku onnum kidaikadhu. Matha slip ellam pogum, andha students-ku avanga kettadhu varum.'),
@@ -25,6 +26,7 @@ export const typeGroups = [
             'Indha proxy-a use pannanum nu ovvoru phone layum setting iruku, per solli login pannum. So ovvoruthar-kum thani rule vekkalam. Anu game website open pannalam. Adhe request Bala anuppuna fail aagum. Matha ella request-kum badhil varum.'),
         },
         bad: {
+          sim: { scene: 'shops', students: 4, helper: 'mani', forward: true, alone: [3], rest: 6, rule: { shop: 2 }, wishes: [[[0, 'chips'], [1, 'pen']], [[1, 'book'], [0, 'bun']], [[1, 'pen'], [0, 'chips']], [[2, 'ludo'], [0, 'bun'], [1, 'book']]] },
           shop: both(
             'Dev is new in the hostel, and nobody told him about Mani. He walks out to the shops himself, also to the game shop. The shops write his room number in their books. The rule works only for those who go to Mani.',
             'Dev hostel-ku pudhusu, Mani anna pathi yaarum avar kitta sollala. Avare kadai-ku nadandhu poraar, game kadai-kum poraar. Kadai book la avar room number-a ezhudhikuranga. Mani anna kitta poravangaluku mattum thaan andha rule.'),
@@ -52,6 +54,7 @@ export const typeGroups = [
       {
         id: 'gate', name: 'The helper at the gate', tech: 'Transparent proxy',
         good: {
+          sim: { scene: 'shops', students: 4, helper: 'gate', apart: 3.4, rest: 12, wishes: [[[0, 'chips'], [1, 'pen'], [2, 'ludo']], [[1, 'book'], [2, 'ludo'], [0, 'bun']], [[2, 'ludo'], [0, 'chips'], [1, 'pen']], [[0, 'bun'], [2, 'ludo'], [1, 'book']]] },
           shop: both(
             'The hostel has only one gate, and Mani stands there now. He stops every student, takes the slip and goes for them. Dev is new and knows nothing about it, but Mani goes for him too.',
             'Hostel-ku ore oru gate thaan, ippo Mani anna anga nikkuraar. Avar ella student-aiyum niruthi, slip-a vaangi, avare poraar. Dev pudhusu, avarukku idhu pathi onnum theriyadhu, aana avar slip-um ippadi thaan pogudhu.'),
@@ -60,6 +63,7 @@ export const typeGroups = [
             'Ella request-um ore network vazhiya thaan veliya pogudhu, andha network adha proxy kitta kudukudhu. Endha phone layum setting illa. Proxy iruku nu pudhu phone-ku theriyave theriyadhu, aana adhoda request-um adhu vazhiya thaan pogudhu.'),
         },
         bad: {
+          sim: { scene: 'shops', students: 3, helper: 'gate', box: true, rest: 6, rule: { thing: 'chips' }, wishes: [[[0, 'chips'], [1, 'pen']], [[1, 'book'], [0, 'chips']], [[2, 'ludo'], [0, 'chips'], [0, 'bun']]] },
           shop: both(
             'The rule says: no chips. But today every slip is in a locked box, and only the shop name is written outside. Mani cannot see what is inside. So he brings chips into the hostel and does not know it.',
             'Rule: chips vendam. Aana innaiku ella slip-um poottu potta box la iruku, veliya kadai peru mattum thaan. Ulla enna iruku nu Mani anna-ku theriyadhu. So avare chips-a hostel-kulla kondu varaar, adhu avarukke theriyadhu.'),
@@ -87,6 +91,7 @@ export const typeGroups = [
       {
         id: 'closed', name: 'Carries a closed box', tech: 'Tunnel (CONNECT, SOCKS)',
         good: {
+          sim: { scene: 'shops', students: 3, helper: 'mani', tunnel: true, box: true, rest: 6, wishes: [[[0, 'chips'], [1, 'pen'], [2, 'ludo']], [[1, 'book'], [2, 'ludo'], [0, 'bun']], [[2, 'ludo'], [0, 'chips'], [1, 'pen']]] },
           shop: both(
             'Each student locks the slip in a box and writes only the shop name on it. Mani carries the box and never opens it. The shop opens it and sends a locked box back. Nobody on the way can read it, not even Mani.',
             'Ovvoru student-um slip-a box la pottu poottuduvanga, veliya kadai peru mattum ezhudhuvanga. Mani anna adha thorakkama kondu povaar. Kadai la thorandhu, badhil-aiyum poottu potta box la anuppuvanga. Vazhila yaarum padika mudiyadhu, Mani anna kooda thaan.'),
@@ -95,6 +100,7 @@ export const typeGroups = [
             'Endha website venum nu mattum phone proxy kitta sollum. Proxy anga oru vazhi thorandhu, ellathaiyum apdiye anuppum. Indha vazhiku peru tunnel. Tunnel edhaiyum lock pannadhu. Phone thaan HTTPS vechu lock pannudhu, so proxy-aala adha padika mudiyadhu.'),
         },
         bad: {
+          sim: { scene: 'shops', students: 3, helper: 'mani', tunnel: true, box: true, rest: 5, wishes: [[[1, 'paper']], [[1, 'paper']], [[1, 'paper']]] },
           shop: both(
             'Today all three students want the same exam paper. One walk and a few copies would be enough. But Mani cannot look inside the boxes, so he does not know. He walks again and again for the same paper.',
             'Innaiku moonu students-kum ore exam paper thaan venum. Oru thadava poi, copy eduthaa podhum. Aana box-kulla enna nu Mani anna-ku theriyadhu. So adhe paper-kaaga marubadi marubadi nadakuraar.'),
@@ -122,6 +128,7 @@ export const typeGroups = [
       {
         id: 'open', name: 'A stranger who goes for anybody', tech: 'Open proxy',
         good: {
+          sim: { scene: 'shops', students: 3, helper: 'guru', rest: 2.5, wishes: [[[0, 'list'], [1, 'list'], [2, 'list']], [], []] },
           shop: both(
             'Guru stands at the bus stand and goes to any shop for anybody, for free. Anu only wants to see a price list. She sends Guru. He tells the shop nothing about her, and he brings the list.',
             'Bus stand la Guru nikkuraar, yaaru kettaalum endha kadai-kum free-a povaar. Anu-ku oru price list mattum paakanum. Avanga Guru-va anuppuranga. Avar kadai la Anu pathi edhuvum sollala, list-a kondu varaar.'),
@@ -130,6 +137,7 @@ export const typeGroups = [
             'Indha proxy internet la iruku, yaaru venalum free-a use pannalam. Anu-ku oru price list mattum paakanum. Avangalukaaga proxy kekkudhu, avanga address-a anuppala. Page thirumba varudhu.'),
         },
         bad: {
+          sim: { scene: 'shops', students: 3, helper: 'guru', notes: true, ads: true, rest: 5, wishes: [[[0, 'chips'], [1, 'pen'], [2, 'ludo']], [[1, 'book'], [2, 'ludo'], [0, 'bun']], [[2, 'ludo'], [0, 'chips'], [1, 'pen']]] },
           shop: both(
             'Nobody knows who Guru really is. He reads every slip and writes it in his own book: who asked, and for what. The book gets full. He also puts an ad paper into every thing he brings.',
             'Guru yaaru nu unmaiya yaarukum theriyadhu. Avar ella slip-aiyum padichu, yaaru kettanga, enna kettanga nu than book la ezhudhikuraar. Book niraiyudhu. Avar kondu vara ella porul-kullaiyum oru vilambara paper-um vekkuraar.'),
@@ -162,6 +170,7 @@ export const typeGroups = [
       {
         id: 'rooms', name: 'One desk, many rooms', tech: 'Reverse proxy (path routing)',
         good: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1], desk: true, box: true, places: 4, events: [{ at: 4, room: true }, { at: 5.5, line: true }] },
           shop: both(
             'Blue orders go to printing, yellow to binding and pink to photos. Today the shop opens a new room for ID cards. Selvi adds one line to her list, and the green orders go there. The door to the road stays the same.',
             'Blue order printing-ku, yellow binding-ku, pink photos-ku. Innaiku kadai la ID card-ku pudhu room open aagudhu. Selvi akka than list la oru line serkuranga, green order anga pogudhu. Road pakkam kadhavu adhe thaan.'),
@@ -170,6 +179,7 @@ export const typeGroups = [
             'Blue request pages-ku, yellow payments-ku, pink photos-ku. Innaiku search-ku pudhu server start aagudhu. Reverse proxy setting la oru pudhu line, green request anga pogudhu. App ellathukum address adhe thaan.'),
         },
         bad: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1], desk: true, box: true, at: [1, 0, 2], list: [0, 1, 2] },
           shop: both(
             'Printing and binding changed places in the night, and nobody told Selvi. Her list is old. She sends the blue and yellow orders to the wrong room, and those people go home with nothing. Only the pink ones are fine.',
             'Raathiri printing-um binding-um edam maaridichu, Selvi akka kitta yaarum sollala. Avanga list pazhasu. Blue, yellow order ellam thappana room-ku pogudhu, avanga verum kaiyoda thirumbi poranga. Pink mattum thaan sariya nadakudhu.'),
@@ -197,6 +207,7 @@ export const typeGroups = [
       {
         id: 'share', name: 'Shares the work', tech: 'Load balancer',
         good: {
+          sim: { scene: 'print', every: 1.25, file: true, share: true, same: 0, work: 2.2, desk: true, box: true },
           shop: both(
             'Exam time. Everyone wants printing, so all three rooms print today. Selvi sends the orders to the rooms in turn, one, two, three. No room has too much work, and nobody waits long.',
             'Exam time. Ellarukum printing thaan venum, so innaiku moonu room-um print pannudhu. Selvi akka onnu, rendu, moonu nu mura padi order anuppuranga. Endha room-kum romba vela illa, yaarum romba neram wait pannala.'),
@@ -205,6 +216,7 @@ export const typeGroups = [
             'Exam time. Ellarukum ore vagai page thaan venum, so innaiku moonu server-um ore vela seiyudhu. Reverse proxy mura padi request anuppudhu. Endha server-kum romba vela illa, badhil fast-a varudhu.'),
         },
         bad: {
+          sim: { scene: 'print', every: 1.25, file: true, share: true, same: 0, cupboard: true, desk: true, box: true },
           shop: both(
             'All three rooms take paper from one small cupboard, and only one person can reach in at a time. Selvi shares the orders well, but every room waits at the cupboard. The line at the desk grows, and some people leave.',
             'Moonu room-um ore oru chinna cupboard la irundhu thaan paper edukanum, oru nerathula oruthar thaan eduka mudiyum. Selvi akka order-a nalla thaan pirikuranga, aana ella room-um cupboard kitta wait pannudhu. Desk la line perusa aagi, sila per kelambidranga.'),
@@ -232,6 +244,7 @@ export const typeGroups = [
       {
         id: 'copies', name: 'Keeps copies at the desk', tech: 'Caching proxy',
         good: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1, 4], gap: 0.6, same: 0, copies: true, desk: true, box: true },
           shop: both(
             'Today everybody wants the same exam timetable. After the first one, Selvi keeps a pile of copies at her desk and gives them out at once. The rooms have almost nothing to do.',
             'Innaiku ellarukum ore exam timetable thaan venum. Mudhal thadavaiku apram Selvi akka copy ellam desk laye vechukuranga, ketta udane kudukuranga. Room-ku kitta thatta velaiye illa.'),
@@ -240,6 +253,7 @@ export const typeGroups = [
             'Innaiku ellarum ore page thaan open pannuranga. Mudhal thadavaiku apram reverse proxy oru copy vechukudhu, adhuve udane badhil sollum. Server-ku kitta thatta velaiye illa. Copy vekkura edathuku peru cache.'),
         },
         bad: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1, 4], gap: 0.6, same: 2, copies: true, unique: true, desk: true, box: true },
           shop: both(
             'Today everybody wants a print of their own photo, and no two are the same. Selvi looks through her pile each time and finds nothing. Every order still has to go to a room.',
             'Innaiku ellarukum avanga avanga photo print venum, onnu madhiri innonnu illa. Selvi akka ovvoru thadavaiyum copy-kulla thedi paakuranga, onnum illa. Ella order-um room-ku thaan poga vendi iruku.'),
@@ -267,6 +281,7 @@ export const typeGroups = [
       {
         id: 'lock', name: 'Opens every lock', tech: 'TLS termination proxy',
         good: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1, 4], gap: 0.6, work: 2.4, desk: true, box: true, lock: true, events: [{ at: 5, lock: true }], loop: 16 },
           shop: both(
             'Every order comes in a locked box, and a lock must be changed from time to time. Today is that day. Selvi changes the one lock at her desk. The three rooms go on working and notice nothing.',
             'Ella order-um poottu potta box la varudhu, poottu-va appo appo maathanum. Innaiku andha naal. Selvi akka desk la irukura ore oru poottu-va maathuranga. Moonu room-um thodarndhu vela seiyudhu, avangaluku onnum theriyala.'),
@@ -275,6 +290,7 @@ export const typeGroups = [
             'Ella request-um HTTPS lock-oda varudhu. Adhuku oru certificate venum. Adhu, idhu unmaiyana website thaan nu kaatura oru chinna file, oru date varaikum thaan sellum. Innaiku pudhu certificate-a reverse proxy la mattum podurom. Moonu server-um thodarndhu vela seiyudhu, adhuku onnum theriyala.'),
         },
         bad: {
+          sim: { scene: 'print', town: [0, 5, 3, 7, 1], desk: true, box: true, thief: true },
           shop: both(
             'Behind the desk every slip is open. Today a thief is inside the shop. He stands between the desk and the rooms, and he reads every slip that goes past him.',
             'Desk-ku pinnadi ella slip-um thorandhe iruku. Innaiku oru thirudan kadai-kulla vandhutaan. Desk-kum room-kum naduvula ninnu, thaandi pora ella slip-aiyum padikuraan.'),

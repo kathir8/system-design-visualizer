@@ -2,8 +2,12 @@
 // Headings, questions and answers are always English.
 // Change any line here without touching the animation code.
 
+// What each student wants, one thing after the other: [shop, thing]
+const WISHES = [[[0, 'chips'], [1, 'pen'], [2, 'ludo']], [[1, 'book'], [2, 'ludo'], [0, 'bun']], [[2, 'ludo'], [0, 'chips'], [1, 'pen']]]
+
 export const steps = [
   {
+    sim: { scene: 'shops', students: 3, rest: 3, wishes: WISHES },
     title: 'Every shop knows your room',
     shop: {
       en: 'Anu, Bala and Charu live in a hostel. When they need something, each of them walks to a shop across the road. Every shop writes the room number and the thing in its book. Soon every shop knows what each room buys.',
@@ -15,6 +19,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'shops', students: 3, helper: 'mani', rest: 7, wishes: WISHES },
     title: 'One helper goes for everyone',
     shop: {
       en: 'Now the students give a slip to Mani, the hostel helper. He walks to the shop and brings the thing back. The shops write only “Mani” in their books. No shop knows which room asked.',
@@ -26,6 +31,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'shops', students: 3, helper: 'mani', rest: 5, rule: { shop: 2 }, wishes: [[[0, 'chips'], [1, 'pen'], [0, 'bun']], [[2, 'ludo'], [1, 'book']], [[1, 'pen'], [2, 'ludo'], [0, 'chips']]] },
     title: 'The helper can say no',
     shop: {
       en: 'It is exam week. The hostel gives Mani one rule: no game shop. He looks at the shop name on every slip. A slip for the game shop goes back, and that student gets nothing. All other slips go out as before.',
@@ -37,6 +43,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 8, town: [5, 6, 7], gap: 1.4, fixed: true, at: [1, 0, 2] },
     title: 'Three doors, and two have changed',
     shop: {
       en: 'Now look at the big print shop across the road. It has three rooms: printing, binding and photos. Each room has its own door to the road. Today printing and binding changed places. Mani and the people of the town still go to the old doors, and many go home with nothing.',
@@ -48,6 +55,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 8, town: [1, 3, 6], desk: true, at: [1, 0, 2], events: [{ at: 6, swap: true }], loop: 10 },
     title: 'One desk in front of all rooms',
     shop: {
       en: 'Now the shop has only one door to the road, and Selvi sits there at a desk. She takes every order and sends it to the right room. The finished work comes back to her desk. The rooms change places again. They tell only Selvi, and she changes her list. Nobody outside notices, and everyone gets their work.',
@@ -59,6 +67,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 8, town: [1, 3, 6], desk: true, box: true },
     title: 'She opens every lock for them',
     shop: {
       en: 'Nobody on the road should read an order. So every order comes in a locked box. Selvi has the key and opens every box at her desk. The rooms get an open slip and only do their work. The finished work goes out in a locked box again.',
@@ -70,6 +79,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 1, desk: true, box: true, single: true, forward: true },
     title: 'Two helpers, two sides',
     shop: {
       en: 'Follow one locked box. A student gives it to Mani, and Mani gives it to Selvi. She opens it and gives the slip to a room. Mani works for the students, so the shop never sees which student asked. Selvi works for the shop, so Mani never sees which room did the work.',
@@ -81,6 +91,10 @@ export const steps = [
     },
   },
   {
+    sim: {
+      scene: 'print', students: 3, helper: 'mani', rest: 8, town: [1, 3, 6], desk: true, box: true, forward: true, second: true,
+      events: [{ at: 3, keeper: null }, { at: 10, keeper: 'latha' }, { at: 20, keeper: 'selvi' }], loop: 24,
+    },
     title: 'The desk is empty',
     shop: {
       en: 'Selvi goes to lunch. All three rooms are open, but nobody can reach them without her, so people go home with nothing. Then her friend Latha sits down at the desk, and the orders move again. When Selvi is back, Latha rests.',
@@ -92,6 +106,7 @@ export const steps = [
     },
   },
   {
+    sim: { scene: 'print', students: 3, helper: 'mani', rest: 4, town: [0, 4, 2, 6, 1, 5, 3, 7], gap: 0.45, pause: 0.5, work: 3.6, desk: true, box: true, forward: true },
     title: 'You use this every day',
     shop: {
       en: 'Tomorrow is the last day for college projects. Mani brings locked boxes from the hostel, and many more people come from the town. Everyone goes to the same desk. Selvi sends each order to its room, all three rooms are busy, and nobody goes home without their work.',
@@ -105,6 +120,7 @@ export const steps = [
 ]
 
 export const tryIt = {
+  sim: { scene: 'print', students: 3, helper: 'mani', rest: 4, desk: true, box: true, forward: true },
   title: 'Now it is your turn',
   shop: {
     en: 'Take Mani away and look at the book of the shop. Take the front desk away and let two rooms change places. Or tap Mani or Selvi in the picture to send them for tea.',
@@ -114,6 +130,55 @@ export const tryIt = {
     en: 'Turn the forward proxy off and look at the list of addresses. Turn the reverse proxy off and let two servers swap addresses. Or tap a proxy in the picture to stop it.',
     ta: 'Forward proxy-a off panni, address list-a paaru. Reverse proxy-a off panni, rendu server oda address-a maathi paaru. Illana picture la oru proxy-a tap panni niruthu.',
   },
+}
+
+// Names of the numbers and controls. Always English. Some follow the Shop / Computer view.
+export const labels = {
+  done: { shop: 'Got it', computer: 'Answered' },
+  lost: { shop: 'Got nothing', computer: 'Failed' },
+  seen: { shop: 'Room numbers written', computer: 'Phone addresses seen' },
+  doors: { shop: 'Doors to know', computer: 'Addresses to know' },
+  keys: { shop: 'Keys', computer: 'Certificates' },
+  waiting: { shop: 'In the line', computer: 'Waiting' },
+  walks: { shop: 'Walks of Mani', computer: 'Times fetched' },
+  notes: { shop: 'Lines Guru wrote', computer: 'Lines it wrote' },
+  worked: { shop: 'Made by the rooms', computer: 'Done by the servers' },
+  read: { shop: 'Read by the thief', computer: 'Read by the bad program' },
+  helper: { shop: 'Hostel helper (Mani)', computer: 'Forward proxy' },
+  desk: { shop: 'Front desk (Selvi)', computer: 'Reverse proxy' },
+  swap: { shop: 'Two rooms change places', computer: 'Two servers swap addresses' },
+}
+
+// Live messages in "Try it yourself", for each view. `ok` ones are green, the others are red.
+const say = (shop, computer, ok) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
+export const moods = {
+  good: say(
+    ['All good. New lines in the book say only “Mani”, and people know only one door.', 'Ellam super. Book la ippo “Mani” nu mattum thaan ezhudhuranga, veliya ore oru kadhavu thaan theriyum.'],
+    ['All good. The website sees only the forward proxy, and the phones know only one address.', 'Ellam super. Website-ku forward proxy mattum thaan theriyum, phone-ku ore oru address thaan theriyum.'], true),
+  knows: say(
+    ['Everybody gets their work. But now they walk themselves, and the book fills with room numbers.', 'Ellarukum vela mudinju kidaikudhu. Aana ippo avangale nadandhu poranga, book full-a room number thaan.'],
+    ['Every request gets an answer. But now the website sees the address of each phone.', 'Ella request-kum badhil varudhu. Aana ippo ovvoru phone oda address-um website-ku theriyudhu.'], true),
+  allDoors: say(
+    ['Everybody still gets their work. But now people must know three doors, and each room must stop to open and lock its own boxes.', 'Ellarukum vela innum kidaikudhu. Aana ippo moonu kadhavum therinji irukanum, ovvoru room-um velaiya niruthi than box-a thaane thorandhu poottanum.'],
+    ['Every request still gets an answer. But now the phones must know three addresses, and each server does the HTTPS work itself.', 'Ella request-kum innum badhil varudhu. Aana ippo phone-ku moonu address theriyanum, ovvoru server-um HTTPS velaiya thaane paakanum.'], true),
+  allDoorsKnown: say(
+    ['Nobody is in the middle now. People must know three doors, each room opens its own boxes, and every book fills with room numbers.', 'Ippo naduvula yaarum illa. Moonu kadhavum therinji irukanum, ovvoru room-um than box-a thaane thorakanum, ella book layum room number.'],
+    ['Nobody is in the middle now. The phones must know three addresses, each server does its own HTTPS work, and it sees every phone.', 'Ippo naduvula yaarum illa. Phone-ku moonu address theriyanum, ovvoru server-um HTTPS velaiya thaane paakudhu, ella phone-um adhuku theriyudhu.'], true),
+  moved: say(
+    ['Two rooms changed places. Only Selvi changed her list, and nobody outside noticed.', 'Rendu room edam maaridichu. Selvi akka mattum list-a maathunanga, veliya yaarukum theriyala.'],
+    ['Two servers swapped addresses. Only the settings of the reverse proxy changed, and no phone noticed.', 'Rendu server address maathikichu. Reverse proxy setting mattum maarudhu, endha phone-kum theriyala.'], true),
+  wrongDoors: say(
+    ['Printing and binding changed places, but people go to the old doors and get nothing. Bring the desk back, or change the rooms back.', 'Printing-um binding-um edam maaridichu. Aana ellarum pazhaya kadhavuku poranga, onnum kidaikala. Desk-a thirumba kondu vaa, illana room-a pazhaya edathuku maathu.'],
+    ['Pages and payments swapped addresses, but the phones use the old ones, so requests fail. Turn the reverse proxy on, or swap the servers back.', 'Pages-um payments-um address maathikichu. Phone innum pazhaya address use pannudhu, so request fail aagudhu. Reverse proxy-a on pannu, illana address-a thirumba maathu.']),
+  helperAway: say(
+    ['Mani is drinking tea. The shop is open, but the students get nothing. Tap his place again, or turn the helper off.', 'Mani anna tea kudika poitaar. Kadai open thaan, aana students-ku onnum kidaikala. Avar edatha marubadiyum tap pannu, illana helper-a off pannu.'],
+    ['The forward proxy is stopped. The website is fine, but every request from the phones fails. Tap it again, or turn it off.', 'Forward proxy ninnuduchu. Website nalla thaan iruku, aana phone la irundhu pora ella request-um fail aagudhu. Adha marubadiyum tap pannu, illana off pannu.']),
+  deskEmpty: say(
+    ['Selvi is drinking tea. All rooms are open, but nobody gets anything. Tap her place again, or turn the desk off.', 'Selvi akka tea kudika poitanga. Ella room-um open thaan, aana yaarukum onnum kidaikala. Avanga edatha marubadiyum tap pannu, illana desk-a off pannu.'],
+    ['The reverse proxy is stopped. All servers are fine, but every request fails. Tap it again, or turn it off.', 'Reverse proxy ninnuduchu. Ella server-um nalla thaan iruku, aana ella request-um fail aagudhu. Adha marubadiyum tap pannu, illana off pannu.']),
+  backAgain: say(
+    ['It is fine again. Only those who got nothing before are still sad.', 'Thirumba sariya aagiduchu. Munnadi onnum kidaikadhavanga mattum innum sogama irukanga.'],
+    ['It works again. The red ones are requests that failed before.', 'Thirumba sariya aagiduchu. Sivappu-la irukuradhu ellam munnadi fail aana request.'], true),
 }
 
 export const recap = {
