@@ -19,7 +19,7 @@ export const typeGroups = [
         good: {
           shop: words(
             'Rani wants about two people in line for each artist, not more. The crowd grows slowly, and one artist after another comes. Later the crowd gets smaller, and one after another goes home. The line stays short all evening.',
-            'Ovvoru artist-kum line la rendu per thaan irukanum nu Rani nenaikuranga, adhuku mela vendam. Kootam mella yerudhu, onnu pinnadi onna artists varanga. Apram kootam koraiyudhu, onnu pinnadi onna veetuku poranga. Saayangalam muzhukka line chinnadhave iruku.'),
+            'Ovvoru artist-kum line la rendu per thaan irukanum nu Rani nenaikuranga, adhuku mela vendam. Kootam mella yerudhu, oruthar pinnadi oruthar artists varanga. Apram kootam koraiyudhu, oruthar pinnadi oruthar veetuku poranga. Saayangalam muzhukka line chinnadhave iruku.'),
           computer: words(
             'The team wants about two waiting requests for each server, not more. The crowd grows slowly, and one server after another starts. Later the crowd gets smaller, and one after another stops. The line stays short all evening.',
             'Ovvoru server-kum rendu request thaan wait pannanum nu team nenaikuranga, adhuku mela vendam. Kootam mella yerudhu, onnu pinnadi onna server start aagudhu. Apram kootam koraiyudhu, onnu pinnadi onna nikkudhu. Saayangalam muzhukka line chinnadhave iruku.'),
@@ -62,17 +62,17 @@ export const typeGroups = [
         bad: {
           shop: words(
             'The list is from last year. Today a class of children comes, and they all want one tiny flower. That is quick work. But more than 8 are in line, so the list says three more artists. When they arrive, the line is already gone. They have nothing to do, and Rani must pay them.',
-            'Andha list pona varusham ezhudhinadhu. Inniku oru class pasanga varanga, ellarukum oru kutti poo podhum. Adhu seekiram mudiyura vela. Aana line la 8 perukku mela irukanga, so list innum moonu artist-a koopida solludhu. Avanga vandha nerathula line-e illa. Avangaluku velai illa, aanalum Rani kaasu kudukanum.'),
+            'Andha list pona varusham ezhudhinadhu. Inniku oru class pasanga varanga, ellarukum oru kutti poo podhum. Adhu seekiram mudiyura velai. Aana line la 8 perukku mela irukanga, so list innum moonu artist-a koopida solludhu. Avanga vandha nerathula line-e illa. Avangaluku velai illa, aanalum Rani kaasu kudukanum.'),
           computer: words(
             'The list is from last year. Today many requests come together, but each one is tiny and quick. More than 8 are in line, so the list says three more servers. When they are ready, the line is already gone. They have nothing to do, and the team must pay for them.',
-            'Andha list pona varusham ezhudhinadhu. Inniku neraya request onna varudhu, aana ovvonnum kutti vela, seekiram mudinjudum. Line la 8-ku mela iruku, so list innum moonu server start panna solludhu. Adhu ready aana nerathula line-e illa. Adhuku velai illa, aanalum team kaasu kattanum.'),
+            'Andha list pona varusham ezhudhinadhu. Inniku neraya request onna varudhu, aana ovvonnum kutti velai, seekiram mudinjudum. Line la 8-ku mela iruku, so list innum moonu server start panna solludhu. Adhu ready aana nerathula line-e illa. Adhuku velai illa, aanalum team kaasu kattanum.'),
         },
         gain: {
-          shop: words('Rani decides how much to do for a small crowd, and how much for a big one.', 'Chinna kootathuku evlo, periya kootathuku evlo nu Rani-e mudivu pannalam.'),
-          computer: words('You decide how much to do for a small crowd, and how much for a big one.', 'Chinna kootathuku evlo, periya kootathuku evlo nu nee-e mudivu pannalam.'),
+          shop: words('Rani decides how much to do for a small crowd, and how much for a big one.', 'Chinna kootathuku evlo, periya kootathuku evlo nu Rani-ye mudivu pannalam.'),
+          computer: words('You decide how much to do for a small crowd, and how much for a big one.', 'Chinna kootathuku evlo, periya kootathuku evlo nu neeye mudivu pannalam.'),
         },
         cost: {
-          shop: words('The numbers on the list must be right. When the work changes, somebody must write a new list.', 'List la irukura number sariya irukanum. Vela maarina, yaaraavadhu pudhu list ezhudhanum.'),
+          shop: words('The numbers on the list must be right. When the work changes, somebody must write a new list.', 'List la irukura number sariya irukanum. Velai maarina, yaaraavadhu pudhu list ezhudhanum.'),
           computer: words('The numbers must be right. When the app changes, somebody must test them again.', 'Number ellam sariya irukanum. App maarina, yaaraavadhu adha marubadiyum test pannanum.'),
         },
         when: {
@@ -158,23 +158,23 @@ export const typeGroups = [
         id: 'zero', name: 'Open only when somebody comes', tech: 'Event-driven, scale to zero',
         good: {
           shop: words(
-            'Rani has a second shop in a village. For hours nobody comes, so no artist sits there, and she pays nobody. Then five friends come and ring the bell. One artist comes by scooter, draws on all five hands, and goes home. The friends had time to wait.',
-            'Rani-ku oru gramathula innoru kadai iruku. Pala mani neram yaarum varala, so anga endha artist-um illa, yaarukum kaasu kuduka vendam. Apram anju friends vandhu bell adikuranga. Oru artist scooter la vandhu, anju kaikum marudhani pottutu, veetuku poranga. Friends-ku wait panna neram irundhuchu.'),
+            'Rani has a second shop in a village. For hours nobody comes, so no artist sits there, and she pays nobody. Then five friends come and press the bell, and it rings on Rani’s phone. She sends one artist by scooter, who draws on all five hands and goes home. The friends had time to wait.',
+            'Rani-ku oru gramathula innoru kadai iruku. Pala mani neram yaarum varala, so anga endha artist-um illa, yaarukum kaasu kuduka vendam. Apram anju friends vandhu bell-a amukuranga, adhu Rani phone la adikudhu. Avanga oru artist-a scooter la anuppuranga. Artist anju kaikum marudhani pottutu, veetuku poranga. Friends-ku wait panna neram irundhuchu.'),
           computer: words(
-            'One small program makes reports. For hours nobody needs one, so no server runs, and no server costs money. Then five reports are ordered. One server starts, makes all five, and stops. Nobody was in a hurry.',
-            'Oru chinna program report ready pannum. Pala mani neram yaarukum adhu thevai illa, so endha server-um odala, server-ku kaasu illa. Apram anju report order varudhu. Oru server start aagi, anjaiyum mudichutu, nikkudhu. Yaarukum avasaram illa.'),
+            'One small program makes reports. For hours nobody needs one, so no server runs for it, and that saves money. Only a tiny watcher is always awake and looks for new orders. Then five reports are ordered. The watcher starts one server, which makes all five and stops. Nobody was in a hurry.',
+            'Oru chinna program report ready pannum. Pala mani neram yaarukum adhu thevai illa, so adhukaaga endha server-um odala, kaasu micham. Oru kutti watcher mattum eppavum muzhichutu, pudhu order varudha nu paakudhu. Apram anju report order varudhu. Watcher oru server-a start pannudhu, adhu anjaiyum mudichutu nikkudhu. Yaarukum avasaram illa.'),
         },
         bad: {
           shop: words(
-            'Today people come one by one, with a long break between them. In each break the artist goes home. So every single person rings the bell and waits until the artist is back. Some people do not like that and leave.',
-            'Inniku oruthar oruthara varanga, naduvula romba neram gap. Ovvoru gap laiyum artist veetuku poidranga. So varra ovvorutharum bell adichutu, artist thirumbi vara varaikum wait pannanum. Sila peruku adhu pidikala, kelambidranga.'),
+            'Today people come one by one, with a long break between them. In each break the artist goes home. So for every single person the bell rings on Rani’s phone, and she sends the artist again. Each one waits for the whole ride. Some people do not like that and leave.',
+            'Inniku oruthar oruthara varanga, naduvula romba neram gap. Ovvoru gap laiyum artist veetuku poidranga. So ovvoruthar varum bodhum Rani phone la bell adikudhu, avanga marubadiyum artist-a anuppuranga. Artist vandhu sera varaikum ovvorutharum wait pannanum. Sila peruku adhu pidikala, kelambidranga.'),
           computer: words(
-            'Today requests come one by one, with a long break between them. In each break the server stops. So every single request waits until a server has started again. This is called a cold start. Some users do not wait that long, and their requests fail.',
-            'Inniku request onnu onna varudhu, naduvula romba neram gap. Ovvoru gap laiyum server ninnududhu. So varra ovvoru request-um server marubadiyum start aagura varaikum wait pannanum. Idhuku peru cold start. Sila users avlo neram wait panna maatanga, avanga request fail aagudhu.'),
+            'Today requests come one by one, with a long break between them. In each break the server stops. So for every single request the watcher must start a server again, and the request waits for that. This is called a cold start. Some users do not wait that long, and their requests fail.',
+            'Inniku request onnu onna varudhu, naduvula romba neram gap. Ovvoru gap laiyum server ninnududhu. So ovvoru request-kum watcher marubadiyum oru server-a start pannanum, adhu varaikum request wait pannudhu. Idhuku peru cold start. Sila users avlo neram wait panna maatanga, avanga request fail aagudhu.'),
         },
         gain: {
           shop: words('When nobody comes, Rani pays no artist at all.', 'Yaarum varala na, Rani endha artist-kum kaasu kuduka vendam.'),
-          computer: words('When there is no work, you pay for no server at all.', 'Vela illa na, endha server-kum kaasu katta vendam.'),
+          computer: words('When there is no work, no server of this app costs money.', 'Velai illa na, indha app oda endha server-kum kaasu katta vendam.'),
         },
         cost: {
           shop: words('The first person after a break always waits until an artist is there.', 'Gap-ku apram varra mudhal aal, artist varra varaikum eppavum wait pannanum.'),
@@ -182,7 +182,7 @@ export const typeGroups = [
         },
         when: {
           shop: words('Hardly anybody comes, and those who come have time.', 'Yaaraavadhu varradhe romba kammi, varravangalukum neram iruku na.'),
-          computer: words('The work comes rarely, and it can wait a little.', 'Vela eppavaavadhu thaan varum, adhu konjam wait pannalam na.'),
+          computer: words('The work comes rarely, and it can wait a little.', 'Velai eppavaavadhu thaan varum, adhu konjam wait pannalam na.'),
         },
         real: {
           shop: words('An electrician. He comes only when you call, and you pay only then.', 'Electrician. Nee koopita thaan varuvanga, appo mattum thaan kaasu.'),
@@ -209,16 +209,16 @@ export const typeGroups = [
             'A bride wants a very big pattern. This time the rule looks at how busy the artists are. The only artist works without a break, so the rule calls one more. But a small table has a place for one artist. The new one has nothing to do, and the bride waits just as long.',
             'Oru kalyana ponnu-ku romba periya design venum. Indha thadava rule, artist evlo busy nu paakudhu. Irukura ore artist nikkama velai seiyuranga, so rule innoruthara koopidudhu. Aana chinna table la oru artist-ku thaan edam. Pudhusa vandhavangaluku velai illa, kalyana ponnu-kum adhe neram thaan aagudhu.'),
           computer: words(
-            'One very big report is needed, and it cannot be split. This time the rule looks at how busy the servers are. The only server works without a break, so the rule starts one more. But this report runs on one server. The new one has nothing to do, and the report takes just as long.',
-            'Oru romba periya report venum, adha pirika mudiyadhu. Indha thadava rule, server evlo busy nu paakudhu. Irukura ore server nikkama velai seiyudhu, so rule innoru server-a start pannudhu. Aana indha report oru server la thaan odum. Pudhu server-ku velai illa, report-kum adhe neram thaan aagudhu.'),
+            'One very big report is needed, and two servers cannot share it. This time the rule looks at how busy the servers are. The only server works without a break, so the rule starts one more. But this report must stay on one server. The new one has nothing to do, and the report takes just as long.',
+            'Oru romba periya report venum, adha rendu server share panna mudiyadhu. Indha thadava rule, server evlo busy nu paakudhu. Irukura ore server nikkama velai seiyudhu, so rule innoru server-a start pannudhu. Aana indha report ore server la thaan irukanum. Pudhu server-ku velai illa, report-kum adhe neram thaan aagudhu.'),
         },
         gain: {
           shop: words('Nobody has to stop when a table is added. If one artist gets sick, the others go on.', 'Table serkum bodhu yaarum nikka vendam. Oru artist-ku udambu sari illa na-um, mathavanga velai seivanga.'),
           computer: words('Nothing has to stop when a server is added. If one server breaks, the others go on.', 'Server serkum bodhu edhuvum nikka vendam. Oru server odanjaalum, mathadhu odum.'),
         },
         cost: {
-          shop: words('Every artist must be able to serve every person. One very big job does not get faster.', 'Endha artist-um yaarukum marudhani poda theriyanum. Romba periya oru vela vegama mudiyadhu.'),
-          computer: words('Every server must be able to answer every request. One very big job does not get faster.', 'Endha server-um endha request-kum badhil solla theriyanum. Romba periya oru vela vegama mudiyadhu.'),
+          shop: words('Every artist must be able to serve every person. One very big job does not get faster.', 'Ovvoru artist-kum, yaar vandhaalum marudhani poda theriyanum. Romba periya oru velai vegama mudiyadhu.'),
+          computer: words('Every server must be able to answer every request. One very big job does not get faster.', 'Endha server-um endha request-kum badhil solla theriyanum. Romba periya oru velai vegama mudiyadhu.'),
         },
         when: {
           shop: words('Many people come, and each one needs only a small pattern.', 'Neraya per varanga, ovvoruthar-kum chinna design podhum na.'),
@@ -248,15 +248,15 @@ export const typeGroups = [
             'Team kitta indha oru server thaan iruku, innum neraya request varudhu. So rule adha perusu aakudhu. Aana inga adhukaaga server ninnu, marubadiyum start aaganum. Edhukum badhil varala, line valarudhu, sila request fail aagudhu.'),
         },
         gain: {
-          shop: words('One big job gets faster, and there is still only one table to look after.', 'Oru periya vela vegama mudiyum, paathuka vendiya table-um ore onnu thaan.'),
-          computer: words('One big job can get faster, and the app can stay on one server.', 'Oru periya vela vegama mudiyalam, app-um ore server laye irukalam.'),
+          shop: words('One big job gets faster, and there is still only one table to look after.', 'Oru periya velai vegama mudiyum, paathuka vendiya table-um ore onnu thaan.'),
+          computer: words('One big job can get faster, and the app can stay on one server.', 'Oru periya velai vegama mudiyalam, app-um ore server laye irukalam.'),
         },
         cost: {
           shop: words('The table is closed while it changes. And no table can be bigger than the room.', 'Maathura varaikum table moodi irukum. Room-a vida perusa oru table poda mudiyadhu.'),
           computer: words('Often the app must start again to change its size. Newer tools can sometimes do it while it runs. And one machine has a limit.', 'Size maatha neraya neram app marubadiyum start aaganum. Pudhu tool sila neram odum bodhe maathum. Oru machine-ku oru limit-um iruku.'),
         },
         when: {
-          shop: words('Each person needs a lot of work, and a short stop is fine.', 'Ovvoruthar-kum neraya vela iruku, konja neram moodinaalum paravailla na.'),
+          shop: words('Each person needs a lot of work, and a short stop is fine.', 'Ovvoruthar-kum neraya velai iruku, konja neram moodinaalum paravailla na.'),
           computer: words('The app must stay on one machine, or nobody knows how big it should be.', 'App ore machine la thaan irukanum, illana adhu evlo perusa irukanum nu yaarukum theriyala na.'),
         },
         real: {
@@ -283,8 +283,8 @@ export const typeGroups = [
             'Periya kootam varudhu, aana mudhalla oru pudhu machine start aaganum. Innoru copy order panniyaachu, aana machine ready aagura varaikum adhu wait pannanum. Oru copy start aagura nerathai vida idhuku innum neram aagudhu. Line valarudhu, sila request fail aagudhu.'),
         },
         gain: {
-          shop: words('There is always a place for one more table, and nobody pays rent for an empty room.', 'Innoru table-ku eppavum edam kidaikum, kaali room-ku yaarum vaadagai kuduka vendam.'),
-          computer: words('There is space for more copies, and nobody pays for an empty machine.', 'Innum copy-ku edam kidaikum, kaali machine-ku yaarum kaasu katta vendam.'),
+          shop: words('A full room is not the end, because one more can be opened. And nobody pays rent for an empty room.', 'Room full aanaalum mudinjuduchu nu illa, innoru room thorakalam. Kaali room-ku yaarum vaadagai kuduka vendam.'),
+          computer: words('A full machine is not the end, because one more can be started. And nobody pays for an empty machine.', 'Machine full aanaalum mudinjuduchu nu illa, innoru machine start pannalam. Kaali machine-ku yaarum kaasu katta vendam.'),
         },
         cost: {
           shop: words('You wait two times: for the room and for the artist. It needs a rule for the artists too.', 'Rendu thadava wait pannanum: room-kaaga, artist-kaaga. Artist-ku oru thani rule-um venum.'),

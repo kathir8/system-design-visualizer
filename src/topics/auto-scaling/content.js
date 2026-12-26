@@ -33,7 +33,7 @@ export const steps = [
     },
     computer: {
       en: 'Now a program follows this rule. When more than two requests wait for each server, it starts one more. The load balancer then sends work there too. This is called auto scaling. Auto means by itself. Scaling means growing or shrinking to the right size.',
-      ta: 'Ippo oru program indha rule-a follow pannudhu. Ovvoru server-kum rendu request-ku mela wait pannaa, innoru server-a start pannum. Load balancer angayum vela anuppum. Idhuku peru auto scaling. Auto na thaanave. Scaling na thevaiku yetha maari perusu aaguradhu, chinnadhu aaguradhu.',
+      ta: 'Ippo oru program indha rule-a follow pannudhu. Ovvoru server-kum rendu request-ku mela wait pannaa, innoru server-a start pannum. Load balancer angayum velai anuppum. Idhuku peru auto scaling. Auto na thaanave. Scaling na thevaiku yetha maari perusu aaguradhu, chinnadhu aaguradhu.',
     },
   },
   {
@@ -61,12 +61,12 @@ export const steps = [
   {
     title: 'A short break is not the end',
     shop: {
-      en: 'Now people come by bus. After each bus there is a short break, and nobody waits. Yesterday Rani sent artists home in every break, and had to call them back each time. Today she turns a sand timer first. The next bus comes before the sand is through, so the same artists are still here.',
-      ta: 'Ippo ellarum bus la varanga. Ovvoru bus-ku apramum oru chinna gap, yaarum wait pannala. Nethu ovvoru gap laiyum Rani artist-a veetuku anuppitu, udane marubadiyum koopida vendi irundhuchu. Inniku mudhalla oru sand timer-a thiruppi vekkuranga. Manal theeruradhuku munnadiye adutha bus vandhududhu, so adhe artists innum inga thaan irukanga.',
+      en: 'Now people come by bus, with a short break after each bus. First Rani sends artists home in the break. Then the next bus comes, and she must call them back. So she gets a sand timer and turns it when nobody waits. Now the next bus comes before the sand is through, and the same artists are still here.',
+      ta: 'Ippo ellarum bus la varanga, ovvoru bus-ku apramum oru chinna gap. Mudhalla Rani andha gap la artists-a veetuku anuppuranga. Udane adutha bus varudhu, avangala marubadiyum koopida vendi iruku. So Rani oru sand timer vaanguranga, yaarum wait pannala na adha thiruppi vekkuranga. Ippo manal theeruradhuku munnadiye adutha bus vandhududhu, adhe artists innum inga thaan irukanga.',
     },
     computer: {
-      en: 'Now requests come in waves, with short breaks between them. If servers stop in every break, they must start again each time. This is called flapping. So the rule waits first, and the wait is often called a cooldown. The next wave comes before it is over, so the same servers are still running.',
-      ta: 'Ippo request alai alaiya varudhu, naduvula chinna gap. Ovvoru gap laiyum server ninnaa, ovvoru thadavaiyum marubadiyum start aaganum. Idhuku peru flapping. So indha rule mudhalla konja neram wait pannum, adhuku peru cooldown. Adhu mudiyuradhuku munnadiye adutha alai vandhududhu, so adhe server ellam innum odudhu.',
+      en: 'Now requests come in waves, with short breaks between them. First, servers stop in the break and must start again for the next wave. This is called flapping. So the team changes the rule: wait a little before a server is stopped. This is often called a cooldown. Now the next wave comes before it is over, and the same servers are still running.',
+      ta: 'Ippo request alai alaiya varudhu, naduvula chinna gap. Mudhalla andha gap la server ellam nikkudhu. Udane adutha alai varudhu, adhu ellam marubadiyum start aaganum. Idhuku peru flapping. So team rule-a maathuranga: server-a niruthuradhuku munnadi konja neram wait pannum, adhuku peru cooldown. Ippo wait mudiyuradhuku munnadiye adutha alai vandhududhu, adhe server ellam innum odudhu.',
     },
   },
   {
@@ -81,21 +81,21 @@ export const steps = [
     },
   },
   {
-    title: 'Five artists wait for one grandmother',
+    title: 'More artists, but one grandmother',
     shop: {
-      en: 'Until now every artist brought her own henna. Today it is all used up, and only Rani’s grandmother can make more, one cone at a time. The line is long, so the rule calls more artists. But now they all wait for the grandmother. The line stays long, and some people leave.',
-      ta: 'Ithana naala ovvoru artist-um avanga marudhani-a avangale konduvandhanga. Inniku ellam theendhu pochu, Rani oda paatti mattum thaan pudhusa seiya mudiyum, oru nerathula oru cone. Line neelama iruku, so rule innum artists-a koopidudhu. Aana ippo ellarum paatti-kaaga wait pannuranga. Line kammi aagala, sila per kelambidranga.',
+      en: 'Until now every artist brought her own henna. Today it is all used up, and only Rani’s grandmother can make more, one cone at a time. The line is long, so the rule calls more artists. But now most of them wait for the grandmother. The line stays long, and some people leave.',
+      ta: 'Ithana naala ovvoru artist-um avanga marudhani-a avangale konduvandhanga. Inniku ellam theendhu pochu, Rani oda paatti mattum thaan pudhusa seiya mudiyum, oru nerathula oru cone. Line neelama iruku, so rule innum artists-a koopidudhu. Aana ippo mukkavaasi artists paatti-kaaga wait pannuranga. Line kammi aagala, sila per kelambidranga.',
     },
     computer: {
-      en: 'Now every request needs an answer from one database, and this database is slow. The line is long, so the rule starts more servers. But now they all wait for the database. Some requests fail, and the bill is higher. The slowest part that everybody needs is called the bottleneck.',
-      ta: 'Ippo ella request-kum ore oru database kitta irundhu badhil venum, andha database slow. Line neelama iruku, so rule innum server start pannudhu. Aana ippo ella server-um database-kaaga wait pannudhu. Sila request fail aagudhu, bill-um yerudhu. Ellarukum thevaiyaana andha romba slow part peru bottleneck.',
+      en: 'Now every request needs an answer from one database, and this database is slow. The line is long, so the rule starts more servers. But now most of them wait for the database. Some requests fail, and the bill is higher. The slowest part that everybody needs is called the bottleneck.',
+      ta: 'Ippo ella request-kum ore oru database kitta irundhu badhil venum, andha database slow. Line neelama iruku, so rule innum server start pannudhu. Aana ippo mukkavaasi server database-kaaga wait pannudhu. Sila request fail aagudhu, bill-um yerudhu. Ellarukum thevaiyaana andha romba slow part peru bottleneck.',
     },
   },
   {
     title: 'You use this every day',
     shop: {
       en: 'It is the day before Deepavali. In the morning few people come, and one artist is enough. In the evening everybody wants henna, and one artist after another comes by scooter. Late at night the street is empty, and one artist is left. Nobody had to wait very long, and Rani did not pay for empty tables all day.',
-      ta: 'Naalaiku Deepavali. Kaalaila konjam per thaan varanga, oru artist podhum. Saayangalam ellarukum marudhani venum, onnu pinnadi onna artists scooter la varanga. Rathiri theru kaali, oru artist mattum irukanga. Yaarum romba neram wait pannala, naal muzhukka kaali table-ku Rani kaasu kudukavum illa.',
+      ta: 'Naalaiku Deepavali. Kaalaila konjam per thaan varanga, oru artist podhum. Saayangalam ellarukum marudhani venum, oruthar pinnadi oruthar artists scooter la varanga. Rathiri theru kaali, oru artist mattum irukanga. Yaarum romba neram wait pannala, naal muzhukka kaali table-ku Rani kaasu kudukavum illa.',
     },
     computer: {
       en: 'A food app has a day like this. In the morning few people order, and one server is enough. At dinner time everybody is hungry, and one server after another starts. Late at night one server is left. It is the same for ticket booking, online sales and cricket finals.',
@@ -180,10 +180,10 @@ export const quiz = [
     why: { en: 'A short break is not the end. The sand timer in step 6 did this job.', ta: 'Chinna gap vandha kootam mudinjuduchu nu artham illa. Step 6 la sand timer indha velaiya thaan pannuchu.' },
   },
   {
-    q: 'All servers wait for one slow database, and the rule adds more servers. What happens?',
+    q: 'Most servers wait for one slow database, and the rule adds more servers. What happens?',
     options: ['The app gets faster', 'The database gets less work', 'The bill grows, and the line stays'],
     right: 2,
-    why: { en: 'In step 8 five artists waited for one grandmother. First make the slow part faster.', ta: 'Step 8 la anju artist oru paatti-kaaga wait pannanga. Mudhalla andha slow part-a vegama aakanum.' },
+    why: { en: 'In step 8 most artists waited for one grandmother. First make the slow part faster.', ta: 'Step 8 la mukkavaasi artists ore oru paatti-kaaga wait pannanga. Mudhalla andha slow part-a vegama aakanum.' },
   },
   {
     q: 'Every evening at 8, a live class starts, and a big crowd comes at that minute. Which type fits best?',
