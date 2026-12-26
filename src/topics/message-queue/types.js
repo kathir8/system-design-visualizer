@@ -121,7 +121,7 @@ export const typeGroups = [
           ['No program has to stay awake and count the minutes. The message waits in the queue.', 'Endha program-um muzhichitu irundhu nimisham enna vendam. Message queue la wait pannum.']),
         cost: both(
           ['The work can start later than the clock says. And a slip that waits is easy to forget when the plan changes.', 'Clock solluradha vida velai late-a aarambikalam. Plan maaruna, wait pannitu irukura slip-a marandhuduvom.'],
-          ['The work can start later than the clock says. Many queues also have a longest time, such as 15 minutes in Amazon SQS.', 'Clock solluradha vida velai late-a aarambikalam. Neraya queue-ku adhigabatcha neram iruku, example-ku Amazon SQS la 15 nimisham.']),
+          ['The work can start later than the clock says. Many queues also have a longest time, such as 15 minutes in Amazon SQS.', 'Clock solluradha vida velai late-a aarambikalam. Neraya queue-ku maximum neram iruku, example-ku Amazon SQS la 15 nimisham.']),
         when: both(
           ['The work makes no sense now, but it does a little later.', 'Ippo senja prayojanam illa, konja neram kazhichu thaan seiyanum na.'],
           ['You want to look again after some time, or try again after an error.', 'Konja neram kazhichu marubadi paakanum, illana error vandha apram marubadi try pannanum na.']),
