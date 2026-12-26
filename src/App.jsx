@@ -12,6 +12,7 @@ import { FrontendBackend } from './topics/frontend-backend/FrontendBackend.jsx'
 import { ApiStyles } from './topics/api-styles/ApiStyles.jsx'
 import { PollingWebSockets } from './topics/polling-websockets/PollingWebSockets.jsx'
 import { Webhooks } from './topics/webhooks/Webhooks.jsx'
+import { MessageQueue } from './topics/message-queue/MessageQueue.jsx'
 import { Latency } from './topics/latency/Latency.jsx'
 import { Scaling } from './topics/scaling/Scaling.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
@@ -30,6 +31,7 @@ const pages = {
   'api-styles': ApiStyles,
   'polling-websockets': PollingWebSockets,
   'webhooks': Webhooks,
+  'message-queue': MessageQueue,
   'latency': Latency,
   'scaling': Scaling,
   'sql-nosql': SqlNosql,

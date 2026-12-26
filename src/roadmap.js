@@ -18,7 +18,7 @@ export const levels = [
   {
     name: 'Make systems talk',
     about: 'How one service gives work to another.',
-    topics: [{ name: 'REST, GraphQL and gRPC', path: 'api-styles' }, { name: 'Polling and WebSockets', path: 'polling-websockets' }, { name: 'Webhooks', path: 'webhooks' }, 'Message queue', 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
+    topics: [{ name: 'REST, GraphQL and gRPC', path: 'api-styles' }, { name: 'Polling and WebSockets', path: 'polling-websockets' }, { name: 'Webhooks', path: 'webhooks' }, { name: 'Message queue', path: 'message-queue' }, 'Publish and subscribe', 'Event streaming', 'API gateway', 'Idempotency', 'Monolith and microservices', 'Service discovery'],
   },
   {
     name: 'Stay open when things break',
