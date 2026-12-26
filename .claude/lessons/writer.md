@@ -15,3 +15,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - Do not say that a tool protects more than it does. A tunnel or a proxy does not lock anything, HTTPS does.
 - If somebody suddenly knows something new, such as a new address, say who told them.
 - What was introduced in one step, such as a locked box, stays in the later steps, or the words say why not.
+- If something is secret in the words, also its colour and its label must not show it.
