@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Proxy and reverse proxy
 
@@ -24,8 +24,8 @@ two of its three rooms changed doors, until Selvi sits at one desk in front: the
 | The book of a shop | the list of addresses that a website writes | each line can be read: "Room 1: chips" or "Mani: chips" |
 | Print shop: printing (blue), binding (yellow), photos (pink) | servers: pages, payments, photos | steps 4 to 9, and the second group of types |
 | Selvi at the desk, Latha her friend | reverse proxy, second reverse proxy | works at the shop side, after the road |
-| A slip, and the thing that comes back | request and answer | the colour of a slip is the room that it needs |
-| A locked box | HTTPS | closed on the road, open behind the desk. From step 6 on it is in every picture of the print shop: steps 6 to 9, the second group of types, and "Try it yourself". The box has the colour of its order |
+| A slip, and the thing that comes back | request and answer | the colour of a slip is the room that it needs. In steps 6 to 9, in the second group of types and in "Try it yourself" the colour is seen only while the slip is out of its box |
+| A locked box | HTTPS | closed on the road, open behind the desk. From step 6 on it is in every picture of the print shop: steps 6 to 9, the second group of types, and "Try it yourself". All boxes look the same, grey, with only the name "Print shop" outside. The colour is seen from the moment Selvi opens the box until she locks the finished work in again, and at the end when the owner opens it at home |
 | Selvi's list: which room is behind which inner door | the settings of the reverse proxy | seen at the desk in step 5, in `rooms` and in "Try it yourself" |
 
 Mani carries one slip on each walk. Selvi stays at her desk, only the slip goes to the room and the finished work comes back.
@@ -41,8 +41,8 @@ In Computer view the proxies stand still and only the requests move.
 | 3 | The one in the middle can have rules | A slip for the game shop goes back from Mani to the student with a red "no". The others go out. | A request for the blocked website fails at the proxy. | No slip ever reaches the game shop, and its book stays empty. Every other slip is served. A "no" is seen again and again. |
 | 4 | Without a front desk everybody must know every door | Printing and binding have a new sign on each other's door. Mani and people of the town go to the old door, get "wrong door", and go home with empty hands. Pink ones get their photos. | Two servers swapped addresses, and requests reach the wrong one and fail. | Three doors to the road, no Selvi. Every blue and yellow order fails, every pink one is served. The doors changed before the first picture. |
 | 5 | One desk hides the rooms: a reverse proxy | One door. Selvi takes the order, the slip goes to the right room, the work comes back to the desk. During the loop two rooms change places: they tell Selvi, she changes her list, and nothing changes for the people. | One address in front. Two servers swap addresses behind it, and the settings of the reverse proxy change. | Nobody from outside is ever in a room. Every order reaches a room of its own colour. Nobody leaves with nothing, also just after a change. Her list always shows the true places. |
-| 6 | One job is done once for all rooms: TLS termination | Locked boxes come over the road. At the desk Selvi opens them. Open slips go to the rooms. Locked boxes go out. | Locked requests outside, open ones behind the proxy, locked answers. | On the road every box is closed. Behind the desk every slip is open. Only Selvi has a key. |
-| 7 | Forward or reverse: which side does it work for? | One long way for a locked box: student, Mani, road, Selvi, who opens it, then the open slip to a room, and back. | Phone, forward proxy, internet, reverse proxy, server, and back. | Every box passes both. It is closed until the desk and open behind it. The name outside the box after Mani is "Mani", never a student. What Mani gets comes from the desk, never from a room. No people of the town here. |
+| 6 | One job is done once for all rooms: TLS termination | Locked boxes come over the road. At the desk Selvi opens them. Now the colour is seen for the first time. Open slips go to the rooms. Locked boxes go out. | Locked requests outside, open ones behind the proxy, locked answers. | On the road every box is closed and grey, so nobody there can see which room it needs. Behind the desk every slip is open. Only Selvi has a key. |
+| 7 | Forward or reverse: which side does it work for? | One long way for a locked box: student, Mani, road, Selvi, who opens it, then the open slip to a room, and back. | Phone, forward proxy, internet, reverse proxy, server, and back. | Every box passes both. It is closed and grey until the desk, and open behind it. The name outside the box after Mani is "Mani", never a student. What Mani gets comes from the desk, never from a room. No people of the town here. |
 | 8 | The one in the middle can stop everything | Selvi leaves, the desk is empty, people turn back with nothing, rooms stand open and idle. Then Latha sits down and orders move. Then Selvi is back and Latha rests. | The reverse proxy stops, all requests fail, the second one takes over. | While the desk is empty no order reaches a room. While Latha or Selvi sits there, all are served. Never both at work. Boxes on the road are closed. Suggested loop: away at 3, Latha at 10, Selvi back at 20, end at 24. |
 | 9 | Where you meet it in real life | Many more people, all to the same desk, all three rooms busy. | Many requests, one address, all servers busy. | At least twice as many people as in step 5. Nobody leaves with nothing. Boxes on the road are closed. After the start all three rooms work. |
 
@@ -62,7 +62,7 @@ Group 1, "Who goes out for you?": hostel and three shops. Group 2, "What does th
 | `closed` bad | He cannot reuse what he cannot see | Three students want the same paper. Mani walks for every single box. | All papers that arrive are the same. Number of walks = number of papers. There is no pile of copies. |
 | `open` good | The shop does not learn who you are | Anu gives a slip to Guru, he walks, the price list comes back. | The book of the shop never shows Anu or her room. |
 | `open` bad | A stranger knows everything | Guru writes a line in his own book for every slip, "Room 1: snack shop". An ad paper is in every thing he brings. | His book has one line for each slip that he took. Every thing that he gives back has an ad. |
-| `rooms` good | A new room needs one new line | A fourth room, green, opens early in the loop. Selvi's list gets a fourth line, and only then green orders come. | One door. Every order goes to its own colour. Nobody leaves with nothing. |
+| `rooms` good | A new room needs one new line | A fourth room, green, opens early in the loop. Selvi's list gets a fourth line, and only then green slips come out of the boxes. | One door. Every order goes to its own colour. Nobody leaves with nothing. |
 | `rooms` bad | An old list sends everybody wrong | Selvi's list shows the old places. Blue and yellow orders go to the wrong room and come back with nothing. | Every blue and yellow order fails, every pink one is served. |
 | `share` good | Equal rooms, shared work | All rooms print. Orders go one, two, three. | The three rooms get the same number, one more or less. The line at the desk stays short. |
 | `share` bad | Sharing does not help a shared slow part | One cupboard behind the rooms, one hand at a time. Rooms wait there, the line at the desk grows, some leave. | At most one room at the cupboard. After the start at least one more room waits for it. |
@@ -75,15 +75,20 @@ Group 1, "Who goes out for you?": hostel and three shops. Group 2, "What does th
 
 Scene: the hostel, Mani, the road, Selvi and the print shop with three rooms, as in step 7. No people of the town.
 
+Who opens the boxes: with the desk, only Selvi has a key, and the rooms have none. When the learner takes the desk away, a key hangs in
+each room, and each room opens and locks its own boxes, before and after its work. So each room is a little slower, but nobody leaves for
+that reason. In Computer view each server then has its own certificate and does the work of HTTPS itself. When the desk is back, the keys in the
+rooms go away. Without the desk others can see to which door a box goes, but still not what is in it.
+
 | The learner can | What breaks | How to fix it |
 |---|---|---|
 | Switch: hostel helper (forward proxy) on or off | Off: the students walk themselves, and the book of the shop fills with room numbers | Turn it on again: from now on only "Mani" is written |
-| Switch: front desk (reverse proxy) on or off | Off alone: everything still works, because everybody knows the doors | |
-| Button: two rooms change places (two servers swap addresses) | With the desk: Selvi's list changes too, and nothing breaks. Without the desk: people go to the old doors and get nothing | Bring the desk back, or change the rooms back |
+| Switch: front desk (reverse proxy) on or off | Off alone: everybody still gets their work, because they know the doors. But now there are three keys, and each room must stop its work to open and lock every box | Turn it on again: one key, one door, and the rooms only do their work |
+| Button: two rooms change places (two servers swap addresses) | With the desk: Selvi's list changes too, and nothing breaks. Without the desk: people go to the old doors. The room there opens the box with its own key, sees that it is not its work, and they get nothing | Bring the desk back, or change the rooms back |
 | Tap Mani | He is at tea: the students get nothing, although the shop is open | Tap again, or turn the helper off, so that they walk themselves |
 | Tap Selvi | The desk is empty: nobody gets anything, although all rooms are open | Tap again, or turn the desk off |
 
-Live messages that are needed: all good with both; good, but the shop knows the rooms; good, but everybody must know all doors; rooms
+Live messages that are needed: all good with both; good, but the shop knows the rooms; good, but everybody must know all doors, and every room (server) must open its own locks; rooms
 changed and nobody noticed; wrong doors; Mani is away; Selvi is away. "Tap" works only for a person who is there.
 
 ## Ideas for the code (the Builder decides)
