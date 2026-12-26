@@ -16,3 +16,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - If somebody suddenly knows something new, such as a new address, say who told them.
 - What was introduced in one step, such as a locked box, stays in the later steps, or the words say why not.
 - If something is secret in the words, also its colour and its label must not show it.
+- If WebFetch cannot open a page of the official documentation, try it with `curl -sSL` before you say that it is blocked.
