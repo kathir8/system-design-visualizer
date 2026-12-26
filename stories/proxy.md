@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 1
 
 # Proxy and reverse proxy
@@ -123,3 +123,17 @@ the search tool, which showed text from the page. "Not seen" means that the page
 The Story checker said PASS in round 3 (11 problems in round 1, 2 in round 2, all fixed).
 - The box in step 7 needs two names: to "Print shop", from "Mani". In Computer view these are the website and the address that the request comes from.
 - The facts marked "Not seen", and most others, were read only in search results. The official pages were blocked then, but they open now. Check these facts there before the code samples are written.
+
+## Problems of the Final checker, round 1 (version a78a9a6e1a)
+
+1. "Try it yourself", Shop view: the text says "tap Mani", but a tap on Mani himself does nothing, on laptop and phone (0 of 40 taps reached the button). He is drawn over his button; only his empty place works. Computer view and Selvi work.
+2. Step 7, laptop: the "To / From" paper covers the name "Forward proxy" (7.5 s) and the name on the box (2.3 s, 7.9 s). At 8.4 s it covers the proxy or Mani, on the phone too.
+3. Step 7, all sizes: "From: Mani" / "From: 192.0.2.5" is red, but that is the good part of the step. Red is for a problem. In the books red means a known room, and Mani is dark.
+4. Phone pictures of steps 4, 5, 6, 8, 9 and of `rooms`, `copies` and `lock`, both days: some homes of the town stand on the road itself (`house` in `places.js`).
+5. Step 9, phone, Computer view: the name "Forward proxy" lies on the edge of the first town phone all the time, and on boxes that pass (3 of 60 s, first at 0.3 s).
+6. `gate` good and bad, phone, Computer view: the right half of the wall is missing (`H200` in `Stage.jsx`), so there is a way around the proxy, while the words say that all requests leave through one network.
+7. "Try it yourself", Selvi and Mani both away: the message says "The shop is open" / "The website is fine", but the desk is empty. The same message comes without the desk and with the rooms changed.
+8. "Try it yourself", wrong doors: the message says "people go to the old doors and get nothing", but photo orders are served and "Got it" goes up. Step 4 says "many" correctly.
+9. "Try it yourself", "It is fine again": after Mani is brought back, this message is gone in less than 1 s in 43 of 300 tries, and in less than 2.5 s in 97. The test in `sim.test.js` leaves out exactly the message that comes with the click.
+10. `open` bad, both views: the book says "1 lines".
+11. Squid sample, lines 7 to 9: the comment says only the router must send port 80 here, but Squid listens on 3129. The computer with Squid must turn port 80 to 3129 itself (NAT). See wiki.squid-cache.org/SquidFaq/InterceptionProxy.

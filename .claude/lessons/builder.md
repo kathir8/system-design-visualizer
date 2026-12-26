@@ -9,3 +9,6 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - An old message must go away soon after its line is gone.
 - If you change a topic after its review, even one word in the notes, the review is no longer valid.
 - If WebFetch cannot open a page of the official documentation, try it with `curl -sSL` before you say that it is blocked.
+- If the words say "tap X", test real taps on X itself in both views. Something drawn on top must not catch the tap.
+- Test how long every message of "Try it yourself" stays, also the one that comes with the click, and also when two things are broken together.
+- A house, a label or a wall in the phone layout is easy to get wrong. Look at each phone picture in both views, not only at the wide one.
