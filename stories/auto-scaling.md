@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 2
 
 # Auto scaling
@@ -130,13 +130,8 @@ Read on the official page, unless the last column says something else.
 
 One thing is simpler than in real life: many load balancers do not keep one line, the requests wait inside the servers. The rule and its result are the same.
 
-## Problems of the Story checker, round 1
+## For the Builder
 
-1. `types.js`, `out` bad and `up` good, computer, en and ta. Facts, contradiction. `out` bad: "One very big report is needed, and it cannot be split". `up` good, the same kind of report: "This report can use all three cores of one server". A job that cannot be split cannot use three cores; the topic `scaling` teaches exactly that. The Shop view differs too: three artists can share the bride's pattern, only the table is too small. True is only: the report cannot be split over two servers.
-2. `content.js` step 8, title, shop and computer, and the "why" of quiz question 4, en and ta. Picture and words. "Five artists wait for one grandmother", "now they all wait". The one or two artists who have a cone are drawing, so "all" and "five" are false.
-3. `content.js` step 6, shop and computer. Problem before the solution, and picture. "Yesterday Rani sent artists home in every break, and had to call them back each time" and "This is called flapping." The plan shows only three tables that never change. The learner never sees flapping in this step.
-4. `types.js`, `zero` good and bad, shop and computer. Who told them? No artist is there and Rani is not mentioned, so nobody can hear the bell or phone the artist. Computer: it never says what takes the order while no server runs. A small part that always watches is how scale to zero works.
-5. `types.js`, `room` gain, shop, en and ta. "There is always a place for one more table" ("eppavum edam kidaikum") is false. On the bad day the artist must stand and wait.
-6. Tanglish, respect. Step 9 shop and `target` good shop: "onnu pinnadi onna" is for things. For people: "oruthar pinnadi oruthar".
-7. `types.js`, `out` cost, shop, ta. "Endha artist-um yaarukum marudhani poda theriyanum" says "nobody". "Every person" is "yaaruku venaalum" or "ellarukum".
-8. `types.js`, spelling. `steps` gain computer: "nee-e" must be "neeye". "vela" and "velai" are both used. Use one spelling in both files.
+The Story checker said PASS in round 2 (8 problems in round 1, all fixed).
+- Type `zero` bad, "True all the time": "Every person waits for a whole ride" and "About every third person leaves" cannot both be proved. Prove this: everyone who is served waited for a whole ride, and the others left before the artist came.
+- Not confirmed on an official page: KEDA (keda.sh is blocked here, only seen in search results), and "a server starts in some seconds or some minutes".
