@@ -327,8 +327,7 @@ keeps the order, saves the work, publishes it, and talks to the owner. The owner
 | 3. Builder | `.claude/agents/builder.md` | the animation, the tests and the code samples |
 | 4. Final checker | `.claude/agents/final-checker.md` | tries to prove that the finished topic is wrong, and writes the review |
 
-The old chats on the laptop (branch 2, branch 3 and branch 4) only finish the topic that they are building, publish it, and stop.
-So CDN, Consistent hashing, and Publish and subscribe belong to them. Do not build these three until the owner says so.
+The old chats on the laptop (branch 2, branch 3 and branch 4) are finished. All their topics are on `main`.
 
 If your tool does not know these agents by name, start a normal agent and tell it to follow the file.
 Start a new agent for each topic, so that it reads the rules again. For a fix of the same topic, go on with the same agent if you can.
