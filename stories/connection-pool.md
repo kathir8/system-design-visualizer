@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 2
 
 # Connection pool
@@ -130,15 +130,11 @@ Things that are simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words for the Tanglish "kadai", because "kadaisi" (the end) is a normal word and is used in Computer view.
 
-## Problems of the Story checker, round 1
+## For the Builder, from the Story checker
 
-1. `content.js` step 8, both views, en and ta. Facts, contradiction. "The shops are rarely full at the same time, so two are enough." Each shop has its own two ropes, so a quiet shop does not help a full one; the type `own` bad day teaches exactly that. Two are enough only if each shop alone is calm enough for two.
-2. `content.js` step 8 against step 5. Contradiction. Step 5: six ropes are too many for two hands. Step 8 hangs up six ropes for the same two hands, and no sentence says why this is fine now. The true reason (few people today, so rarely more than three baskets move at once) is only in the plan.
-3. `types.js`, `session` good, shop, en and ta. Not the same in both views. "Raju takes the note off". Raju is the database. In the computer text the pool clears the setting, and the pool is Shanthi. The plan also says Shanthi on the `transaction` bad day.
-4. `content.js` recap, "What you gain", en and ta. Facts. "No request loses time with a new login." False after step 7 and on the `grow` bad day.
-5. `content.js` step 3, computer, ta. "Pool na ready-a vechu, ellarum pangu pottu use pannura oru kootam." "Kootam" is a crowd of people. The word "things" is missing.
-6. `types.js`, `own` gain, computer. English "Most database libraries have it built in", Tanglish "Neraya", which is "many". No source for "most".
-7. English word order. Step 1 computer: "Only with a connection the two can talk." `transaction`, real life, computer: "but only for a moment each one needs the database."
-8. Plan, step 5, numbers. The plan gives no crowd and no line at the start. With the crowd of steps 2 and 3 (1.2 a second) and no line, all six baskets never move together and no line grows. With 5 people in line at the start, all six moved 93% of the time, the rate fell from 1.33 to 0.79, and the line grew. So a line must stand there when Kavitha changes to six. At 1.4 a second the line did not get shorter after going back to three: the crowd must stay near 1.2, and the last part needs about 15 to 20 seconds.
-9. Plan, `shared` good against `own` bad. "nobody leaves". The same crowd (about 1.4 a second) and "one more stop" for each slip: three ropes serve at most 1.5. An extra stop of 0.3 s gave 7 waiting after 80 s, 0.5 s gave 16. Say how long the stop is, or that the crowd is smaller.
-10. Plan, "Things that are simpler than in real life". One is missing: six connections on two cores serve only about half as many as three. The plan's own source gives about 5 as a starting point for two cores and one disk, so in reality six is not far off. The words must not make it stronger, and the Builder must know that it is exaggerated.
+PASS in round 2 (10 problems in round 1, all fixed). Its own simulation says:
+- Step 5: the line was empty for a moment just after the change to six. With 7 people at the start, "There is always somebody in the line" is not safe. Start with a few more, or do not prove that sentence there.
+- `shared` good and step 8: people must come nearly evenly. With random arrivals, people left in `shared` good in 2 of 8 runs, and in step 8 more than three baskets moved at once 8 to 40% of the time.
+- "Try it yourself": six ropes get slow only if a line already stands there. If the learner goes directly to six with 1.4 a second or less, nothing got slow. Let a few people wait when the number changes to six, or set the crowd so that it always shows.
+- Step 8 has the longest text (up to 518 characters). Check on a small phone that the picture and the words start on the same screen.
+- PgBouncer, node-postgres, SQLAlchemy and HikariCP facts were not confirmed on their official websites, which are blocked here.
