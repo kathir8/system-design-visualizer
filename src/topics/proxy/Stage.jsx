@@ -1,5 +1,5 @@
 import { SHELF } from './sim.js'
-import { placesOf } from './places.js'
+import { placesOf, tagOf } from './places.js'
 
 const INK = '#171b3a'
 const RED = '#d6372c'
@@ -309,14 +309,14 @@ const tapOn = (change, fn, name, off) => change && {
 
 // A computer in the middle: the forward proxy or the reverse proxy.
 function Proxy({ at, name, nameAt, up = true, idle, stopped, k = 1, s, busy }) {
+  const lines = [...(nameAt.split ? name.split(' ') : [name]), ...(up ? [] : [stopped])]
   return (
     <g>
       <g transform={`translate(${at.x} ${at.y}) scale(${k})`} opacity={idle ? 0.55 : 1}>
         <rect x="-26" y="-25" width="52" height="50" rx="9" fill={!up ? '#fde3e0' : busy ? YELLOW : '#dbe3ff'} stroke={up ? INK : RED} strokeWidth="2.6" strokeDasharray={up ? undefined : '6 5'} />
         {up ? <path d="M-15-7H12M6-13l7 6-7 6M15 9H-12M-6 3l-7 6 7 6" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /> : <Cross r={11} w={5} />}
       </g>
-      <Txt x={nameAt.x} y={nameAt.y} s={s} c="s-line">{name}</Txt>
-      {!up && <Txt x={nameAt.x} y={nameAt.y + s + 1} s={s} c="s-bad s-line">{stopped}</Txt>}
+      {lines.map((l, i) => <Txt key={i} x={nameAt.x} y={nameAt.y + i * (s + 1)} s={s} c={l === stopped ? 's-bad s-line' : 's-line'} textAnchor={nameAt.anchor}>{l}</Txt>)}
     </g>
   )
 }
@@ -327,7 +327,7 @@ function Desk({ L, sim, skin, change }) {
   const s = L.tall ? 13 : 16
   const { keeper, cfg } = sim
   const up = keeper === 'selvi'
-  const tap = tapOn(change, (x) => x.setKeeper(x.keeper ? null : 'selvi'), say.selvi, !up)
+  const tap = tapOn(change, (x) => x.tapDesk(), say.selvi, !up)
   const lead = L.tall ? { x: 0, y: -4 } : { x: 0, y: 0 }
   if (machine) {
     return (
@@ -372,7 +372,7 @@ function Helper({ L, sim, skin, change }) {
     <g {...tap}>
       <circle cx={L.base.x} cy={L.base.y} r={L.tall ? 22 : 30} fill={sim.helperUp ? '#fff' : '#fde3e0'} stroke={sim.helperUp ? INK : RED} strokeWidth="1.8" strokeDasharray="4 5" />
       {!sim.helperUp && <g transform={`translate(${L.base.x} ${L.base.y})`}><Cross r={8} w={4} /></g>}
-      <Txt x={L.baseName.x} y={L.baseName.y} s={s} c={sim.helperUp ? 's-line' : 's-bad s-line'}>{sim.helperUp ? name : `${name}: ${say.away}`}</Txt>
+      <Txt x={L.baseName.x} y={L.baseName.y} s={s} textAnchor={L.baseName.anchor} c={sim.helperUp ? 's-line' : 's-bad s-line'}>{sim.helperUp ? name : `${name}: ${say.away}`}</Txt>
     </g>
   )
 }
@@ -449,7 +449,8 @@ export function Stage({ sim, skin, step, tall, change }) {
     if (o.failed && ['ret', 'pack'].includes(o.phase)) return <g><Slip {...{ o, sim, skin, tall, hideName: near(s) }} /><Cross r={8} /></g>
     return <Slip {...{ o, sim, skin, tall, mark: o.box && cfg.rule?.thing !== undefined && cfg.rule.thing === o.thing, hideName: near(s) || atEdge(s) || (machine && ['desk', 'pack'].includes(o.phase)) }} />
   }
-  const tag = cfg.single && slips.find((s) => sim.isClosed(s.order) && !['desk', 'pack'].includes(s.order.phase))
+  const named = cfg.single && slips.find((s) => sim.isClosed(s.order) && !['desk', 'pack'].includes(s.order.phase))
+  const tag = named && tagOf(L, named)
 
   return (
     <svg viewBox={`0 0 ${L.W} ${L.H}`} role={change ? 'group' : 'img'} aria-label={step?.title}>
@@ -458,10 +459,11 @@ export function Stage({ sim, skin, step, tall, change }) {
       {!print && sim.helper === 'gate' && (
         <g stroke="#7a4a21" strokeWidth="8" strokeLinecap="round">
           {tall
-            ? <path d={`M4 ${L.wall.y}H${L.base.x - 34}M${L.base.x + 34} ${L.wall.y}H${machine ? 200 : 376}`} />
-            : <path d={`M${L.wall.x} 4V${L.base.y - 44}M${L.wall.x} ${L.base.y + 74}V${L.H - 4}`} />}
+            ? <path d={`M4 ${L.wall.y}H${L.base.x - 34}M${L.base.x + 34} ${L.wall.y}H376`} />
+            : <path d={`M${L.wall.x} 4V${L.base.y - 44}M${L.wall.x} ${L.base.y + (machine ? 90 : 74)}V${L.H - 4}`} />}
         </g>
       )}
+      {tag?.string && <path d={`M${tag.string[0].x} ${tag.string[0].y}L${tag.string[1].x} ${tag.string[1].y}`} stroke={INK} strokeWidth="1.8" />}
       <Hostel {...{ L, sim, skin }} />
       {town.map((a) => {
         const { x, y } = homeOf(a)
@@ -502,10 +504,12 @@ export function Stage({ sim, skin, step, tall, change }) {
         </g>
       )}
       {!machine && <Helper {...{ L, sim, skin, change }} />}
-      {cfg.notes && <Book box={L.notes} title={say.notes} lines={sim.notes.map((l) => ({ ...l, text: `${byName(l, skin)}: ${say.shops[l.need]}` }))} {...{ skin, tall }} count={`${sim.notes.length} lines`} />}
+      {cfg.notes && <Book box={L.notes} title={say.notes} lines={sim.notes.map((l) => ({ ...l, text: `${byName(l, skin)}: ${say.shops[l.need]}` }))} {...{ skin, tall }} count={`${sim.notes.length} ${sim.notes.length === 1 ? 'line' : 'lines'}`} />}
 
       {!machine && [...people].sort((a, b) => a.y - b.y).map((p) => (
-        <g key={p.key} transform={`translate(${p.x} ${p.y}) scale(${p.home && tall ? 0.95 : k})`}>
+        // A tap on the helper himself works too, wherever he is. All the others let a tap through.
+        <g key={p.key} transform={`translate(${p.x} ${p.y}) scale(${p.home && tall ? 0.95 : k})`} {...(p.helper && change ? { className: 'tap', onClick: () => change((x) => x.tapHelper()) } : { pointerEvents: 'none' })}>
+          {p.helper && change && <circle r="21" fill="transparent" />}
           <Person shirt={p.helper ? (sim.helper === 'guru' ? '#5b6078' : YELLOW) : p.who.kind === 'student' ? SHIRTS[p.who.i] : TOWN[p.who.i % 8]}
             staff={p.helper && sim.helper !== 'guru'} look={p.helper ? (sim.helper === 'guru' ? 'dark' : '') : p.who.kind === 'student' ? (p.who.i % 2 ? '' : 'long') : p.who.i % 3 ? '' : 'long'} sad={sad(p)} />
           {p.home && p.who.has && <g transform={tall ? 'translate(11 9) scale(.75)' : 'translate(14 9) scale(.85)'}><Had has={p.who.has} sim={sim} skin={skin} /></g>}
@@ -517,30 +521,23 @@ export function Stage({ sim, skin, step, tall, change }) {
       {machine && print && sim.desk && <Desk {...{ L, sim, skin, change }} />}
       {machine && print && sim.desk && sim.box && deskWork.length > 0 && <g pointerEvents="none" transform={`translate(${(sim.keeper === 'latha' ? L.second : L.desk).x + 24} ${L.desk.y + (sim.keeper === 'latha' ? L.second.y - L.desk.y : 0) - 22})`}><Padlock k={1.2} open={deskWork.some((s) => s.order.phase === 'desk')} /></g>}
       {machine && <Helper {...{ L, sim, skin, change }} />}
-      {tag && <Tag {...{ s: tag, L, skin, k }} />}
+      {tag && <Tag {...{ o: named.order, tag, tall, skin }} />}
     </svg>
   )
 }
 
 // The names outside the box: where it goes, and who sent it.
-function Tag({ s, L, skin }) {
+function Tag({ o, tag, tall, skin }) {
   const say = words[skin]
-  const { order: o } = s
   const me = skin === 'shop' ? `Room ${o.who.i + 1}` : say.names[o.who.i]
   const mani = skin === 'shop' ? 'Mani' : PROXY
   const first = ['hand', 'yard', 'give', 'look', 'take', 'home'].includes(o.phase) // before the helper, or after him
   const lines = o.got ? [`To: ${first ? me : mani}`, `From: ${say.to}`] : [`To: ${say.to}`, `From: ${first ? me : mani}`]
-  const w = L.tall ? 104 : 132
-  const h = L.tall ? 34 : 42
-  const lower = L.tall ? 0 : Math.min(1, Math.max(0, (s.y - 120) / 48)) * 36 * (s.x < L.base.x ? 1 : 0)
-  // Near the shop the names go below the box, so that they do not cover the list of the desk.
-  const under = L.tall ? 0 : Math.min(1, Math.max(0, (s.x - L.base.x - 20) / 70))
-  const x = Math.min(L.W - w - 3, s.x + (L.tall ? 24 : 28) - under * 100)
-  const y = s.y - h / 2 + 8 + lower + under * 48
+  // Green when the shop reads only the name of the one in the middle: that is the good part.
   return (
-    <g transform={`translate(${x} ${y})`} pointerEvents="none">
-      <rect width={w} height={h} rx="5" fill="#fff" stroke={INK} strokeWidth="1.8" />
-      {lines.map((l, i) => <Txt key={i} x="7" y={(L.tall ? 14 : 17) + i * (L.tall ? 14 : 17)} s={L.tall ? 12.5 : 15.5} textAnchor="start" c={!o.got && i === 1 ? 's-bad' : ''}>{l}</Txt>)}
+    <g transform={`translate(${tag.x} ${tag.y})`} pointerEvents="none">
+      <rect width={tag.w} height={tag.h} rx="5" fill="#fff" stroke={INK} strokeWidth="1.8" />
+      {lines.map((l, i) => <Txt key={i} x="7" y={(tall ? 14 : 17) + i * (tall ? 14 : 17)} s={tall ? 12.5 : 15.5} textAnchor="start" c={!o.got && !first && i === 1 ? 's-good' : ''}>{l}</Txt>)}
     </g>
   )
 }

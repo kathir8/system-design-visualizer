@@ -13,6 +13,7 @@ export const MOVE = 1.4 // two rooms change places
 export const LOCK = 1.4 // a new lock at the desk
 export const LINE = 6 // people who can stand in the line of the shared shop
 export const SHELF = 2 // seconds at the one cupboard
+const READ = 3.2 // seconds that a message needs, so that it can be read
 const WAITS = 0.9 // seconds until somebody sees that nobody is there
 
 const ROAD = ['out', 'back']
@@ -57,6 +58,7 @@ export class Sim {
     this.wantSwap = false
     this.moving = 0
     this.movedAt = -Infinity
+    this.toldAt = -Infinity // when two rooms moved and only the desk had to know
 
     this.askers = [
       ...Array.from({ length: cfg.students ?? 0 }, (_, i) => ({ kind: 'student', i, k: 0, rest: 0.3 + i * (cfg.apart ?? 1.3), order: null, has: null })),
@@ -167,7 +169,7 @@ export class Sim {
 
   tapHelper() {
     this.helperUp = !this.helperUp
-    if (this.helperUp) return
+    if (this.helperUp) return this.touch()
     const o = this.carrying
     if (!o || o.phase === 'take' || o.failed) return
     this.fail(o)
@@ -175,6 +177,19 @@ export class Sim {
     else if (o.phase === 'out') { const { t } = o; this.go(o, 'back'); o.t = 1 - t }
     else if (o.phase === 'line') this.go(o, 'back')
     else if (INSIDE.includes(o.phase)) this.drop(o)
+  }
+
+  tapDesk() {
+    this.setKeeper(this.keeper ? null : 'selvi')
+    this.touch()
+  }
+
+  // After a click a message must stay long enough to be read. So the sad ones stay at home for a moment,
+  // and a message that is nearly over does not come back.
+  touch() {
+    if (this.time - this.toldAt > 12 - READ) this.toldAt = -Infinity
+    if (this.broken) return
+    for (const a of this.askers) if (!a.order && a.has && !a.has.got) a.rest = Math.max(a.rest, READ)
   }
 
   setKeeper(who) {
@@ -192,7 +207,11 @@ export class Sim {
 
   // A new rule starts with an empty road.
   clear() {
-    for (const o of this.orders) { o.who.order = null; o.who.rest = 0.4 + o.who.i * 1.1 }
+    for (const o of this.orders) {
+      o.who.order = null
+      o.who.rest = 0.4 + o.who.i * 1.1
+      if (o.failed) o.who.has = { need: o.need, got: false } // still sad, now at home
+    }
     this.orders = []
     this.carrying = null
     for (const r of this.rooms) r.busy = null
@@ -202,13 +221,16 @@ export class Sim {
     this.helper = on ? 'mani' : null
     this.helperUp = true
     this.clear()
+    this.touch()
   }
 
   setDesk(on) {
     this.desk = on
     this.keeper = 'selvi'
     this.list = [...this.at]
+    this.toldAt = -Infinity
     this.clear()
+    this.touch()
   }
 
   events() {
@@ -375,10 +397,11 @@ export class Sim {
     if (!this.wantSwap || this.moving > 0) return
     if (this.orders.some((o) => o.place >= 0 && this.kindAt(o.place) < 2 && ['in', 'queue', 'work'].includes(o.phase))) return
     ;[this.at[0], this.at[1]] = [this.at[1], this.at[0]]
-    if (this.desk) this.list = [...this.at]
+    if (this.desk) { this.list = [...this.at]; this.toldAt = this.time }
     this.wantSwap = false
     this.moving = MOVE
     this.movedAt = this.time
+    if (!this.desk) this.touch()
   }
 
   kindAt(place) {
@@ -472,17 +495,22 @@ export class Sim {
   }
 
   get sad() {
-    return this.orders.some((o) => o.failed) || this.askers.some((a) => a.has && !a.has.got) || this.time - this.lostAt < 4
+    return this.orders.some((o) => o.failed || o.wrong) || this.askers.some((a) => a.has && !a.has.got)
+  }
+
+  // What is broken now. Two things can be broken together.
+  get broken() {
+    const inside = this.desk ? (this.keeper ? null : 'deskEmpty') : this.doorsRight ? null : 'wrongDoors'
+    if (!this.helper || this.helperUp) return inside
+    return { deskEmpty: 'bothAway', wrongDoors: 'awayAndWrong' }[inside] ?? 'helperAway'
   }
 
   get mood() {
-    if (this.helper && !this.helperUp) return 'helperAway'
-    if (this.desk && !this.keeper) return 'deskEmpty'
-    if (!this.desk && !this.doorsRight) return 'wrongDoors'
+    if (this.broken) return this.broken
     // Somebody is still on the way home with nothing.
     if (this.sad) return 'backAgain'
     // This message is not shown when only a moment of it is left.
-    if (this.desk && this.time - this.movedAt < 12 && this.sadAt < this.movedAt + 8) return 'moved'
+    if (this.desk && this.time - this.toldAt < 12 && this.sadAt < this.toldAt + 8) return 'moved'
     if (!this.desk) return this.helper ? 'allDoors' : 'allDoorsKnown'
     return this.helper ? 'good' : 'knows'
   }

@@ -16,7 +16,7 @@ const click = (s, roll) => {
   if (w < 0.2) s.setHelper(!s.helper)
   else if (w < 0.4) s.setDesk(!s.desk)
   else if (w < 0.6) s.swap()
-  else if (w < 0.8) { if (s.helper) s.tapHelper() } else if (s.desk) s.setKeeper(s.keeper ? null : 'selvi')
+  else if (w < 0.8) { if (s.helper) s.tapHelper() } else if (s.desk) s.tapDesk()
 }
 
 test('the shops know the rooms only while nobody goes for the students', () => {
@@ -101,7 +101,7 @@ test('the learner can break it and repair it', () => {
   assert.equal(s.lost, lost)
   s.setDesk(true)
 
-  for (const [name, stop, go] of [['helperAway', () => s.tapHelper(), () => s.tapHelper()], ['deskEmpty', () => s.setKeeper(null), () => s.setKeeper('selvi')]]) {
+  for (const [name, stop, go] of [['helperAway', () => s.tapHelper(), () => s.tapHelper()], ['deskEmpty', () => s.tapDesk(), () => s.tapDesk()]]) {
     run(s, 12)
     stop()
     const { done } = s
@@ -131,7 +131,8 @@ test('whatever the learner clicks: nobody is stuck, and every message is true an
       if (roll() < 0.004) { click(s, roll); clicked = s.time }
       for (const o of s.orders) assert.ok(s.time - o.born < 45, `seed ${seed}: an order is stuck in ${o.phase}`)
       if (s.mood !== mood) {
-        if (Math.max(clicked, s.movedAt) < since) // the rooms move only when their work is done
+        // Also the message that comes with a click stays. Only a new click, or the rooms when they move, may change it.
+        if (Math.max(clicked, s.movedAt) <= since)
           assert.ok(s.time - since > 2.5, `seed ${seed}: ${mood} stayed only ${(s.time - since).toFixed(2)}`)
         mood = s.mood
         since = s.time
@@ -146,4 +147,49 @@ test('whatever the learner clicks: nobody is stuck, and every message is true an
     })
   }
   assert.equal(bad, 0, `${bad} of ${good} looks: a good message beside a sad face`)
+})
+test('every message is true, also when two things are broken together', () => {
+  for (const helper of ['off', 'up', 'away']) for (const desk of ['off', 'up', 'away']) for (const swap of [false, true]) {
+    const s = new Sim(tryIt.sim)
+    if (helper === 'off') s.setHelper(false)
+    if (desk === 'off') s.setDesk(false)
+    if (swap) s.swap()
+    run(s, 25)
+    if (helper === 'away') s.tapHelper()
+    if (desk === 'away') s.tapDesk()
+    run(s, 25)
+    const { done, lost, mood } = s
+    const made = s.rooms.map((r) => r.made)
+    run(s, 60)
+    const name = `${helper} ${desk} ${swap}: ${mood}`
+    const wrong = desk === 'off' && swap
+    assert.equal(s.mood, mood, name)
+    assert.equal(Boolean(moods[mood].ok), helper !== 'away' && desk !== 'away' && !wrong, name)
+    for (const view of ['shop', 'computer']) {
+      const { en } = moods[mood][view]
+      if (desk === 'away') assert.ok(!/shop is open|website is fine|proxy is on/i.test(en) && /Selvi|reverse proxy is stopped|both proxies/i.test(en), name)
+      if (helper === 'away') assert.ok(/Mani|forward proxy is stopped|both proxies/i.test(en), name)
+      if (wrong) assert.ok(/changed places|swapped addresses/.test(en), name)
+      if (/nobody gets|every request fails|students get nothing|No request/i.test(en)) assert.ok(s.done === done && s.lost > lost, `${name}: somebody is served`)
+      if (/\bmany\b/.test(en)) assert.ok(s.lost > lost && s.done > done, `${name}: many, but not all`)
+      if (moods[mood].ok) assert.ok(s.done > done && s.lost === lost, name)
+    }
+    if (mood === 'wrongDoors') assert.ok(s.rooms[2].made > made[2] && s.rooms[0].made + s.rooms[1].made === made[0] + made[1], 'only photos are served')
+  }
+})
+test('“It is fine again” is seen beside sad faces, and long enough', () => {
+  let seen = 0
+  for (let i = 0; i < 300; i++) {
+    const s = run(new Sim(tryIt.sim), 5 + (i % 17) * 0.7)
+    const tap = i % 2 ? () => s.tapHelper() : () => s.tapDesk()
+    tap()
+    run(s, 3 + i * 0.043)
+    tap()
+    const first = s.mood
+    let stay = 0
+    while (s.mood === first && stay < 10) { s.step(1 / 60); stay += 1 / 60 }
+    if (first === 'backAgain') seen++
+    assert.ok(stay > 3, `try ${i}: ${first} stayed only ${stay.toFixed(2)}`)
+  }
+  assert.ok(seen > 250, `${seen}`)
 })
