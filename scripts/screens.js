@@ -10,6 +10,8 @@ const SIZES = [[320, 640], [360, 740], [768, 1024], [740, 360], [1366, 768], [19
 const MOMENTS = [0, 6.4, 13.3, 27.7, 45.5, 70.6] // seconds after the start; 0 is the very first picture
 
 const openBrowser = async () => {
+  // Claude cloud has Chrome in another place, and says where in CHROME_PATH.
+  if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH })
   for (const channel of ['chrome', 'msedge']) {
     try { return await chromium.launch({ channel }) } catch { /* try the next one */ }
   }
