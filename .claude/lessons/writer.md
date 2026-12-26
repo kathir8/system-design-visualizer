@@ -22,3 +22,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - If a problem gets its name in a step, the learner must see that problem in that step, not only read about it.
 - Do not say "it costs almost nothing" before you looked for every fee, such as the fee for data that goes out.
 - A bad day must not teach that something is impossible when only one part of it is.
+- Give the Builder the numbers (how many come, how fast, who waits at the start) and calculate that the line really grows or shrinks.
