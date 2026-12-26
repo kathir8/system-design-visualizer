@@ -122,4 +122,4 @@ the search tool, which showed text from the page. "Not seen" means that the page
 
 The Story checker said PASS in round 3 (11 problems in round 1, 2 in round 2, all fixed).
 - The box in step 7 needs two names: to "Print shop", from "Mani". In Computer view these are the website and the address that the request comes from.
-- The facts marked "Not seen", and most others, were read only in search results. nginx.org, kubernetes.io and other pages were blocked in Claude cloud. Open the official pages before the code samples are written.
+- The facts marked "Not seen", and most others, were read only in search results. The official pages were blocked then, but they open now. Check these facts there before the code samples are written.
