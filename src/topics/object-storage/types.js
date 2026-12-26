@@ -26,11 +26,11 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Now people also come to Room 2 and ask about the register. But the cupboard belongs to Room 1, and the helper of Room 2 cannot open it. Room 1 answers every question. Everybody in Room 2 goes home with nothing.',
-            'Ippo Room 2 kum per vandhu register pathi kekuranga. Aana cupboard Room 1 ku sondham, Room 2 helper-aala adha thorakka mudiyadhu. Room 1 ella kelvikum badhil solludhu. Room 2 ku vandha ellarum verum kaiyoda poranga.'),
+            'Now people also come to Room 2 and ask about the register. But the cupboard opens only into Room 1. So for every question, the helper of Room 2 must ask the helper of Room 1. That works, but now Room 1 does the work for both rooms. Too many people come, the lines grow, and some give up and leave.',
+            'Ippo Room 2 kum per vandhu register pathi kekuranga. Aana cupboard-a Room 1 la irundhu mattum thaan thorakka mudiyum. So ovvoru kelvikum Room 2 helper, Room 1 helper kitta kekanum. Badhil kidaikudhu, aana ippo rendu room velaiyum Room 1 thaan seiyudhu. Romba neraya per varanga, line perusa aagudhu, sila per kaduppu aagi kelambidranga.'),
           computer: words(
-            'Now requests also come to Server 2, and they need the same data. But this disk is connected to Server 1 only, and Server 2 cannot read it. Server 1 answers every request. Every request on Server 2 fails.',
-            'Ippo Server 2 kum request varudhu, adhukum adhe data venum. Aana indha disk Server 1 oda mattum thaan connect aagi iruku, Server 2 adha padika mudiyadhu. Server 1 ella request-kum badhil kudukudhu. Server 2 ku vandha ella request-um fail aagudhu.'),
+            'Now requests also come to Server 2, and they need the same data. But this disk is connected to Server 1 only. So for every request, Server 2 must ask the database on Server 1. That works, but now Server 1 does the work for both. Too many requests come, they pile up, and some fail.',
+            'Ippo Server 2 kum request varudhu, adhukum adhe data venum. Aana indha disk Server 1 oda mattum thaan connect aagi iruku. So ovvoru request-kum Server 2, Server 1 la irukura database kitta kekanum. Badhil kidaikudhu, aana ippo rendu perukum Server 1 thaan vela seiyudhu. Romba neraya request varudhu, serndhutte pogudhu, sila fail aagudhu.'),
         },
         gain: {
           shop: words('It is very quick, and you can change one small part and leave the rest alone.', 'Romba vegam. Oru chinna part-a mattum maathalam, matha edhaiyum thoda vendam.'),
@@ -96,8 +96,8 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Children paint one very long picture together, and every moment somebody has one more dot for it. But in the storehouse nobody paints. So for each dot, the whole long picture comes out, gets its dot, and is carried back again. The next dots are already waiting, and there are more and more of them.',
-            'Pasanga ellam serndhu romba neelamana oru padam varaiyuranga, ovvoru nodiyum yaaravadhu innoru pulli vekkanum nu irukanga. Aana godown la yaarum padam varaiya maatanga. So ovvoru pullikum andha muzhu padamum veliya vandhu, pulli vechu, marubadiyum ulla poganum. Adutha pulli ellam wait pannudhu, adhu innum innum adhigam aagudhu.'),
+            'Children paint one very long picture together, and every moment somebody has one more dot for it. But in the storehouse nobody paints. So for each dot, somebody takes a copy of the whole long picture, puts the dot on it, and hands in the whole picture again. The next dots are already waiting, and there are more and more of them.',
+            'Pasanga ellam serndhu romba neelamana oru padam varaiyuranga, ovvoru nodiyum yaaravadhu innoru pulli vekkanum nu irukanga. Aana godown la yaarum padam varaiya maatanga. So ovvoru pullikum oruthar andha muzhu padathuku oru copy vaangi, pulli vechu, muzhu padathaiyum marubadiyum kudukanum. Adutha pulli ellam wait pannudhu, adhu innum innum adhigam aagudhu.'),
           computer: words(
             'An app writes a diary of everything that happens, one short line every moment. But a normal object cannot get one more line. So for each line, the app sends the whole long file again. The next lines are already waiting, and there are more and more of them.',
             'Oru app nadakuradha ellam oru diary la ezhudhudhu, ovvoru nodiyum oru chinna line. Aana oru saadharana object la innoru line serka mudiyadhu. So ovvoru line-kum app andha muzhu file-aiyum marubadiyum anuppudhu. Adutha line ellam wait pannudhu, adhu innum innum adhigam aagudhu.'),
@@ -128,11 +128,11 @@ export const typeGroups = [
         id: 'hot', name: 'On the front shelf', tech: 'Hot storage (standard)',
         good: {
           shop: words(
-            'These are the paintings of this week, and everybody wants a copy. They stand on the front shelf. The rent for this shelf is high, but there is no extra fee for a copy. So it does not matter how many people come.',
-            'Idhellam indha vaarathu padam, ellarukum copy venum. Adhu front shelf la iruku. Indha shelf-ku vaadagai adhigam, aana copy edukka thani kaasu illa. So evlo per vandhaalum paravala.'),
+            'These are the paintings of this week, and everybody wants a copy. They stand on the front shelf. The rent for this shelf is high, but taking from it costs nearly nothing. Leela pays only the paper for each copy, and she pays that on every shelf. So this is the right place for paintings that many people want.',
+            'Idhellam indha vaarathu padam, ellarukum copy venum. Adhu front shelf la iruku. Indha shelf-ku vaadagai adhigam, aana inga irundhu edukka kitta thatta kaasu illa. Ovvoru copy-kum paper-ku mattum Leela kaasu kudukuranga, adhu endha shelf-kum undu. So neraya per kekura padathuku idhu thaan sariyana edam.'),
           computer: words(
-            'These are the photos of this week, and everybody opens them. They are in hot storage. Keeping them there costs more, but reading them costs very little. So it does not matter how many requests come.',
-            'Idhellam indha vaarathu photo, ellarum open pannuranga. Adhu hot storage la iruku. Anga vekka selavu adhigam, aana padika romba kammi selavu. So evlo request vandhaalum paravala.'),
+            'These are the photos of this week, and everybody opens them. They are in hot storage. Keeping them there costs more, but each read costs very little. The team also pays for the data that goes out to the phones, and that is so for every kind of storage. So this is the right place for photos that many people open.',
+            'Idhellam indha vaarathu photo, ellarum open pannuranga. Adhu hot storage la iruku. Anga vekka selavu adhigam, aana ovvoru thadava padika romba kammi selavu. Phone-ku veliya pora data-kum team kaasu kattudhu, adhu ella vagai storage-kum undu. So neraya per open pannura photo-ku idhu thaan sariyana edam.'),
         },
         bad: {
           shop: words(
@@ -143,12 +143,12 @@ export const typeGroups = [
             'Indha photo ellam anju varusham pazhasu. Innum hot storage laye iruku, oru request kooda varala. Maasa maasam team ovvonnukum adhiga kaasu kattudhu, paaka oru aal kooda illa.'),
         },
         gain: {
-          shop: words('You get a copy at once, and as many as you like for no extra fee.', 'Copy udane kidaikum, evlo venaalum edukalam, thani kaasu illa.'),
-          computer: words('The file comes at once, and reading it many times costs very little.', 'File udane varum, evlo thadava padichaalum selavu romba kammi.'),
+          shop: words('You get a copy at once, and many copies cost less here than on any other shelf.', 'Copy udane kidaikum. Neraya copy edutha, matha shelf-a vida inga selavu kammi.'),
+          computer: words('The file comes at once, and a file that many people read costs less here than in the other kinds.', 'File udane varum. Neraya per padikura file-ku, matha vagaiya vida inga selavu kammi.'),
         },
         cost: {
-          shop: words('This shelf has the highest rent.', 'Irukuradhulaye indha shelf-ku thaan vaadagai adhigam.'),
-          computer: words('Of these places, keeping a file here costs the most.', 'Indha edangal la, oru file-a vekka inga thaan selavu adhigam.'),
+          shop: words('This shelf has the highest rent. And the paper for each copy costs something here too.', 'Irukuradhulaye indha shelf-ku thaan vaadagai adhigam. Ovvoru copy-kum paper selavu ingayum undu.'),
+          computer: words('Of these kinds, keeping a file here costs the most. And you still pay for the data that goes out.', 'Indha vagaigal la, oru file-a vekka inga thaan selavu adhigam. Veliya pora data-kum kaasu kattanum.'),
         },
         when: {
           shop: words('People ask for it often, or you do not know yet how often they will.', 'Adikadi kekuranga na, illana evlo adikadi kepanga nu innum theriyala na.'),
@@ -172,10 +172,10 @@ export const typeGroups = [
         bad: {
           shop: words(
             'Mala wins a big prize, and suddenly the whole town wants her old painting. Everybody gets a copy at once. But Leela pays the fee for every single copy. Soon she has paid more than the front shelf would cost.',
-            'Mala oru periya parisu jeyichuta, thideer nu oorukey avaloda pazhaya padam venum. Ellarukum copy udane kidaikudhu. Aana ovvoru copy-kum Leela kaasu kudukanum. Seekirame front shelf-ku aagura selava vida adhigama kuduthutanga.'),
+            'Mala oru periya parisu jeyichutanga, thideer nu oorukey avanga pazhaya padam venum. Ellarukum copy udane kidaikudhu. Aana ovvoru copy-kum Leela kaasu kudukanum. Seekirame front shelf-ku aagura selava vida adhigama kuduthutanga.'),
           computer: words(
             'Mala wins a big prize, and suddenly everybody opens her old photo. Every request gets it at once. But the team pays the fee each time. Soon it has paid more than hot storage would cost.',
-            'Mala oru periya parisu jeyichuta, thideer nu ellarum avaloda pazhaya photo-va open pannuranga. Ella request-kum udane kidaikudhu. Aana ovvoru thadavaiyum team kaasu kattanum. Seekirame hot storage-ku aagura selava vida adhigama kattiduchu.'),
+            'Mala oru periya parisu jeyichutanga, thideer nu ellarum avanga pazhaya photo-va open pannuranga. Ella request-kum udane kidaikudhu. Aana ovvoru thadavaiyum team kaasu kattanum. Seekirame hot storage-ku aagura selava vida adhigama kattiduchu.'),
         },
         gain: {
           shop: words('The rent is lower, and a copy still comes at once.', 'Vaadagai kammi, aanalum copy udane kidaikum.'),

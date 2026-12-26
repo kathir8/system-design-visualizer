@@ -10,15 +10,15 @@ export const steps = [
       ta: 'Leela oru chinna art kadai vechirukanga. Pasanga avanga varanja padatha kondu varanga, Leela ovvonnaiyum register la otti vekkuranga. Family la irundhu vandhu color copy vaanguranga. Dhinamum register innum thadi aagudhu. Oru thatha “Mala padam kuduthaala?” nu mattum thaan kekuranga. Aana avar wait pannanum, yenna Leela innum oru periya padathoda busy.',
     },
     computer: {
-      en: 'In a school app, children save photos of their drawings. The app puts each photo inside its database. Photos are big, so the database gets bigger every day. One request only asks, “Did Mala save a photo?” The answer is tiny. But it must wait, because the database is still busy with a big photo.',
-      ta: 'Oru school app la pasanga avanga varanjadha photo eduthu save pannuranga. App ovvoru photo-vaiyum database kulla vekkudhu. Photo ellam perusu, so dhinamum database innum perusu aagudhu. Oru request “Mala photo save pannaala?” nu mattum thaan kekudhu. Badhil romba chinnadhu. Aana adhu wait pannanum, yenna database innum oru periya photo-voda busy.',
+      en: 'In a school app, children save photos of their drawings. The app puts each photo inside its database. Families open these photos on their phones. Photos are big, so the database gets bigger every day. One request only asks, “Did Mala save a photo?” The answer is tiny. But it must wait, because the database is still busy with a big photo.',
+      ta: 'Oru school app la pasanga avanga varanjadha photo eduthu save pannuranga. App ovvoru photo-vaiyum database kulla vekkudhu. Family ellam andha photo-va phone la open pannuranga. Photo ellam perusu, so dhinamum database innum perusu aagudhu. Oru request “Mala photo save pannaala?” nu mattum thaan kekudhu. Badhil romba chinnadhu. Aana adhu wait pannanum, yenna database innum oru periya photo-voda busy.',
     },
   },
   {
     title: 'A cupboard in each room',
     shop: {
       en: 'Now the register has only a short line for each painting. The painting itself lies in a cupboard. The shop has two rooms, and each helper looks only in the cupboard of that room. Mala gave her boat in Room 1. Grandma comes to Room 2. The register knows the boat, but it is not in this cupboard. Some people get a copy, others go home with nothing.',
-      ta: 'Ippo register la ovvoru padathukum oru chinna line mattum thaan. Padam oru cupboard la iruku. Kadai la rendu room, ovvoru helper-um andha room oda cupboard la mattum thaan paapanga. Mala avaloda boat padatha Room 1 la kudutha. Paatti Room 2 ku varanga. Register-ku andha boat theriyum, aana indha cupboard la adhu illa. Sila perukku copy kidaikudhu, sila per verum kaiyoda poranga.',
+      ta: 'Ippo register la ovvoru padathukum oru chinna line mattum thaan. Padam oru cupboard la iruku. Kadai la rendu room, ovvoru helper-um andha room oda cupboard la mattum thaan paapanga. Mala avanga boat padatha Room 1 la kuduthanga. Paatti Room 2 ku varanga. Register-ku andha boat theriyum, aana indha cupboard la adhu illa. Sila perukku copy kidaikudhu, sila per verum kaiyoda poranga.',
     },
     computer: {
       en: 'Now the database has only a short line for each photo. The photo itself is a file on the disk of a server. The app has two servers, and each looks only on its own disk. Mala’s photo was saved on Server 1. The next request comes to Server 2. The database knows the photo, but it is not on this disk. Some requests get a photo, others fail.',
@@ -50,34 +50,34 @@ export const steps = [
   {
     title: 'Give it a name, get it back by name',
     shop: {
-      en: 'Across the road is a big storehouse. Leela rents a part of it. A helper gives a painting at a window, with a name on it: boat-17. The workers put it where there is place, and add a new shelf when they need one. Later a helper only says “boat-17” and gets a copy. No drawers, no folders. The register keeps the name.',
-      ta: 'Road-ku andha pakkam oru periya godown iruku. Leela adhula oru pangu vaadagaiku eduthutanga. Helper oru window la padatha kudukuranga, adhu mela oru peru: boat-17. Anga vela seiyuravanga edam irukura edathula vekkuranga, thevai na pudhu shelf podranga. Apram helper “boat-17” nu mattum sonna podhum, copy kidaikum. Drawer illa, folder illa. Andha pera register nyabagam vechukum.',
+      en: 'Across the road is a big storehouse. Leela rents a part of it. A helper gives a painting at a window, with a name on it: boat-17. The workers put it where there is place, and write the place in their own list. They add a new shelf when they need one. Later a helper only says “boat-17” and gets a copy. No drawers, no folders. The register keeps the name.',
+      ta: 'Road-ku andha pakkam oru periya godown iruku. Leela adhula oru pangu vaadagaiku eduthutanga. Helper oru window la padatha kudukuranga, adhu mela oru peru: boat-17. Anga vela seiyuravanga edam irukura edathula vechutu, adhu enga iruku nu avanga list la ezhudhikuranga. Thevai na pudhu shelf podranga. Apram helper “boat-17” nu mattum sonna podhum, copy kidaikum. Drawer illa, folder illa. Andha pera register nyabagam vechukum.',
     },
     computer: {
-      en: 'This is object storage. A photo and a few facts about it are kept together as one object. Each object has a name, called the key: boat-17. All photos of this app are in one bucket, and the storage grows by itself. A server only says the key and gets the photo. There are no real folders. The database keeps the key.',
-      ta: 'Idhu thaan object storage. Oru photo-vum adha pathina sila vishayamum serndhu oru object. Ovvoru object-kum oru peru iruku, adhuku peru key: boat-17. Indha app oda ella photo-vum oru bucket la iruku, storage thaanave valarum. Server key-a mattum sonna podhum, photo kidaikum. Unmaiyana folder edhuvum illa. Andha key-a database vechukum.',
+      en: 'This is object storage. A photo and a few facts about it are kept together as one object. Each object has a name, called the key: boat-17. All photos of this app are in one bucket, and the storage grows by itself. A server only says the key and gets the photo, because the storage has its own list of where each key lies. There are no real folders. The database keeps the key.',
+      ta: 'Idhu thaan object storage. Oru photo-vum adha pathina sila vishayamum serndhu oru object. Ovvoru object-kum oru peru iruku, adhuku peru key: boat-17. Indha app oda ella photo-vum oru bucket la iruku, storage thaanave valarum. Server key-a mattum sonna podhum, photo kidaikum. Endha key enga iruku nu storage adhoda list la vechurukum. Unmaiyana folder edhuvum illa. Andha key-a database vechukum.',
     },
   },
   {
     title: 'Always the whole painting',
     shop: {
-      en: 'Mala wants a sun above her boat. But in the storehouse nobody paints. So Mala takes a copy, paints the sun on it, and the helper gives in the whole painting again, also as boat-17. Now everybody who asks for boat-17 gets the new one. Leela has asked the workers to keep old ones too, so the old boat stands behind it.',
-      ta: 'Mala-ku avaloda boat mela oru sooriyan venum. Aana godown la yaarum padam varaiya maatanga. So Mala oru copy vaangi, adhula sooriyan varaiyura. Helper andha muzhu padathaiyum marubadiyum kudukuranga, adhe boat-17 peru la. Ippo boat-17 kekura ellarukum pudhu padam thaan kidaikudhu. Pazhasaiyum vechukonga nu Leela solli irukanga, so pazhaya boat adhuku pinnadi iruku.',
+      en: 'Mala wants a sun above her boat. But in the storehouse nobody paints. So Mala takes a copy, paints the sun on it, and the helper hands in the whole painting again, also as boat-17. Now everybody who asks for boat-17 gets the new one. Leela has asked the workers to keep old ones too, so the old boat stands behind it.',
+      ta: 'Mala-ku avanga boat mela oru sooriyan venum. Aana godown la yaarum padam varaiya maatanga. So Mala oru copy vaangi, adhula sooriyan varaiyuranga. Helper andha muzhu padathaiyum marubadiyum kudukuranga, adhe boat-17 peru la. Ippo boat-17 kekura ellarukum pudhu padam thaan kidaikudhu. Pazhasaiyum vechukonga nu Leela solli irukanga, so pazhaya boat adhuku pinnadi iruku.',
     },
     computer: {
       en: 'Mala wants a sun above her boat. But normally you cannot change a small part of an object. So the app changes its own copy and sends the whole photo again, with the same key. Now every request for boat-17 gets the new one. This team has turned on versioning, so the old photo is kept too.',
-      ta: 'Mala-ku avaloda boat mela oru sooriyan venum. Aana oru object la chinna part-a mattum maatha saadharanama mudiyadhu. So app adhoda copy-a maathi, muzhu photo-vaiyum marubadiyum anuppudhu, adhe key-oda. Ippo boat-17 kekura ella request-kum pudhusu thaan kidaikudhu. Indha team versioning-a on pannirukanga, so pazhaya photo-vum anga iruku.',
+      ta: 'Mala-ku avanga boat mela oru sooriyan venum. Aana oru object la chinna part-a mattum maatha saadharanama mudiyadhu. So app adhoda copy-a maathi, muzhu photo-vaiyum marubadiyum anuppudhu, adhe key-oda. Ippo boat-17 kekura ella request-kum pudhusu thaan kidaikudhu. Indha team versioning-a on pannirukanga, so pazhaya photo-vum anga iruku.',
     },
   },
   {
     title: 'A slip to go there yourself',
     shop: {
-      en: 'Until now a helper carried every painting across the road and back. Now the helper only writes a slip: one name, a time, and a stamp. With it you walk to the storehouse yourself, and the helper is free at once. Ravi comes with yesterday’s slip. The workers say no, and Ravi must first get a new one.',
-      ta: 'Ithana naala ovvoru padathaiyum helper thaan road-a thaandi eduthutu ponanga, vandhanga. Ippo helper oru slip mattum ezhudhuranga: oru peru, oru neram, oru seal. Adha vechutu nee-ye godown-ku nadandhu pogalam, helper udane free. Ravi nethu vaangina slip-oda varan. Anga mudiyadhu nu solluranga, so Ravi mudhalla pudhu slip vaanganum.',
+      en: 'Until now a helper carried every painting across the road and back. Now the helper only writes a slip: one name, a time, and a stamp. With it you walk to the storehouse yourself, and the helper is free at once. There is also a slip for bringing a new painting. Ravi comes with yesterday’s slip. The workers say no, and Ravi must first get a new one.',
+      ta: 'Ithana naala ovvoru padathaiyum helper thaan road-a thaandi eduthutu ponanga, vandhanga. Ippo helper oru slip mattum ezhudhuranga: oru peru, oru neram, oru seal. Adha vechutu nee-ye godown-ku nadandhu pogalam, helper udane free. Pudhu padam kondu poi kudukavum idhe maari slip iruku. Ravi nethu vaangina slip-oda varanga. Anga mudiyadhu nu solluranga, so Ravi mudhalla pudhu slip vaanganum.',
     },
     computer: {
-      en: 'Until now every photo went through a server. Now the server only makes a signed link: for one key, and only for a short time. With it the phone gets the photo straight from the object storage, and the server is free at once. This is called a presigned URL. Ravi’s link is from yesterday. It is refused, and Ravi’s phone must first get a new one.',
-      ta: 'Ithana naala ovvoru photo-vum server vazhiya thaan ponadhu. Ippo server sign panna oru link mattum kudukudhu: oru key-ku mattum, konja nerathuku mattum. Adha vechu phone photo-va neraa object storage la irundhu vaangudhu, server udane free. Idhuku peru presigned URL. Ravi oda link nethu vaanginadhu. Adha yethukala, so Ravi oda phone mudhalla pudhu link vaanganum.',
+      en: 'Until now every photo went through a server. Now the server only makes a signed link: for one key, and only for a short time. With it the phone gets the photo straight from the object storage, and the server is free at once. There are also such links for saving a new photo. This is called a presigned URL. Ravi’s link is from yesterday. It is refused, and Ravi’s phone must first get a new one.',
+      ta: 'Ithana naala ovvoru photo-vum server vazhiya thaan ponadhu. Ippo server sign panna oru link mattum kudukudhu: oru key-ku mattum, konja nerathuku mattum. Adha vechu phone photo-va neraa object storage la irundhu vaangudhu, server udane free. Pudhu photo save pannavum idhe maari link iruku. Idhuku peru presigned URL. Ravi oda link nethu vaanginadhu. Adha yethukala, so Ravi oda phone mudhalla pudhu link vaanganum.',
     },
   },
   {
@@ -118,8 +118,8 @@ export const tryIt = {
 
 export const recap = {
   line: {
-    en: 'Object storage keeps big things whole, each under its own name. The database keeps only the name.',
-    ta: 'Object storage periya vishayatha muzhusa vechukum, ovvonnukum oru thani peru. Database andha pera mattum vechukum.',
+    en: 'Object storage keeps big things whole, each under its own name. The database keeps only a short line with that name.',
+    ta: 'Object storage periya vishayatha muzhusa vechukum, ovvonnukum oru thani peru. Database la andha peroda oru chinna line mattum thaan.',
   },
   points: [
     {
@@ -146,8 +146,8 @@ export const recap = {
     {
       head: 'What it costs', tone: 'cost',
       body: {
-        en: 'For a small change you send the whole thing again. You can find it only by its name, so the names must be kept somewhere. It is slower than a disk in your own server. And if you set the rights wrong, strangers can see your files.',
-        ta: 'Chinna maatrathukum muzhusaiyum marubadi anuppanum. Peru vechu thaan kandupidika mudiyum, so andha pera engayavadhu vekkanum. Un server kulla irukura disk-a vida slow. Yaar paakalam nu thappa set panna, theriyaadhavanga kooda un file-a paakalam.',
+        en: 'For a small change you send the whole thing again. You can find it only by its name, so the names must be kept somewhere. It is slower than a disk in your own server. You also pay for the data that goes out to the phones. And if you set the rights wrong, strangers can see your files.',
+        ta: 'Chinna maatrathukum muzhusaiyum marubadi anuppanum. Peru vechu thaan kandupidika mudiyum, so andha pera engayavadhu vekkanum. Un server kulla irukura disk-a vida slow. Phone-ku veliya pora data-kum kaasu kattanum. Yaar paakalam nu thappa set panna, theriyaadhavanga kooda un file-a paakalam.',
       },
     },
     {
@@ -169,7 +169,7 @@ export const quiz = [
   },
   {
     q: 'What does the database keep when the photos are in object storage?',
-    options: ['The whole photo', 'Nothing', 'The key and a few facts about the photo'],
+    options: ['The whole photo', 'Nothing', 'Only a short line with the key'],
     right: 2,
     why: { en: 'The register kept only a short line with the name: boat-17.', ta: 'Register la oru chinna line, andha peru mattum thaan irundhuchu: boat-17.' },
   },
@@ -177,7 +177,7 @@ export const quiz = [
     q: 'You want to change one small corner of a photo in object storage. What does the app send?',
     options: ['Only the small corner', 'The whole photo again'],
     right: 1,
-    why: { en: 'In step 6 Mala gave in the whole painting again, only because of a sun.', ta: 'Step 6 la oru sooriyan-kaaga Mala muzhu padathaiyum marubadiyum kudutha.' },
+    why: { en: 'In step 6 Mala had to hand in the whole painting again, only because of a sun.', ta: 'Step 6 la oru sooriyan-kaaga Mala muzhu padathaiyum marubadiyum kuduka vendi irundhuchu.' },
   },
   {
     q: 'Why does a server give the phone a presigned URL?',
