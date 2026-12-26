@@ -60,7 +60,7 @@ export const steps = [
     },
     computer: {
       en: 'Now no server keeps a cart in its memory. All carts are in one shared store. Your phone sends its session ID with each request, often in a cookie, and any server can find your cart. A server that keeps nothing about you between two requests is called stateless.',
-      ta: 'Ippo endha server-um cart-a than memory la vechukaadhu. Ella cart-um oru shared store la iruku. Un phone ovvoru request kudavum than session ID-a anuppum, mukkalvaasi cookie la. Adha vechu endha server-um un cart-a kandupidikum. Rendu request-ku naduvula un pathi edhuvum vechukaadha server-ku per thaan stateless.',
+      ta: 'Ippo endha server-um cart-a than memory la vechukaadhu. Ella cart-um oru shared store la iruku. Un phone ovvoru request kudavum than session ID-a anuppum, mukkalvaasi cookie la. Adha vechu endha server-um un cart-a kandupidikum. Rendu request-ku naduvula un pathi edhuvum vechukaadha server-ku peru thaan stateless.',
     },
   },
   {
