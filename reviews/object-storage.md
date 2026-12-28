@@ -1,6 +1,6 @@
 # Review of object-storage
 
-Version: 771b74f2f1
+Version: 6127cc8e31
 
 | What | Result | What I saw |
 |---|---|---|
@@ -27,7 +27,7 @@ Version: 771b74f2f1
 | cold bad | OK | People get "Come tomorrow" and leave with a red cross. |
 | rule good | OK | The paintings move down by themselves while Leela drinks tea. The rent of a month stays at about 15 while the grey bar grows. |
 | rule bad | OK | On Grandparents' Day the asked paintings are in the cellar, and grandparents leave with nothing. |
-| try it | WRONG | The three wrong messages of round 1 are gone: 700 mixed runs with changes in the middle, and live at 320, 360 and 1366 in both views. Two things are still wrong. 1. One cabinet, full, phone 320 and 360, both views: the sign "Full" lies on the folder name "Devi", and only "vi" can be read, for as long as the cabinet is full. 2. Storehouse with slips, Shop view: "The mice are in Building 2" stays 2 to 11 seconds after the mice are gone from the picture, while the paintings come back into Building 2. |
+| try it | OK | Live at 320, 360 and 1366 in both views, and 700 mixed runs with changes in the middle. "Full" stands in the top right corner of the cabinet and hides no name and no painting. "Hardly any place left" comes with 4 free places or less and stays until the cabinet is full, and "The cabinet is full" comes only with 0 free places. After the mice, "The mice ate everything in Building 2, but nothing is lost" stays true while the paintings come back. No green message stands beside somebody who leaves with nothing. |
 | story | OK | One story in one art shop with the same people. The problem comes first, and each step follows from the one before. |
 | english | OK | Short and simple, also the new messages. No word of one view in the other. |
 | tanglish | OK | Sounds like a friend, also the new messages. People get the respectful form, machines do not. |
