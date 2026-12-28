@@ -13,3 +13,4 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - Test how long every message of "Try it yourself" stays, also the one that comes with the click, and also when two things are broken together.
 - A house, a label or a wall in the phone layout is easy to get wrong. Look at each phone picture in both views, not only at the wide one.
 - A message that promises something ("it gets shorter") must be calculated from those who wait now, and tested until they are served.
+- If the words say "grows", the proof must show that it grows from the start to the end of that part, not only that it is long.

@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 2
 
 # Auto scaling
@@ -159,3 +159,27 @@ The Story checker said PASS in round 2 (8 problems in round 1, all fixed).
 **Code samples not run:** C#, Angular, all Terraform files and the Kubernetes file. Node.js ran on localhost, and JavaScript ran with a fake `fetch`. Both work as their notes say.
 
 `reviews/auto-scaling.md` is written with every row. My test script first saved eight screenshots in the project's main folder by mistake. I moved them to my own folder, and the review is the only file I leave in the project.
+
+## Problems of the Final checker, round 2
+
+(round 2, version 1b83ae722f): 1 problem. The 8 problems of round 1 are fixed, in both views and both languages.
+
+1. **Step 7, Shop view, English and Tanglish** (rule 1: "If the text says 'the line grows', the simulation must really make the line grow").
+   - **What is wrong:** The text says "All five tables are full, and the line still grows" ("Anju table-um full, line innum valarudhu"). The line grows only while artists are still on the way (4 to 12 people, seconds 12 to 20). From the moment all five tables are open (second 21) until the end (second 48), it stays at 11 to 13 people.
+   - **What the learner sees:** A long line that does not get longer. On the phone the number goes +1, +3, +1, +2.
+   - **The proof is too weak:** In `claims.js` it only checks that 7 or more people wait, not that the line grows.
+   - **How to fix it:** Either the line really grows after the fifth table opens, or the words change, for example to "the line stays long". Then the proof must match.
+   - The simulation of this step has not changed since round 1, so I missed this then.
+
+**What you asked me to look at:**
+- **"+N":** easy to see, and it grows clearly in "Try it yourself" (+2, +6, up to +16). Only step 7 does not grow.
+- **People crossing:** not visible as a fault. Two people cover each other for at most 0.7 seconds, mostly when a crowd comes out of one door.
+- **`up`:** three coins and ₹300 after the change, on both days and in both views. "What it costs" now says it too.
+- **"From the start":** stands between two rounds, and nothing says "The next day" there any more.
+- **"Try it yourself":** I tested it on the live page at 320, 360 and 1366 px, and in 400 random games in the simulation. Nobody gave up under a green message, and no red number stood beside one. There were no browser errors, and nothing ran off the side.
+
+**Last line of `npm run check -- auto-scaling`:** "NOT DONE. Fix everything above and run this again." Only the review row of step 7 is not OK. Tests, build, rules, screens and picture words are OK.
+
+**Code samples not run:** C#, Angular, all Terraform files and the Kubernetes file. Node.js and JavaScript ran in round 1 and have not changed since.
+
+`/home/user/system-design-visualizer/reviews/auto-scaling.md` has every row and the new version. It is the only project file I changed.
