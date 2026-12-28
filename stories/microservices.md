@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Monolith and microservices
 
@@ -121,7 +121,7 @@ Left out on purpose: serverless functions (type `zero` of "Auto scaling"), servi
 
 At the start: one big cart, no crowd, no sets, no second cart. T 0.6 and each 4 s. J 2.6 and each 4 s. D 1.4 and each 6 s, with a crowd each 1.4 s. It runs without an end.
 Big cart: six places, the right half is free without a second cart. Small carts: four places, the third is free without a second dosa cart. Each small cart has its own book.
-A line has at most six people. Who comes to a full line goes home. He is not drawn, only the number "Went home" ("Gave up") goes up, in red.
+A line has at most six people. Who comes to a full line goes home. He is not drawn, only the number "Went home" ("Gave up") goes up. It is red as long as a red message stands there, and plain with a green one.
 
 | The learner can | What breaks | How to fix it |
 |---|---|---|
@@ -130,9 +130,9 @@ A line has at most six people. Who comes to a full line goes home. He is not dra
 | Switch "Sets" ("Seat and ticket together"): everybody at the dosa line wants a set | small carts and a crowd: too slow, also with two dosa carts | no sets, or big carts |
 | Switch "One more cart" ("One more copy"): a whole second cart, or only a dosa cart | without a crowd it has nothing to do | |
 | Button "New juicer" ("New reviews") | big: every big cart is closed for 7 s. Small: only the juice cart, 3.5 s. The button rests while it runs and while something is dark | wait |
-| Tap a part: its fuse burns out. Tap again: repaired. Only one can be dark, so a tap on another one repairs the first | big: this whole cart is dark. Small: only this one | tap again |
+| Tap a part: its fuse burns out. Tap again: repaired. Only one can be dark, so a tap on another one repairs the first. A tap rests while a new juicer is put in, so there is never more than one trouble with the power | big: this whole cart is dark. Small: only this one | tap again |
 
-Changing the two buttons, "Sets" or "One more cart" starts again with empty lines. The crowd, the new juicer and a tap work at once.
+Changing the two buttons, "Sets" or "One more cart" starts again with empty lines and all carts open, the crowd stays as it is. The crowd, the new juicer and a tap work at once. When the crowd is turned off, the next one for dosa comes after a full 6 s.
 New customers go to the shortest line of an open part of their kind. If none is open, they wait at the dark one. Two dosa carts have each their own helper, the second one walks on a second way above the first.
 Numbers: "Served", "Waiting", "Went home", "Parts you pay for" (3 or 6, 3 or 4), and with sets "One set takes" (2.0 s or 4.4 s).
 
@@ -145,31 +145,45 @@ All 56 combinations were calculated for 100 s: two ways, crowd, sets, second car
 | crowd | 1.43 | 0.71 | 1.43 | 0.71 |
 | crowd, sets | 1.71 | 0.86 | 3.43 | 1.71 |
 
-Live messages. The first one of the list that fits is shown. None is held longer than it is true. Each one was calculated to stay at least 4 s if the learner changes nothing.
+Live messages. Four general rules decide everything:
+1. **Green only when all is well.** While anything is dark or closed, while one dosa part has more work than it can do, or while a line from before is left, the message is red. So a red face never stands beside a green message.
+2. **A message ends at once when its own sentence is not true any more.** The message is chosen again at each moment from what is dark, what is closed and the table of the work above. The only ones that stay longer have a sentence that is true also after that (2, 3 and 16).
+3. **No trouble hides another one.** Where a dark or closed cart and a dosa line that is too slow come together, there is an own message that says both. And the sentence of 16 stands **behind** a red message too, when an open line that this message does not speak of is left from before.
+4. **After each trouble comes 16**, before anything green. A trouble ends for a kind (tea, dosa, juice) when its part is open again, when its line is not too slow any more, or when the crowd is turned off. Each open line in which somebody waits at the moment of a change counts as a line from before too. 16 ends when, for all these kinds, everybody who came before is gone, each line has at most one person who did not have to wait, and without a crowd nobody is at the second cart. It stays at least 4 s after the last change.
+
+A face is red when somebody stands in the line for 5 s and nobody works for him at that moment.
+Work means the table above, for the dosa parts that are open. "Too slow" is more than 1 with a crowd.
 
 | Nr | When | Message |
 |---|---|---|
-| 1 | big, new juicer, the 7 s while it is closed | Red: only the juicer is new, but the whole cart is closed, and all of it is checked |
-| 2 | small, new juicer, for 7 s | Green: a new juicer closes only the juice cart, and only for a moment. The others go on (true while it is closed, and also after that) |
-| 3 | big, dark, one cart | Red: one fuse burnt out, and all three parts are dark. Tap it again, or try three small carts |
-| 4 | big, dark, two carts, no crowd | Green: one big cart is dark, and the other one does the work of all three parts |
-| 5 | big, dark, two carts, crowd | Red: one big cart is left, and that is too little for this crowd. Tap the dark one again |
-| 6 | small, tea dark, sets (always) | Red: each set needs tea, and Prakash comes back without it. Tap the tea cart again |
-| 7 | small, dosa dark, only one dosa cart | Red: nobody gets a dosa. But tea and juice go on |
-| 8 | small, one of two dosa carts dark, no crowd | Green: the other dosa cart does the work |
-| 9 | small, one of two dosa carts dark, crowd | Red: one dosa cart is left, and that is too little |
-| 10 | small, juice dark, or tea dark without sets, and the dosa line too slow (crowd with one dosa cart, or crowd with sets) | Red: only one cart is dark, but the line for dosa is too long too |
-| 11 | small, juice dark, or tea dark without sets, else | Green: only this cart is dark, and only its customers wait or go home. The others go on |
-| 12 | small, crowd, sets | Red: each set needs a walk over the road, and that is too slow for this crowd. Turn off the sets, or take big carts |
-| 13 | crowd, one cart (also big with sets) | Red: too many want dosa. Add one more cart |
-| 14 | one of the red ones ends, and a line has five or more. Until every line has two or less | Green: the lines are still long, but they get shorter. Calculated for dark times from 2 to 90 s: it stays between 5 and 75 s |
-| 15 | big, crowd, two carts | Green: it works. But the second tea and the second juice have almost nothing to do |
-| 16 | small, crowd, two dosa carts, no sets | Green: it works, with only one more dosa cart |
-| 17 | small, no crowd, sets | Green: it works, but a set takes 4.4 s here, and 2.0 s on the big cart |
-| 18 | no crowd, two carts | Green: the second one has nothing to do now |
-| 19 | big, no crowd, sets | Green: the tea goes from hand to hand, so a set is quick |
-| 20 | big, no crowd | Green: few people, one cart, one book. This is enough |
-| 21 | small, no crowd | Green: it works. But there are three carts to look after, for only a few people |
+| 1 | big, new juicer, the 7 s while all is closed | Red: only the juicer is new, but everything is closed until all parts are checked |
+| 2 | small, new juicer, for 7 s, dosa not too slow | Red: for the new juicer, only the juice cart closes. Tea and dosa stay open |
+| 3 | small, new juicer, for 7 s, dosa too slow | Red: for the new juicer, only the juice cart closes. But the line for dosa is too slow for this crowd |
+| 4 | big, dark, one cart | Red: one fuse burnt out, and all three parts are dark. Tap it again, or try three small carts |
+| 5 | big, dark, two carts, no crowd | Red: one big cart is dark. But the other one does the work of all three parts |
+| 6 | big, dark, two carts, crowd | Red: one big cart is left, and that is too little for this crowd. Tap the dark one again |
+| 7 | small, tea dark, sets, no crowd | Red: Prakash waits at the dark tea cart, and comes back without tea. So each set takes longer, and it is not complete. Tap the tea cart again |
+| 8 | small, tea dark, sets, crowd | Red: Prakash comes back without tea, and with sets the dosa line is too slow for this crowd anyway. Tap the tea cart again, and turn off the sets |
+| 9 | small, dosa dark, only one dosa cart | Red: nobody gets a dosa. But tea and juice stay open |
+| 10 | small, one of two dosa carts dark, no crowd | Red: one dosa cart is dark. But the other one does the work alone |
+| 11 | small, one of two dosa carts dark, crowd | Red: one dosa cart is dark, and the other one is too slow for this crowd. Tap the dark one again |
+| 12 | small, juice dark, or tea dark without sets, dosa not too slow | Red: only this cart is dark. The others stay open |
+| 13 | small, juice dark, or tea dark without sets, dosa too slow | Red: only this cart is dark. But the line for dosa is too slow for this crowd |
+| 14 | small, crowd, sets | Red: each set needs a walk over the road, and that is too slow for this crowd. Turn off the sets, or take big carts |
+| 15 | crowd, one cart (also big with sets) | Red: too many want dosa. Add one more cart |
+| 16 | rule 4. Alone, or behind 2, 3 and 5 to 15 (rule 3) | Red: if a line is left from before at an open cart, it goes away bit by bit. Behind another red message it says "another line" instead of "a line" |
+| 17 | big, crowd, two carts | Green: it works. But the second tea and the second juice have almost nothing to do |
+| 18 | small, crowd, two dosa carts, no sets | Green: it works, with only one more dosa cart |
+| 19 | small, no crowd, sets | Green: it works, but a set takes 4.4 s here, and 2.0 s on the big cart |
+| 20 | no crowd, two carts | Green: the second one has nothing to do now |
+| 21 | big, no crowd, sets | Green: the tea goes from hand to hand, so a set is quick |
+| 22 | big, no crowd | Green: few people, one cart, one book. This is enough |
+| 23 | small, no crowd | Green: it works. But there are three carts to look after, for only a few people |
+
+The first one from 1 to 15 that fits is shown, then 16, then the first one from 17 to 23. 2 and 3 end at once when something is tapped. If the crowd turns 2 into 3 or back near the end, the new one stays at least 4 s.
+Kinds that a red message speaks of itself: 1 and 4 all, 2 and 12 none but the closed cart, 3, 6, 8, 9, 11, 13, 14 and 15 dosa, 7 dosa and tea. For all others the sentence of 16 comes behind it when it is needed.
+
+Proved with a script that played 8,000 random games with every setting (buttons, switches, taps and new juicers at any moment, up to 12 in a game, often only parts of a second apart), and looked at the picture each 0.02 s: every message is true for its whole time, no green one stands beside a red face, a red "Waiting", something dark or closed, or somebody who goes home, and each red face has its reason in the words. When nothing new happens, 1 stays 7 s and all others at least 4 s. 16 always ends by itself, after at most about 125 s.
 
 No message asks for something that is not possible at that moment: a dark cart can always be tapped, and the switches are always there.
 The parts of this page are the types `one`, `small` and `own`.
