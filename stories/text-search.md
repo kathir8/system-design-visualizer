@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Text search
@@ -195,3 +195,34 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Radio only: Anjali, Vimal, radio, listener, message, sheet, book, shelf, desk, ad. Computer only: program, document, index, user, request, database, app, result, engine. "Song", "line", "word", "list", "rule" and "number" are normal words in both views.
 Words for people who get nothing are in steps 1, 4, 7 and 8 and in the bad days of `all`, `phrase`, `stem`, `inside` and `own`. In all other scenes everybody gets the song.
+
+## Problems of the Story checker, round 1
+
+Teaches something wrong
+1. `types.js`, `close` bad, Shop and Computer, en and ta. Rule 7 Facts, and the lesson "the sentence itself must say 'in our picture'". Sentence: "Song 7 has a train and no rain at all, and still it stands before the right document. The user has to try four." A real engine does the opposite here. Lucene's `FuzzyQuery` uses `TopTermsBlendedFreqScoringRewrite` by default, and OpenSearch's documentation gives `top_terms_blended_freqs` as the default too. It exists so that a rarer near word does not win. My script with these eight songs: plan's score 2 6 7 4 1, Lucene's blended score 2 6 4 1 7. So Song 7 is **last**, and the right song is third. The story file admits this ("Elasticsearch blends the rarity"), but the words do not. A true bad day is still possible: Song 7 comes although it has no rain, and Song 2 is first partly because of "train".
+2. `types.js`, `inside` good, Computer, en and ta. Rule 7 Facts. Sentences: "The next search is “drum”. It waits for a moment, and then it finds Song 9 at once. … PostgreSQL works like this." PostgreSQL does not work like this. Its documentation (mvcc-intro) says "reading never blocks writing and writing never blocks reading". A search during the save does not wait, it just does not see the new row yet. Only "saved in one go" is true for PostgreSQL.
+3. `content.js`, step 8, Computer, en and ta. Same rule and lesson. Sentence: "The next request has to wait for this." In a real search engine, searches go on while a new document is taken in. The sentence does not say "in our picture", and it stands next to the real fact about near real-time search.
+4. `types.js`, `start`, gain, Computer. Rule 7 Facts. Sentence: "It works with the normal index" / "Normal index-e podhum". In this topic's recap and quiz, "a normal index" means the ordinary index on an exact value, such as an order number. That index finds only the beginning of the whole value, not of a word inside the text. Meant is the inverted index.
+
+Words and picture do not agree
+5. `types.js`, `inside` bad, Shop and Computer, en and ta. Rule "The picture must match its words all the time". Sentences: "Soon four of them wait at the same time", "Soon four requests wait at the same time", and in the plan "At 16 to 20 s four are waiting". With the plan's own times, four wait only at 20.0 to 20.5 s, 22.2 to 22.4 s and 26.0 to 26.3 s: 1 second of a 38 s loop. From 16 to 20 s, two or three wait. Four is reached only if the one being answered is counted. The first time is after half of the loop, so "soon" is wrong too.
+6. `types.js`, `same` bad, Shop and Computer. Rule "Everything taught must be correct". Sentence: "Song 8 has only birds in it" / "Song 8 la bird mattum thaan iruku". Song 8 is "the mango, the school, bird, bird". The Tanglish of `close` bad has the same mistake: "Song 7 la train mattum thaan iruku", but Song 7 also has boats, river and night.
+7. `content.js`, step 1, Shop, ta: "sila per kaduppu aagi kelambidranga". Also `types.js`, `inside` bad, Shop, ta: "sila per kaduppu aagi kelambidranga", and `own` good, Shop, ta: "yaarum kelambala". Rule: Tanglish says the same as the English, and the picture matches the words. "kelambidranga" means they get up and leave. The English says "give up", and the plan says that listeners are at home, "never walk", and turn the radio off.
+8. `content.js`, step 1, Shop and Computer. Rule: nothing in the picture that the story never explains. Sentence: "So Anjali reads all eight sheets, from the first to the last." The learner sees her find "kite" in Sheet 5 and still open 6, 7 and 8, for 4 seconds more. The words never say why (another song could have the word too). The Index topic does explain this.
+
+English and Tanglish
+9. `content.js`, step 9, Shop, en. Rule 3 Language, very basic words. Sentence: "On Sunday evening the radio plays wishes". Nobody says this in English. A child would not understand that songs are meant which listeners asked for. The Tanglish says it correctly.
+10. `types.js`, `pieces` good, Shop, ta. Spelling: "Idhukku Anjali kitta innoru book iruku". Everywhere else in the project it is "Idhuku".
+
+Picture sizes in `stories/text-search.md`
+11. "Sizes", shelf and list on the phone. Rule 6 Design, "Nothing on top of another". Pause and Restart lie on the top right corner of the phone picture (`styles.css`, `.story .picture-top`: two buttons of 44 px, one below the other). The finished topics keep this corner empty. The plan never names it, and puts the shelf at y 6 to 42 up to x 368. At 320 px wide the buttons take about 90 x 125 of the picture's units. So they cover Sheets 8 and 9, a part of 7, and the first lines of the right column of the list. In step 8 the new Sheet 9, the point of the step, would come in under the buttons.
+12. "Sizes", the names of the main people and machines have no place, although the plan says "no two things overlap". Measured in the site's font at size 14, "Search" is 41 wide, "Database" 57 and "Search engine" 86. On the phone the figure stands at x 6 to 34. So "Database", centred there, runs from x -8 to 48, cut at the edge and into the slip (from x 40). "Search engine" runs from -23 to 63. In `own`, "Database" at x 256 to 284 runs from 242 to 298, over the board (up to 250) and the "Payments" box (from 290). In the wide picture of `own`, Anjali has only 22 (x 724 to 746) between the board and the box, but "Anjali" is 34 wide and "Database" 57.
+13. "Sizes", the board of x 130 to 250 in `same`, `inside` bad and `own`. The plan's heading "Rare words count more" is 142 wide, and the board only 120. In the wide picture the board is 110 (x 610 to 720), so it does not fit there either.
+14. `own` bad: "Sheet 3 leaves the shelf over the left edge". No paper may go over a name. Sheet 3 stands at x 89, so it slides over Sheets 1 and 2 and their numbers.
+15. `inside` good: "At 5 Sheet 9 lies on the desk … at 7.5 it is on the shelf". No path is given. On the phone the desk is at y 234 to 314 and the shelf at y 6 to 42, so the straight way goes over the whole right column of the book of words. The script checked only the envelopes.
+
+Your questions, no change needed:
+- All other numbers and orders of answers that I calculated are right: scores, first tries, 15 and 14 lines, 34 pieces, who gives up in `inside` bad.
+- Solr is built on Lucene (its README). Quotes mean a phrase search (PostgreSQL `websearch_to_tsquery`, OpenSearch `query_string`). For OpenSearch itself I saw only that its query syntax and rewrite come from Lucene, not a sentence "built on Lucene".
+- The 10 types are commonly used and really different. Nothing contradicts the Index topic.
+- Nothing is drawn yet, so sizes and paths were checked from the numbers in the plan, not in a browser.

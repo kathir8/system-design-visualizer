@@ -27,3 +27,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - When something moves on (a check, a line, a wait), say where it goes next, and calculate that place too.
 - If the plan says that something is simpler than in real life, the sentence itself must say "in our picture", or the learner takes it as a fact.
 - If people at the same place in the picture can do something in one step but not in another, the words must say why, or they stand somewhere else.
+- Pause and Restart lie on the top right corner of the phone picture, about 90 x 125 units at 320 px wide. Plan nothing important there, and give every name its real width.
