@@ -10,7 +10,8 @@
     "test": "node --test",
     "status": "node scripts/status.js",
     "check": "node scripts/check.js",
-    "github": "node scripts/github.js"
+    "github": "node scripts/github.js",
+    "chatgpt": "node scripts/chatgpt.js"
   },
   "dependencies": {
     "@fontsource/baloo-thambi-2": "^5.3.1",
