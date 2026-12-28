@@ -27,7 +27,7 @@ export const typeGroups = [
           shop: words('Today all three have more tins than dots. Each yellow slip says the same: come after the bell. So right after the bell they all run together, and nine tins go in at once. The line gets long. Slowly it gets short again, and then the next bell brings the next crowd.',
             'Inaiku moonu perukum pulli-a vida adhigama tin iruku. Ella yellow slip-um onna thaan solludhu: bell adicha apram vaa. So bell adicha udane ellarum onna odi varanga, onbadhu tin onna ulla pogudhu. Line perusa aagudhu. Konjam konjama kuraiyudhu, aana adutha bell adutha kootatha kondu varudhu.'),
           computer: words('Today all three apps have more requests than the limit. Each Retry-After points to the same moment, the start of the next window. So then they all ask together, and nine requests go in at once. The line gets long. Slowly it gets short again, and then the next window brings the next crowd.',
-            'Inaiku moonu app kittaiyum limit-a vida adhigama request iruku. Ella Retry-After-um ore neratha thaan kaatudhu, adutha window aarambikura neram. So appo ellam onna kekudhu, onbadhu request onna ulla pogudhu. Line perusa aagudhu. Konjam konjama kuraiyudhu, aana adutha window adutha kootatha kondu varudhu.'),
+            'Inaiku moonu app kittaiyum limit-a vida adhigama request iruku. Ella Retry-After-um ore nerathai thaan kaatudhu, adutha window aarambikura neram. So appo ellam onna kekudhu, onbadhu request onna ulla pogudhu. Line perusa aagudhu. Konjam konjama kuraiyudhu, aana adutha window adutha kootatha kondu varudhu.'),
         },
         gain: {
           shop: words('Very easy. Everybody understands it, and there is almost nothing to remember.', 'Romba easy. Ellarukum puriyum, nyabagam vechuka kitta thatta edhuvum illa.'),
@@ -38,7 +38,7 @@ export const typeGroups = [
           computer: words('Around the change of the window, twice the limit can get in for a short time.', 'Window maarura nerathula, konja neram limit-a vida double ulla poga mudiyum.'),
         },
         when: {
-          shop: words('A rough limit is enough, and a short crowd after the bell does no harm.', 'Summaara oru limit podhum, bell apram konja neram kootam vandhaalum paravala na.'),
+          shop: words('A rough limit is enough, and a short crowd after the bell does no harm.', 'Summaara oru limit podhum, bell adicha apram konja neram kootam vandhaalum paravala na.'),
           computer: words('A rough limit is enough, or the limit is for a long time, such as one day.', 'Summaara oru limit podhum, illana limit neraya nerathuku, example-ku oru naalaiku na.'),
         },
         real: {
@@ -49,8 +49,8 @@ export const typeGroups = [
       {
         id: 'times', name: 'Write down every time', tech: 'Sliding window log',
         good: {
-          shop: words('No bell today. For each tin, Pushpa writes the exact time on the paper of the family, and crosses it out when it is 9 seconds old. Vicky sends three tins, and soon three more. The first three are still on his paper, so the others must wait. There are never more than three in any 9 seconds.',
-            'Inaiku bell illa. Ovvoru tin-kum Pushpa correct-ana nerathai andha family oda paper la ezhudhuranga, 9 second aana adha adichuduranga. Vicky moonu tin anuppuranga, konja nerathula innum moonu. Mudhal moonum innum paper la iruku, so matha tin wait pannanum. Endha 9 second eduthaalum moonuku mela illave illa.'),
+          shop: words('No bell today. For each tin, Pushpa writes the exact time on the paper of the family. The paper moves on slowly, and after 9 seconds that time is gone from it. Vicky sends three tins, and soon three more. The first three are still on his paper, so the others must wait. There are never more than three in any 9 seconds.',
+            'Inaiku bell illa. Ovvoru tin-kum Pushpa correct-ana nerathai andha family oda paper la ezhudhuranga. Paper medhuva nagarum, 9 second apram andha neram adhula irukadhu. Vicky moonu tin anuppuranga, konja nerathula innum moonu. Mudhal moonum innum paper la iruku, so matha tin wait pannanum. Endha 9 second eduthaalum moonuku mela illave illa.'),
           computer: words('For each request, the limiter saves the exact time in a list for this app, and removes it when it is 9 seconds old. App 1 sends three requests, and soon three more. The first three are still in its list, so the others must wait. There are never more than three in any 9 seconds.',
             'Ovvoru request-kum limiter correct-ana nerathai andha app oda list la save pannudhu, 9 second aana adha eduthududhu. App 1 moonu request anuppudhu, konja nerathula innum moonu. Mudhal moonum innum list la iruku, so mathadhu wait pannanum. Endha 9 second eduthaalum moonuku mela illave illa.'),
         },
@@ -73,7 +73,7 @@ export const typeGroups = [
           computer: words('The limit is small and must be exact, such as five tries for a password.', 'Limit chinnadhu, correct-a irukanum, example-ku password-ku anju try na.'),
         },
         real: {
-          shop: words('Medicine with the rule “at most three in any 24 hours”. You write down when you took each one.', '“Endha 24 mani nerathulayum moonuku mela koodadhu” nu sollura marundhu. Ovvonnum eppo eduthinga nu ezhudhi vekkuringa.'),
+          shop: words('Medicine with the rule “at most three in any 24 hours”. You write down when you took each one.', '“Endha 24 mani nerathulayum moonuku mela koodadhu” nu sollura marundhu. Ovvonnum eppo edutha nu ezhudhi vekkura la, adhe thaan.'),
           computer: words('A login page that allows five wrong passwords in any 15 minutes. That is only a few times to remember.', 'Endha 15 nimishathulayum anju thappu password varaikum vidura login page. Nyabagam vechuka vendiya neram konjam thaan.'),
         },
       },
@@ -83,13 +83,13 @@ export const typeGroups = [
           shop: words('Pushpa keeps two numbers for each family: this round, and the round before. Right after the bell the old number still counts almost fully, and then less and less. Vicky sends three tins before the bell and three after it. The old three still count, so the bell does not help him.',
             'Pushpa ovvoru family-kum rendu number vekkuranga: indha round, munna round. Bell adicha udane pazhaya number kitta thatta full-a count aagum, apram konjam konjama kuraiyum. Vicky bell-ku munnadi moonu, bell-ku apram moonu tin anuppuranga. Pazhaya moonum innum count aagudhu, so bell avangaluku udhavala.'),
           computer: words('The limiter keeps two numbers for each app: this window, and the window before. At the start of a window the old number still counts almost fully, and then less and less. App 1 sends three requests before the change and three after it. The old three still count, so the change does not help it.',
-            'Limiter ovvoru app-kum rendu number vekkudhu: indha window, munna window. Oru window aarambathula pazhaya number kitta thatta full-a count aagum, apram konjam konjama kuraiyum. App 1 maarura-ku munnadi moonu, apram moonu request anuppudhu. Pazhaya moonum innum count aagudhu, so andha maatram adhuku udhavala.'),
+            'Limiter ovvoru app-kum rendu number vekkudhu: indha window, munna window. Oru window aarambathula pazhaya number kitta thatta full-a count aagum, apram konjam konjama kuraiyum. App 1 window maaruradhuku munnadi moonu, apram moonu request anuppudhu. Pazhaya moonum innum count aagudhu, so andha maatram adhuku udhavala.'),
         },
         bad: {
-          shop: words('Vicky sent three tins at the very start of the last round, and then nothing for more than 9 seconds. Now he sends one more. But Pushpa does not know when the old three came. She thinks they came evenly, so she guesses that two of them still count. The tin is sent home, although the real number is zero.',
-            'Vicky pona round oda aarambathulaye moonu tin anuppitanga, apram 9 second-ku mela edhuvum illa. Ippo innum onnu anuppuranga. Aana pazhaya moonu eppo vandhuchu nu Pushpa-ku theriyadhu. Seera vandhurukum nu nenachu, adhula rendu innum count aagum nu guess pannuranga. Unmaiya zero thaan, aana tin veetuku thirumbi pogudhu.'),
-          computer: words('App 1 sent three requests at the very start of the last window, and then nothing for more than 9 seconds. Now it sends one more. But the limiter does not know when the old three came. It takes them as spread evenly, so it guesses that two of them still count. The request gets a 429, although the real number is zero.',
-            'App 1 pona window oda aarambathulaye moonu request anuppiduchu, apram 9 second-ku mela edhuvum illa. Ippo innum onnu anuppudhu. Aana pazhaya moonu eppo vandhuchu nu limiter-ku theriyadhu. Seera vandhurukum nu eduthu, adhula rendu innum count aagum nu guess pannudhu. Unmaiya zero thaan, aana request-ku 429 varudhu.'),
+          shop: words('Vicky sent three tins at the very start of the last round, and then nothing for more than 9 seconds. Now he sends one more. But Pushpa does not know when the old three came. She thinks they came evenly, so her guess is 2.1, a little more than two. With this tin it would be 3.1, and that is over three. The tin is sent home, although the real number is zero.',
+            'Vicky pona round oda aarambathulaye moonu tin anuppitanga, apram 9 second-ku mela edhuvum illa. Ippo innum onnu anuppuranga. Aana pazhaya moonu eppo vandhuchu nu Pushpa-ku theriyadhu. Seera vandhirukum nu nenachu, 2.1 nu guess pannuranga, adhu renda vida konjam adhigam. Indha tin-aiyum serthaa 3.1, moona thaandidum. So tin veetuku thirumbi pogudhu, aana unmaiyana number zero thaan.'),
+          computer: words('App 1 sent three requests at the very start of the last window, and then nothing for more than 9 seconds. Now it sends one more. But the limiter does not know when the old three came. It takes them as spread evenly, so its guess is 2.1, a little more than two. With this request it would be 3.1, and that is over three. The request gets a 429, although the real number is zero.',
+            'App 1 pona window oda aarambathulaye moonu request anuppiduchu, apram 9 second-ku mela edhuvum illa. Ippo innum onnu anuppudhu. Aana pazhaya moonu eppo vandhuchu nu limiter-ku theriyadhu. Seera vandhirukum nu eduthu, 2.1 nu guess pannudhu, adhu renda vida konjam adhigam. Indha request-aiyum serthaa 3.1, moona thaandidum. So request-ku 429 varudhu, aana unmaiyana number zero thaan.'),
         },
         gain: {
           shop: words('Almost as good as writing every time, with only two numbers.', 'Ovvoru nerathaiyum ezhudhura alavuku kitta thatta nalladhu, aana rendu number podhum.'),
@@ -104,7 +104,7 @@ export const typeGroups = [
           computer: words('You have millions of callers and big limits, and a tiny mistake is no problem.', 'Un kitta latcha kanakula caller, periya limit, chinna thappu paravala na.'),
         },
         real: {
-          shop: words('You guess how much rice is left at home from last month’s bag, and do not count every spoon.', 'Pona maasa arisi moota la innum evlo micham irukum nu guess pannuvinga. Ovvoru spoon-aiyum enna maatinga.'),
+          shop: words('You guess how much rice is left at home from last month’s bag, and do not count every spoon.', 'Pona maasa arisi moota la innum evlo micham irukum nu guess pannuva. Ovvoru spoon-aiyum enna maata.'),
           computer: words('Cloudflare wrote that it counts like this. In 400 million requests, only 0.003% were let in or stopped by mistake.', 'Cloudflare ippadi thaan ennudhu nu avangale ezhudhirukanga. 40 kodi request la, 0.003% thaan thappa ulla vandhuchu, illana thappa ninnudhu.'),
         },
       },
@@ -114,11 +114,11 @@ export const typeGroups = [
           shop: words('Each family has a cup with three coins, and every 3 seconds a new one falls in. Usha was quiet for a long time, so her cup is full. Now guests come, and she sends three tins at once. All three go in, and they are ground quickly. Then her cup fills up again.',
             'Ovvoru family-kum moonu coin irukura oru cup, 3 second-ku oru pudhu coin vizhum. Usha romba neram onnum anuppala, so avanga cup full. Ippo virundhaali varanga, avanga onna moonu tin anuppuranga. Moonum ulla poi, seekiram arainjududhu. Apram cup thirumba fill aagudhu.'),
           computer: words('Each app has a bucket with three tokens, and every 3 seconds a new one comes in. App 2 was quiet for a long time, so its bucket is full. Now somebody opens a page, and App 2 sends three requests at once. All three go in and are answered quickly. Then its bucket fills up again.',
-            'Ovvoru app-kum moonu token irukura oru bucket, 3 second-ku oru pudhu token varum. App 2 romba neram onnum kekala, so adhoda bucket full. Ippo yaaro oru page open pannuranga, App 2 onna moonu request anuppudhu. Moonukum ulla poi, seekiram badhil varudhu. Apram bucket thirumba fill aagudhu.'),
+            'Ovvoru app-kum moonu token irukura oru bucket, 3 second-ku oru pudhu token varum. App 2 romba neram onnum kekala, so adhoda bucket full. Ippo yaaro oru page open pannuranga, App 2 onna moonu request anuppudhu. Moonum ulla poi, adhuku seekiram badhil varudhu. Apram bucket thirumba fill aagudhu.'),
         },
         bad: {
           shop: words('It was quiet for some time, and all three cups are full. Then all three families send three tins in the same moment. Each one has enough coins, so all nine go in. The line gets long, and the last ones must wait. A full cup is a small crowd that may come at any time.',
-            'Konja neram yaarum varala, moonu cup-um full. Apram moonu family-um ore nerathula moonu moonu tin anuppuranga. Ellar kittaiyum coin iruku, so onbadhum ulla pogudhu. Line perusa aagudhu, kadaisila vandhavanga wait pannanum. Full cup na, eppo venumnaalum vara koodiya oru chinna kootam.'),
+            'Konja neram yaarum varala, moonu cup-um full. Apram moonu family-um ore nerathula moonu moonu tin anuppuranga. Ellar kittaiyum coin iruku, so onbadhum ulla pogudhu. Line perusa aagudhu, kadaisila vandha tin wait pannanum. Full cup na, eppo venumnaalum vara koodiya oru chinna kootam.'),
           computer: words('It was quiet for some time, and all three buckets are full. Then all three apps send three requests in the same moment. Each one has enough tokens, so all nine go in. The line gets long, and the last ones must wait. A full bucket is a small crowd that may come at any time.',
             'Konja neram edhuvum varala, moonu bucket-um full. Apram moonu app-um ore nerathula moonu moonu request anuppudhu. Ella app kittaiyum token iruku, so onbadhum ulla pogudhu. Line perusa aagudhu, kadaisila vandhadhu wait pannanum. Full bucket na, eppo venumnaalum vara koodiya oru chinna kootam.'),
         },
@@ -127,7 +127,7 @@ export const typeGroups = [
           computer: words('Real people ask in small bursts, and that is fine here. Over a long time the speed is still limited.', 'Nijama makkal appappo onna sila request anuppuvanga, adhu inga OK. Neraya neram paatha, speed-ku innum limit iruku.'),
         },
         cost: {
-          shop: words('You must choose two numbers: how big is the cup, and how often does a coin fall?', 'Rendu number mudivu pannanum: cup evlo perusu, coin evlo neram-ku oru thadava vizhum?'),
+          shop: words('You must choose two numbers: how big is the cup, and how often does a coin fall?', 'Rendu number mudivu pannanum: cup evlo perusu, coin evlo nerathuku oru thadava vizhum?'),
           computer: words('You must choose two numbers, the size of the bucket and the speed of the tokens. And the server must be able to take the bursts.', 'Rendu number mudivu pannanum: bucket size, token vara speed. Onna vara request-a server-aala samaalikavum mudiyanum.'),
         },
         when: {
@@ -166,8 +166,8 @@ export const typeGroups = [
           computer: words('You send work to a system that can only take a steady speed.', 'Ore seerana speed-a mattum thaangura oru system-ku nee vela anuppura na.'),
         },
         real: {
-          shop: words('A funnel for oil. You pour a lot at once, and it runs into the bottle in a thin line.', 'Ennai oothura punal. Onna neraya oothuvinga, adhu bottle-kulla oru mellisa line-a irangum.'),
-          computer: words('The limit in NGINX works like this. With “burst” you say how many requests may wait.', 'NGINX la irukura limit ippadi thaan velai seiyudhu. Ethana request wait pannalam nu “burst” la solluvinga.'),
+          shop: words('A funnel for oil. You pour a lot at once, and it runs into the bottle in a thin line.', 'Ennai oothura punal. Onna neraya oothuva, adhu bottle-kulla oru mellisa line-a irangum.'),
+          computer: words('The limit in NGINX works like this. With “burst” you say how many requests may wait.', 'NGINX la irukura limit ippadi thaan velai seiyudhu. Ethana request wait pannalam nu “burst” la solluva.'),
         },
       },
     ],
@@ -179,15 +179,15 @@ export const typeGroups = [
         id: 'gate', name: 'Count at the gate', tech: 'Limit at the gateway',
         good: {
           shop: words('Pushpa counts at the gate, before the line. Vicky’s shop still sends tin after tin. But everything over the limit turns back at the gate. It never stands in the line, and Bhaskar does not even see it. He only does real work.',
-            'Pushpa gate laye, line-ku munnadi ennuranga. Vicky kadai innum tin mela tin anuppudhu. Aana limit-ku mela irukuradhu ellam gate laye thirumbidudhu. Adhu line la nikkave nikkadhu, Bhaskar kannuku kooda theriyadhu. Avanga unmaiyana vela mattum thaan pakkuranga.'),
+            'Pushpa gate laye, line-ku munnadi ennuranga. Vicky kadai innum tin mela tin anuppudhu. Aana limit-ku mela irukuradhu ellam gate laye thirumbidudhu. Adhu line la nikkave nikkadhu, Bhaskar kannuku kooda theriyadhu. Avanga unmaiyana vela mattum thaan paakuranga.'),
           computer: words('The gateway counts, before the line. App 1 still sends request after request. But everything over the limit gets its 429 at the gateway. It never stands in the line, and the server does not even see it. It only does real work.',
-            'Gateway line-ku munnadiye ennudhu. App 1 innum request mela request anuppudhu. Aana limit-ku mela irukuradhuku ellam gateway laye 429. Adhu line la nikkave nikkadhu, server-ku adhu vandhadhe theriyadhu. Server unmaiyana vela mattum thaan pakkudhu.'),
+            'Gateway line-ku munnadiye ennudhu. App 1 innum request mela request anuppudhu. Aana limit-ku mela irukuradhuku ellam gateway laye 429. Adhu line la nikkave nikkadhu, server-ku adhu vandhadhe theriyadhu. Server unmaiyana vela mattum thaan paakudhu.'),
         },
         bad: {
-          shop: words('Today Vicky brings very big tins. Each needs four times as long. But at the gate a tin is a tin, so three big ones are allowed, like three small ones. Vicky keeps to the rule, and still the line grows, and Usha and Joseph wait a long time.',
-            'Inaiku Vicky romba periya tin kondu varanga. Ovvonnukum naalu madangu neram aagum. Aana gate la tin na tin thaan, so moonu chinna tin maariye moonu periya tin-um OK. Vicky rule padi thaan nadakuranga, irundhum line perusa aagudhu, Usha, Joseph romba neram wait pannuranga.'),
-          computer: words('Today App 1 sends very big requests. Each needs four times as long. But for this gateway a request is a request, so three big ones are allowed, like three small ones. App 1 keeps to the limit, and still the line grows, and App 2 and App 3 wait a long time.',
-            'Inaiku App 1 romba periya request anuppudhu. Ovvonnukum naalu madangu neram aagum. Aana indha gateway-ku request na request thaan, so moonu chinna request maariye moonu perusum OK. App 1 limit padi thaan nadakudhu, irundhum line perusa aagudhu, App 2, App 3 romba neram wait pannudhu.'),
+          shop: words('Today Vicky brings very big tins. Each needs three times as long. But at the gate a tin is a tin, so three big ones are allowed, like three small ones. Vicky keeps to the rule, and still the line grows, and Usha and Joseph wait a long time.',
+            'Inaiku Vicky romba periya tin kondu varanga. Ovvonnukum moonu madangu neram aagum. Aana gate la tin na tin thaan, so moonu chinna tin maariye moonu periya tin-um OK. Vicky rule padi thaan nadakuranga, irundhum line perusa aagudhu, Usha, Joseph romba neram wait pannuranga.'),
+          computer: words('Today App 1 sends very big requests. Each needs three times as long. But for this gateway a request is a request, so three big ones are allowed, like three small ones. App 1 keeps to the limit, and still the line grows, and App 2 and App 3 wait a long time.',
+            'Inaiku App 1 romba periya request anuppudhu. Ovvonnukum moonu madangu neram aagum. Aana indha gateway-ku request na request thaan, so moonu chinna request maariye moonu perusum OK. App 1 limit padi thaan nadakudhu, irundhum line perusa aagudhu, App 2, App 3 romba neram wait pannudhu.'),
         },
         gain: {
           shop: words('What is too much never comes near the mill. And one rule at the gate is good for all machines behind it.', 'Adhigama irukuradhu mill pakkame varadhu. Gate la oru rule podhum, pinnadi irukura ella machine-kum adhu use aagum.'),
@@ -210,7 +210,7 @@ export const typeGroups = [
         id: 'machine', name: 'Count at the machine', tech: 'Limit in the app',
         good: {
           shop: words('Vicky’s big tins again. But now Bhaskar counts at the machine. He lifts the lid and sees how much is inside. A small tin is one dot, a big one is three. So only one of Vicky’s big tins is ground in each round, and there is time for Usha and Joseph.',
-            'Thirumba Vicky oda periya tin. Aana ippo Bhaskar machine kitta ennuranga. Moodiya thoraandhu, ulla evlo iruku nu paakuranga. Chinna tin-ku oru pulli, periya tin-ku moonu. So oru round la Vicky oda oru periya tin thaan araipaanga, Usha, Joseph-kum neram iruku.'),
+            'Thirumba Vicky oda periya tin. Aana ippo Bhaskar machine kitta ennuranga. Moodiya thorandhu, ulla evlo iruku nu paakuranga. Chinna tin-ku oru pulli, periya tin-ku moonu. So oru round la Vicky oda oru periya tin thaan araipaanga, Usha, Joseph-kum neram iruku.'),
           computer: words('The big requests of App 1 again. But now the app on the server counts. It looks into the request and sees how much work it is. A small one costs one point, a big one three. So only one big request of App 1 is done in each window, and there is time for App 2 and App 3.',
             'Thirumba App 1 oda periya request. Aana ippo server la irukura app-e ennudhu. Request-a paathu evlo vela nu therinjukudhu. Chinnadhuku oru point, perusuku moonu. So oru window la App 1 oda oru periya request thaan nadakum, App 2, App 3-kum neram iruku.'),
         },
@@ -226,11 +226,11 @@ export const typeGroups = [
         },
         cost: {
           shop: words('Each “no” takes time at the machine, and too many of them block the line.', 'Ovvoru “illa”-kum machine kitta neram aagudhu, adhu adhigamaana line-e ninnudum.'),
-          computer: words('Each “no” takes work from the server. And every service must have this code.', 'Ovvoru “illa”-kum server vela pakkanum. Ovvoru service layum indha code venum.'),
+          computer: words('Each “no” takes work from the server. And every service must have this code.', 'Ovvoru “illa”-kum server vela paakanum. Ovvoru service layum indha code venum.'),
         },
         when: {
           shop: words('Some tins need much more work than others.', 'Sila tin-ku mathadha vida romba adhiga vela na.'),
-          computer: words('Some requests cost much more than others, or the limit depends on what the user paid for. Best with a simple limit in front.', 'Sila request-ku mathadha vida romba selavu, illana user evlo kattirukanga nu poruthu limit maarum na. Munnadi oru simple limit-um irundha romba nalladhu.'),
+          computer: words('Some requests cost much more than others, or the limit depends on what the user paid for. Best with a simple limit in front.', 'Sila request-ku mathadha vida romba selavu, illana user kattura kaasa poruthu limit maarum na. Munnadi oru simple limit-um irundha romba nalladhu.'),
         },
         real: {
           shop: words('A tailor who takes “at most ten hours of work in a week”, not “at most ten dresses”.', '“Vaarathuku pathu dress” nu illama, “vaarathuku pathu mani neram vela” nu order edukura tailor.'),

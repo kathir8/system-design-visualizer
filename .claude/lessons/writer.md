@@ -37,3 +37,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - If two types differ in who does something (who makes the number), the story step must have the same person do it in Shop and in Computer view.
 - A sum, tag or message must stay true as long as it is shown. Stop what changes it, or end it earlier, and calculate in steps of 0.05 s or finer.
 - Let the script print the live numbers and the walk times into the plan, and let it report anyone who uses something that is just leaving.
+- A live message must not say what will happen next, and a green one may start only when nothing from before can still go wrong.

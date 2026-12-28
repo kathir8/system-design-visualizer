@@ -40,7 +40,7 @@ export const steps = [
     title: 'Who gets a board?',
     shop: {
       en: 'Vicky, Usha and Joseph all live in House 12. One day Pushpa wants less work, so she keeps only one board for the whole house. Vicky’s tins come first and fill it. Then Usha is sent home with her very first tin, and Joseph too. That is not fair. So Pushpa gives each family its own board again. Now Vicky can only fill his own.',
-      ta: 'Vicky, Usha, Joseph moonu perum House 12 la thaan irukanga. Oru naal Pushpa vela-va korachukka, muzhu veetukum ore oru board vekkuranga. Vicky tin mudhalla vandhu adha fill panniduchu. Apram Usha oda mudhal tin-e thirumbi pogudhu, Joseph odadhum thaan. Idhu nyayam illa. So Pushpa thirumba ovvoru family-kum thani board kudukuranga. Ippo Vicky-aala avanga board-a mattum thaan fill panna mudiyum.',
+      ta: 'Vicky, Usha, Joseph moonu perum House 12 la thaan irukanga. Oru naal Pushpa vela-va kuraikka, muzhu veetukum ore oru board vekkuranga. Vicky tin mudhalla vandhu adha fill panniduchu. Apram Usha oda mudhal tin-e thirumbi pogudhu, Joseph odadhum thaan. Idhu nyayam illa. So Pushpa thirumba ovvoru family-kum thani board kudukuranga. Ippo Vicky-aala avanga board-a mattum thaan fill panna mudiyum.',
     },
     computer: {
       en: 'All three apps run in one office, and from outside they have the same IP address. One day the limiter counts for each address. App 1 comes first and uses all three. Then App 2 gets a “no” for its very first request, and App 3 too. So the limiter counts for each API key instead, a secret word that says which app is asking. When people log in, count for each user. The address is for those who did not say who they are.',
@@ -48,36 +48,36 @@ export const steps = [
     },
   },
   {
-    title: 'Six tins around the bell',
+    title: 'Twelve tins around the bell',
     shop: {
-      en: 'Today Vicky’s first tins come late, just before the bell. Three go in, and his board is full. The bell rings, Pushpa wipes the boards, and three more go in. No board ever had more than three dots. But six orange tins went in within four seconds! The line gets long, and Usha and Joseph must wait behind it too.',
-      ta: 'Inaiku Vicky oda mudhal tin late-a, bell adikuradhuku konjam munnadi varudhu. Moonu ulla pogudhu, board full. Bell adikudhu, Pushpa board-a azhikuranga, innum moonu ulla pogudhu. Endha board layum moonu pulli-ku mela varave illa. Aana naalu second-kulla aaru orange tin ulla poiduchu! Line perusa aagudhu, Usha, Joseph kooda adhuku pinnadi wait pannanum.',
+      en: 'Deepavali is near, so now six tins are allowed for each bell. Today Vicky’s tins come late, just before the bell. Six go in, and his board is full. The bell rings, Pushpa wipes the boards, and six more go in. No board ever had more than six dots. But twelve orange tins went in within six seconds! The line gets long, and Usha and Joseph must wait behind it too.',
+      ta: 'Deepavali kitta vandhuduchu, so ippo oru bell-ku aaru tin varaikum OK. Inaiku Vicky tin late-a, bell adikuradhuku konjam munnadi varudhu. Aaru ulla pogudhu, board full. Bell adikudhu, Pushpa board-a azhikuranga, innum aaru ulla pogudhu. Endha board layum aaru pulli-ku mela varave illa. Aana aaru second-kulla pannendu orange tin ulla poiduchu! Line perusa aagudhu, Usha, Joseph kooda adhuku pinnadi wait pannanum.',
     },
     computer: {
-      en: 'Today the first requests of App 1 come late, just before the count goes back to zero. Three are allowed. Then a new count starts, and three more are allowed. The count never went over three. But six requests went in within four seconds! Counting like this is called a fixed window, and this is its weak edge: for a short time, twice the limit can get in.',
-      ta: 'Inaiku App 1 oda mudhal request late-a, count zero aaguradhuku konjam munnadi varudhu. Moonu OK. Pudhu count aarambikudhu, innum moonu OK. Count moona thaandave illa. Aana naalu second-kulla aaru request ulla poiduchu! Ippadi ennuradhuku peru fixed window. Idhu thaan adhoda weak edge: konja nerathuku, limit-a vida double ulla poga mudiyum.',
+      en: 'It is a busy week, so now six requests are allowed in 9 seconds. Today the requests of App 1 come late, just before the count goes back to zero. Six are allowed. Then a new count starts, and six more are allowed. The count never went over six. But twelve requests went in within six seconds! Counting like this is called a fixed window, and this is its weak edge: for a short time, twice the limit can get in.',
+      ta: 'Idhu busy-ana vaaram, so ippo 9 second la aaru request varaikum OK. Inaiku App 1 oda request late-a, count zero aaguradhuku konjam munnadi varudhu. Aaru OK. Pudhu count aarambikudhu, innum aaru OK. Count aara thaandave illa. Aana aaru second-kulla pannendu request ulla poiduchu! Ippadi ennuradhuku peru fixed window. Idhu thaan adhoda weak edge: konja nerathuku, limit-a vida double ulla poga mudiyum.',
     },
   },
   {
     title: 'A coin every few seconds',
     shop: {
-      en: 'So Pushpa puts the bell away. Each family gets a cup with three coins, and each tin costs one coin. Every 3 seconds a new coin falls into each cup, but a cup never holds more than three. Vicky sends six tins again, just as before. Three coins are gone at once. The other tins must come back later, one for each new coin. The line stays shorter than before.',
-      ta: 'So Pushpa bell-a eduthu vechuduranga. Ovvoru family-kum oru cup, adhula moonu coin. Oru tin-ku oru coin. 3 second-ku oru thadava ella cup layum oru pudhu coin vizhum, aana cup la moonuku mela irukadhu. Vicky munna maariye aaru tin anuppuranga. Moonu coin udane kaali. Matha tin apram thirumba varanum, oru pudhu coin-ku oru tin. Line munna vida chinnadha iruku.',
+      en: 'So Pushpa puts the bell away. Each family gets a cup with three coins, and each tin costs one coin. Every one and a half seconds a new coin falls in, but a cup never holds more than three. Over 9 seconds that is still six. Vicky wants to send his twelve tins again. Three coins are gone at once. After that only one tin goes in for each new coin. The others are sent home, or wait there until there is a coin. Now the line stays short.',
+      ta: 'So Pushpa bell-a eduthu vechuduranga. Ovvoru family-kum oru cup, adhula moonu coin. Oru tin-ku oru coin. Onnara second-ku oru thadava pudhu coin vizhum, aana cup la moonuku mela irukadhu. 9 second-ku paatha innum aaru thaan. Vicky thirumba pannendu tin anuppa paakuranga. Moonu coin udane kaali. Apram oru pudhu coin-ku oru tin thaan ulla pogudhu. Mathadhu veetuku thirumbi pogudhu, illana coin vara varaikum veetlaye iruku. Ippo line chinnadhave iruku.',
     },
     computer: {
-      en: 'So the limiter counts in another way. Each app has a bucket with three tokens, and each request costs one token. Every 3 seconds a new token comes, but a bucket never holds more than three. App 1 sends six requests again, just as before. Three tokens are gone at once. The others get a 429 and must come back later, one for each new token. This is called a token bucket. A few at once are fine, then only a steady speed.',
-      ta: 'So limiter vera maari ennudhu. Ovvoru app-kum oru bucket, adhula moonu token. Oru request-ku oru token. 3 second-ku oru thadava pudhu token varum, aana bucket la moonuku mela irukadhu. App 1 munna maariye aaru request anuppudhu. Moonu token udane kaali. Mathadhuku 429, adhu apram thirumba varanum, oru pudhu token-ku onnu. Idhuku peru token bucket. Onna konjam vandha paravala, apram ore seerana speed thaan.',
+      en: 'So the limiter counts in another way. Each app has a bucket with three tokens, and each request costs one. Every one and a half seconds a new token comes, but a bucket never holds more than three. Over 9 seconds that is still six. App 1 wants to send its twelve requests again. Three tokens are gone at once. After that only one request goes in for each new token. The others get a 429, or App 1 keeps them until there is a token. This is called a token bucket. A few at once are fine, then only a steady speed.',
+      ta: 'So limiter vera maari ennudhu. Ovvoru app-kum oru bucket, adhula moonu token. Oru request-ku oru token. Onnara second-ku oru thadava pudhu token varum, aana bucket la moonuku mela irukadhu. 9 second-ku paatha innum aaru thaan. App 1 thirumba pannendu request anuppa paakudhu. Moonu token udane kaali. Apram oru pudhu token-ku oru request thaan ulla pogudhu. Mathadhuku 429, illana token vara varaikum App 1 adha thaane vechukudhu. Idhuku peru token bucket. Onna konjam vandha paravala, apram ore seerana speed thaan.',
     },
   },
   {
     title: 'Two people at the gate',
     shop: {
-      en: 'Kala comes to help Pushpa, and they use boards and the bell again. Vicky’s tins go to the two of them in turn. But each of them has her own board, so each lets three in. Together that is six in one round! Then they put up one board for both, and each looks there first. Now it is three again.',
-      ta: 'Kala, Pushpa-ku help panna varanga. Thirumba board-um bell-um thaan. Vicky tin mura padi rendu per kittaiyum pogudhu. Aana ovvoruthar kittaiyum thani board, so ovvoruthar-um moonu tin ulla viduranga. Serthu paatha oru round la aaru! Apram rendu perukum serthu ore board vekkuranga, rendu perum mudhalla adha paapanga. Ippo thirumba moonu thaan.',
+      en: 'Kala comes to help Pushpa. They use boards and the bell again, and three tins are allowed. Vicky’s tins go to the two of them in turn. But each of them has her own board, so each lets three in. Together that is six in one round! Then they put up one board for both, and each looks there first. Now it is three again.',
+      ta: 'Kala, Pushpa-ku help panna varanga. Thirumba board-um bell-um thaan, moonu tin varaikum OK. Vicky tin mura padi rendu per kittaiyum pogudhu. Aana ovvoruthar kittaiyum thani board, so ovvoruthar-um moonu tin ulla viduranga. Serthu paatha oru round la aaru! Apram rendu perukum serthu ore board vekkuranga, rendu perum mudhalla adha paapanga. Ippo thirumba moonu thaan.',
     },
     computer: {
-      en: 'There is so much to do that two limiters work side by side, and they use the fixed window again. The requests of App 1 go to them in turn. But each limiter has its own count, so each allows three. Together that is six in one round! Then they share one count, and each looks there first. Now it is three again. The shared count often lives in Redis, a very fast store.',
-      ta: 'Vela adhigam, so rendu limiter pakkathu pakkathula odudhu, thirumba fixed window thaan. App 1 oda request mura padi rendukum pogudhu. Aana ovvoru limiter-um thaniya ennudhu, so ovvonnum moonu request-a viduthu. Serthu paatha oru round la aaru! Apram rendum ore count-a share pannudhu, rendum mudhalla adha paakum. Ippo thirumba moonu thaan. Indha shared count mukkalvaasi Redis la irukum, adhu romba fast-ana store.',
+      en: 'There is so much to do that two limiters work side by side, and they use the fixed window again, with three requests. The requests of App 1 go to them in turn. But each limiter has its own count, so each allows three. Together that is six in one round! Then they share one count, and each looks there first. Now it is three again. The shared count often lives in Redis, a very fast store.',
+      ta: 'Vela adhigam, so rendu limiter pakkathu pakkathula odudhu, thirumba fixed window thaan, moonu request varaikum OK. App 1 oda request mura padi rendukum pogudhu. Aana ovvoru limiter-um thaniya ennudhu, so ovvonnum moonu request-a vidudhu. Serthu paatha oru round la aaru! Apram rendum ore count-a share pannudhu, rendum mudhalla adha paakum. Ippo thirumba moonu thaan. Indha shared count mukkalvaasi Redis la irukum, adhu romba fast-ana store.',
     },
   },
   {
@@ -88,7 +88,7 @@ export const steps = [
     },
     computer: {
       en: 'It is a big sale. Requests come from very many users, and each request is from another one. So each count is only one. Nobody is over the limit, and nobody gets an error. But the line grows and grows. A limit for each user does not help when everybody together is too much. That needs load shedding, a later topic. An attack from many addresses, a DDoS, has a topic of its own too.',
-      ta: 'Oru periya sale. Romba neraya user kitta irundhu request varudhu, ovvoru request-um vera vera user odadhu. So ovvoru count-um onnu thaan. Yaarum limit-a thaandala, yaarukum error illa. Aana line perusa aagitte pogudhu. Ellarum sera adhigama vandha, ovvoru user-kum vekkura limit udhavadhu. Adhuku load shedding venum, adhu apram vara topic. Neraya address la irundhu vara attack, adhaavadhu DDoS, adhukum thani topic iruku.',
+      ta: 'Oru periya sale. Romba neraya user kitta irundhu request varudhu, ovvoru request-um vera vera user odadhu. So ovvoru count-um onnu thaan. Yaarum limit-a thaandala, yaarukum error illa. Aana line perusa aagitte pogudhu. Ellarum onna serndhu adhigama vandha, ovvoru user-kum vekkura limit udhavadhu. Adhuku load shedding venum, adhu apram vara topic. Neraya address la irundhu vara attack, adhaavadhu DDoS, adhukum thani topic iruku.',
     },
   },
   {
@@ -108,11 +108,11 @@ export const tryIt = {
   title: 'Now it is your turn',
   shop: {
     en: 'Vicky sends tin after tin, and nobody counts yet. Allow one, three or eight tins in each round. Use the bell or the coins. Keep one board for the whole house, or one for each family. And let Vicky read the slip, or not. Which limit helps Usha and Joseph? And which one sends them home?',
-    ta: 'Vicky tin mela tin anuppuranga, innum yaarum ennala. Oru round-ku onnu, moonu, illana ettu tin nu limit vei. Bell-a illa coin-a nu select pannu. Muzhu veetukum ore board-a, illa ovvoru family-kum thaniya nu paaru. Vicky slip-a padikanuma nu-m nee sollu. Endha limit Usha, Joseph-ku udhavudhu? Edhu avanga tin-a thirupi anuppudhu?',
+    ta: 'Vicky tin mela tin anuppuranga, innum yaarum ennala. Oru round-ku onnu, moonu, illana ettu tin nu limit vei. Bell-a illa coin-a nu select pannu. Muzhu veetukum ore board-a, illa ovvoru family-kum thani board-a nu mudivu pannu. Vicky slip-a padikanuma nu-m nee sollu. Endha limit Usha, Joseph-ku udhavudhu? Edhu avanga tin-a thirupi anuppudhu?',
   },
   computer: {
     en: 'App 1 asks again and again, and nobody counts yet. Allow one, three or eight requests in each round. Use a fixed window or a token bucket. Count for the IP address of the office, or for each API key. And let App 1 read Retry-After, or not. Which limit helps App 2 and App 3? And which one gives them a 429?',
-    ta: 'App 1 thirumba thirumba kekudhu, innum yaarum ennala. Oru round-ku onnu, moonu, illana ettu request nu limit vei. Fixed window-a illa token bucket-a nu select pannu. Office oda IP address-ku ennu, illana ovvoru API key-kum ennu. App 1 Retry-After-a padikanuma nu-m nee sollu. Endha limit App 2, App 3-ku udhavudhu? Edhu avangaluku 429 kudukudhu?',
+    ta: 'App 1 thirumba thirumba kekudhu, innum yaarum ennala. Oru round-ku onnu, moonu, illana ettu request nu limit vei. Fixed window-a illa token bucket-a nu select pannu. Office oda IP address-ku ennu, illana ovvoru API key-kum ennu. App 1 Retry-After-a padikanuma nu-m nee sollu. Endha limit App 2, App 3-ku udhavudhu? Edhu adhungaluku 429 kudukudhu?',
   },
 }
 
@@ -133,7 +133,7 @@ export const recap = {
       head: 'You may not need it when',
       body: {
         en: 'Only you and your own few programs use the server, and it is never busy. It is also not the answer when everybody together is too much, because then nobody is over the limit.',
-        ta: 'Nee-yum un sondha konjam program-um mattum server-a use pannuringa, adhu busy aagave aagadhu na. Ellarum sera adhigama vandhaalum idhu badhil illa, yenna appo yaarum limit-a thaanda maatanga.',
+        ta: 'Nee-yum un sondha konjam program-um mattum server-a use pannuringa, adhu busy aagave aagadhu na. Ellarum onna serndhu adhigama vandhaalum idhu badhil illa, yenna appo yaarum limit-a thaanda maatanga.',
       },
     },
     {
@@ -174,7 +174,7 @@ export const quiz = [
     q: 'A whole college uses one IP address. You count for each address. What can happen?',
     options: [
       'One busy student uses up the limit of all the others',
-      'Each student has an own limit',
+      'Each student has their own limit',
     ],
     right: 0,
     why: { en: 'It is one board for the whole house. Count for each user or API key when you can.', ta: 'Idhu muzhu veetukum ore board maari. Mudinja ovvoru user-kum illana API key-kum ennu.' },
@@ -195,6 +195,6 @@ export const quiz = [
       'No, because nobody is over the limit',
     ],
     right: 1,
-    why: { en: 'Each one is fair, but together they are too much. That is a job for other ideas, such as load shedding.', ta: 'Ovvoruthar-um limit-kulla thaan irukanga, aana serndhu paatha romba adhigam. Adhuku load shedding maari vera idea venum.' },
+    why: { en: 'Each one is fair, but together they are too much. That is a job for other ideas, such as load shedding.', ta: 'Ovvoruthar-um limit-kulla thaan irukanga, aana serthu paatha romba adhigam. Adhuku load shedding maari vera idea venum.' },
   },
 ]
