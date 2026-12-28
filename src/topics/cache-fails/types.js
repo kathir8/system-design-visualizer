@@ -38,7 +38,7 @@ export const typeGroups = [
         },
         cost: {
           shop: words('Everybody else must wait. And you need a rule for the case that the one who goes does not come back.', 'Matha ellarum wait pannanum. Ponavar thirumbi varala na enna pannanum nu oru rule-um venum.'),
-          computer: words('All other requests must wait. And the lock needs a time limit, for the case that its request never comes back.', 'Matha request ellam wait pannanum. Lock vechiruka request thirumbi varala na-kaaga, lock-kum oru time limit venum.'),
+          computer: words('All other requests must wait. And the lock needs a time limit, for the case that its request never comes back.', 'Matha request ellam wait pannanum. Lock vechiruka request thirumbi varala na mathadhu maatikum, so lock-kum oru time limit venum.'),
         },
         when: {
           shop: words('Many people want the same row, a wrong time is not allowed, and a short wait is fine.', 'Neraya perukku adhe row venum, thappana time solla koodadhu, konjam wait pannalam na.'),
@@ -50,10 +50,10 @@ export const typeGroups = [
         },
       },
       {
-        id: 'early', name: 'Go before the time is over', tech: 'Refresh ahead',
+        id: 'early', name: 'Go before the clock runs out', tech: 'Refresh ahead',
         good: {
           shop: words(
-            'Kannan has a helper now, Ezhil. Most people want Bus 5 and Bus 2. Before the time of one of these rows is over, Ezhil walks to Murugan and brings the new time. So the row is never wiped, and nobody has to wait.',
+            'Kannan has a helper now, Ezhil. Most people want Bus 5 and Bus 2. Before the clock of one of these rows runs out, Ezhil walks to Murugan and brings the new time. So the row is never wiped, and nobody has to wait.',
             'Kannan-ku ippo oru helper, Ezhil. Mukkalvaasi perukku Bus 5-um Bus 2-um thaan venum. Andha row oda neram mudiyaradhuku munnadiye Ezhil Murugan kitta poi pudhu time-a kettutu varanga. So andha row azhiyave azhiyadhu, yaarum wait panna vendam.'),
           computer: words(
             'A small program works in the background. Most requests want Bus 5 and Bus 2. Before the time limit of one of these copies is over, the program asks the database and renews the copy. So it is never deleted, and no request has to wait.',
@@ -61,11 +61,11 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'It is late at night, and hardly anybody comes. But Ezhil still renews every row before its time is over. He walks again and again, and Murugan gets no rest. Ezhil walks more often than people come to the board.',
-            'Raathiri romba neram aachu, yaarum avlova varala. Aana Ezhil innum ovvoru row-aiyum neram mudiyaradhuku munnadi pudhusu pannitte irukanga. Thirumba thirumba nadakuranga, Murugan-ku rest-e illa. Board-ku varavangala vida Ezhil nadakuradhu thaan adhigam.'),
+            'It is late at night, and hardly anybody comes. But Ezhil still renews every row before its clock runs out. He walks again and again for rows that hardly anybody reads. He walks more often than people come to the board.',
+            'Raathiri romba neram aachu, yaarum avlova varala. Aana Ezhil innum ovvoru row-aiyum neram mudiyaradhuku munnadi pudhusu pannitte irukanga. Yaarum avlova padikaadha row-kaaga thirumba thirumba nadakuranga. Board-ku varavangala vida Ezhil nadakuradhu thaan adhigam.'),
           computer: words(
-            'It is late at night, and hardly any request comes. But the program still renews every copy before its time limit is over. The database gets no rest. It gets more questions from the program than the cache gets from users.',
-            'Raathiri romba neram aachu, request-e avlova varala. Aana program innum ovvoru copy-aiyum time limit mudiyaradhuku munnadi pudhusu pannitte iruku. Database-ku rest-e illa. Users cache kitta kekuradha vida, program database kitta kekuradhu thaan adhigam.'),
+            'It is late at night, and hardly any request comes. But the program still renews every copy before its time limit is over. Again and again it asks the database for copies that hardly anybody reads. The database gets more questions from the program than the cache gets from users.',
+            'Raathiri romba neram aachu, request-e avlova varala. Aana program innum ovvoru copy-aiyum time limit mudiyaradhuku munnadi pudhusu pannitte iruku. Yaarum avlova padikaadha copy-kaaga thirumba thirumba database-a kekudhu. Users cache kitta kekuradha vida, program database kitta kekuradhu thaan adhigam.'),
         },
         gain: {
           shop: words('The popular rows are always there, and nobody waits for a walk.', 'Ellarum kekura row eppovum board la irukum, oru nadaikaaga yaarum wait panna vendam.'),
@@ -88,16 +88,16 @@ export const typeGroups = [
         id: 'stale', name: 'Read the old one until then', tech: 'Stale while revalidate',
         good: {
           shop: words(
-            'The time of the row of Bus 5 is over. But Kannan does not wipe it. He marks it as old, and Ezhil walks to Murugan. Until he is back, people read the old row. The bus is still coming at the same time, so nobody is wrong and nobody waits.',
-            'Bus 5 row oda neram mudinjudhu. Aana Kannan adha azhikala. Pazhasu nu oru mark potutu, Ezhil-a Murugan kitta anuppuranga. Avanga thirumbi vara varaikum ellarum pazhaya row-a padikuranga. Bus innum adhe time-ku thaan varudhu, so yaarukum thappa pogala, yaarum wait pannala.'),
+            'The clock of the row of Bus 5 runs out. But Kannan does not wipe it. He marks it as old and sends his helper Ezhil to Murugan. Until Ezhil is back, people read the old row. The bus is still coming at the same time, so nobody is wrong and nobody waits.',
+            'Bus 5 row oda neram mudinjudhu. Aana Kannan adha azhikala. Pazhasu nu oru mark potutu, avanga helper Ezhil-a Murugan kitta anuppuranga. Avanga thirumbi vara varaikum ellarum pazhaya row-a padikuranga. Bus innum adhe time-ku thaan varudhu, so yaarukum thappa pogala, yaarum wait pannala.'),
           computer: words(
             'The time limit of the copy of Bus 5 is over. But the app does not delete it. It marks the copy as old, and one question goes to the database in the background. Until the answer comes, users get the old copy. The time of the bus is still the same, so nobody is wrong and nobody waits.',
             'Bus 5 copy oda time limit mudinjudhu. Aana app adha delete pannala. Pazhasu nu mark pannidudhu, background la oru kelvi database-ku pogudhu. Badhil vara varaikum users-ku pazhaya copy kidaikudhu. Bus time innum adhe thaan, so yaarukum thappa pogala, yaarum wait pannala.'),
         },
         bad: {
           shop: words(
-            'The time of the row is over again. But today Bus 5 comes ten minutes earlier than the old row says. Until Ezhil is back, everybody who wants Bus 5 reads the wrong time. They go away happy, and they will miss the bus.',
-            'Row oda neram marubadiyum mudinjudhu. Aana innaiku Bus 5, pazhaya row la irukuradha vida pathu nimisham munnadiye varudhu. Ezhil thirumbi vara varaikum, Bus 5 kekura ellarum thappana time-a padikuranga. Sandhoshama poiduranga, aana bus-a miss pannuvanga.'),
+            'The clock of the row runs out again. But today Bus 5 comes ten minutes earlier than the old row says. Until Kannan’s helper Ezhil is back, everybody who wants Bus 5 reads the wrong time. They go away happy, and they will miss the bus.',
+            'Row oda neram marubadiyum mudinjudhu. Aana innaiku Bus 5, pazhaya row la irukuradha vida pathu nimisham munnadiye varudhu. Kannan oda helper Ezhil thirumbi vara varaikum, Bus 5 kekura ellarum thappana time-a padikuranga. Sandhoshama poiduranga, aana bus-a miss pannuvanga.'),
           computer: words(
             'The time limit is over again. But today Bus 5 comes ten minutes earlier than the old copy says. Until the new answer is in the cache, every request for Bus 5 gets the wrong time. The app is fast, but these users will miss the bus.',
             'Time limit marubadiyum mudinjudhu. Aana innaiku Bus 5, pazhaya copy la irukuradha vida pathu nimisham munnadiye varudhu. Pudhu badhil cache-ku vara varaikum, Bus 5 kekura ella request-kum thappana time thaan kidaikudhu. App fast thaan, aana andha users bus-a miss pannuvanga.'),
@@ -125,25 +125,25 @@ export const typeGroups = [
     title: 'All copies are gone: how does the database survive?',
     types: [
       {
-        id: 'jitter', name: 'A different time for each row', tech: 'TTL jitter',
+        id: 'jitter', name: 'A different clock for each row', tech: 'TTL jitter',
         good: {
           shop: words(
-            'Kannan writes all rows in one go, but each one gets a different time. They are wiped one after another, never two at once. Murugan gets one question, then a rest, then the next one.',
-            'Kannan ella row-aiyum onna ezhudhuranga, aana ovvonnukum vera vera neram. Onnu pinnadi onna thaan azhiyudhu, orey nerathula rendu illa. Murugan-ku oru kelvi, konjam rest, apram adutha kelvi.'),
+            'Kannan writes all rows in one go, but he sets each small clock differently. The rows are wiped one after another, never two at once. Murugan gets one question, then a rest, then the next one.',
+            'Kannan ella row-aiyum onna ezhudhuranga, aana ovvonnukum vera vera neram. Onnu pinnadi onna thaan azhiyudhu, ore nerathula rendu illa. Murugan-ku oru kelvi, konjam rest, apram adutha kelvi.'),
           computer: words(
             'The app saves all copies at once, but each one gets a slightly different time limit. They are deleted one after another, never two at once. The database gets one question, then a rest, then the next one.',
-            'App ella copy-aiyum onna save pannudhu, aana ovvonnukum konjam vera time limit. Onnu pinnadi onna thaan delete aagudhu, orey nerathula rendu illa. Database-ku oru kelvi, konjam rest, apram adutha kelvi.'),
+            'App ella copy-aiyum onna save pannudhu, aana ovvonnukum konjam vera time limit. Onnu pinnadi onna thaan delete aagudhu, ore nerathula rendu illa. Database-ku oru kelvi, konjam rest, apram adutha kelvi.'),
         },
         bad: {
           shop: words(
-            'Every row has a different time. But suddenly it rains, and the rain washes the whole board clean. All six rows are gone at once, long before their time was over. Now six people walk to Murugan, and the different times did not help.',
+            'Every small clock is set differently. But suddenly it rains, and the rain washes the whole board clean. All six rows are gone at once, long before their clocks ran out. Now six people walk to Murugan, and the different clocks did not help.',
             'Ovvoru row-kum vera vera neram. Aana thideernu mazhai, board full-a kazhuvi vittuduchu. Neram mudiyaradhuku romba munnadiye aaru row-um onna pochu. Ippo aaru per Murugan kitta nadakuranga, vera vera neram kuduthadhu help pannala.'),
           computer: words(
             'Every copy has a different time limit. But suddenly the cache restarts, and its memory is empty. All six copies are gone at once, long before their time limit was over. Now six requests go to the database, and the jitter did not help.',
             'Ovvoru copy-kum vera vera time limit. Aana thideernu cache restart aagudhu, memory kaali. Time limit mudiyaradhuku romba munnadiye aaru copy-um onna pochu. Ippo aaru request database-ku pogudhu, jitter help pannala.'),
         },
         gain: {
-          shop: words('The walks are spread over the day. It costs Kannan nothing, he only writes another time.', 'Nadai ellam naal full-a pirinjidum. Kannan-ku idhu extra velaiye illa, vera neram ezhudhanum avlo thaan.'),
+          shop: words('The walks are spread over the day. It costs Kannan nothing, he only sets the clock differently.', 'Nadai ellam naal full-a pirinjidum. Kannan-ku idhu extra velaiye illa, vera neram ezhudhanum avlo thaan.'),
           computer: words('The questions are spread over time. It is one small line of code.', 'Kelvi ellam pirinji varum. Oru chinna line code podhum.'),
         },
         cost: {
@@ -163,11 +163,11 @@ export const typeGroups = [
         id: 'warm', name: 'Fill the board before opening', tech: 'Cache warming',
         good: {
           shop: words(
-            'The board is empty in the morning, and the gate is still shut. Kannan walks to Murugan with a list, asks for all six buses, and writes six rows. Then the gate opens and a crowd comes in. Everybody finds the right row at once.',
-            'Kaalaila board kaali, gate innum moodi iruku. Kannan oru list-oda Murugan kitta poi, aaru bus-aiyum onna kettu, aaru row-aiyum ezhudhuranga. Apram gate open aagudhu, koottam ulla varudhu. Ellarukum avanga row udane kidaikudhu.'),
+            'The board is empty in the morning, and the gate is still shut. Kannan walks to Murugan with a list. Murugan asks for all six buses in one phone call, and Kannan writes six rows. Then the gate opens and a crowd comes in. Everybody finds the right row at once.',
+            'Kaalaila board kaali, gate innum moodi iruku. Kannan oru list-oda Murugan kitta poranga. Murugan ore phone call la aaru bus-aiyum kettu solluranga, Kannan aaru row-aiyum ezhudhuranga. Apram gate open aagudhu, koottam ulla varudhu. Ellarukum avanga row udane kidaikudhu.'),
           computer: words(
-            'The cache is empty after a restart, and no user is let in yet. The app first asks the database for all six buses and puts six copies in the cache. Then the app opens, and many requests come. All of them find their copy at once.',
-            'Restart-ku apram cache kaali, innum endha user-um ulla varala. App mudhalla database kitta aaru bus-aiyum onna kettu, aaru copy-aiyum cache la podudhu. Apram app open aagudhu, neraya request varudhu. Ella request-kum adhoda copy udane kidaikudhu.'),
+            'The cache is empty after a restart, and no user is let in yet. With one single question the app asks the database for all six buses, and puts six copies in the cache. Then the app opens, and many requests come. All of them find their copy at once.',
+            'Restart-ku apram cache kaali, innum endha user-um ulla varala. App mudhalla ore kelvi la database kitta aaru bus-aiyum kettu, aaru copy-aiyum cache la podudhu. Apram app open aagudhu, neraya request varudhu. Ella request-kum adhoda copy udane kidaikudhu.'),
         },
         bad: {
           shop: words(
@@ -195,14 +195,14 @@ export const typeGroups = [
         },
       },
       {
-        id: 'few', name: 'Only three may go', tech: 'Limit on database requests',
+        id: 'few', name: 'Only three may go', tech: 'Concurrency limit',
         good: {
           shop: words(
             'The board is broken today, so everybody would have to walk. Murugan could never answer all of them. So Kannan lets only three people go at a time. The others hear “Sorry, come back later”. The line stays short, and Murugan answers one question after another without a stop.',
-            'Innaiku board udanji pochu, so ellarume nadakanum. Avlo perukku Murugan-ala badhil solla mudiyadhu. So Kannan orey nerathula moonu per-a mattum anuppuranga. Mathavangaluku “Sorry, apram vaanga” nu solluranga. Line chinnadhave iruku, Murugan nikkama onnu pinnadi onna badhil solluranga.'),
+            'Innaiku board udanji pochu, so ellarume nadakanum. Avlo perukku Murugan-ala badhil solla mudiyadhu. So Kannan ore nerathula moonu per-a mattum anuppuranga. Mathavangaluku “Sorry, apram vaanga” nu solluranga. Line chinnadhave iruku, Murugan nikkama onnu pinnadi onna badhil solluranga.'),
           computer: words(
             'The cache is down today, so every request would go to the database. It could never answer all of them. So the app lets only three go at a time. The others get “Please try later” at once. The line at the database stays short, and it keeps on answering.',
-            'Innaiku cache ninnu pochu, so ella request-um database-ku thaan poganum. Avlo request-ku adhu badhil solla mudiyadhu. So app orey nerathula moonu request-a mattum vidudhu. Mathadhuku udane “Please try later” nu badhil varudhu. Database la line chinnadhave iruku, adhu nikkama badhil sollitte iruku.'),
+            'Innaiku cache ninnu pochu, so ella request-um database-ku thaan poganum. Avlo request-ku adhu badhil solla mudiyadhu. So app ore nerathula moonu request-a mattum vidudhu. Mathadhuku udane “Please try later” nu badhil varudhu. Database la line chinnadhave iruku, adhu nikkama badhil sollitte iruku.'),
         },
         bad: {
           shop: words(
@@ -217,7 +217,7 @@ export const typeGroups = [
           computer: words('The database can go on working, even when the cache is gone. Some users get an answer, not nobody.', 'Cache illana kooda database vela seiyum. Yaarukume illama poradhuku, sila users-kavadhu badhil kidaikum.'),
         },
         cost: {
-          shop: words('Many people are sent away with nothing, and important ones too.', 'Neraya per onnume kidaikama thirumbi poranga, mukkiyamana aalum dhaan.'),
+          shop: words('Many people are sent away with nothing, and important ones too.', 'Neraya per onnume kidaikama thirumbi poranga, mukkiyamana aalum thaan.'),
           computer: words('Many users see an error. Without a second rule, important requests are refused too.', 'Neraya users-ku error varum. Innoru rule illana, mukkiyamana request-aiyum thirumbi anupidum.'),
         },
         when: {
@@ -226,7 +226,7 @@ export const typeGroups = [
         },
         real: {
           shop: words('A doctor gives only thirty tokens a day. Whoever comes later is asked to come tomorrow.', 'Oru doctor oru naalaiku muppadhu token thaan kuduppanga. Apram varavanga naalaiku varanum.'),
-          computer: words('In the first minutes of ticket booking, some users see “Please try again”. So the others can book.', 'Ticket booking mudhal konja nimisham, sila users-ku “Please try again” varum. Adhanala mathavanga book panna mudiyudhu.'),
+          computer: words('In the first minutes of ticket booking, some users see “Please try again”, so the others can book. Sending some away on purpose is called load shedding.', 'Ticket booking mudhal konja nimisham, sila users-ku “Please try again” varum. Adhanala mathavanga book panna mudiyudhu. Ippadi therinje silara thirumbi anuppuradhuku peru load shedding.'),
         },
       },
     ],
@@ -289,7 +289,7 @@ export const typeGroups = [
         },
         gain: {
           shop: words('Even new, invented numbers are stopped at the board. Nobody walks for them.', 'Summa sonna pudhu number kooda board laye ninnudum. Adhukaaga yaarum nadakka vendam.'),
-          computer: words('Even new, invented keys are stopped before the database. A Bloom filter does it with very little memory.', 'Summa sonna pudhu key kooda database-ku munnadiye ninnudum. Bloom filter idha romba konjam memory la pannidum.'),
+          computer: words('Even new, invented keys are stopped before the database. When the list gets too long, a Bloom filter helps. It is a very small summary of the list, and it can say for sure that a key is not in it.', 'Summa sonna pudhu key kooda database-ku munnadiye ninnudum. List romba neelama aana, Bloom filter help pannum. Adhu andha list oda romba chinna summary, oru key list la illa nu adhu urudhiya sollum.'),
         },
         cost: {
           shop: words('Every new bus must go on the list first. If somebody forgets it, a real bus gets a “no”.', 'Ovvoru pudhu bus-um mudhalla list la varanum. Marandhuta, nijamana bus-ku “illa” nu sollidum.'),
@@ -356,11 +356,11 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'The time of Bus 5 changes, and Kannan corrects the board at once. But the guides still have their old slips. One guide looks at the board earlier than the other. So for a while one tells the new time and the other the old one.',
-            'Bus 5 time maarudhu, Kannan board-a udane maathiduranga. Aana guide rendu per kittayum innum pazhaya slip thaan. Oru guide munnadi board-a paakuranga, innoruthar apram thaan. So konja neram oruthar pudhu time-a solluranga, innoruthar pazhaya time-a.'),
+            'Somebody comes back from Murugan with a new time for Bus 5, and Kannan writes it on the board. But the guides still have their old slips. One guide looks at the board earlier than the other. So for a while one tells the new time and the other the old one.',
+            'Oruthar Murugan kitta irundhu Bus 5-ku pudhu time kondu varanga, Kannan adha board la ezhudhuranga. Aana guide rendu per kittayum innum pazhaya slip thaan. Oru guide munnadi board-a paakuranga, innoruthar apram thaan. So konja neram oruthar pudhu time-a solluranga, innoruthar pazhaya time-a.'),
           computer: words(
-            'The time of Bus 5 changes, and the shared cache is corrected at once. But both servers still have an old copy in their own memory. One of them gets the new copy earlier than the other. So for a while one user sees the new time and another one the old time.',
-            'Bus 5 time maarudhu, share pannura cache udane correct aagidudhu. Aana rendu server oda sondha memory layum innum pazhaya copy thaan. Oru server munnadi pudhu copy edukudhu, innonnu apram thaan. So konja neram oru user-ku pudhu time theriyudhu, innoru user-ku pazhasu.'),
+            'A request brings a new time for Bus 5 from the database, and the app puts it in the shared cache. But both servers still have an old copy in their own memory. One of them gets the new copy earlier than the other. So for a while one user sees the new time and another one the old time.',
+            'Oru request database la irundhu Bus 5-ku pudhu time kondu varudhu, app adha share pannura cache la podudhu. Aana rendu server oda sondha memory layum innum pazhaya copy thaan. Oru server munnadi pudhu copy edukudhu, innonnu apram thaan. So konja neram oru user-ku pudhu time theriyudhu, innoru user-ku pazhasu.'),
         },
         gain: {
           shop: words('Most people do not go to the board at all. A bigger crowd needs only more guides.', 'Mukkalvaasi per board-ku pogave vendam. Koottam adhigam aana, innum sila guide podhum.'),
