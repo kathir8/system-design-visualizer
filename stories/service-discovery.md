@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Service discovery
@@ -301,3 +301,23 @@ Who gets nothing in the picture, and the words say it: step 2, and the bad days 
 **Not fully checked:** microservices.io is blocked here, so its pattern pages were not read. I opened the Istio page on GitHub (1.22 is right), the Spring page on GitHub, and parts of the Kubernetes DNS and Consul DNS pages. The Eureka wiki pages gave me no text. The other facts I checked only from my own knowledge, and found nothing wrong in them.
 
 I calculated the moving helpers of step 9, `self` and `mate` in 0.01 s steps, on phone and wide, and they never overlap. For the rest of the sizes I only compared the numbers in the table. I did not measure text widths or calculate the rolling carts.
+
+## Problems of the Story checker, round 2
+
+1. **`types.js`, `typesIntro`, English and Tanglish (rule under "Types": "Say in simple words why more than one type exists").** The new text names the two sets, but the sentence that gave the reason is gone: "Which one is right depends on how many ask, how often things change, and how much you want to look after yourself." The intro now says that there are different answers and which ones go together, but not why there is more than one answer. Every other topic whose intro I read gives the reason, for example Load balancer: "No single way is best every day."
+
+2. **Plan, "Try it yourself" (rule: the picture must match its words all the time).** "Nobody there: 1.0 s" / "'Nobody' … in the place of the cart. Not drawn while a cart rolls in or out at this pole". The plan does not say what happens when the cart arrives while Anto is waiting there.
+   - Example: the learner taps an empty pole that is on the list, and Anto reaches it less than 1 s before the cart stands.
+   - By the rules of the plan, "Nobody" is then drawn on a cart that stands there, and he runs on, or goes home with nothing, from a cart full of ice.
+   - In my 8,000 random games this happened in roughly one game out of six. The plan must say what he does then, for example that he buys at once.
+   - The plan also does not say what Anto does when the board is covered and his slip has no number on it (message 6 names this case). It only says what he does with an empty board.
+
+**Everything else on the list of 15 is fixed**, in both languages and both views.
+
+**What I calculated for this round:**
+- **Live numbers:** all 25 scenes with my own script. All "Ice brought", "Stops for nothing", "Got nothing", "On the board" and "Carts here" numbers and all loops are right. Each "Last walk took" fits the walks. Nobody buys from a cart that rolls away.
+- **Live messages:** 8,000 random games of 110 s in steps of 0.02 s. No green message stands beside a red face, "Nobody", empty hands or a walk to an empty pole. When the learner does nothing, each message stays at least 4 s.
+- **Words:** measured in Chrome at size 14, weight 600, with the fonts of the site. All fit the widths in the plan. "10.0.0.4" is 45.5 where the plan says 45, which does no harm.
+- **Carts and people:** in the 15 scenes where a cart rolls, no rolling cart or its name touches a standing cart, a name, a bubble or Nancy, and nothing leaves the bottom of the box, on phone and wide. The helpers of step 9, `self` and `mate` with the new times never overlap.
+
+**Not checked:** microservices.io is still blocked, as in round 1.
