@@ -1,0 +1,197 @@
+State: written
+Round: 1
+
+# Outbox and CDC
+
+Folder: `src/topics/outbox-cdc/`. Words: `content.js` and `types.js`. The Builder adds every `sim:`, `labels` and `moods`. The first view stays **Shop**, with the heading "In the shop".
+
+## The story
+
+Kamala sells lunch boxes: she writes each customer in her book, and takes a note "One more" to Muthu, who cooks in the kitchen and never sees the book.
+Then the water lorry calls her away between the name and the note, and at twelve there are five names but only four lunch boxes, so the last one in the line goes home with nothing.
+So the note goes into the same book under the same stamp, Anand brings it, Muthu writes down its number, and at last it turns out that the blue copy of the book knew every change all the time.
+
+Why it differs from the nearest topics: "Transactions" has two numbers in **one** book, and one stamp makes both right. Here the second place is **not** in the book, and no stamp reaches it. Step 4 builds on that topic.
+"Message queue" begins when the slip is already in the tray. Here the question is how it gets there for sure. "Webhooks" shows a number on a note too (step 6 there), but there the "OK" got lost, here the tick was never made, and new is that the number is saved together with the work.
+"Publish and subscribe" and "Event streaming" are about many readers. Here is one kitchen. The clip of step 8 is the same idea as the clip in "Event streaming". "Replication" sends the same book to other shops, here the kitchen gets only what it needs for its own number.
+"Idempotency" comes later. Here is only the list of numbers (inbox), and the recap points there.
+
+## People and things
+
+| In the shop | In the computer (what the learner sees) | Place on the phone | Notes |
+|---|---|---|---|
+| Kamala behind the counter | a server box with the name "App" | left, beside the book | when the lorry is there, she is out on the road. In Computer view the box gets grey, with the tag "Stopped", and **no lorry** |
+| The book, left page "Names" | "Database", table "Customers" | the big frame in the middle | one line for each name: "Sekar 1", the number is how many lunches. At the right of the heading the sum of these numbers with a small box sign |
+| The book, right page "Notes" | in the same frame, table "Outbox" | right half of the frame | only from step 4 on. In steps 1 to 3 the right page is empty paper without a heading, and in Computer view the frame has only one table. Row: "4: +1", then the tick (Computer view: the mark "sent", also a tick) |
+| The blue copy, "Copy" | "Log" | the same right half, blue | step 8 (from 8.5 s), step 9, `log`, `tail`. Never together with the page "Notes", except in `tail` |
+| The stamp | commit: a small green star at the end of the row | end of the row on the left page | a line without a stamp is grey |
+| A note | a message, an envelope with "+1" | in the hand, in the box | with its number from step 4 on |
+| Anand, Deepa | "Relay" (one), "Relay 1", "Relay 2" (steps 6, 7, 9) | the way between kitchen and book | small boxes in Computer view |
+| The box for notes at the kitchen, "Notes" | "Queue" | right of Muthu | a note stays in it until Muthu is ready with it |
+| Muthu | a server box, name "Muthu" or "Kitchen" (then the sign of the panel is not drawn) | top left | |
+| His board "Lunches" with a number, later "Seen" with numbers | the database of the kitchen: "Lunches" and "Seen" | right of the box | "Seen" only from step 7 on, and in all types |
+| The bin | the same bin | below the board | only when "Seen" is there |
+| The pot, always with steam | the same pot | below the board | |
+| A customer | a user with a phone | below the counter | names below the people. In Computer view they are users of the lunch app, the names stay |
+| A lunch box | the same lunch box | on the counter at twelve | in both views, because the app sells lunches |
+| The clock sign "12:00" | the same | beside the sign "Kitchen" | only at twelve |
+
+Kamala, Muthu, Anand, Deepa are only in Shop view. Balu, Rosy, Sekar, Nisha, Velan (and Uma, Jaya, Hari, Zoya, Kavi, Pari, Omar in `trigger` bad) are in both.
+
+## Times, the same in every scene
+
+Every moment was calculated with a small script. All scenes are fixed, without chance.
+- Write a name 1.6 s. Name and note 2.4 s. Stamp 0.6 s. Then a pause of 0.4 s.
+- Steps 1 to 3: write a note 0.6, walk up 1.2, put it into the box 0.2, walk back 1.2.
+- Anand: sees a new note 0.4 s after the stamp, takes a copy 0.5, walk 1.2, into the box 0.2, back 1.2, tick 0.4. One note on each walk.
+- Muthu needs 0.8 s for a note, 1.0 s when he also has the numbers. The note leaves the box and the number goes up at the same moment, at the end of this time.
+- The lorry stays 5 s (in step 9 and "Try it yourself" 4 s).
+- **Twelve o'clock** at second N: the clock sign comes, and people come in from the right, 0.5 s one after another, the first one to the leftmost place. Muthu takes the boxes, as many as his board says, and is at the counter at N + 2.4. The boxes slide to their places until N + 4. At N + 4.6 each person takes one (Rosy two in step 8). At N + 9 they go, the leftmost one first, out to the left. The loop ends at N + 13. Muthu goes back after N + 4.
+- The boxes go to the people in the order of the names. A box that is left stands behind the last person, with a red "?" on it, until the end. A person without a box has empty hands and a red face, until this person goes.
+
+"Lunches in the book" and "Lunches in the kitchen" are the two live numbers. They may differ for the few seconds in which a note is on its way. The words never call that a mistake. Mark it red only when no note is on the way any more, and at twelve.
+
+## Steps
+
+Balu and Rosy are in the book from the start (stamped, and from step 5 on with ticks for notes 1 and 2), and the board says 2. In step 4 their place on the right page is empty, because these two notes went by hand before.
+
+| Step | The one new idea | What moves in the shop | In the computer | True all the time |
+|---|---|---|---|---|
+| 1 | One thing is written in two places | Loop 34 s. Sekar at 1, Nisha at 8, Velan at 15. Name written at 2.6, 9.6, 16.6, note in the box at 4.4, 11.4, 18.4, board 3, 4, 5 at 5.2, 12.2, 19.2. N = 21: five people, five boxes | the app saves the row, then an envelope goes up to the queue | Muthu never comes to the book. The board follows each name after 2.6 s. Nobody leaves without a box |
+| 2 | Between two writes something can happen: dual write | Loop 36 s. Sekar as before. Nisha at 8, written at 9.6, "Done", she goes. Lorry from 10 to 15. Kamala comes back with empty hands. Velan at 17, note at 20.4, board 4 at 21.2. N = 23: five people, four boxes. Velan gets nothing | "Stopped" from 10 to 15 | From 9.6 on there is never a note for Nisha. After 21.2: book 5, kitchen 4 |
+| 3 | The other order does not help | Loop 34 s. Sekar at 1: note in the box at 3, board 3 at 3.8, back, name at 5.8. Nisha at 8: note at 10, she says "No, thanks" ("Cancel") at 10.4 and goes, board 4 at 10.8, Kamala is back at 11.2 and nobody is there. Velan at 14: note at 16, board 5 at 16.8, name at 18.8. N = 21: four people, five boxes | message first, then the row | No line for Nisha ever. From 18.8 on: book 4, kitchen 5. No lorry in this step. It is not Kamala's mistake, so no red mark on her |
+| 4 | One stamp for both: outbox | Loop 31 s, no noon. Sekar at 1, stamp at 4. Nisha at 6, a grey line until 7.8, lorry from 7.8 to 12.8, then the grey line is wiped out. She waits there all the time and says her name again. Stamp at 16.4. Velan at 19, stamp at 22. Lorry again from 22.4 to 27.4 | transaction, rollback, commit | No note without its name and no name without its note. No line with a stamp ever goes away. The board says 2 all the time, no note is ever in the box, and nobody walks to the kitchen |
+| 5 | Somebody else brings the notes: relay | Loop 40 s. Sekar at 1, Nisha at 6.5, Velan at 12, stamps at 4, 9.5, 15. Anand brings note 3 (box 6.3, board 7.1, tick 7.9), goes out to the right at 8 and is back at 17. Note 4: box 19.9, board 20.7, tick 21.5. Note 5: 23.4, 24.2, 25. N = 27 | the relay gets grey with "Stopped" from 8 to 17 (it stays at the outbox) | Kamala never waits for Anand. From 15 to 21.5 two notes have no tick. A tick comes only after the note is in the box |
+| 6 | It can come twice: at least once | Loop 34 s. Sekar at 1, Nisha at 6.5. Note 3 as before. Note 4 in the box at 11.8, Anand turns to the right and runs out over the way, without a tick. Board 4 at 12.6. At 14.6 Deepa comes in from the right, sees no tick, note 4 in the box again at 17.7, board 5 at 18.5, tick at 19.3. N = 21: four people, five boxes | Relay 1 stops at the queue at 11.8 and fades, Relay 2 starts beside the outbox | Exactly one note comes twice, with the same number 4 on it. A small red "Two times" beside note 4 from 17.7 on |
+| 7 | Save the number together with the work: inbox | Loop 40 s. As step 6, but the board has "Seen". Note 4 again in the box at 17.7. Muthu looks at the board, the 4 lights up, the note goes into the bin at 18.7. Velan at 18, stamp at 21, note 5 in the box at 23.3, board 5 at 24.3, tick 24.9. N = 27: five and five | ID and count change at the same moment | The number of the note and the new count always change in the same moment. No number stands two times in "Seen" |
+| 8 | The book itself knows every change: CDC | Loop 40 s. Balu, Rosy, Sekar are in the book, notes 1 to 3 ticked, board 3, "Seen" 1 2 3. Rosy at 1 "2, please", her line becomes "Rosy 2" at 3.2. On the right page a red "No note". Book 4, kitchen 3. At 8.5 the drawer opens, the right page turns into the blue copy with "1 Balu 1", "2 Rosy 1", "3 Sekar 1", "4 Rosy 1 to 2", clip behind 3. Deepa brings line 4: box 11, board 4 at 12, clip at 12.6. Nisha at 13.5, stamp 15.7, box 18, board 5 at 19. Balu at 20 "No more", his line is rubbed out at 22.2, blue line "6 Balu out" ("6 Balu deleted"), box 24.5, board 4 at 25.5, clip 26.1. N = 27: Rosy (two boxes), Sekar, Nisha | the log | Between 3.2 and 11 nothing is brought to the kitchen. After 8.5 Kamala writes no note. Each change is one line of the copy, in the same moment as the stamp. No line of the copy ever goes away |
+| 9 | Where you meet it | Loop 42 s. Empty book and empty copy, board 0. Balu, Rosy, Sekar, Nisha, Velan come at 1, 2, 3, 4, 5, at most four in the line. Stamps at 3.2, 5.8, 8.4, 17.4, 20. The lorry comes at 10.6, in the middle of Nisha's line, until 14.6. The grey line is wiped, she says her name again. Anand puts line 3 into the box at 12.5 and runs out to the right. Deepa brings it again at 18.4, it goes into the bin at 19.4. The board: 1 at 6.5, 2 at 10, 3 at 13.5, 4 at 22.9, 5 at 26.4. N = 29: five and five | the lunch app, the sale is only an example in the words | Nobody leaves. At twelve both numbers are 5 |
+
+Each step uses the one before: from step 4 on nobody carries a note by hand but Anand and Deepa, from step 7 on Muthu always has his numbers, and from step 8.5 s on no notes are written, only the copy is read.
+The blue copy is not seen before step 8. The words say why: it lay in the drawer. In Computer view the log is not drawn before.
+
+## Types
+
+Group 1, a note is written (outbox): `poll`, `tail`. Group 2, no note is written (CDC): `log`, `trigger`, `query`. One system uses one of the five for each change.
+No noon in the types. Instead the two live numbers, and at the end of each bad day the lower or higher one of them is red. "Seen" is in all of them, and nothing comes twice here, so that each picture has only one idea.
+Left out on purpose: two-phase commit (it is another way to keep two places together, and is planned for "Saga"), event sourcing (own topic), "ready change feeds" of cloud databases (the same idea as `log`, named in the recap), and what a message should contain (thin or full, shown in "Webhooks").
+
+| Type and day | The one idea | What moves (in the computer: the same with rows and messages) | True all the time |
+|---|---|---|---|
+| `poll` good | Look every few seconds | Loop 28 s. Anand looks every 3 s from 0.5 on (a magnifying glass over the right page, 0.8 s), and directly after each tick. Sekar at 1, Nisha at 9, Velan at 17. Stamps 4, 12, 20, looks that find 6.5, 13.8, 21.1, board 3, 4, 5 at 10.2, 17.5, 24.8 | Each note gets there about 6 s after its stamp. No blue copy, no log |
+| `poll` bad | Most looks are for nothing | Loop 32 s. A look every 4 s from 1 on, eight looks. Only Sekar at 15.4, stamp 18.4, found at 21, board 3 at 24.7. Counter "Looks" and "Found" on the right page, below the notes | "Found" is never more than 1. From 18.4 to 21 the note waits and nobody looks |
+| `tail` good | The note stays the same when the book changes | Loop 24 s. Three columns: Names, Notes, Copy. The copy has only the notes. Sekar at 1, Nisha at 8, Velan at 15. Stamps 4, 11, 18, board 3, 4, 5 at 7.3, 14.3, 21.3. The left column has "Sekar 1", but "Nisha V" and "Velan V" (in both views). No ticks, only the clip in the copy | Every note says "+1". A note is in the copy at the moment of its stamp. Muthu never has a question |
+| `tail` bad | No note, no news | Loop 26 s. As before, all with "1". At 11 Nisha gets a stamp without a note, red "No note" in the middle column. Velan's note is number 4, board 4 at 21.3 | Nothing about Nisha is ever in the copy. After 21.3: book 5, kitchen 4 |
+| `log` good | Every change, without a note | Loop 26 s. Two halves: names and the copy. Sekar at 1 (stamp 3.2, board 3 at 6.5), Nisha at 8 (10.2, board 4 at 13.5), Balu at 14.5 "No more" (rubbed out 16.7, board 3 at 20) | There is no page for notes. One line of the copy for each stamp |
+| `log` bad | The others see the inside of the book | Loop 26 s. Sekar "1" as before. Nisha at 8 and Velan at 14 are written with "V" (Computer view: "meals 1" in place of "count 1"), lines "4 Nisha V" and "5 Velan V" ("4 meals 1", "5 meals 1"). Muthu cannot read them at 13.5 and 19.5, a bubble "V?" ("meals?") for 3 s, and the note is put aside, between the pot and the bin | After 10.2 the board stays at 3. The notes that are put aside stay there until the end. After 19.5: book 5, kitchen 3 |
+| `trigger` good | The note comes by itself | Loop 26 s. The page "Notes" is back. The stamp is wide, over both pages. Name 1.6, stamp 0.6, then the note is printed letter by letter in 1.6 s, and only then all of it counts. Sekar at 1 (ready 4.8, board 8.1), Nisha at 8 (11.8, board 4 at 15.1), Balu at 15 "No more" (18.8, note "5: –1", board 3 at 22.1). Anand carries and ticks | Kamala's hand is only on the left page. A note for each change, also for a line that is rubbed out |
+| `trigger` bad | Everybody waits for it | Loop 27 s, empty book. Times: 0.5, 1.1, then one each 2.2 s: Balu, Rosy, Sekar, Nisha, Velan, Uma, Jaya, Hari, Zoya, Kavi, Pari, Omar (Kavi and later ones are only seen in the line). Each needs 3.8 s and a pause of 0.3. Red face after 5 s, a person gives up after 9.5 s: Uma leaves at 19.4 and Hari at 23.8. The book at the end: Balu, Rosy, Sekar, Nisha, Velan, Jaya. The line grows from 2 to 6 | Exactly two leave. With a normal stamp (2.2 s) nobody would leave and the line would never be longer than 3, also calculated. Moved by up to 0.15 s, 300 times: always the same two |
+| `query` good | Ask for a newer time | Loop 24 s. A time stands in each line (9:00, 9:05 at the start), no right page. In its place a slip of Anand: "Last look 9:20" (Computer view the same words). Looks every 5 s from 0.5 on. Sekar at 1 (stamp 3.2, found 5.5, board 3 at 9.2), Nisha at 10.5 (12.7, 14.8, board 4 at 18.5) | Only lines with a newer time than on the slip light up. The slip changes after each look |
+| `query` bad | What is gone has no time | Loop 28 s. Sekar as before. Balu at 10.5 "No more", his line is rubbed out at 12.7 and really gone, the lines below move up. Looks at 14.8, 19.8, 24.8 find nothing | After 12.7: book 2, kitchen 3. No note about Balu is ever carried |
+
+In `query` the time in the picture goes one minute for each second, 9:10 at the start of the loop. The number that goes to "Seen" is the number of the note that Anand writes for himself, 3 and 4.
+In `query` and `log` Anand's note for Muthu still says what to do ("+1", "–1", or the line of the copy).
+
+## Try it yourself
+
+One day has five customers: Balu, Rosy, Sekar, Nisha, Velan, at 1, 7.5, 14, 20.5, 27. The book is empty at the start. N comes 1.5 s after the last tick, rounded up, so it is between 32 and 36. After noon a new day starts by itself. **Each change of a control starts a new day at once**, so no old mistake is left in the new picture.
+
+| The learner can | What breaks | How to fix it |
+|---|---|---|
+| Three buttons: "First the name, then the kitchen" (two writes), "Note in the book" (outbox), "Read the blue copy" (CDC). Starts with the first | | |
+| Switch: the lorry comes (stop the app). It comes to Sekar, the third one: with two writes 0.4 s after the name, in the other two before the stamp. 4 s | Two writes: kitchen 4, book 5 | Note in the book, or blue copy |
+| Switch: the helper runs off before the tick (stop the relay before the mark). Always with note 1. Not shown with two writes | Without the numbers: one lunch too many | Muthu writes down the numbers |
+| Switch: Muthu writes down the numbers (inbox). Not shown with two writes | | |
+| Switch: Kamala forgets a note (the app forgets a message). Always with Velan, the fifth one. Only shown with "Note in the book" | One lunch too few | Read the blue copy. There is no note to forget, so the switch goes away |
+
+All 26 combinations were calculated. Lunches in the kitchen at noon (the book always has 5):
+
+| Way | Result |
+|---|---|
+| Two writes | 5, with the lorry 4 |
+| Outbox or CDC | 5, with or without the lorry. Runs off and no numbers: 6. Runs off and numbers: 5 |
+| Outbox and a forgotten note | 4. With "runs off" and no numbers 5, but this is luck: one is missing and one is counted twice |
+
+Live messages. A red one stays until the new day. Among the green ones the newest is shown.
+
+| Message | When | How long at least |
+|---|---|---|
+| All right, but only because nobody calls Kamala away in between | two writes, from the start | 20 s |
+| Red: the lorry came after the name, and the note was never written. Try the note in the book | two writes with the lorry, from 20 s on | 26 s |
+| Every change gets to the kitchen | the other two, from the start | 12 s |
+| The note came twice, but the 1 was on the board already | from about 13 s on | 6.6 s |
+| The lorry came before the stamp, so Sekar said the name again. Nothing is lost | from 19.8 s on, only when no red one is there | 10 s |
+| Red: one note came twice. Let Muthu write down the numbers | from about 13 s on | 17 s |
+| Red: Kamala forgot a note. Try the blue copy | from 30 s on | 15 s |
+| Red: one note is missing, and one came twice. The number looks right, but only by luck | from 30 s on | 15 s |
+
+The parts of this page are step 2, step 4, step 6, step 7 and step 8, with the types `poll` (seen as in step 5) and `log`. No message may ask for a switch that is hidden at that moment.
+
+## Sizes
+
+Phone box 380 x 460, wide box 860 x 480. The corner from x 282 to 380, y 0 to 121 stays empty on the phone (on the wide one from x 762). All words have size 14, weight 600. Their widths were measured in Chrome with the fonts of the site.
+Checked with a script for both boxes and both views: nothing overlaps, nothing is outside or in the corner, and no path goes over a person, a name or another thing.
+
+| Thing | Phone (x, y) | Wide (x, y) |
+|---|---|---|
+| Kitchen panel | 8 to 274, 4 to 120 | 20 to 440, 8 to 142 |
+| Sign "Kitchen" 47, clock "12:00" 33 | from x 14 and from x 72, y 8 to 24 | from x 30 and from x 100, y 14 to 30 |
+| Muthu, name below (41) | 14 to 50, 30 to 98. Name middle x 32, 102 to 118 | 36 to 76, 34 to 112. Name middle x 56, 116 to 132 |
+| Box, "Notes" 36 or "Queue" 40 above it | 62 to 110, 58 to 112. Word 38 to 54 | 110 to 170, 68 to 134. Word 48 to 64 |
+| Board: "Lunches" 50 and the number, "Seen" 30 and up to six numbers (63) | 124 to 268, 8 to 80. Number x 190 to 220. "Seen" y 46, its numbers y 62 | 210 to 430, 16 to 90. Number x 300 to 340. "Seen" and numbers y 64 |
+| Pot, bin | 128 to 168 and 232 to 264, 84 to 116 | 220 to 268 and 380 to 420, 96 to 138 |
+| Notes put aside (`log` bad, each at most 57 x 16) | x 170 to 230, y 84 to 116 | x 276 to 372, y 98 to 136 |
+| The way: Anand or Deepa, name at the right side (39, "Relay 2" 44) | y 126 to 172, 36 wide. At the box x 86, at the book x 300. In and out over the right edge | y 148 to 204, 40 wide. x 140 and x 620 |
+| Kamala, name above (45) | 66 to 106, 238 to 320. Name middle x 86, 220 to 236. She walks straight up to the box | 116 to 164, 256 to 352. Name middle x 140, 236 to 252 |
+| "Stopped" 51 over the app | middle x 86, y 270 | middle x 140, y 296 |
+| Passage from the kitchen to the road, free all the time | x 8 to 54 | x 24 to 90 |
+| The book, headings, six rows of 20 | 118 to 376, 178 to 322. Left page 120 to 244, right page 248 to 374. First row y 200 | 186 to 840, 212 to 354. Left 190 to 510, right 516 to 836. First row y 234 |
+| Three columns (`tail`) | 120 to 206, 210 to 284, 288 to 374 | 190 to 400, 406 to 610, 616 to 836 |
+| Counter, the boxes stand on it, 24 wide | 62 to 376, 324 to 346 | 100 to 840, 358 to 382 |
+| People, name below | 36 wide, y 352 to 428, name 430 to 446. Middle at x 86 + 56 for each next one. A box that is left stands at the next free place | 40 wide, y 388 to 454, name 456 to 472. Middle at x 140 + 80 for each next one |
+| A line of six (`trigger` bad), also step 9 before noon | middle at x 86 + 47 for each next one | x 140 + 66 |
+| Bubbles "No, thanks" 65, "2, please" 53, "No more" 53, "Cancel" 40 | right of the first person, from x 110, y 352 to 376. Only one customer is there at that time | from x 166, y 388 to 412 |
+| Lorry with "Water" 37 on the tank, Kamala beside it | 4 to 62, 398 to 442. Kamala 12 to 52, 312 to 394 | 14 to 86, 410 to 456. Kamala 32 to 80, 316 to 408 |
+
+Paths:
+- Muthu with the boxes: straight down the passage, then the boxes slide to the right along the counter. Nobody else is in the passage at noon.
+- Kamala to the lorry: to the left into the passage and down. The lorry comes in and goes out over the left edge. A customer who is served stands at x 86, and the lorry ends at 62.
+- Customers come from the right and go out to the left before the lorry comes (Nisha in step 2 is out of the picture 1.2 s after 9.6, so let the lorry roll in at 10 and stand at 11). In step 3 Nisha goes the same way.
+- A person who gives up in `trigger` bad turns down and goes out over the lower edge, so nobody walks over another one. Then the others move up.
+- A note does not fly over the rows: the row lights up, and a copy is in the hand of Anand. Names of people and helpers are hidden while they go over an edge. Kamala's name is hidden while she walks.
+
+## Ideas for the code (the Builder decides)
+
+- Backend ("Mainly used here"): `POST /customers` saves the customer and the outbox row in one transaction, a relay function takes rows with `sent = 0`, sends them and marks them, and the kitchen side saves ID and count in one transaction. `node:sqlite` is inside new versions of Node.js. C# needs a package for a database, so check what is on this computer, or show the same idea with `System.Transactions` or plain `DbConnection` code that is only compiled.
+- Frontend ("Small part"): send the order, show "Saved" after the answer, and show "The kitchen knows it" only when a second question says so. The page never sends the message for the kitchen itself.
+- DevOps ("Important part"): Debezium (connector for PostgreSQL, and the outbox event router) and PostgreSQL settings (`wal_level = logical`, `CREATE PUBLICATION`, a replication slot, `max_slot_wal_keep_size`). "Which type?" fits: poll, tail, log, trigger, query.
+
+## Facts
+
+Read on the official page itself, except where it says otherwise.
+
+| Fact | Page |
+|---|---|
+| Dual write: an application writes to two systems, for example a database and a message. If the database changes but the message fails, the other service does not know it. If the change is undone but the message was sent, the other service acts on something that never happened. An outbox table or CDC solves this. The outbox row is saved in the same transaction. A second program sends it. | https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html |
+| Messages can come twice, so the receiver should remember the messages that it has done. Keep the order. Send nothing when the transaction is rolled back. | same page |
+| The change and its event in one batch, a background program sends it. "At least once": after a restart an event can be sent again. Cosmos DB has a change feed. Service Bus can throw away a message with an ID that it has already seen, inside a time window. | https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos |
+| Debezium can read only the outbox table and send its rows. Each message has a unique ID to remove duplicates. | https://github.com/debezium/debezium, `documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc` (the website is blocked here) |
+| CDC from the log: all changes, also deletes, with a very low delay, without the work of asking all the time, and without a new column such as "last updated". | same repository, `documentation/modules/ROOT/pages/features.adoc` |
+| The event of a changed row has the columns of the table. By default PostgreSQL gives only the key of the old row for a change or a delete. With `REPLICA IDENTITY FULL` it gives the old values too. So "Rosy 1 to 2" needs this setting there. | same repository, `connectors/postgresql.adoc` |
+| Logical decoding takes all changes out of the log of PostgreSQL. A slot remembers the place of the reader. After a crash some changes can be sent again, and the reader must notice it. A slot keeps the log until it is read, also when nobody reads it, and this can fill the disk. | https://www.postgresql.org/docs/current/logicaldecoding-explanation.html and https://www.postgresql.org/docs/current/warm-standby.html (Replication Slots) |
+| A trigger runs in the same transaction as the change. If the trigger has an error, both are undone. | https://www.postgresql.org/docs/current/trigger-definition.html |
+| SQL Server has change data capture. It reads the transaction log and puts the changes into change tables, a little later. | https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server |
+| Own solutions with triggers, time columns and more tables are common before CDC, need changes of the tables, and often cost much speed. | https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/track-data-changes-sql-server |
+| Asking with a time column (watermark): all rows between the last time and now. | https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview |
+| The JDBC source connector says for its mode "incrementing" that it does not see changed or deleted rows, and for "timestamp" that it sees new and changed rows. | https://github.com/confluentinc/kafka-connect-jdbc, `JdbcSourceConnectorConfig.java` (the website is blocked here) |
+| MySQL writes changes into the binary log, and AWS DMS reads the logs of Oracle, SQL Server, MySQL and PostgreSQL for ongoing changes. | https://dev.mysql.com/doc/refman/8.4/en/binary-log.html and https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html |
+
+Simpler than in real life, on purpose:
+- Real gaps between the two writes are very short. Here one can see them. The mistake is rare in real life, but nobody notices it, and that makes it bad.
+- The relay takes one message at a time. Real ones take many together. A real relay also deletes or cleans old rows, and only the recap says it.
+- The first time, a CDC tool also reads the rows that are there already (a snapshot). Here the copy has all lines from the start, because the book is young.
+- A real message through a log has more in it: the old and the new row, the time, the place in the log.
+- In step 3 the user cancels. The same happens when the save fails for any other reason.
+
+For the checks: in `viewWords` use whole words. Only Shop: Kamala, Muthu, Anand, Deepa, book, note, lorry, stamp, tick, clip, blue. "copy" and "kitchen" are in both views (the relay puts a copy into the queue). "line" is only Shop. Only Computer: app, database, message, row, relay, queue, log, transaction, outbox, inbox, user, service, trigger.
+In step 2 and `trigger` bad some people get nothing, and the words say it. In step 3 Nisha changes her mind and does not count as lost.
