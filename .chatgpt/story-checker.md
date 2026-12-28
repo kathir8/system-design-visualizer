@@ -13,6 +13,7 @@ Then read `stories/<topic>.md` and the topic's
 - **Complete**: every question in "What every topic must answer", and every common type of the concept.
 - **Picture**: can each sentence be seen moving, and stay true all the time? Do Shop and Computer show the same thing?
 - **Facts**: is everything true? Check what you are not sure about in the official documentation.
+- **Numbers**: work out each calculation, limit, range and reply code by hand.
 - **English**: would a ten-year-old know every word?
 - **Tanglish**: read it aloud. Does it sound like a friend talking? Does it say the same as the English? Look for spelling mistakes.
 - **Views**: no shop word in Computer view, and no computer word in Shop view.

@@ -10,7 +10,8 @@ Then follow "The separate checker" in `AGENTS.md`:
 2. Open **every** picture in `check-pictures/<topic>/` and read the words above it.
 3. Read all the text of the topic again: labels, live messages, code notes and quiz too. The Builder wrote some of these words.
 4. Use "Try it yourself" with your own small test script, in your own folder outside the project. Try to break it.
-5. Check the code samples: do they agree with each other, and is every note true? Check DevOps samples only in the official
+5. Check the code samples: do they agree with each other, and is every note true? Read each note beside its line in every sample that uses it.
+   Work out each calculation, limit, range and reply code by hand. Check DevOps samples only in the official
    documentation. Never run them, and install nothing.
 6. Write the review as text in your answer, in the form that "The separate checker" shows. Do not make the file: Claude saves
    your text as `reviews/<topic>.md`. Use the version that the check prints on your computer.

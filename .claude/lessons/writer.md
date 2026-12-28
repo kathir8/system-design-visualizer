@@ -38,3 +38,5 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - A sum, tag or message must stay true as long as it is shown. Stop what changes it, or end it earlier, and calculate in steps of 0.05 s or finer.
 - Let the script print the live numbers and the walk times into the plan, and let it report anyone who uses something that is just leaving.
 - A live message must not say what will happen next, and a green one may start only when nothing from before can still go wrong.
+- Be careful with "all", "always", "never" and "can". Say who does what, and name the exact switch.
+- Both languages have the same numbers and the same conditions.

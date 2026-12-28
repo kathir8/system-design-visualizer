@@ -16,3 +16,5 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - If the words say "grows", the proof must show that it grows from the start to the end of that part, not only that it is long.
 - A list in the picture must always show the line that somebody looks for, and say how many more there are. Test each live message against the picture for its whole time, also after changes in the middle.
 - Test every box against faces and drawings, not only against words, and test that a live message never comes back without a click.
+- One visit is counted once, also when it stops halfway. Say which number counts visits and which counts files.
+- A tap on something inside the picture does only its own action. Feedback such as "Copied" belongs to one sample and goes away with it.
