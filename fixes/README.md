@@ -7,7 +7,7 @@ New topics wait until part 3 is live. The Writer works only on the words of thes
 
 | Part | What | State |
 |---|---|---|
-| 0 | Connection pool goes live as normal | open |
+| 0 | Connection pool goes live as normal | done |
 | 1 | B1 to B6. B6 first, so that the screen test is right for the others | open |
 | 2 | Lines that teach something wrong: L12, L13, L21, L24, L27, L40, L42, L44, L47, L48, L50, L58, L59, L60, L61 | open |
 | 3a | All other corrections of topics 01 to 09 | open |
