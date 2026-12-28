@@ -135,3 +135,4 @@ One thing is simpler than in real life: many load balancers do not keep one line
 The Story checker said PASS in round 2 (8 problems in round 1, all fixed).
 - Type `zero` bad, "True all the time": "Every person waits for a whole ride" and "About every third person leaves" cannot both be proved. Prove this: everyone who is served waited for a whole ride, and the others left before the artist came.
 - Not confirmed on an official page: KEDA (keda.sh is blocked here, only seen in search results), and "a server starts in some seconds or some minutes".
+- How far the Builder is (28 December 2026, paused by the owner): nothing is built yet. Only the words are there (`content.js` and `types.js`). Missing: everything that the Builder makes.
