@@ -6,14 +6,14 @@ const facts = both
 export const typesIntro = {
   title: 'Five ways out of the book',
   text: {
-    en: 'Two questions decide. Does somebody write a note for the others, or must a helper see each change without one? And how much work is it to look? Each way is good for something, and each one misses something. In all five, a change can come twice, so Muthu always keeps his numbers.',
-    ta: 'Rendu kelvi thaan mudivu pannum. Mathavangaluku yaaravadhu note ezhudhuvangala, illa note illamaye oru helper maatratha paakanuma? Apram, adha paaka evlo velai? Ovvoru vazhikum oru nalladhu iruku, ovvonnum edhaiyavadhu vittudum. Anju vazhilayum oru maatram rendu thadava varalam, so Muthu eppovum number ezhudhi veppanga.',
+    en: 'Two questions decide. Must Kamala think of a note for each change, or does it work without that? And how much work is it for everybody? Each way is good for something, and each one has its price. In all five, a change can come twice, so Muthu always keeps his numbers.',
+    ta: 'Rendu kelvi thaan mudivu pannum. Ovvoru maatrathukum Kamala note pathi yosikanuma, illa adhu illamaye velai nadakuma? Apram, ellarukum adhu evlo velai? Ovvoru vazhikum oru nalladhu iruku, ovvonnukum oru selavum iruku. Anju vazhilayum oru maatram rendu thadava varalam, so Muthu eppovum number ezhudhi veppanga.',
   },
 }
 
 export const typeGroups = [
   {
-    title: 'A note is written. Who fetches it?',
+    title: 'Somebody must think of a note. Who fetches it?',
     types: [
       {
         id: 'poll', name: 'Look for new notes', tech: 'Outbox with polling',
@@ -39,11 +39,11 @@ export const typeGroups = [
       {
         id: 'tail', name: 'Only the notes, from the blue copy', tech: 'Outbox with CDC',
         good: both(
-          ['Kamala still writes notes, but the blue copy shows only these notes. As soon as a line is stamped, its note is there, and Anand brings it. Then Kamala starts to write a V for one lunch. Muthu does not even see it, because each note still says “+1”.', 'Kamala innum note ezhudhuranga, aana blue copy la note mattum thaan varudhu. Line la stamp vecha udane, adhoda note anga irukum, Anand kondu poranga. Apram Kamala oru lunch-ku V nu ezhudha aarambikuranga. Muthu-ku adhu theriyave theriyadhu, yen na ovvoru note layum innum “+1” nu thaan iruku.'],
+          ['Kamala still writes notes. The blue copy shows the names and the notes, but Anand reads only the notes. As soon as a line is stamped, its note is there, and he brings it. Then Kamala starts to write a V for one lunch. Muthu does not even see it, because each note still says “+1”.', 'Kamala innum note ezhudhuranga. Blue copy la per-um varudhu, note-um varudhu, aana Anand note-a mattum thaan padikuranga. Line la stamp vecha udane, adhoda note anga irukum, avanga kondu poranga. Apram Kamala oru lunch-ku V nu ezhudha aarambikuranga. Muthu-ku adhu theriyave theriyadhu, yen na ovvoru note layum innum “+1” nu thaan iruku.'],
           ['The app still writes its messages into the outbox, and the relay reads only the changes of this table from the log. As soon as a row is saved, its message goes out. Then the app starts to write the number in another form. The kitchen does not even see it, because each message still says “+1”.', 'App innum outbox la message ezhudhudhu, relay log la irundhu andha table oda maatratha mattum padikudhu. Row save aana udane, adhoda message pogudhu. Apram app number-a vera maari ezhudha aarambikudhu. Kitchen-ku adhu theriyave theriyadhu, yen na ovvoru message layum innum “+1” nu thaan iruku.']),
         bad: both(
-          ['Kamala writes Nisha in the book, but this time she forgets the note. So nothing about Nisha comes out in the blue copy of the notes. There are five names in the book, and the kitchen knows only about four. No note, no news.', 'Kamala book la Nisha per-a ezhudhuranga, aana indha thadava note-a marandhuduranga. So note oda blue copy la Nisha pathi onnum varala. Book la anju per, kitchen-ku naalu per nu thaan theriyum. Note illana, news illa.'],
-          ['The app saves Nisha, but this part of the code writes no message into the outbox. So the relay finds nothing about Nisha. There are five users in the database, and the kitchen knows only about four. No message, no news.', 'App Nisha-va save pannudhu, aana code la indha edam outbox-ku message ezhudhala. So relay-ku Nisha pathi onnum kidaikala. Database la anju user, kitchen-ku naalu per nu thaan theriyum. Message illana, news illa.']),
+          ['Kamala writes Nisha in the book, but this time she forgets the note. The blue copy shows her name, but no note, and Anand reads only the notes. There are five names in the book, and the kitchen knows only about four. No note, no news.', 'Kamala book la Nisha per-a ezhudhuranga, aana indha thadava note-a marandhuduranga. Blue copy la avanga per iruku, aana note illa, Anand note-a mattum thaan padikuranga. Book la anju per, kitchen-ku naalu per nu thaan theriyum. Note illana, news illa.'],
+          ['The app saves Nisha, but this part of the code writes no message into the outbox. The log shows her new row, but the relay reads only the outbox part of it. There are five users in the database, and the kitchen knows only about four. No message, no news.', 'App Nisha-va save pannudhu, aana code la indha edam outbox-ku message ezhudhala. Log la avanga pudhu row iruku, aana relay outbox-oda maatratha mattum thaan padikudhu. Database la anju user, kitchen-ku naalu per nu thaan theriyum. Message illana, news illa.']),
         gain: facts(
           ['The notes go out at once, in the right order. The book can change, and the kitchen does not care.', 'Note udane pogum, correct order la pogum. Book maaralam, kitchen adha pathi kavalai pada vendam.'],
           ['The messages go out at once, in the right order. The tables of the app can change, and the others do not care.', 'Message udane pogum, correct order la pogum. App oda table maaralam, mathavanga adha pathi kavalai pada vendam.']),
@@ -54,19 +54,19 @@ export const typeGroups = [
           ['Many others wait for your news, and all of them need the same clear words.', 'Neraya per un news-kaaga wait pannuranga, ellarukum ore maari thelivana vaarthai venum na.'],
           ['Many services wait for your messages, and each team wants to change its tables freely.', 'Neraya service un message-kaaga wait pannudhu, ovvoru team-um avanga table-a free-a maathanum na.']),
         real: facts(
-          ['A pay-in slip at the bank. You tear off only the small part that you need, not the whole page of the bank.', 'Bank la panam podura slip. Bank oda muzhu page illa, unaku thevaiyana chinna part-a mattum kizhichu tharuvanga.'],
+          ['A pay-in slip at the bank. You tear off only the small part that you need, not the whole page of the bank.', 'Bank la panam podura slip. Bank oda muzhu page illa, unaku thevaiyana chinna part-a mattum nee kizhichu eduthupa.'],
           ['A food app. As soon as the order is saved, the restaurant, the rider and the bill hear of it.', 'Oru food app. Order save aana udane, restaurant, rider, bill ellathukum adhu theriyum.']),
       },
     ],
   },
   {
-    title: 'No note is written. Who sees the change?',
+    title: 'Nobody has to think of a note. Who sees the change?',
     types: [
       {
         id: 'log', name: 'The whole blue copy', tech: 'Log-based CDC',
         good: both(
-          ['Kamala writes no notes at all. The blue copy has every line that she writes, and Anand reads it. Sekar and Nisha come, and later Balu stops, so his name is rubbed out. The kitchen hears all three, very soon.', 'Kamala note-e ezhudhuradhu illa. Avanga ezhudhura ella line-um blue copy la iruku, Anand adha padikuranga. Sekar-um Nisha-vum varanga, apram Balu niruthiduranga, so avanga per-a azhichuduranga. Moonum romba seekiram kitchen-ku theriyudhu.'],
-          ['The app writes no messages at all. The log has every change in the database, and the relay reads it. Sekar and Nisha come, and later Balu stops, so his row is deleted. The kitchen hears all three, very soon.', 'App message-e ezhudhuradhu illa. Database la nadakura ella maatramum log la iruku, relay adha padikudhu. Sekar-um Nisha-vum varanga, apram Balu niruthiduranga, so avanga row delete aagudhu. Moonum romba seekiram kitchen-ku theriyudhu.']),
+          ['Kamala writes no notes at all. For each change, a new line appears in the blue copy, and Anand reads it. Sekar and Nisha come. Later Balu stops, Kamala rubs out his name, and the copy says “Balu out”. The kitchen hears all three, very soon.', 'Kamala note-e ezhudhuradhu illa. Ovvoru maatrathukum blue copy la oru pudhu line varudhu, Anand adha padikuranga. Sekar-um Nisha-vum varanga. Apram Balu niruthiduranga, Kamala avanga per-a azhikuranga, copy la “Balu out” nu varudhu. Moonum romba seekiram kitchen-ku theriyudhu.'],
+          ['The app writes no messages at all. For each change, a new line appears in the log, and the relay reads it. Sekar and Nisha come. Later Balu stops, the app deletes his row, and the log says “Balu deleted”. The kitchen hears all three, very soon.', 'App message-e ezhudhuradhu illa. Ovvoru maatrathukum log la oru pudhu line varudhu, relay adha padikudhu. Sekar-um Nisha-vum varanga. Apram Balu niruthiduranga, app avanga row-a delete pannudhu, log la “Balu deleted” nu varudhu. Moonum romba seekiram kitchen-ku theriyudhu.']),
         bad: both(
           ['From today, Kamala writes a V for one lunch. Nobody told Muthu. The blue copy shows her lines just as they are. Muthu reads “Nisha V” and does not know what it means. So he puts these lines aside, and his number is too low.', 'Innaiku irundhu Kamala oru lunch-ku V nu ezhudhuranga. Muthu kitta yaarum sollala. Blue copy la avanga line appadiye varudhu. Muthu “Nisha V” nu padikuranga, adhuku enna artham nu theriyala. So andha line-a orama veikuranga, avanga number romba kammiya iruku.'],
           ['From today, the column “count” has the name “meals”. Nobody told the kitchen. The log shows the rows just as they are. The kitchen looks for “count” and does not find it. So it puts these messages aside, and its number is too low.', 'Innaiku irundhu “count” column-ku “meals” nu peru. Kitchen-ku yaarum sollala. Log la row appadiye varudhu. Kitchen “count” nu thedudhu, adhu illa. So andha message-a orama veikudhu, adhoda number romba kammiya iruku.']),

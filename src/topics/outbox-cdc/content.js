@@ -28,12 +28,12 @@ export const steps = [
   {
     title: 'What if the kitchen comes first?',
     shop: {
-      en: 'So Kamala turns it around. First she tells the kitchen, and then she writes the name. But while she walks to the kitchen, Nisha changes her mind and leaves. No name goes into the book, but Muthu is already cooking for her. At twelve, one lunch box is left, and nobody wants it.',
-      ta: 'So Kamala adha maathi seiyuranga. Mudhal-la kitchen-ku solluvanga, apram thaan per-a ezhudhuvanga. Aana avanga kitchen-ku nadakkum bodhe, Nisha manasu maari kelambi poiduranga. Book la per varala, aana Muthu munnadiye avangalukum serthu samaika aarambichutanga. Mani pannendu aana, oru lunch box meedhi iruku, adhu yaarukum vendam.',
+      en: 'So Kamala turns it around. First she tells the kitchen, and then she writes the name. But while she walks back from the kitchen, Nisha changes her mind and leaves. No name goes into the book, but Muthu is already cooking for her. At twelve, one lunch box is left, and nobody wants it.',
+      ta: 'So Kamala adha maathi seiyuranga. Mudhal-la kitchen-ku solluvanga, apram thaan per-a ezhudhuvanga. Aana kitchen la note-a kuduthutu avanga thirumbi varum bodhe, Nisha manasu maari kelambi poiduranga. Book la per varala, aana Muthu munnadiye avangalukum serthu samaika aarambichutanga. Mani pannendu aana, oru lunch box meedhi iruku, adhu yaarukum vendam.',
     },
     computer: {
-      en: 'So the app turns it around. First it sends the message, and then it saves the user. But before that, Nisha presses “Cancel” and leaves. No new row goes into the database, but the message is already out, and the app cannot take it back. At noon, one lunch is left. So a new order does not help. One of the two writes can still go missing.',
-      ta: 'So app adha maathi seiyudhu. Mudhal-la message anuppum, apram thaan user-a save pannum. Aana adhuku munnadi Nisha “Cancel” press panni kelambi poiduranga. Database la pudhu row varala, aana message munnadiye poiduchu, app adha thirumba eduka mudiyadhu. Madhiyam oru lunch meedhi iruku. So order-a maathi use illa. Rendula onnu appavum miss aagalam.',
+      en: 'So the app turns it around. First it sends the message, and then it saves the user. But before that, Nisha presses “Cancel” and leaves. No new row goes into the database, but the message is already out, and the app cannot take it back. At noon, one lunch is left. So turning it around does not help. One of the two writes can still go missing.',
+      ta: 'So app adha maathi seiyudhu. Mudhal-la message anuppum, apram thaan user-a save pannum. Aana adhuku munnadi Nisha “Cancel” press panni kelambi poiduranga. Database la pudhu row varala, aana message munnadiye poiduchu, app adha thirumba eduka mudiyadhu. Madhiyam oru lunch meedhi iruku. So maathi senjaalum use illa. Rendula onnu appavum miss aagalam.',
     },
   },
   {
@@ -83,12 +83,12 @@ export const steps = [
   {
     title: 'The copy that was always there',
     shop: {
-      en: 'Rosy wants two lunches from today. Kamala changes the line, but she forgets the note, so the kitchen hears nothing. But this book makes a blue copy of all that Kamala writes. Until now it only lay in the drawer. Now Deepa reads the copy, line by line, and puts a clip where she stopped. A new name, a change, a name that is rubbed out: the kitchen hears all of it, and Kamala needs no notes.',
-      ta: 'Rosy-ku innaiku irundhu rendu lunch venum. Kamala line-a maathuranga, aana note ezhudha marandhuduranga, so kitchen-ku onnum theriyala. Aana Kamala enna ezhudhinaalum, indha book adha blue copy edukum. Ivlo naal adhu drawer la summa irundhuchu. Ippo Deepa andha copy-a line line-a padichu, ninna edathula oru clip poduranga. Pudhu per, maathina line, azhicha per: ellame kitchen-ku theriyudhu, Kamala note ezhudhave vendam.',
+      en: 'Rosy wants two lunches from today. Kamala changes the line, but she forgets the note, so the kitchen hears nothing. But this book keeps a blue copy in its drawer, and nobody ever looked at it. Whenever Kamala changes something, a new line appears there by itself, such as “Rosy 1 to 2”. When she rubs out a name, it is “Balu out”. Now Deepa reads the copy, line by line, and puts a clip where she stopped. The kitchen hears all of it, and Kamala needs no notes.',
+      ta: 'Rosy-ku innaiku irundhu rendu lunch venum. Kamala line-a maathuranga, aana note ezhudha marandhuduranga, so kitchen-ku onnum theriyala. Aana indha book oda drawer la oru blue copy iruku, ivlo naal adha yaarum paakala. Kamala edhavadhu maathina udane, anga oru pudhu line thaanave varum, “Rosy 1 to 2” nu. Oru per-a azhichaa, “Balu out” nu varum. Ippo Deepa andha copy-a line line-a padichu, ninna edathula oru clip poduranga. Ellame kitchen-ku theriyudhu, Kamala note ezhudhave vendam.',
     },
     computer: {
-      en: 'Rosy wants two lunches from today. The app changes the row, but it has no code to send a message for this, so the kitchen hears nothing. But the database writes every change into its own log, so that nothing is lost when it stops. Now the relay reads this log, and remembers its place. A new row, a changed row, a deleted row: it sees all of them, and the app needs no outbox. This is called change data capture, or CDC.',
-      ta: 'Rosy-ku innaiku irundhu rendu lunch venum. App row-a maathudhu, aana idhuku message anuppa code illa, so kitchen-ku onnum theriyala. Aana thideernu ninnaalum edhuvum tholaiya koodadhu nu, database ella maatrathaiyum adhoda log la ezhudhi vechukum. Ippo relay andha log-a padichu, adhoda edatha nyabagam vechukudhu. Pudhu row, maathina row, delete aana row: ellame adhuku theriyudhu, app-ku outbox vendam. Idhuku peru change data capture, surukama CDC.',
+      en: 'Rosy wants two lunches from today. The app changes the row, but it has no code to send a message for this, so the kitchen hears nothing. But the database writes every change into its own log, so that nothing is lost when it stops. Now the relay reads this log, and remembers its place. A new row, a changed row, a deleted row: each one is a new line in the log, and the app needs no outbox. This is called change data capture, or CDC.',
+      ta: 'Rosy-ku innaiku irundhu rendu lunch venum. App row-a maathudhu, aana idhuku message anuppa code illa, so kitchen-ku onnum theriyala. Aana thideernu ninnaalum edhuvum tholaiya koodadhu nu, database ella maatrathaiyum adhoda log la ezhudhi vechukum. Ippo relay andha log-a padichu, adhoda edatha nyabagam vechukudhu. Pudhu row, maathina row, delete aana row: ovvonnukum log la oru pudhu line varum, app-ku outbox vendam. Idhuku peru change data capture, surukama CDC.',
     },
   },
   {
@@ -147,7 +147,7 @@ export const recap = {
       head: 'What it costs', tone: 'cost',
       body: {
         en: 'The relay is one more program to run and to watch. The other system hears the news a little later. A message can come twice, so the receiver must notice that. The topic Idempotency shows more ways to do it. And somebody must clean up old messages.',
-        ta: 'Relay innoru program, adha odavum vekkanum, paathukavum venum. Matha system-ku news konjam late-a thaan theriyum. Oru message rendu thadava varalam, vaanguradhu adha kandupidikanum. Adhuku innum vazhi ellam Idempotency topic la iruku. Pazhaya message-a yaaravadhu clean pannanum.',
+        ta: 'Relay innoru program, adha odavum vekkanum, paathukavum venum. Matha system-ku news konjam late-a thaan theriyum. Oru message rendu thadava varalam, adha vaangura system kandupidikanum. Adhuku innum vazhi ellam Idempotency topic la iruku. Pazhaya message-a yaaravadhu clean pannanum.',
       },
     },
     {
@@ -177,7 +177,7 @@ export const quiz = [
     q: 'The relay sends a message, and stops before it sets the mark “sent”. What happens next?',
     options: ['The message is lost', 'The message is taken back', 'The message is sent once more'],
     right: 2,
-    why: { en: 'Without the mark it looks like a new one, as in step 6. So the receiver keeps a list of the IDs, the inbox.', ta: 'Step 6 maari, mark illana adhu pudhusu maari theriyum. So vaanguradhu ID ellam oru list la vechukanum, adhu thaan inbox.' },
+    why: { en: 'Without the mark it looks like a new one, as in step 6. So the receiver keeps a list of the IDs, the inbox.', ta: 'Step 6 maari, mark illana adhu pudhusu maari theriyum. So message-a vaangura system, vandha ID ellam oru list la vechukanum. Adhu thaan inbox.' },
   },
   {
     q: 'Somebody deletes a row by hand, and no code writes a message. Who still sees it?',

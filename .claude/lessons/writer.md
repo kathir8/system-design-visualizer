@@ -33,3 +33,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - "Sorted by time" is only true between different moments, so say what decides inside the same minute or millisecond.
 - If a loop has settings, calculate every combination, and end the loop some seconds after the last answer, not at a fixed time.
 - If the types answer different questions, say so, say which ones are used together, and say it when one word has two meanings.
+- If a thing records everything (a log, a copy), it must hold everything in every scene. The reader may skip lines, but the lines are there.
