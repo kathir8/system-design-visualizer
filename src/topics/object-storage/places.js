@@ -142,9 +142,11 @@ export function buildingCell(L, sim, item, b) {
   const box = L.buildings[b]
   const [cols, rows] = L.tall ? [3, 3] : [4, 2]
   const n = item.count ?? sim.items.indexOf(item)
-  const g = grid({ x: box.x + 4, y: box.y + (L.tall ? 20 : 26), w: box.w - 8, h: box.h - (L.tall ? 24 : 30) }, cols, rows)
+  const g = grid({ x: box.x + 4, y: box.y + (L.tall ? 4 : 26), w: box.w - 8, h: box.h - (L.tall ? 24 : 30) }, cols, rows)
   return { ...g.at((n < 0 ? sim.items.length : n) % (cols * rows)), k: g.k * 0.9 }
 }
+// The way of a painting inside the storehouse. It never crosses the name of a building.
+export const wayIn = (L, sim, home, cell) => (sim.cfg.copies && !L.tall ? [home, { x: L.buildings[0].x + 25, y: home.y }, { x: L.buildings[0].x + 25, y: cell.y }, cell] : [home, cell])
 export const inBuilding = (L, sim) => sim.items.slice(-(L.tall ? 9 : 8))
 
 // Drawer, folder and place in the cabinet.

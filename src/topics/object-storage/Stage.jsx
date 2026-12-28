@@ -1,4 +1,4 @@
-import { along, buildingCell, cabinetCell, cabinetParts, cupboardCell, grid, inBuilding, layout, levelCell, levelRows, placeHelpers, placePeople, rowsOf, shelfCell } from './places.js'
+import { along, buildingCell, cabinetCell, cabinetParts, cupboardCell, grid, inBuilding, layout, levelCell, levelRows, placeHelpers, placePeople, rowsOf, shelfCell, wayIn } from './places.js'
 import { CLASS, FILES, KIDS, NAMES, SHOW, words } from './words.js'
 import { BLUE, Coins, Cross, GREEN, GREY, INK, Link, Mouse, Note, Painting, Person, Phone, RED, Say, Slip, Txt, YELLOW, COIN } from './art.jsx'
 
@@ -453,7 +453,7 @@ function Boxes({ L, sim, machine, say }) {
   const reach = L.tall ? `M${from.x} ${from.y + 14}L${side} ${b.y}V${box.y}` : `M${from.x + 16} ${from.y}L${b.x} ${middle}H${box.x}`
   return (
     <g>
-      {L.tall && <g><Box x={4} y={218} w={372} h={238} machine={machine} fill={floor} /><path d={`M8 206v20h122v-20z`} fill={floor} /><path d="M4 203v26M134 203v16" stroke={INK} strokeWidth="2.200" /></g>}
+      {L.tall && <g><Box x={4} y={218} w={372} h={238} machine={machine} fill={floor} /><path d={`M5 188h128v32h-128z M5 219h16v14h-16z`} fill={floor} /><path d="M4 186v52M134 186v32" stroke={INK} strokeWidth="2.200" /></g>}
       {sim.cfg.patience && (
         <g>
           <path d={L.tall ? 'M142 212H374' : 'M402 206H848'} stroke={machine ? GREY : '#7a4a21'} strokeWidth="9" strokeDasharray={machine ? '14 8' : undefined} />
@@ -616,7 +616,7 @@ function Buildings({ L, sim, machine }) {
           const on = opOf(sim, item)?.from === i
           return <g key={item.id} transform={`translate(${at.x} ${at.y})`}>{on && <circle r={at.k * 30} fill={YELLOW} />}<Painting pic={item.pic} machine={machine} k={at.k} /></g>
         })}
-        {bad && age < (sim.cfg.mend ?? 9) && <Trouble {...{ L, machine, age }} box={{ ...b, y: b.y + 16, h: b.h - 16 }} />}
+        {bad && age < (sim.cfg.mend ?? 9) && <Trouble {...{ L, machine, age }} box={{ ...b, y: b.y + (L.tall ? 0 : 16), h: b.h - 16 }} />}
       </g>
     )
   })
@@ -626,12 +626,12 @@ function Buildings({ L, sim, machine }) {
 function Flights({ L, sim, machine, say }) {
   const cell = (item, b) => (sim.cfg.copies ? buildingCell(L, sim, item, b) : sim.cfg.shelf ? shelfCell(L, sim, item) : levelCell(L, sim, item, levelsOf(sim)))
   const mend = sim.repair > 0 && sim.mending && inBuilding(L, sim).includes(sim.mending)
-  const names = sim.cfg.copies && sim.place === 'store' && L.buildings.map((b, i) => <Txt key={`n${i}`} x={b.x + b.w / 2} y={b.y + (L.tall ? 15 : 19)} s={L.tall ? 13 : 15.500} c={i === 1 && sim.empty ? 's-bad s-line' : 's-line'}>{`${say.building} ${i + 1}`}</Txt>)
+  const names = sim.cfg.copies && sim.place === 'store' && L.buildings.map((b, i) => <Txt key={`n${i}`} x={b.x + b.w / 2} y={b.y + (L.tall ? b.h - 6 : 19)} s={L.tall ? 13 : 15.500} c={i === 1 && sim.empty ? 's-bad s-line' : 's-line'}>{`${say.building} ${i + 1}`}</Txt>)
   return (
     <g>
       {mend && (() => {
         const from = sim.items.indexOf(sim.mending) % 2 ? 0 : 2
-        const at = along([cell(sim.mending, from), cell(sim.mending, 1)], sim.repair)
+        const at = along(L.tall ? [cell(sim.mending, from), cell(sim.mending, 1)] : [cell(sim.mending, from), ...wayIn(L, sim, cell(sim.mending, from), cell(sim.mending, 1)).slice(1)], sim.repair)
         return <g transform={`translate(${at.x} ${at.y})`}><Painting pic={sim.mending.pic} machine={machine} k={cell(sim.mending, 1).k} /></g>
       })()}
       {sim.windows.map((op, w) => {
@@ -646,18 +646,18 @@ function Flights({ L, sim, machine, say }) {
           return <Say key={w} {...at} lines={say2} s={s} c={name === 'done' ? 's-good' : 's-bad'} edge={name === 'done' ? GREEN : RED} />
         }
         if (name === 'fetch') {
-          const at = along([cell(op.item, op.from), home], t)
+          const at = along(wayIn(L, sim, home, cell(op.item, op.from)).reverse(), t)
           return <g key={w} transform={`translate(${at.x} ${at.y})`}><Painting pic={op.item.pic} sun={op.item.sun} copy machine={machine} file={fileOf(sim, machine, op.item.pic)} k={Math.min(0.9, cell(op.item, op.from).k)} /></g>
         }
         if (name === 'place') {
           const target = cell(op.kind === 'again' ? op.old : op.item)
-          const at = along([home, target], t)
+          const at = along(wayIn(L, sim, home, target), t)
           return <g key={w} transform={`translate(${at.x} ${at.y})`}><Painting pic={op.item.pic} sun={op.kind === 'again'} machine={machine} file={fileOf(sim, machine, op.item.pic)} k={Math.min(0.9, target.k)} /></g>
         }
         if (name.startsWith('copy')) {
           const b = +name[4]
           const target = cell(op.item, b)
-          const at = along([home, target], t)
+          const at = along(wayIn(L, sim, home, target), t)
           return <g key={w} transform={`translate(${at.x} ${at.y})`}><Painting pic={op.item.pic} machine={machine} k={target.k} /></g>
         }
         return null
@@ -881,7 +881,7 @@ function LongPicture({ L, sim, machine, say }) {
       })}
       {now && !machine && <g transform={`translate(${spot(0).x} ${spot(0).y}) scale(${L.tall ? 0.78 : 1.050})`}><Person id={long.came - long.waiting - 1} /></g>}
       {fly && <g transform={`translate(${fly.x + (machine || long.phase === 'dot' ? 0 : 12)} ${fly.y + (machine || long.phase === 'dot' ? 0 : 8)})`}>{token(long.dots)}</g>}
-      <Txt x={L.tall ? 10 : 24} y={L.tall ? 16 : 26} s={L.tall ? 14 : 18} textAnchor="start" c={sim.dotsWaiting > 3 ? 's-bad' : ''}>{`${sim.dotsWaiting} ${say.dot} ${say.count}`}</Txt>
+      <Txt x={L.tall ? 10 : 24} y={L.tall ? 16 : 26} s={L.tall ? 14 : 18} textAnchor="start" c={sim.dotsWaiting > 3 ? 's-bad' : ''}>{`${sim.dotsWaiting} ${sim.dotsWaiting === 1 ? say.dot.slice(0, -1) : say.dot} ${say.count}`}</Txt>
     </g>
   )
 }

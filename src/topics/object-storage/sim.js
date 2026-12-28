@@ -900,12 +900,15 @@ export class Sim {
     if (this.recent('other', 14)) return 'other'
     if (this.sad) return this.said?.key ?? 'other'
     if (!this.people.length && this.rate === 0 && this.fresh === 0) return 'quiet'
+    if (this.missed) return 'other'
     return one ? 'oneCabinet' : 'soFar'
   }
 
   // A message stays long enough to be read.
   choose() {
-    const key = this.wants
+    let key = this.wants
+    // Somebody who stands here already is in the wrong room, so "so far" would be false in a moment.
+    if (key === 'soFar' && !this.said && this.doomed) key = 'other'
     if (this.said && (this.said.key === key || this.clock - this.said.since < READ)) return
     // A good message comes only when nobody on the way here will go home with nothing in the next moment.
     if (CALM.includes(key)) {
@@ -913,6 +916,11 @@ export class Sim {
       if (this.said && !CALM.includes(this.said.key) && this.clock < this.calmFrom) return
     }
     this.said = { key, since: this.clock }
+  }
+
+  // A helper found nothing and is on the way back to say it.
+  get missed() {
+    return this.rooms.some(({ job }) => job?.steps.some((x) => x.none))
   }
 
   // Places that are left when everybody in the line has given a painting.

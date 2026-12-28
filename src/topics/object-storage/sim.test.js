@@ -157,3 +157,17 @@ test('try it: wild clicks never break anything', () => {
     assert.equal(s.mood, 'good', `round ${round}`)
   }
 })
+
+test('try it: "so far everybody was right" never stands beside somebody who was sent wrong', () => {
+  for (const before of ['cupboard', 'cabinet', 'store']) for (const rate of [0.2, 0.5, 0.8]) for (const start of [1, 8, 12]) {
+    const sim = new Sim(tryIt.sim)
+    sim.setRate(rate)
+    if (before !== 'cupboard') sim.setPlace(before)
+    for (let i = 0; i < start * 60; i++) sim.step(1 / 60)
+    sim.setPlace('cupboard')
+    for (let i = 0; i < 40 * 60; i++) {
+      sim.step(1 / 60)
+      assert.ok(!(sim.said?.key === 'soFar' && (sim.missed || sim.sad)), `${before} ${rate} ${start}: ${(i / 60).toFixed(1)}`)
+    }
+  }
+})

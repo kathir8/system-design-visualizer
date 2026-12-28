@@ -354,8 +354,8 @@ export const moods = {
   },
   miceCabinet: {
     ok: false,
-    shop: { en: 'The mice were in the cabinet. Every painting is gone.', ta: 'Eli cabinet kulla poiduchu. Ella padamum pochu.' },
-    computer: { en: 'The disk of the shared drive broke. Every photo on it is gone.', ta: 'Shared drive oda disk udanju pochu. Adhula irundha ella photo-vum pochu.' },
+    shop: { en: 'The mice were in the cabinet. Every painting that lay there is gone.', ta: 'Eli cabinet kulla poiduchu. Adhula irundha ella padamum pochu.' },
+    computer: { en: 'The disk of the shared drive broke. Every photo that lay on it is gone.', ta: 'Shared drive oda disk udanju pochu. Adhula irundha ella photo-vum pochu.' },
   },
   gone: {
     ok: false,
