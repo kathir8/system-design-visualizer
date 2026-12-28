@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # When the cache fails
@@ -171,3 +171,95 @@ Simpler than in real life, on purpose:
 - `few`: in real life more than three may go. The words say "three" because Kannan does.
 
 For the checks: in `viewWords` use whole words. Shop only: Kannan, Murugan, Ezhil, board, row, walk, slip, guide. Computer only: cache, server, request, database, app, copy, user, memory, key, program. "Line", "bus", "gate" (only Shop), "list" and "time" are normal words. "Mark" is in both views.
+
+## Problems of the Story checker, round 1
+
+Teaches something wrong, or contradicts itself**
+
+1. Step 8, Shop. Lessons "Step 8 must not contradict step 3". "But only three people fit in front of a board, so a line grows at the right one."
+   - In step 3 the people below the board read from there: "everybody who waited reads it at the same moment". In step 4 up to 9 people do this, and in step 9 up to 7, in front of two boards.
+   - The plan puts the line of step 8 in the same two rows (y 386 to 460). So the learner sees people at the same place who can read in steps 3, 4 and 9, but not in step 8. No sentence says why.
+
+2. Type `pocket`, bad day, Shop. Lessons "If somebody suddenly knows something new, say who told them". "The time of Bus 5 changes, and Kannan corrects the board at once."
+   - Nobody told him. Until now he learns a time only when somebody walks to Murugan. The bad day of `stale` works only because he does not hear about a change.
+
+3. Type `early`, bad day, both views. "The picture must match its words all the time". "He walks again and again, and Murugan gets no rest." / "The database gets no rest."
+   - Ezhil goes 6 times in 39 s, 2 s each at the window. Murugan is busy 31% of the time and free 69%.
+   - `jitter` good has nearly the same rhythm (a walk every 5 s) and says "one question, then a rest".
+   - The Tanglish has the same mistake: "Murugan-ku rest-e illa", "Database-ku rest-e illa".
+
+4. Step 6, both views. "The picture must match its words all the time". "and the person who asks for a real bus must wait too"
+   - It is true only for Bus 2, and only from 12 s to about 24 s. Everybody who wants 1, 3, 4, 5 or 6 reads the row at once, and before 12 s nobody waits for a real bus.
+   - The words never say that the row of Bus 2 was wiped.
+   - The Computer text has no sentence about a real bus that waits, although the picture shows it.
+
+5. Step 9, Computer. Correct facts, and it contradicts `none` bad. "On results day many people type a wrong roll number. The answer “no such number” must be ready too."
+   - People who type wrongly type many different numbers. `none` bad teaches that a saved "no" does not help then. Only a list of real numbers would help, and that is not said.
+
+6. Step 9, Shop. The picture must match its words. "So Murugan stays calm on the busiest evening of the year."
+   - Here a person comes every 0.4 s, but on the normal day of step 8 every 0.3 s. In "Try it yourself" the Pongal crowd is also every 0.3 s. So the busiest evening shows fewer people than step 8.
+
+7. Type `warm`, both days, plan. The plan's own rule "Times, the same in every scene" ("Murugan answers: 2 s"), and step 1: "He makes a phone call for every question, so each answer takes a while."
+   - Kannan gets six answers in 4 s (2.5 to 6.5). By the table this takes 12 s, so he is back at 16 and not at 8. Either the numbers or the words must say why one question for all six is faster.
+
+**A word that is not clear or not explained**
+
+8. Step 4 "gave each the same time", step 5 "But now he gives each row a different time", the step 5 title, the type name `jitter`, and `jitter` good and bad ("each one gets a different time"). Simple English for a ten-year-old.
+   - On this board "time" is the time of the bus (10:40), and step 1 calls it "the time of every bus". So the child reads that all six buses come at the same time. The rows already have different times on them in every step.
+   - What is meant is how long the row may stay. The Tanglish says "neram" and "bus time" and is clear. The English is not.
+
+9. Step 8, Computer: "Bus 5 is a hot key." "Name the technical word only after the idea is clear, and say what the word means."
+   - "Key" is never explained in this topic or in Cache. It is then used in `none`, `list`, `copies`, `pocket`, the recap and quiz 4 ("One key is so popular…").
+
+10. Type `list`, Computer, and recap: "A Bloom filter does it with very little memory", "Redis has a Bloom filter". Same rule.
+    - The tech name is "Allow list or Bloom filter", but no sentence says what a Bloom filter is.
+
+11. Type `few`, tech: "Limit on database requests". Rule "everyday name first and its technical name second".
+    - This is a description, not a technical name. The learner cannot find it anywhere. The usual names are concurrency limit, throttling or load shedding.
+
+12. Type `stale`, both days, Shop: "and Ezhil walks to Murugan". A thing in the picture that the story never explains.
+    - Ezhil is introduced only in `early`. A learner who opens `stale` first does not know who he is.
+
+**Numbers (calculated with my own script)**
+
+13. `pocket`, both days.
+    - Each guide gets a person every 1.0 s and needs 1.0 s for each answer. So he is busy 100% of the time, and has no time to look at the board and write a slip.
+    - If a slip takes 0.5 s, a person waits up to 1.5 s at the end. If it takes 1.5 s (the time to read a row), up to 4.5 s. The line only grows, so "At most one waits beside a guide" is true only when a slip takes 0 s.
+    - The old time is heard by 9 people with these times, not 8.
+
+14. `few` bad, second driver. "At these two moments three people are already on the way" is right at the limit.
+    - He is sent away at 16.0, and exactly at 16.0 Murugan finishes one person, so one of the three places becomes free. In my run he is let in. Rule "A proof that passes only most of the time, because its share is right at the limit".
+
+15. Step 2.
+    - With the times of the plan the first one is back at 12.0, not 12.2. Then 8 people walk, not 9, and the line is 5, not 6. The ninth looks exactly at that moment.
+    - Step 3 changes in the same way: up to 7 wait, not 8.
+    - Move the wipe or the first person away from the limit.
+
+The other numbers agree within about 0.5 s or one person: steps 1, 4, 5, 6, 7, 8 and 9, `lock` good, `jitter` bad, `warm` (first 9 s apart from problem 7), `none` good and bad, `copies`, and the 15 and 25 of `few`. I checked `early`, `lock` bad and `warm` bad only by hand. I did not calculate `list` or most numbers of "Try it yourself".
+
+**Picture on the phone**
+
+16. `copies` bad (16 in line) and "Try it yourself" (up to 24 below the boards). No person or path over a name.
+    - The first row has 12 people from x 8 to 362 in a box of 380. Only 18 px stay free at the right and 8 at the left, and a person is 24 wide. So everybody who goes into the second row (y 424 to 460), or comes out of it, walks over the people and numbers of the first row.
+    - The plan explains how the second row moves up only for the line at the window.
+
+17. Step 8 and `copies` bad, plan. "so a line grows at the right one" / "so the line there grows and grows".
+    - The line uses one shared row across the whole width, under both boards. Nothing says on which side it starts, so the learner cannot see at which board it stands. In "Try it yourself" the people who wait for a row and the line for a board also share these two rows, with no difference between them.
+
+**Tanglish**
+
+18. `lock`, cost, Computer: "Lock vechiruka request thirumbi varala na-kaaga, lock-kum oru time limit venum." "varala na-kaaga" is not a Tamil form. The Shop sentence does it right ("varala na enna pannanum nu").
+
+19. `few`, cost, Shop: "mukkiyamana aalum dhaan". Everywhere else it is spelled "thaan".
+
+20. "orey nerathula" (step 5 Computer, `jitter` good twice, `few` good twice) and "ore nerathula" (everywhere else) are the same word in two spellings.
+
+**Answers to your questions (not problems)**
+
+- **The names:** both are used correctly, and I read public Redis pages for them. The Writer's line "Not confirmed on an official page" can be replaced.
+  - https://redis.io/blog/how-to-tame-the-thundering-herd-problem/: penetration is "when clients request lots of items that don't exist in the database". It also speaks of "an avalanche of cache misses" when many keys expire at roughly the same time.
+  - https://redis.io/blog/cache-layer-architecture-guide/ has a section "Cache avalanche", about the loss of the whole cache. That is the case of `jitter` bad.
+  - Alibaba Cloud is blocked here too.
+- **The 10 types:** all are commonly used, and none is the same idea twice. `few` (refuse some, and important ones first) comes close to the planned topic "Load shedding and backpressure" in `IDEAS.md`. The plan's list of topics that are only touched does not name it.
+- **`IDEAS.md`:** stampede, avalanche, penetration and hot key are all taught.
+- **Cache:** I found no contradiction with the live topic.
