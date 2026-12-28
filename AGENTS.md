@@ -353,6 +353,10 @@ For each part:
 
 ### How ChatGPT is asked
 
+**Since 28 December 2026, for now:** ChatGPT is not connected yet. The owner decided that a Claude agent does the final check until the
+owner says that ChatGPT is ready. It is a new, separate agent, never the Builder and never the main chat. It follows `.chatgpt/final-checker.md`,
+but writes `reviews/<topic>.md` itself and needs no `RESULT` line. The Writer and the Story checker are paused.
+
 Claude and ChatGPT talk in a pull request from `cloud` to `main`. The owner allowed this pull request and these comments. `npm run chatgpt`
 makes it, asks, and reads the answer. Never merge it by hand. Publishing closes it, and the next question makes a new one.
 
