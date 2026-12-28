@@ -58,6 +58,7 @@ function one(sorted, id, last, now) {
   // What ChatGPT wrote after the question, without a result for any question.
   const other = replies.filter((c) => c.i > last && !/RESULT \S+: /.test(c.body)).at(-1)?.body
   if (other && /usage limit|rate limit|out of credits/i.test(other)) return { state: 'LIMIT', text: other }
+  if (other && /currently unavailable/i.test(other)) return { state: 'UNAVAILABLE', text: other }
   if (other && /create an environment|connect (your|a) .*account|not connected/i.test(other)) return { state: 'SETUP', text: other }
   const minutes = Math.round((now - Date.parse(sorted[last].at)) / 60000)
   if (minutes >= WAIT_MINUTES) return { state: other ? 'UNCLEAR' : 'NO ANSWER', text: other ?? `ChatGPT wrote nothing for ${minutes} minutes.` }
@@ -124,7 +125,7 @@ function read() {
 }
 
 export const REASONS = {
-  LIMIT: 'the usage limit is reached.', SETUP: 'the setup is not complete.', 'CANNOT CHECK': 'the check was not possible.',
+  LIMIT: 'the usage limit is reached.', SETUP: 'the setup is not complete.', UNAVAILABLE: 'this kind of task is not available.', 'CANNOT CHECK': 'the check was not possible.',
   'NO ANSWER': 'there was no answer in time.', UNCLEAR: 'the answer had no clear result.',
 }
 function cancel(kind, topic) {

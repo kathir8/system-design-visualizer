@@ -53,6 +53,13 @@ test('two checks at the same time do not mix, and an old round does not count', 
   assert.deepEqual(answers([story, says('RESULT story/saga/round-1/abcdef1: PASS'), next], now(21)).map((a) => a.state), ['WAITING'])
 })
 
+test('a refusal is seen at once, not after 90 minutes', () => {
+  // The real answer of 28 December 2026.
+  const no = says('Starting coding tasks from PR comments is currently unavailable. To request a code review, comment `@codex review`.', 1)
+  assert.equal(answer([asked, no], now(2)).state, 'UNAVAILABLE')
+  assert.ok(REASONS.UNAVAILABLE)
+})
+
 test('when Claude takes over, ChatGPT is told, and its late answer does not count', () => {
   const stop = { login: 'kathir8', at: at(20), body: cancellation(id, REASONS.LIMIT) }
   assert.doesNotMatch(stop.body, /@codex/) // a mention would start a new task

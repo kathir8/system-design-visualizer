@@ -414,7 +414,7 @@ makes it, asks, and reads the answer. Never merge it by hand. Publishing closes 
 | `PASS`, `PROBLEMS` | go on, as "The two lines of work" says |
 | `WAITING`, `STARTED` | do other work, or end the turn. Claude does not test it |
 | `LIMIT`, `NO ANSWER`, `UNCLEAR` | cancel, and Claude takes over |
-| `SETUP`, `CANNOT CHECK` | cancel, Claude takes over, and tell the owner in one line what ChatGPT needs |
+| `SETUP`, `UNAVAILABLE`, `CANNOT CHECK` | cancel, Claude takes over, and tell the owner in one line what ChatGPT needs |
 | `CANCELLED` | Claude checks it. A late answer of ChatGPT does not count |
 
 **The limits of ChatGPT.** Use only what the plan of the owner includes: no API key, no credits and no extra usage.
