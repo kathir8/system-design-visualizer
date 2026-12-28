@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Text search
@@ -238,3 +238,15 @@ Your questions, no change needed:
 - Solr is built on Lucene (its README). Quotes mean a phrase search (PostgreSQL `websearch_to_tsquery`, OpenSearch `query_string`). For OpenSearch itself I saw only that its query syntax and rewrite come from Lucene, not a sentence "built on Lucene".
 - The 10 types are commonly used and really different. Nothing contradicts the Index topic.
 - Nothing is drawn yet, so sizes and paths were checked from the numbers in the plan, not in a browser.
+
+## Problems of the Story checker, round 2
+
+1. `content.js`, step 1, Shop, ta: "Sila peruku innum wait panna mudiyala, radio-va off pannidranga." The same sentence is in `types.js`, `inside` bad, Shop, ta. Rule 3 Language, Tanglish like a friend talking. With "mudiyala", the person who cannot do it takes "-aala", not "-ku". "Sila peruku … mudiyala" sounds like "some people are unwell". Correct is "Sila peraala innum wait panna mudiyala".
+2. `stories/text-search.md`, step 7, Computer: "“1 step” beside the word". Rule 6 Design, and the lesson "give every name its real width". The slip on the phone is now only 58 wide (x 64 to 122). Measured in the site's font at size 14, "1 step" is 34.5, "train" 28.9 and "school" 39.1. So "train" and "1 step" need about 67, and "school" and "1 step" about 78. It does not fit beside the word, and "Sizes" gives it no place. Below the word there is room (80 high).
+3. `stories/text-search.md`, "Try it yourself", the button for a new song: "She takes it into the book after 4 s, as soon as she is free: 2.5 s". Rule 7 Facts, and the lesson "If something waits for that in the picture, say 'in our picture' or let nobody wait". Messages go on every 4 or 6 s, so some searches wait during these 2.5 s. In Computer view that shows again the wrong idea that was removed from step 8. The plan has an "In our picture" message for building the index, but not for this.
+
+Checked, no change needed:
+- The other old problems are fixed, in both languages and both views. Problem 7 brought in the new mistake of point 1.
+- `close` bad: I get 2 6 4 1 7 with 1.14, 1.13, 0.74, 0.61 and 0.52. It is clear enough. The words speak only of the order and of "points for both words", and the two colours in the bar of Song 2 show that. No sentence says that its bar is much longer.
+- For the Builder: I measured Pause and Restart in Chrome on a finished topic. At 320 x 640 they begin at x 282.7 of a 380 x 460 picture, not at 290, and end at y 121. Their words begin at about x 293. The shelf (up to 282) is free. The board and the book "Ads" (up to 286) go about 3 units under the empty edge of the buttons, so no word is covered.
+- Sizes and paths were checked from the numbers in the plan, because nothing is drawn yet.
