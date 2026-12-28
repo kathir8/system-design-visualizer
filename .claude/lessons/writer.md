@@ -30,3 +30,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - Pause and Restart lie on the top right corner of the phone picture, about 90 x 125 units at 320 px wide. Plan nothing important there, and give every name its real width.
 - A real database or search engine goes on answering while it saves. If something waits for that in the picture, say "in our picture" or let nobody wait.
 - Tanglish: who cannot do something takes "-aala" ("sila peraala wait panna mudiyala"), not "-ku".
+- "Sorted by time" is only true between different moments, so say what decides inside the same minute or millisecond.

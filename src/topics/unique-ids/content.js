@@ -40,18 +40,18 @@ export const steps = [
     title: 'Everyone counts alone',
     shop: {
       en: '“Then we count ourselves!” say the groups. Now nobody runs, and each tree gets its number at once. But all three groups start with 1. So there are three trees with a 1, three with a 2 and three with a 3. The note says “2”. Velu waters the 2 of Group A. The thirsty 2 of Group C dries up.',
-      ta: '“Appo naangale ennikurom!” nu group ellam solludhu. Ippo yaarum oda vendam, ovvoru marathukum udane number. Aana moonu group-um 1 la irundhu aarambikuranga. So 1 potta maram moonu, 2 moonu, 3 moonu. Note la “2” nu varudhu. Velu, Group A oda 2 ku thanni oothuranga. Thaagama irundha Group C oda 2 kaanju poiduchu.',
+      ta: '“Appo naangale ennikurom!” nu pasanga solluranga. Ippo yaarum oda vendam, ovvoru marathukum udane number. Aana moonu group-um 1 la irundhu aarambikuranga. So 1 potta maram moonu, 2 moonu, 3 moonu. Note la “2” nu varudhu. Velu, Group A oda 2 ku thanni oothuranga. Thaagama irundha Group C oda 2 kaanju poiduchu.',
     },
     computer: {
-      en: 'So each server gets its own counter. Now nobody has to ask, and each booking gets its ID at once. But all three servers start with 1. So there are three bookings with ID 1, three with 2 and three with 3. The same ID twice is called a collision. A request says “2 is paid”. The app marks the 2 of Server A. The 2 of Server C was paid, and it is cancelled.',
-      ta: 'So ovvoru server-kum sondha counter. Ippo yaaraiyum kekka vendam, ovvoru booking-kum udane ID. Aana moonu server-um 1 la irundhu aarambikudhu. So ID 1 la moonu booking, 2 la moonu, 3 la moonu. Ore ID rendu thadava vandha, adhuku peru collision. Oru request “2 paid” nu varudhu. App, Server A oda 2-va mark pannudhu. Panam vandhadhu Server C oda 2-ku, aana adhu cancel aagiduchu.',
+      en: 'So each server gets its own counter and its own database. Now nobody has to ask, and each booking gets its ID at once. But all three servers start with 1. So there are three bookings with ID 1, three with 2 and three with 3. The same ID twice is called a collision. One database would refuse the second one, but here each sees only its own. A request says “2 is paid”. The app marks the 2 of Server A. The 2 of Server C was paid, and it is cancelled.',
+      ta: 'So ovvoru server-kum sondha counter, sondha database. Ippo yaaraiyum kekka vendam, ovvoru booking-kum udane ID. Aana moonu server-um 1 la irundhu aarambikudhu. So ID 1 la moonu booking, 2 la moonu, 3 la moonu. Ore ID rendu thadava vandha, adhuku peru collision. Ore database-a irundha rendavadha yethukaadhu, aana inga ovvonnukum adhoda booking mattum thaan theriyum. Oru request “2 paid” nu varudhu. App, Server A oda 2-va mark pannudhu. Panam vandhadhu Server C oda 2-ku, aana adhu cancel aagiduchu.',
     },
   },
   {
     title: 'Take four at a time',
     shop: {
       en: 'Now Tara counts for everybody again, but she gives each group a bundle with four numbers. Group A has 1 to 4, Group B has 5 to 8, and Group C has 9 to 12. So no number comes twice. A child runs only once for four trees. When Tara goes to eat, the groups just go on, because their bundles are not empty yet.',
-      ta: 'Marubadiyum Tara thaan ellarukum ennuranga, aana ippo ovvoru group-kum naalu number iruka oru kattu kudukuranga. Group A kitta 1 la irundhu 4, Group B kitta 5 la irundhu 8, Group C kitta 9 la irundhu 12. So endha number-um rendu thadava varadhu. Naalu marathuku oru thadava odina podhum. Tara saapida ponaalum group ellam vela seiyudhu, yaen na kattu innum kaali aagala.',
+      ta: 'Marubadiyum Tara thaan ellarukum ennuranga, aana ippo ovvoru group-kum naalu number iruka oru kattu kudukuranga. Group A kitta 1 la irundhu 4, Group B kitta 5 la irundhu 8, Group C kitta 9 la irundhu 12. So endha number-um rendu thadava varadhu. Naalu marathuku oru thadava odina podhum. Tara saapida ponaalum pasanga nadradha niruthala, yaen na kattu innum kaali aagala.',
     },
     computer: {
       en: 'Now one database counts for everybody again, but it gives each server a block with four IDs. Server A has 1 to 4, Server B has 5 to 8, and Server C has 9 to 12. So no ID comes twice. A server asks only once for four bookings. Real blocks are often much bigger. When the database stops for a short time, the servers just go on, because their blocks are not empty yet.',
@@ -65,15 +65,15 @@ export const steps = [
       ta: 'Inaiku Tara oorla illa, so kattum illa. Ovvoru group kittaiyum 0 la irundhu 9 varaikum pathu card iruka oru box. Oru kuzhandhai paakama oru card eduthu, tag la ezhudhitu, thirumba box la podum. Ore oru card na, pathu number thaan iruku. Seekirame rendu marathuku 7 vandhuduchu! So ippo oru tag-ku ettu thadava edukuranga. Tag neelam thaan, aana endha rendum onna illa.',
     },
     computer: {
-      en: 'Now there is no counter at all. Each server makes a random number, and random means by luck. With only one digit there are just ten IDs. Soon two bookings have a 7! So now each ID gets eight digits, and no two are the same. A real one of this kind has 32 signs, digits and letters, and is called a UUID. There are so many that nobody expects the same one twice.',
-      ta: 'Ippo counter-e illa. Ovvoru server-um oru random number podudhu, random na adhirshtathula varradhu. Ore oru digit na, pathu ID thaan iruku. Seekirame rendu booking-ku 7 vandhuduchu! So ippo ovvoru ID-kum ettu digit, endha rendum onna illa. Unmaiyana ID la digit-um letter-um serndhu 32 irukum, adhuku peru UUID. Adhula evlo irukuna, ore ID rendu thadava varum nu yaarum edhirpaaka maatanga.',
+      en: 'Now there is no counter at all. Each server makes a random number, and random means by luck. With only one digit there are just ten IDs. Soon two servers have a booking with a 7! So now each ID gets eight digits, and no two are the same. A real one of this kind has 32 signs, digits and letters, and is called a UUID. There are so many that nobody expects the same one twice.',
+      ta: 'Ippo counter-e illa. Ovvoru server-um oru random number podudhu, random na adhirshtathula varradhu. Ore oru digit na, pathu ID thaan iruku. Seekirame rendu server la 7 vandhuduchu! So ippo ovvoru ID-kum ettu digit, endha rendum onna illa. Unmaiyana ID la digit-um letter-um serndhu 32 irukum, adhuku peru UUID. Adhula evlo irukuna, ore ID rendu thadava varum nu yaarum edhirpaaka maatanga.',
     },
   },
   {
     title: 'Time, who, and count',
     shop: {
-      en: 'Luck does not tell you which tree is old and which is new. So the groups write three things on the tag: the time, the letter of the group, and a count. The second tree of Group A at 10:01 gets “10:01 A 2”. In the next minute the count starts at 1 again. No tag comes twice, nobody asks Tara, and the time shows which tree is newer.',
-      ta: 'Adhirshtathula vandha number-a paatha, edhu pazhaya maram, edhu pudhusu nu theriyadhu. So group ellam tag la moonu vishayam ezhudhuranga: neram, group oda letter, apram oru count. 10:01 ku Group A oda rendavadhu marathuku “10:01 A 2”. Adutha nimisham count marubadi 1 la irundhu. Endha tag-um rendu thadava varadhu, Tara kitta yaarum kekka vendam, edhu pudhu maram nu neram kaatidum.',
+      en: 'Luck does not tell you which tree is old and which is new. So the groups write three things on the tag: the time, the letter of the group, and a count. The second tree of Group A at 10:01 gets “10:01 A 2”. In the next minute the count starts at 1 again. No tag comes twice, nobody asks Tara, and a later time means a newer tree.',
+      ta: 'Adhirshtathula vandha number-a paatha, edhu pazhaya maram, edhu pudhusu nu theriyadhu. So group ellam tag la moonu vishayam ezhudhuranga: neram, group oda letter, apram oru count. 10:01 ku Group A oda rendavadhu marathuku “10:01 A 2”. Adutha nimisham count marubadi 1 la irundhu. Endha tag-um rendu thadava varadhu, Tara kitta yaarum kekka vendam, neram apram na adhu pudhu maram.',
     },
     computer: {
       en: 'A random ID does not tell you which booking is old and which is new. So the servers put three things together: the time, the letter of the server, and a count. The second booking of Server A at 10:01 gets “10:01 A 2”. This is called a Snowflake ID. A real one counts in thousandths of a second, has a number for each server, and packs it all into one long number.',
@@ -87,15 +87,15 @@ export const steps = [
       ta: 'Group B oda watch rendu nimisham fast. Yaaro adha paathu sari pannuranga, so watch pinnadi pogudhu. Konja nerathula adhu rendavadhu thadava 10:04 kaatudhu, “10:04 B 1” nu rendu maram vandhuduchu! So pasanga oru rule pottu marubadi try pannuranga. Kadaisi tag-ku munnadi irukura nerathai ezhudha koodadhu. Ippo pudhu maram konjam wait pannudhu, watch andha nerathuku varra varaikum. Apram count-a thodaruranga: “10:05 B 2”.',
     },
     computer: {
-      en: 'The clock of Server B is two minutes fast. It is set right, so it goes back. Soon it shows 10:04 for the second time, and there are two bookings with “10:04 B 1”! So the servers get a rule, and we try again. Never use a time before your last ID. Now the new booking waits a moment, until the clock has caught up. Then the server counts on: “10:05 B 2”.',
-      ta: 'Server B oda clock rendu nimisham fast. Adha sari pannumbodhu clock pinnadi pogudhu. Konja nerathula adhu rendavadhu thadava 10:04 kaatudhu, “10:04 B 1” nu rendu booking vandhuduchu! So server-ku oru rule kuduthu marubadi try pannurom. Kadaisi ID-ku munnadi irukura nerathai use panna koodadhu. Ippo pudhu booking konjam wait pannudhu, clock andha nerathuku varra varaikum. Apram server count-a thodarudhu: “10:05 B 2”.',
+      en: 'The clock of Server B is two minutes fast. It is set right, so it goes back. Soon it shows 10:04 for the second time, and a second booking gets “10:04 B 1”! In one table, a database would refuse it. So the servers get a rule, and we try again. Never use a time before your last ID. Now the new booking waits a moment, until the clock has caught up. Then the server counts on: “10:05 B 2”.',
+      ta: 'Server B oda clock rendu nimisham fast. Adha sari pannumbodhu clock pinnadi pogudhu. Konja nerathula adhu rendavadhu thadava 10:04 kaatudhu, innoru booking-kum “10:04 B 1” vandhuduchu! Ore table la irundha database adha yethukaadhu. So server-ku oru rule kuduthu marubadi try pannurom. Kadaisi ID-ku munnadi irukura nerathai use panna koodadhu. Ippo pudhu booking konjam wait pannudhu, clock andha nerathuku varra varaikum. Apram server count-a thodarudhu: “10:05 B 2”.',
     },
   },
   {
     title: 'You use this every day',
     shop: {
-      en: 'Today is the big planting day. Each group plants a tree every second. When a field is full, the group goes on to the next one. Soon there are more than a hundred trees. Nobody runs to a table and no tree waits, and still no number comes twice.',
-      ta: 'Inaiku periya maram nadura naal. Ovvoru group-um second-ku oru maram nadudhu. Oru field full aana, andha group adutha field-ku poidum. Konja nerathula nooru marathuku mela aagiduchu. Yaarum table-ku oda vendam, endha maramum wait pannala. Appavum endha number-um rendu thadava varala.',
+      en: 'Today is the big planting day. Each group plants almost one tree every second. When a field is full, the group goes on to the next one. In less than a minute there are more than a hundred trees. Nobody runs to a table and no tree waits, and still no number comes twice.',
+      ta: 'Inaiku periya maram nadura naal. Ovvoru group-um kitta thatta second-ku oru maram nadranga. Oru field full aana, adutha field-ku poidranga. Oru nimishathukullaye nooru marathuku mela aagiduchu. Yaarum table-ku oda vendam, endha maramum wait pannala. Appavum endha number-um rendu thadava varala.',
     },
     computer: {
       en: 'It is midnight on New Year, and lakhs of people send a wish. It is the same when everybody books a train for Deepavali. Many servers save at the same moment, and each one makes its own IDs. No server has to ask, no booking waits, and still no ID comes twice. In a chat app, such an ID also helps to keep the messages in the right order.',

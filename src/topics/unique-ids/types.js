@@ -65,8 +65,8 @@ export const typeGroups = [
             'Two groups started and jump by two: A takes 1, 3, 5, and B takes 2, 4, 6. Now Group C comes and jumps by three: 3, 6, 9. But nobody told A and B to change. So the 3, the 6 and the 9 are there twice.',
             'Mudhalla rendu group thaan, so rendu rendaa thaandranga: A-ku 1, 3, 5, B-ku 2, 4, 6. Ippo Group C vandhu moonu moonaa thaandranga: 3, 6, 9. Aana A-vum B-um maathanum nu yaarum sollala. So 3, 6, 9 moonum rendu thadava iruku.'),
           computer: words(
-            'Two servers started and jump by two: A takes 1, 3, 5, and B takes 2, 4, 6. Now Server C starts and jumps by three: 3, 6, 9. But A and B still have the old setting. So the IDs 3, 6 and 9 are there twice.',
-            'Mudhalla rendu server thaan, so rendu rendaa thaandudhu: A-ku 1, 3, 5, B-ku 2, 4, 6. Ippo Server C start aagi moonu moonaa thaandudhu: 3, 6, 9. Aana A-kum B-kum innum pazhaya setting thaan. So ID 3, 6, 9 moonum rendu thadava iruku.'),
+            'Two servers started and jump by two: A takes 1, 3, 5, and B takes 2, 4, 6. Now Server C starts and jumps by three: 3, 6, 9. But A and B still have the old setting. So the IDs 3, 6 and 9 are there twice. Each server has its own database, so none of them sees it.',
+            'Mudhalla rendu server thaan, so rendu rendaa thaandudhu: A-ku 1, 3, 5, B-ku 2, 4, 6. Ippo Server C start aagi moonu moonaa thaandudhu: 3, 6, 9. Aana A-kum B-kum innum pazhaya setting thaan. So ID 3, 6, 9 moonum rendu thadava iruku. Ovvoru server-kum sondha database, so edhukum idhu theriyala.'),
         },
         gain: {
           shop: words('The numbers are short, and nobody walks to a table.', 'Number chinnadhu, yaarum table-ku poga vendam.'),
@@ -82,7 +82,7 @@ export const typeGroups = [
         },
         real: {
           shop: words('The two sides of many streets. One side has the houses 1, 3, 5, and the other side has 2, 4, 6.', 'Neraya street la oru pakkam veedu 1, 3, 5, edhir pakkam 2, 4, 6.'),
-          computer: words('A school app with one database in each of two buildings. Both save new students, also when the line between them is cut.', 'Rendu building la aaluku oru database vechiruka school app. Naduvula connection cut aanaalum rendume pudhu student-a save pannum.'),
+          computer: words('A school app with one database in each of two buildings. Both save new students, also when the line between them is cut.', 'Rendu building, ovvonnulaiyum oru database vechiruka school app. Naduvula connection cut aanaalum rendume pudhu student-a save pannum.'),
         },
       },
       {
@@ -97,8 +97,8 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Group B has used only the 5, and then the bundle falls into the lake. The 6, the 7 and the 8 are gone. The group gets a new bundle and goes on with 13. In Tara’s list three numbers stay empty for ever, and people ask: where are these trees?',
-            'Group B 5-a mattum thaan use pannuchu, apram kattu eri la vizhundhuduchu. 6, 7, 8 poiduchu. Avanga pudhu kattu vaangi 13 la irundhu thodaruranga. Tara oda list la moonu number eppovum kaali thaan. Ellarum kekuranga: andha maram ellam enga?'),
+            'Group B has used only the 5, and then the children lose their bundle. The 6, the 7 and the 8 are gone. The group gets a new bundle and goes on with 13. In Tara’s list three numbers stay empty for ever, and people ask: where are these trees?',
+            'Group B 5-a mattum thaan use pannirukanga, adhukulla kattu tholanju poiduchu. 6, 7, 8 ini illa. Avanga pudhu kattu vaangi 13 la irundhu thodaruranga. Tara oda list la moonu number eppovum kaali thaan. Ellarum kekuranga: andha maram ellam enga?'),
           computer: words(
             'Server B has used only ID 5, and then it restarts and forgets its block. The IDs 6, 7 and 8 are lost. The server gets a new block and goes on with 13. In the list three IDs stay empty for ever, and people ask: where are these bookings?',
             'Server B ID 5-a mattum thaan use pannuchu, apram restart aagi block-a marandhuduchu. ID 6, 7, 8 poiduchu. Adhu pudhu block vaangi 13 la irundhu thodarudhu. List la moonu ID eppovum kaali thaan. Ellarum kekuranga: andha booking ellam enga?'),
@@ -130,7 +130,7 @@ export const typeGroups = [
         good: {
           shop: words(
             'Groups A and B draw their numbers and ask nobody. Later Group C comes too. It needs no letter on the tag, no bundle and no rule from the others. It takes a box with cards and starts at once. Still no number comes twice.',
-            'Group A-vum B-um card eduthu number podranga, yaaraiyum kekala. Apram Group C-um varudhu. Tag la letter vendam, kattu vendam, mathavanga rule-um vendam. Oru card box eduthu udane aarambikuranga. Appavum endha number-um rendu thadava varala.'),
+            'Group A-vum B-um card eduthu number podranga, yaaraiyum kekala. Apram Group C-um varanga. Tag la letter vendam, kattu vendam, mathavanga rule-um vendam. Oru card box eduthu udane aarambikuranga. Appavum endha number-um rendu thadava varala.'),
           computer: words(
             'Servers A and B make random IDs and ask nobody. Later Server C starts too. It needs no server number, no block and no setting from the others. It starts at once. Still no ID comes twice.',
             'Server A-vum B-um random ID podudhu, yaaraiyum kekala. Apram Server C-um start aagudhu. Server number vendam, block vendam, matha server oda setting-um vendam. Udane aarambikudhu. Appavum endha ID-um rendu thadava varala.'),
@@ -156,7 +156,7 @@ export const typeGroups = [
           computer: words('IDs are made in many places that do not know each other, or the ID must not show the time.', 'Onnukonnu theriyadha neraya edathula ID varudhu, illana ID la neram theriya koodadhu na.'),
         },
         real: {
-          shop: words('A paper number in a lucky draw box. Nobody can say which one comes next.', 'Lucky draw box la irukura cheetu. Adutha number edhu nu yaaraalaiyum solla mudiyadhu.'),
+          shop: words('A pack of 52 playing cards. Shuffle it well, and you will not get the same order again, because so many are possible.', '52 cards iruka oru seettu kattu. Nalla kalachu potta, adhe varisai marubadi varaadhu, yaen na avlo vidhama varalam.'),
           computer: words('A notes app. You write a note in the train without internet, and the phone gives it an ID by itself.', 'Notes app. Internet illama train la oru note ezhudhura, phone-e adhuku ID kuduthidum.'),
         },
       },
@@ -164,11 +164,11 @@ export const typeGroups = [
         id: 'timerandom', name: 'Time first, then luck', tech: 'UUID version 7, ULID',
         good: {
           shop: words(
-            'Now the tag starts with the time, and then come two digits by luck. Tara writes the trees into her book again. A new tree has a new time, so it always belongs on the last page. When that page is full, she just takes an empty one. She never cuts a page.',
-            'Ippo tag la mudhalla neram, apram adhirshtathula varra rendu digit. Tara marubadiyum maratha ellam book la ezhudhuranga. Pudhu marathuku pudhu neram, so adhu eppovum kadaisi page la thaan varum. Andha page full aana, oru kaali page edutha podhum. Page-a pirikave vendam.'),
+            'Now the tag starts with the time, and then come two digits by luck. Tara writes the trees into her book again. The time only goes up, so a new tree never belongs on an old page. Here it is always the last page. When that page is full, she just takes an empty one. She never cuts a page.',
+            'Ippo tag la mudhalla neram, apram adhirshtathula varra rendu digit. Tara marubadiyum maratha ellam book la ezhudhuranga. Neram munnadi thaan pogum, so pudhu maram pazhaya page ku pogadhu. Inga adhu eppovum kadaisi page la thaan varudhu. Andha page full aana, oru kaali page edutha podhum. Page-a pirikave vendam.'),
           computer: words(
-            'Now the ID starts with the time, and then comes a random part, here two digits. The database saves the bookings in the order of the IDs again. A new booking has a new time, so here it always belongs on the last page. When that page is full, the database takes an empty one. In our picture there is no page split.',
-            'Ippo ID la mudhalla neram, apram oru random paadhi, inga rendu digit. Database marubadiyum booking ellam ID order la save pannudhu. Pudhu booking-ku pudhu neram, so inga adhu eppovum kadaisi page la thaan varum. Andha page full aana, database oru kaali page edukum. Namma picture la page split-e illa.'),
+            'Now the ID starts with the time, and then comes a random part, here two digits. The database saves the bookings in the order of the IDs again. The time only goes up, so a new booking hardly ever belongs on an old page. Here it is always the last page. When that page is full, the database takes an empty one. In our picture there is no page split.',
+            'Ippo ID la mudhalla neram, apram oru random paadhi, inga rendu digit. Database marubadiyum booking ellam ID order la save pannudhu. Neram munnadi thaan pogum, so pudhu booking pazhaya page ku poradhu romba arudhu. Inga adhu eppovum kadaisi page la thaan varudhu. Andha page full aana, database oru kaali page edukum. Namma picture la page split-e illa.'),
         },
         bad: {
           shop: words(
@@ -179,11 +179,11 @@ export const typeGroups = [
             'Inaiku mudhal booking-ku oru gift. Namma picture nerathai nimishama thaan ennudhu, moonu server-um ore nimishathula save pannudhu: mudhalla A, apram B, apram C. ID la neram onnu thaan, so random paadhi thaan order-a mudivu pannudhu. C oda ID mudhalla varudhu, gift thappana booking-ku pogudhu.'),
         },
         gain: {
-          shop: words('Nobody is asked, and old and new trees do not get mixed up.', 'Yaaraiyum kekka vendam, pazhaya maramum pudhu maramum kalakkadhu.'),
+          shop: words('Nobody is asked, and a later time means a newer tree.', 'Yaaraiyum kekka vendam, neram apram na adhu pudhu maram.'),
           computer: words('Nobody is asked, no server needs a number, and saving into a big table stays quick.', 'Yaaraiyum kekka vendam, server-ku number-um vendam, periya table la save pannuradhum fast-a irukum.'),
         },
         cost: {
-          shop: words('It is long, and everybody can read when the tree was planted.', 'Neelam, eppo nattadhu nu yaar venaalum padichidalam.'),
+          shop: words('It is long, and everybody can read when the tree was planted. In the same minute, only luck decides the order.', 'Neelam, eppo nattadhu nu yaar venaalum padichidalam. Ore nimishathula nattadhuku order-a adhirshtam thaan mudivu pannum.'),
           computer: words('It is as long as the other UUIDs, and everybody can read the time from it. Two IDs from the same moment can be in the wrong order.', 'Matha UUID maariye neelam, adhula irundhu nerathai yaar venaalum padichidalam. Ore nerathula vandha rendu ID order thappa irukalam.'),
         },
         when: {
@@ -191,8 +191,8 @@ export const typeGroups = [
           computer: words('Many servers make IDs, and they are the main key of a big table. For new apps this is often a good choice.', 'Neraya server ID podudhu, adhu periya table oda main key na. Pudhu app-ku idhu perumbaalum nalla choice.'),
         },
         real: {
-          shop: words('A family photo box. On the back of each photo is the date, and then a funny word that somebody made up.', 'Veetu photo box. Ovvoru photo pinnadiyum date, apram yaaro yosichu potta oru komaali vaarthai.'),
-          computer: words('A payment app that keeps lakhs of payments a day. The newest ones are together, and most people ask for these.', 'Oru naalaiku latcha kanakula payment vechika payment app. Pudhusu ellam onna irukum, mukkalvaasi per adha thaan kekuranga.'),
+          shop: words('A gift coupon from a shop. It has a date, and a code of mixed letters and digits that nobody can guess.', 'Kadai la kudukura gift coupon. Adhula oru date irukum, apram letter-um digit-um kalandha oru code, adha yaaraalaiyum guess panna mudiyadhu.'),
+          computer: words('A payment app that keeps lakhs of payments a day. The newest ones are together, and most people ask for these.', 'Oru naalaiku latcha kanakula payment save pannura payment app. Pudhusu ellam onna irukum, mukkalvaasi per adha thaan kekuranga.'),
         },
       },
       {
@@ -210,16 +210,16 @@ export const typeGroups = [
             'A new group comes and paints a B on its sign. But there is a Group B already! In the same minute both plant their first tree. Both write “10:01 B 1”. It happens again and again, because nobody checked the letters.',
             'Oru pudhu group vandhu avanga board la B nu ezhudhuranga. Aana Group B munnadiye iruku! Ore nimishathula rendu perum mudhal maratha nadranga. Rendu perum “10:01 B 1” nu ezhudhuranga. Idhu thirumba thirumba nadakudhu, yaen na letter-a yaarum check pannala.'),
           computer: words(
-            'A new server starts and gets the letter B. But there is a Server B already! In the same minute both save their first booking. Both make the ID “10:01 B 1”. It happens again and again, because nobody checked the letters.',
-            'Oru pudhu server start aagudhu, adhuku B nu letter kidaikudhu. Aana Server B munnadiye iruku! Ore nimishathula rendum mudhal booking-a save pannudhu. Rendum “10:01 B 1” nu ID podudhu. Idhu thirumba thirumba nadakudhu, yaen na letter-a yaarum check pannala.'),
+            'A new server starts and gets the letter B. But there is a Server B already! In the same minute both save their first booking. Both make the ID “10:01 B 1”. Each one has its own database, so neither of them sees the double. It happens again and again, because nobody checked the letters.',
+            'Oru pudhu server start aagudhu, adhuku B nu letter kidaikudhu. Aana Server B munnadiye iruku! Ore nimishathula rendum mudhal booking-a save pannudhu. Rendum “10:01 B 1” nu ID podudhu. Rendukum sondha database, so rendukume idhu theriyala. Idhu thirumba thirumba nadakudhu, yaen na letter-a yaarum check pannala.'),
         },
         gain: {
           shop: words('Nobody is asked, the tag is short, and the time stands in front.', 'Yaaraiyum kekka vendam, tag chinnadhu, neram mudhalla iruku.'),
-          computer: words('Nobody is asked for each ID, new ones come after old ones, and it needs only half the space of a UUID.', 'Ovvoru ID-kum yaaraiyum kekka vendam, pazhasuku apram thaan pudhusu varum, UUID-ku thevaiyana edathula paadhi podhum.'),
+          computer: words('Nobody is asked for each ID, the IDs are nearly in the order of time, and each one needs only half the space of a UUID.', 'Ovvoru ID-kum yaaraiyum kekka vendam, ID ellam kitta thatta neram order la varum, UUID-ku thevaiyana edathula paadhi podhum.'),
         },
         cost: {
-          shop: words('Somebody must give each group its own letter, and all watches must be right.', 'Ovvoru group-kum oru thani letter-a yaaravadhu kudukanum, ella watch-um correct-a irukanum.'),
-          computer: words('Each server needs its own number, and good clocks. JavaScript cannot hold such a big number exactly, so send it as text.', 'Ovvoru server-kum thani number venum, nalla clock-um venum. Ivlo periya number-a JavaScript-aala correct-a vechuka mudiyadhu, so text-a anuppu.'),
+          shop: words('Somebody must give each group its own letter, and all watches must be right. In the same minute, the letter decides the order, not who was first.', 'Ovvoru group-kum oru thani letter-a yaaravadhu kudukanum, ella watch-um correct-a irukanum. Ore nimishathula yaar mudhalla nu paakaadhu, letter thaan order-a mudivu pannum.'),
+          computer: words('Each server needs its own number, and good clocks. Two IDs from the same moment can be in the wrong order. JavaScript cannot hold such a big number exactly, so send it as text.', 'Ovvoru server-kum thani number venum, nalla clock-um venum. Ore nerathula vandha rendu ID order thappa irukalam. Ivlo periya number-a JavaScript-aala correct-a vechuka mudiyadhu, so text-a anuppu.'),
         },
         when: {
           shop: words('Many groups plant very fast, and the newest trees must be easy to find.', 'Neraya group romba fast-a nadranga, pudhu maram seekiram kidaikanum na.'),
