@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Unique IDs
@@ -203,3 +203,25 @@ For the checks: in `viewWords`, do not use "order", "number" or "count", which b
 11. `types.js` line 85 (`steps`, In real life, Computer, ta). Rule: Tanglish must sound natural. Sentence: "Rendu building la aaluku oru database vechiruka school app". "aaluku" means "for each person", but here it is each building.
 
 12. `types.js` line 195 (`timerandom`, In real life, Computer, ta). Rule: Tanglish, wrong word form. Sentence: "Oru naalaiku latcha kanakula payment vechika payment app." "vechika" means "to keep". "That keeps" is "vechukura" or "vechiruka", as in line 50.
+
+## Problems of the Story checker, round 2
+
+The 12 problems of round 1 are fixed, in both views and both languages. These points are in the changed sentences or in what they touch:
+
+1. `content.js` lines 97 and 98 (step 9, Village, en and ta). Rule: "The picture must match its words all the time".
+   - Sentences: "Each group plants almost one tree every second" and "In less than a minute there are more than a hundred trees" / "Oru nimishathukullaye nooru marathuku mela aagiduchu".
+   - The tags in the picture say something else. One minute on the watches is 3 s, so by the hundredth tree the tags have gone from 10:01 to about 10:13, and the count never goes over 3 in one minute.
+   - By the words, one group would plant about 50 trees in one minute. A learner who reads the tags sees that the sentence is false. The words must not name a real second or minute here, or the tags must fit them.
+
+2. Plan, step 4, `steps` bad and `snowflake` bad (Computer). Rule: "Can every sentence be seen in the picture?"
+   - Sentences: "each server gets its own counter and its own database", "Each server has its own database, so none of them sees it", "Each one has its own database, so neither of them sees the double".
+   - The database is never planned as a drawing. Step 4 only says "each server has its own small database". The rows of the two bad days do not name it.
+   - "People and things" and "Sizes" have no place for it. The only free place, the slot, already holds the counter in step 4.
+
+3. `types.js` line 171 (`timerandom` good, Computer, ta). Rule: Tanglish, spelling mistake. Sentence: "pudhu booking pazhaya page ku poradhu romba arudhu". The word for "rare" is "aridhu". "arudhu" is not this word.
+
+4. `content.js` line 76 (step 7, Village, ta) and `types.js` line 182 (`timerandom`, What you gain, Shop, ta). Rule: "Does the Tanglish sound like a friend talking?" Sentences: "neram apram na adhu pudhu maram" and "Yaaraiyum kekka vendam, neram apram na adhu pudhu maram". "apram" means "then" or "afterwards" and cannot describe a time as "later". Read aloud, it is "if time then, it is a new tree", so the meaning of "a later time means a newer tree" is lost.
+
+5. Plan, "Times, the same in every scene". Rule: the lesson "Give the Builder the numbers … and calculate". Sentence: "In the scenes with a watch every plant is at least 0.4 s away from a new minute." This is false for the new step 9. A plants at 0.2 and then every 1.0 s, with fields of 7.0 s, so it often plants only 0.2 s after a new minute. C, from 0.8 on, often plants only 0.2 s before one.
+
+About "kuzhandhai … vaangum": this is right, no problem. "kuzhandhai" takes the neuter form in Tamil, also when friends talk. "group ellam … ezhudhuranga" and "pasanga … solluranga" speak of several children and take "-ranga". The two forms can stand side by side.
