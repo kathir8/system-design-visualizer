@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 90 | 25 | 65 |
+| 97 | 25 | 72 |
 
 **Next topic: TCP and UDP** (level 1, Start from zero)
 
@@ -103,7 +103,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Common web attacks
 - [ ] DDoS protection
 
-### Level 7: Advanced ideas (0 of 14)
+### Level 7: Advanced ideas (0 of 13)
 
 - [ ] Capacity estimation
 - [ ] CAP theorem
@@ -116,11 +116,10 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Event sourcing and CQRS
 - [ ] Logical clocks
 - [ ] Bloom filter
-- [ ] Search by meaning
 - [ ] Gossip protocol
 - [ ] Many regions
 
-### Level 8: Design real apps (0 of 20)
+### Level 8: Design real apps (0 of 19)
 
 - [ ] How to start a design
 - [ ] URL shortener
@@ -141,7 +140,18 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Live leaderboard
 - [ ] Task scheduler
 - [ ] Stock exchange
-- [ ] AI assistant
+
+### Level 9: Build with AI (0 of 9)
+
+- [ ] How an AI answers
+- [ ] Search by meaning
+- [ ] AI memory
+- [ ] AI that uses tools
+- [ ] Many agents, one job
+- [ ] Fast and low-cost AI
+- [ ] Keep AI safe
+- [ ] Is the AI answer good?
+- [ ] Build your own AI helper
 <!-- status:end -->
 
 One chat in Claude cloud builds the topics in the order shown. Claude writes and builds, ChatGPT checks. See "How the work is done".

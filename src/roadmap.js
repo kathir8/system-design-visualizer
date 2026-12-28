@@ -33,12 +33,17 @@ export const levels = [
   {
     name: 'Advanced ideas',
     about: 'When many machines must agree.',
-    topics: ['Capacity estimation', 'CAP theorem', 'Strong and eventual consistency', 'Quorum', 'Leader election', 'Consensus (Raft)', 'Distributed locks', 'Saga', 'Event sourcing and CQRS', 'Logical clocks', 'Bloom filter', 'Search by meaning', 'Gossip protocol', 'Many regions'],
+    topics: ['Capacity estimation', 'CAP theorem', 'Strong and eventual consistency', 'Quorum', 'Leader election', 'Consensus (Raft)', 'Distributed locks', 'Saga', 'Event sourcing and CQRS', 'Logical clocks', 'Bloom filter', 'Gossip protocol', 'Many regions'],
   },
   {
     name: 'Design real apps',
     about: 'Join all the ideas together.',
-    topics: ['How to start a design', 'URL shortener', 'Chat app', 'Photo feed', 'Video streaming', 'Video call', 'Cab booking', 'Maps and directions', 'Food delivery', 'Ticket booking', 'Online shopping sale', 'Payments', 'Cloud file storage', 'Search suggestions', 'Web search', 'Notifications', 'Live leaderboard', 'Task scheduler', 'Stock exchange', 'AI assistant'],
+    topics: ['How to start a design', 'URL shortener', 'Chat app', 'Photo feed', 'Video streaming', 'Video call', 'Cab booking', 'Maps and directions', 'Food delivery', 'Ticket booking', 'Online shopping sale', 'Payments', 'Cloud file storage', 'Search suggestions', 'Web search', 'Notifications', 'Live leaderboard', 'Task scheduler', 'Stock exchange'],
+  },
+  {
+    name: 'Build with AI',
+    about: 'Make an app that can answer, remember and help.',
+    topics: ['How an AI answers', 'Search by meaning', 'AI memory', 'AI that uses tools', 'Many agents, one job', 'Fast and low-cost AI', 'Keep AI safe', 'Is the AI answer good?', 'Build your own AI helper'],
   },
 ]
 
