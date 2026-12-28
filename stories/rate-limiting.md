@@ -1,5 +1,5 @@
-State: problems
-Round: 3
+State: written
+Round: 4
 
 # Rate limiting
 
@@ -98,7 +98,7 @@ The times are the moments when a child leaves the house. The look is about 1.06 
 |---|---|---|---|---|---|---|---|
 | step 1 | 26 s | No limit, no gate, no Pushpa. V 0.3, 5.0, then every 0.7 from 9.0 to the end. U every 4.5 from 1.6, J every 4.5 from 3.9 (this is "U and J as always") | 6 s: 0 / 0 / 1; 12 s: 2 / 0 / 5 / 4.5; 18 s: 6 / 0 / 11 / 5.9; 24 s: 11 / 0 / 18 / 8.6; 26 s: 13 / 0 / 20 / 8.6 | 13 | 9 | U 20.0-20.6, 24.7-26.0; J 22.6-25.1 | 5.3 |
 | step 2 | 27 s | V every 0.7 from 0, never stops. U and J as always | 6 s: 0 / 5 / 2; 12 s: 2 / 10 / 6 / 4.5; 18 s: 0 / 19 / 12 / 5.9; 24 s: 0 / 24 / 16 / 4.5; 27 s: 0 / 29 / 19 / 5.9 | 2 | 3 | never | 9.0 |
-| step 3 | 36 s | V every 0.7 from 0. At 8.6 the slips begin: from now on he sends one tin, waits until the child is home, 0.2 s later the next. After a slip he waits until 0.1 s after the bell | 6 s: 0 / 5 / 2; 12 s: 2 / 9 / 6 / 4.5; 18 s: 0 / 11 / 12 / 5.9; 24 s: 1 / 11 / 15 / 4.5; 30 s: 1 / 12 / 20 / 4.5; 36 s: 0 / 13 / 25 / 4.5 | 2 | 3 | never | 11.7 |
+| step 3 | 36 s | V every 0.7 from 0. At 8.6 the slips begin: from now on he sends one tin, waits until the child is home, 0.2 s later the next. After a slip he waits until 0.1 s after the bell. The exact rule is below the table | 6 s: 0 / 5 / 2; 12 s: 2 / 9 / 6 / 4.5; 18 s: 0 / 11 / 12 / 5.9; 24 s: 1 / 11 / 15 / 4.5; 30 s: 1 / 12 / 20 / 4.5; 36 s: 0 / 13 / 25 / 4.5 | 2 | 3 | never | 11.7 |
 | step 4 | 36 s | House: one board until 18, then three. V 0.2, 0.9, 1.6, 9.2, 9.9, 10.6, 18.2, 18.9, 19.6, 21, 27.8, 28.5, 29.9. U 3.2, 7.4, 12.4, 16.2, 20.4, 24.8, 30.4. J 5.3, 14.6, 22.6, 26.8, 32.2 | 6 s: 0 / 1 / 2; 12 s: 1 / 3 / 3; 18 s: 0 / 6 / 6; 24 s: 1 / 7 / 8; 30 s: 2 / 7 / 12 / 4.5; 36 s: 0 / 8 / 17 / 4.5 | 2 | 3 | U 4.3-21.4; J 6.4-23.6 | 19.8 |
 | step 5 | 23 s | Limit 6. V 5.1, 5.58, 6.06, 6.54, 7.02, 7.5, 8.15, 8.63, 9.11, 9.59, 10.07, 10.55. U 1.6, 10.3, 17.6. J 3.2, 11, 19.3 | 6 s: 0 / 0 / 0; 12 s: 6 / 0 / 5 / 4.5; 18 s: 1 / 0 / 12 / 4.5; 23 s: 0 / 0 / 17 / 4.6 | 7 | 12 | U 15.3-16.4; J 16.1-18.2 | 6.8 |
 | step 6 | 23 s | Token bucket, a cup of 3, a coin every 1.5 s. V, U and J want to send at the times of step 5. V reads the slips. After a slip he sends one tin for each coin, 0.2 s after it falls, but only when no other child of his is on the way (going up, at Pushpa, or bringing a slip home; a child that comes home without the tin does not count). If one is, he waits for the next moment that is free. So nothing leaves at 9.2. Tins of the list that are due meanwhile wait behind the older ones | 6 s: 0 / 0 / 0; 12 s: 1 / 3 / 5 / 4.5; 18 s: 1 / 3 / 11 / 4.5; 23 s: 0 / 3 / 15 / 4.5 | 2 | 6 | never | 6.8 |
@@ -123,6 +123,8 @@ The times are the moments when a child leaves the house. The look is about 1.06 
 Rules of my script that these numbers need, for all scenes:
 - A caller learns about a "no" only when the child is home, 0.7 s after the look. Until then he goes on with his list or his beat. With several slips the latest time counts. He then sends 0.1 s after the time on the slip (step 6: 0.2 s; `bell` bad: V 0.1, U 0.33, J 0.56).
 - With a list, a tin that was sent home comes again, and also each tin that was due while he waited. They leave when the last child left at least 0.7 s ago. Tins of the list that are due after the waiting leave at their own time (not in step 6). With a beat ("every 0.7 s") a tin that was sent home is not counted as one more, he just goes on.
+- Step 3 from 8.6 s on: when Vicky has sent a tin, the next one has no time yet. The **first** thing that then happens to any child of his, also one that left earlier, sets it: a tin goes in (next = the look + 0.9 s, so 0.2 s after that child is home), or a child is home with a slip (next = 0.2 s later). Other tins that go in before the next one is sent change nothing. But every slip that comes home moves the next one to 0.1 s after the bell, if it is earlier than that.
+  So: 9.11 is sent. The child of 7.71 is home with a slip at 9.47, next 9.67. The look at 9.83 is ok, next 10.73. The look at 10.2 changes nothing. The look at 10.73 is ok, next 11.63. Slips come home at 12.73 and 13.39, next 18.1. Nothing leaves at 11.1.
 - When two children start in the same moment, the order is V, U, J. In step 7 Pushpa and Kala also look one after the other, never at the same time.
 - All coins fall at the same moment, at full multiples of 3 s (step 6: 1.5 s), and all cups are full at the start.
 - The guess is: number of the round before x the part of this round that is still left + number of this round. A tin goes in when the guess with it is at most 3.
@@ -151,6 +153,8 @@ No look is nearer than 0.1 s to a bell or a coin when the result would change, e
 ## Try it yourself
 
 Scene: as step 1, but Vicky sends every 0.7 s from the start, Usha and Joseph every 4.5 s (1.6 and 3.9 s first). The floor has room for 14 tins. If it is full, a tin is sent home with a slip "Full" in **red**, no matter whose it is.
+Pushpa / "Limiter", the boards or cups, and the bell or coin are there only while a limit is set. They come and go at once when the learner changes the limit.
+Without a limit nobody stands there, and it goes like this: the child stops at the same place as always (y 296) for the same 0.36 s. If the floor has room, the tin slides on. If not, a red slip "Full" appears above the child, and it turns and goes home with the tin on the same way as after a "no". In Computer view the card turns back the same way with a red "Full". Nobody has to be drawn for this, the full line is the reason. A child that still carries an old yellow slip when the limit goes away keeps it until it is home.
 
 | The learner can | What breaks | How to fix it |
 |---|---|---|
@@ -167,6 +171,7 @@ A new rule starts with empty boards or full cups, and the sad faces from an old 
 Take the first line that is true. A message stays at least 3 s, except when it stops being true or a red one replaces a green one. "Line bad" starts at 6 tins, or when a tin of Usha or Joseph waits more than 4 s, and ends at 3 tins, but not before the message was there for 4 s.
 "Full" and "sent home" stay true for 5 s and 9.5 s, because they speak about the past. A green one may start only when at most 1 tin is in the line and none of Usha or Joseph waited more than 3 s; until then the message `watch` is shown.
 `goodCalm` and `houseRoom` have one more condition: for the last 9.6 s Vicky was on "now and then" and nobody was sent home. `goodNone` waits until no child is on the way home with a slip. So nothing from before can still go wrong under a green message.
+No message names the gate, Pushpa or the limiter. The messages that speak of a board, a count, a slip, a 429 or `Retry-After` (`houseSent`, `oneSent`, `houseShare`, `houseRoom`, `worksReads`, `worksDeaf`) come only while a limit is set.
 No message says what will happen next, because a new rule starts with empty boards and the line can grow again.
 "Calm" means: not "full" in the last 5 s, not "line bad", and no red face or red slip. The two `works` messages also need calm. Every message that is not green replaces a green one at once.
 A new rule (limit, bell or coins, for whom) also clears "sent home in the last 9.5 s" for Usha and Joseph, and Vicky stops waiting and sends within 0.1 s. A child that still brings an old slip home makes him wait for the time on it. A slip "Full" never makes him wait. The floor is looked at first, so a tin that finds it full uses no dot and no coin.
@@ -189,7 +194,7 @@ A new rule (limit, bell or coins, for whom) also clears "sent home in the last 9
 | `goodCalm` green | 3 or 8, each family, calm, and 9.6 s as above | All good. Everybody stays under the limit. / Ellam super. Ellarum limit-kulla thaan irukanga. | All good. Every app stays under the limit. / Ellam super. Ella app-um limit-kulla thaan iruku. |
 | `worksReads` green | 3, each family, tin after tin, reads | The limit works. Vicky reads the slip and waits, and the others are served quickly. / Limit velai seiyudhu. Vicky slip-a padichu wait pannuranga, mathavangaluku seekiram mudiyudhu. | The limit works. App 1 reads Retry-After and waits, and the others get quick answers. / Limit velai seiyudhu. App 1 Retry-After-a padichu wait pannudhu, mathadhuku seekiram badhil varudhu. |
 | `worksDeaf` green | the same, does not read | The limit works, and the others are served quickly. But Vicky's children walk for nothing. Let him read the slip. / Limit velai seiyudhu, mathavangaluku seekiram mudiyudhu. Aana Vicky kadai pasanga summa nadakuranga. Avanga slip-a padikattum. | The limit works, and the others get quick answers. But App 1 asks for nothing again and again. Let it read Retry-After. / Limit velai seiyudhu, mathadhuku seekiram badhil varudhu. Aana App 1 thirumba thirumba summa kekudhu. Adhu Retry-After-a padikattum. |
-| `watch` neutral | nothing above is true, or a green one may not start yet | Watch the line and the gate for a moment. / Konja neram line-aiyum gate-aiyum paaru. | Watch the line and the limiter for a moment. / Konja neram line-aiyum limiter-aiyum paaru. |
+| `watch` neutral | nothing above is true, or a green one may not start yet | Watch the line for a moment. / Konja neram line-a paaru. | Watch the line for a moment. / Konja neram line-a paaru. |
 
 ## Ideas for the code (the Builder decides)
 
