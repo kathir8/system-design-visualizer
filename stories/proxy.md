@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 2
 
 # Proxy and reverse proxy
@@ -137,3 +137,9 @@ The Story checker said PASS in round 3 (11 problems in round 1, 2 in round 2, al
 9. "Try it yourself", "It is fine again": after Mani is brought back, this message is gone in less than 1 s in 43 of 300 tries, and in less than 2.5 s in 97. The test in `sim.test.js` leaves out exactly the message that comes with the click.
 10. `open` bad, both views: the book says "1 lines".
 11. Squid sample, lines 7 to 9: the comment says only the router must send port 80 here, but Squid listens on 3129. The computer with Squid must turn port 80 to 3129 itself (NAT). See wiki.squid-cache.org/SquidFaq/InterceptionProxy.
+
+## Final check, round 2: 1 problem
+
+1. `named` bad and `gate` good, phone, Shop view (320 and 360 px): Charu's hair covers part of the last letter of her label "Charu" whenever she is
+   at home. Rules: nothing is drawn on top of a label, and the lesson about labels in the phone layout. It happens only where four rooms stand side by
+   side (`room` in `src/topics/proxy/places.js`, `Hostel` in `src/topics/proxy/Stage.jsx`).
