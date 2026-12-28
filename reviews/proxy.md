@@ -1,39 +1,41 @@
 # Review of proxy
 
-Version: 8cbe607889
+Version: d21bce07df
 
-Round 3. The one problem of round 2 is fixed. I drew the version of round 2 again and compared it: only the pictures of `named bad` and `gate good` changed, and no word, simulation or sample. I looked at those two again. The other rows are what I saw in round 2.
+Checked again after the fixes B3, B4, L33 and L34, in the running page at 320x640, 360x740, 740x360, 768x1024 and 1366x768, in both views and both languages. All 28 pictures were opened again.
+
+Still open: the place of Pause and Restart beside the heading on phones (B3) was being changed during this check. It is not judged here and must be looked at again.
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | Each student walks to a shop and back, and each book gets a red line such as "Room 1: chips" only after that. Nobody stands in the middle. |
-| step 2 | OK | Only Mani crosses the road, one slip on each walk, and every line in the books is "Mani", or 192.0.2.5 in Computer view. |
-| step 3 | OK | Slips for the game shop come back with a red "no", the game shop's book stays empty, and the other slips are served. |
-| step 4 | OK | Printing and binding sit behind each other's old door. Blue and yellow orders get "Wrong door" and go home with a red cross, pink ones are served. On the phone all homes stand beside the road now. |
-| step 5 | OK | One door, one desk. Two rooms show "Moving…", the list lights up and changes with them, and nobody leaves with nothing. No home stands on the road. |
-| step 6 | OK | Boxes are grey and closed on the road, open behind the desk, and closed again on the way out. The rooms get open slips. |
-| step 7 | OK | I looked at 10 moments on the laptop and 5 on the phone, in both views. The paper "To / From" covers no name, not the box and not Mani or the proxy. "From: Mani" is green now, and the book says only "Mani". |
-| step 8 | OK | The desk is empty, people turn back with red crosses, and no slip is in a room. Then Latha works, then Selvi, never both. In Computer view the second proxy takes over. |
-| step 9 | OK | Eleven people, one desk, all three rooms busy, nobody fails. On the phone "Forward proxy" has two lines and lies on no home and no box. |
-| named good | OK | Only Anu's slips reach the game shop, Bala gets a "no", the rest is served. |
-| named bad | OK | Dev walks around Mani to all shops, and the books show "Room 4" in red, also at the game shop. On the phone the names of all four people are free now, at 320 and 360 pixels, for 90 seconds, at home and while they walk. |
-| gate good | OK | All four go through Mani at the only gate, also Dev, and every line in the books says Mani. The wall is whole on both sides. On the phone the names of all four people are free now, at 320 and 360 pixels, for 90 seconds. |
-| gate bad | OK | Closed boxes with the red mark pass Mani, and chips arrive in the rooms. The wall is whole on both sides, also on the phone. |
-| closed good | OK | The box is closed on the whole way, open only at the shop, and closed on the way back. |
-| closed bad | OK | Mani walks again and again, and the book shows only "Mani: exam paper". |
-| open good | OK | Only Anu sends Guru, and the shops write "Guru: price list", or 203.0.113.9. |
-| open bad | OK | Guru's book grows with room numbers and says "1 line", then "3 lines". Every thing has an AD. |
-| rooms good | OK | The fourth room opens, the list gets a fourth line, and then green orders go there. No home stands on the road. |
-| rooms bad | OK | The list shows the old places. Blue and yellow orders turn a room red and go home with a cross, pink is served. |
-| share good | OK | The three rooms get the orders in turn, nobody is lost, and there is no line. |
-| share bad | OK | One room takes, another waits in red, the line grows to 6 people, and then some leave with a red cross. |
-| copies good | OK | One order goes to a room, then all copies come from the pile, and the rooms stay empty. |
-| copies bad | OK | "No copy" at each order, all photos are different, and every order goes to the photo room. |
-| lock good | OK | Old lock, change, new lock, and the three rooms work on. |
-| lock bad | OK | The thief lights up for each open slip that goes in. On the road all boxes are closed. |
-| try it | OK | 56 of 56 real clicks on Mani or the proxy worked, on laptop and phone, also on the road. In 1500 rows of three actions no message went away too fast by itself. The messages for both away, wrong doors, and Mani away with wrong doors fit the picture. |
-| story | OK | One story from the hostel to the print shop. Each step follows from the one before, and the problem comes before the solution. |
-| english | OK | Short sentences and easy words in steps, types, live messages, recap, quiz and notes. |
-| tanglish | OK | I read all of it, also the new messages. It sounds like a friend, says the same as the English, and people get the respectful form. |
+| step 1 | OK | Each student walks alone, and each book gets a red line only after that. |
+| step 2 | OK | Only Mani crosses the road, and every line says "Mani" or 192.0.2.5. |
+| step 3 | OK | A game slip comes back with a red "no", the game book stays empty, and the other slips are served. |
+| step 4 | OK | B4 is fixed: "Payments" ends 11.8 px before its arrow at 320, 14.2 at 360, and 13.7 before "Address 2" at 1366. Blue and yellow orders go to the wrong door and home with a red cross. |
+| step 5 | OK | The list lights up and changes with the rooms, nobody fails, and "Payments" keeps 16 px or more before and after the change. |
+| step 6 | OK | Boxes are closed on the road, open behind the desk and closed again on the way out. |
+| step 7 | OK | One box, two proxies, and the paper "To / From" fits each part of the way. |
+| step 8 | OK | The desk is empty and people go home with red crosses, then Latha works, then Selvi. |
+| step 9 | OK | Eleven people, one desk, all three rooms busy, and nobody fails. |
+| named good | OK | Only Anu's slips reach the game shop, and the other slips are served. |
+| named bad | OK | Dev walks around Mani, and the books show "Room 4" in red, also at the game shop. All names are free on the phone. |
+| gate good | OK | All four go through Mani at the only gate, and every line in the books says Mani. |
+| gate bad | OK | Closed boxes with the red mark pass Mani, and chips arrive in the rooms. |
+| closed good | OK | The box is closed on the whole way and open only at the shop. |
+| closed bad | OK | Mani walks again and again, and the book fills with "Mani: exam paper". |
+| open good | OK | Only Anu sends Guru, and the shops write "Guru: price list" or 203.0.113.9. |
+| open bad | OK | Guru's book grows from 1 line to 14 lines, and every thing that comes back has an AD. |
+| rooms good | OK | The fourth room opens, the list gets a fourth line and lights up, and then green orders go there. |
+| rooms bad | OK | The list shows the old places. Blue and yellow go home with a cross, pink is served. |
+| share good | OK | The three rooms get the orders in turn, and no line grows. |
+| share bad | OK | One room takes, another waits in red, the line grows to 6, and then somebody leaves with a red cross. |
+| copies good | OK | After the first order all copies come from the pile, and the rooms stay empty. |
+| copies bad | OK | "No copy" shows at an order, all photos are different, and every order goes to the photo room. |
+| lock good | OK | Old lock, new lock at the desk, and the three rooms work on. |
+| lock bad | OK | The thief lights up when an open slip goes past him. On the road all boxes are closed. |
+| try it | WRONG | Real clicks on both proxies worked 288 of 288 times, also with the keyboard, and no message was cut or flickered in 2500 runs of four actions. But when the rooms are swapped, "deskEmpty" offers to turn the reverse proxy off, and then most requests still fail. And "wrongDoors" does not name the exact switch in Shop view. |
+| story | OK | One story from the hostel to the print shop. The problem comes before the solution, and no step contradicts another. |
+| english | WRONG | Easy words and short sentences. Only the two live messages under "try it" need a change. |
+| tanglish | WRONG | It sounds like a friend and says the same as the English. Only the same two live messages need a change. |
 | facts | OK | Proxy kinds, HTTPS through a tunnel, X-Forwarded-For, TLS termination and caching are right. |
-| code | OK | The Node.js sample ran as a copy on localhost, together with the JavaScript sample: 200, 404, 405 and 502 as the notes say. C# and Angular were only read. NGINX and Squid were checked in their documentation, and the comment about NAT is right now. |
+| code | OK | The Node.js sample ran as a copy on localhost with the JavaScript sample: 200, 404, 405 and 502 as the notes say. C# and Angular were only read. NGINX and Squid were only checked in their documentation. |
