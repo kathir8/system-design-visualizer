@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Monolith and microservices
@@ -249,3 +249,51 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Only Shop: cart, Gopal, Bhanu, Rafi, Prakash, juicer, juice, dosa, tea, fuse, plug, slip, street, friends, and in Tanglish vandi. Only Computer: app, program, database, request, service, network, proxy, release, module, monolith, memory, table, row, tickets, seats, reviews. In both: Jothi, column, copy, part, line, set, order, and "book", because one books a seat.
 In step 7 one customer does not get the tea, and the words say it in both views. In all other scenes everybody gets what they want.
+
+## Problems of the Story checker, round 1
+
+Teaches or shows something wrong**
+
+1. Step 8, Computer view, picture (plan: seats "Mani: B2", "Jothi: E5"; tickets "Arul: ticket", "Nila: ticket", later "Jothi: ticket"; "Databases agree: Yes from 14.4 on"). Rule: "The picture must match its words all the time" and "two steps that contradict each other". Step 7 says "To book, you need a seat and a ticket." But Mani has a seat and no ticket, and Arul and Nila have tickets and no seat. So the databases still do not agree after 14.4, and the green "Yes" is false. In Shop view it is fine, because one dosa or one tea is a whole order there.
+
+2. `own` bad, both views. Rule: picture = words all the time. "but by now it is 410" / "by now it is 16", with the tag "410 by now" / "16 by now" from 17.4 to 20.5. Calculated: 410 and 16 are right only until 18.0. Then a dosa makes it 450 and 17, and at 18.4 a juice makes it 480 and 18. For about 2.5 s the tag is wrong, and in Computer view the live number "Answered: 18" stands beside "16 by now".
+
+3. `shared` good, both views. Same rule. "has the right answer at once" / "the answer is right at once". The bubble "250 in all" / "10 in all" stays until 13.5. The plan itself says it is right only until 11.9. From 12.0 on it is 290 and 11, from 12.4 on 320 and 12, and the book and "Served" show that beside it. So the good day ends with the same old answer that `own` bad is blamed for.
+
+4. `typesIntro` (and plan "One from each group is used together"). Rule: lesson "say which ones are used together". "You choose one answer for each question. The third question is only for those who really want to split." The second question does not fit every answer to the first one either. One program (`one`, `modular`) normally has one database, and "Database per service" ("A book for each cart") needs separate services. Nothing says that `shared` and `own` are a choice for the many small pieces only, so a learner can choose "Monolith + Database per service". The Tanglish has the same mistake ("Ovvoru kelvikum oru badhil select pannanum").
+
+5. `fig` bad, picture, phone and wide. Rule: "People drawn on top of each other". From 18 on, one person passes each 0.5 s, and all use the same way. With the given way, places and times (1.4 / 1.8 / 2.2 s, steady speed), the juice person catches up with the dosa person who passed 0.5 s before.
+   - Phone: overlap of up to 36% at 19.74 to 20.26, and again at 21.24, 22.74 and 24.24.
+   - Wide: up to 100% at 20.0 to 20.36, 21.5, 23.0 and 24.5. There a dosa person also touches a tea person (16%) at 19.3, 20.8, 22.3 and 23.8.
+   - `fig` good has no overlap.
+   - The Writer's `geo.mjs` leaves out these walkers (for `fig` it returns nothing until the person stands in the line). So "Checked with a script ... for the people at each 0.05 s in all scenes ... nothing overlaps" is not true for this way.
+
+**Numbers in the plan that are wrong**
+
+6. Table "Live numbers", column "Waiting, at most". Rule: lesson "Give the Builder the numbers and calculate". The Writer's script looked only once in each full second. Calculated in steps of 0.01 s with the plan's own definition:
+   - Steps 2, 3 and `modular` bad: 9 from 11.8 to 12, not "8, at 11".
+   - Step 4: 5 for a moment at 9.95, while the next one steps up, not "4, at 9".
+   - Step 6: 5 from 12.6 to 13, not "4, at 11".
+   - `modular` good: 2 from 9.3 to 10 (the person of 5.9 is stopped at 6, and one more comes at 9.3), not 1.
+   - `small` good: 2 at 8.4 to 8.5 and 26.4 to 26.5, not 1.
+   - `shared` bad: 9 from 12.6 to 13, not "8, at 12".
+   - `once` bad: 9 is right, but from 26.4 on, not from 27.
+
+7. "Try it yourself", messages 1 and 2. Rule: a live message must not say what the picture does not show.
+   - Message 1, "big, new juicer, for 9 s": "the whole cart is closed, and all of it is checked". The cart is closed for only 7 s, so for 2 s the message says closed while the cart sells.
+   - Message 2, "small, new juicer, for 7 s": "only the juice cart closes". That cart is closed for only 3.5 s.
+   - Both would still stay longer than the 4 s minimum if they ended with the closing or were worded in the past.
+
+**Story and words**
+
+8. Step 7, Shop, English and Tanglish. Rule: "A thing in the picture that the story never explains". "Now Prakash must walk to the tea cart with a slip" / "Ippo Prakash oru slip-oda tea vandi-ku nadandhu poi". Until here there are only three friends. Prakash was never named, and nobody says who he is or why he is there now.
+
+9. `small` bad, Computer view, picture: "A thin rope joins the three carts." Same rule, and shop thing in Computer view. Only the Shop text speaks of a rope ("they hang together like on one rope"). In Computer view a rope joins three services, and no word explains it.
+
+10. `small` bad against step 7. Rule: lesson "If people at the same place in the picture can do something in one step but not in another, the words must say why". In step 7 Prakash waits 3 s at the dark cart, goes back, and the customer gets the dosa alone. Here he waits 8 s until the juice is back: "nobody gets a plate until it is back" / "no booking is finished until it is back". No sentence says why nobody gets the plate without juice here.
+
+**Tanglish does not say the same as the English**
+
+11. Step 7, Computer. English: "How long to wait, and when to stop asking, comes later". Tanglish: "Evlo neram wait pannanum nu “Timeouts and retries”, “Circuit breaker” topic la paapom." "When to stop asking" is missing, and that is exactly the part that explains the Circuit breaker.
+
+12. `modular`, "What you gain", Shop. English: "Each friend can keep order on their own side." Tanglish: "Ovvoruthar-um avanga pakkatha avanga ishtam pola vechukalam", which means "as they like", not "in order". The idea of this type is order inside.
