@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Pages of a long list
 
@@ -107,7 +107,7 @@ The rules, in this order:
 A press never changes the string while a reader is there. It waits, and happens in the next rest, 1.0 s after the reader has left, a second one 0.8 s after the first. In a rest where fewer than two changes happened, a press happens at once, and the next reader waits until it is done. A rest (or the pause at the end of a run) takes at most two changes. When two are waiting, both buttons are off. The string has at most 24 cards and at least 8, with the waiting ones counted, and at these limits the button is off.
 A script played these rules with 60,000 random games of three runs (779,684 rounds, 2 ways, 2 lengths, none to two changes in every rest and every pause) and checked every message below against what really happened. With "After the last card" nothing ever came twice, was missed, or was not found. No round has both, twice and missed. A new and an away in the same rest cancel each other out. At most two come twice or are missed in one round. A run has at most 6 rounds. Rule 5 happened 6,475 times, always with at least one missed.
 
-Live messages that are needed. The message is chosen at the moment when the reader is at the place and begins to read, or finds nothing there (rule 5). It stays until the next such moment (at least 4.5 s). The first that is true wins:
+Live messages that are needed. The message is chosen at the moment when the reader is at the place and begins to read, or finds nothing there (rule 5). It stays until the next such moment (at least 4.1 s after "Nothing there" without the fade of 0.4 s at the end of a run, 4.5 s with it). The first that is true wins:
 1. in this round something comes twice (red: something new came, so all moved back, and she hears again what she already knows). The words say no number, because it can be one or two;
 2. in this round something is missed (red: something went away, so all moved up, and the count goes past what she never heard). Also no number, and it must be true for "Nothing there" too, so not "she reads on";
 3. counting, and something came twice or was missed earlier in this run (red: this round is right, but in this run it already went wrong, try the other way);

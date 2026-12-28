@@ -62,8 +62,8 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Teacher wants only round 4. But cards come and go so often that nobody here counts any more. Each reader only goes on after a card, and nobody knows which card comes before round 4. So the children read round 1, round 2 and round 3 first. She does not want these twelve cards, and waits for the four that she likes.',
-            'Teacher-ku round 4 mattum venum. Aana card adikadi varudhu pogudhu, so inga yaarum ippo ennuradhu illa. Oru card-ku apram thodara mattum thaan padikuravangaluku theriyum. Round 4-ku munnadi endha card nu yaarukum theriyadhu. So pasanga mudhalla round 1, round 2, round 3 padikuranga. Andha pannendu card avangaluku vendam, pudicha naalu card-ku wait pannuranga.'),
+            'Teacher wants only round 4. But today the children do it as in step 6: nobody counts, and each reader only goes on after a card. And nobody knows which card comes before round 4. So the children read round 1, round 2 and round 3 first. She does not want these twelve cards, and waits for the four that she likes.',
+            'Teacher-ku round 4 mattum venum. Aana inaiku pasanga step 6 la paatha maari pannuranga: yaarum enna maatanga, oru card-ku apram thaan thodaruvanga. Round 4-ku munnadi endha card nu yaarukum theriyadhu. So pasanga mudhalla round 1, round 2, round 3 padikuranga. Andha pannendu card avangaluku vendam, pudicha naalu card-ku wait pannuranga.'),
           computer: words(
             'The user wants to go straight to page 4. But this server does not count, it only goes on after a post. For that, the phone needs the last ID of page 3, and it does not have it. So it loads page 1, page 2 and page 3 first. The user does not need these twelve posts, and waits for the right four.',
             'User-ku nera page 4 venum. Aana indha server ennadhu, oru post-ku apram thodara mattum thaan seiyum. Adhuku page 3 oda kadaisi ID venum, adhu phone kitta illa. So mudhalla page 1, page 2, page 3 load pannudhu. Andha pannendu post user-ku vendam, correct-ana naaluku wait pannuranga.'),
