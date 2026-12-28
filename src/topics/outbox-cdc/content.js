@@ -94,8 +94,8 @@ export const steps = [
   {
     title: 'You use this every day',
     shop: {
-      en: 'It is the first day of college, and Kamala starts a new book. Five students come one after another. In the middle, the water lorry comes. Anand runs to his class before he can move the clip, so Deepa brings one line twice. But the stamp, the blue copy and the numbers on the board take care of that. At twelve, every student has a lunch box.',
-      ta: 'Innaiku college oda mudhal naal, Kamala pudhu book aarambikuranga. Anju students oruthar pinnadi oruthar varanga. Naduvula thanni lorry varudhu. Clip-a nagathuradhuku munnadi Anand class-ku odi poiduranga, so Deepa oru line-a rendu thadava kondu poranga. Aana stamp, blue copy, board la irukura number, idhellam adha paathukudhu. Mani pannendu aana, ella student-kum lunch box iruku.',
+      en: 'It is the first day of college, and Kamala starts a new book. Five students come one after another. In the middle, the water lorry comes. Anand runs to his class before he can move the clip, so Deepa brings the same line once more. But the stamp, the blue copy and the numbers on the board take care of that. At twelve, every student has a lunch box.',
+      ta: 'Innaiku college oda mudhal naal, Kamala pudhu book aarambikuranga. Anju students oruthar pinnadi oruthar varanga. Naduvula thanni lorry varudhu. Clip-a nagathuradhuku munnadi Anand class-ku odi poiduranga, so Deepa adhe line-a innoru thadava kondu poranga. Aana stamp, blue copy, board la irukura number, idhellam adha paathukudhu. Mani pannendu aana, ella student-kum lunch box iruku.',
     },
     computer: {
       en: 'Think of a big online sale. You press “Buy”, and your order is saved. Then the stock, the bill and the parcel must hear of it, and each of them is a program of its own. In our lunch app it is the same today: the app stops once, the first relay stops too, and one message comes twice. Still, at noon both numbers are the same.',
