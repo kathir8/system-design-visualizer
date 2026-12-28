@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { INSIDE, Sim } from './sim.js'
 import { placesOf } from './places.js'
-import { moods, steps, tryIt } from './content.js'
+import { labels, moods, steps, tryIt } from './content.js'
 import { allTypes } from './types.js'
 
 const run = (sim, seconds, each) => {
@@ -192,4 +192,50 @@ test('“It is fine again” is seen beside sad faces, and long enough', () => {
     assert.ok(stay > 3, `try ${i}: ${first} stayed only ${stay.toFixed(2)}`)
   }
   assert.ok(seen > 250, `${seen}`)
+})
+test('every advice of a red message really repairs the trouble, in every state', () => {
+  const names = (text) => text.match(/“[^”]+”/g) ?? []
+  const seen = new Set()
+  for (const helper of ['off', 'up', 'away']) for (const desk of ['off', 'up', 'away']) for (const swap of [false, true]) for (const view of ['shop', 'computer']) {
+    const broken = () => {
+      const s = new Sim(tryIt.sim)
+      if (helper === 'off') s.setHelper(false)
+      if (desk === 'off') s.setDesk(false)
+      if (swap) s.swap()
+      run(s, 25)
+      if (helper === 'away') s.tapHelper()
+      if (desk === 'away') s.tapDesk()
+      return run(s, 25)
+    }
+    const { mood } = broken()
+    if (moods[mood].ok) continue
+    seen.add(mood)
+    const { en, ta } = moods[mood][view]
+    assert.deepEqual(names(ta), names(en), `${mood} ${view}: both languages name the same controls`)
+    const is = (key) => `“${labels[key][view]}”`
+    // The parts beside “or” are different ways to repair it. Each one must be enough.
+    en.split(/\bor\b/i).forEach((way) => {
+      const s = broken()
+      const name = `${helper} ${desk} ${swap} ${mood}: ${way}`
+      const both = /tap both/i.test(way)
+      let did = 0
+      const act = (when, does) => { if (when) { does(); did++ } }
+      act(both || /tap (his|the forward proxy)/i.test(way) || (/tap the proxy/i.test(way) && mood === 'helperAway'), () => s.tapHelper())
+      act(both || /tap her/i.test(way) || (/tap the proxy/i.test(way) && mood === 'deskEmpty'), () => s.tapDesk())
+      for (const said of names(way)) {
+        const on = /turn on/i.test(way)
+        assert.ok(on || /turn off|press/i.test(way), name)
+        act(said === is('helper'), () => s.setHelper(on))
+        act(said === is('desk'), () => s.setDesk(on))
+        act(said === is('swap'), () => s.swap())
+      }
+      assert.equal(did, names(way).length + (both ? 2 : /\btap\b/i.test(way) ? 1 : 0), `${name}: a control has the wrong name`)
+      assert.ok(did > 0, `${name}: no control is named`)
+      run(s, 25)
+      const { lost, done } = s
+      run(s, 30)
+      assert.ok(moods[s.mood].ok && s.lost === lost && s.done > done, `${name}: still ${s.mood}`)
+    })
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(moods).filter((k) => !moods[k].ok).sort())
 })
