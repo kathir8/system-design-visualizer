@@ -143,7 +143,7 @@ export const typeGroups = [
             'Ovvoru copy-kum vera vera time limit. Aana thideernu cache restart aagudhu, memory kaali. Time limit mudiyaradhuku romba munnadiye aaru copy-um onna pochu. Ippo aaru request database-ku pogudhu, jitter help pannala.'),
         },
         gain: {
-          shop: words('The walks are spread over the day. It costs Kannan nothing, he only sets the clock differently.', 'Nadai ellam naal full-a pirinjidum. Kannan-ku idhu extra velaiye illa, vera neram ezhudhanum avlo thaan.'),
+          shop: words('The walks are spread over the day. It costs Kannan nothing, he only sets the clock differently.', 'Nadai ellam naal full-a pirinjidum. Kannan-ku idhu extra velaiye illa, chinna clock-a vera vera maari set pannanum, avlo thaan.'),
           computer: words('The questions are spread over time. It is one small line of code.', 'Kelvi ellam pirinji varum. Oru chinna line code podhum.'),
         },
         cost: {
@@ -198,8 +198,8 @@ export const typeGroups = [
         id: 'few', name: 'Only three may go', tech: 'Concurrency limit',
         good: {
           shop: words(
-            'The board is broken today, so everybody would have to walk. Murugan could never answer all of them. So Kannan lets only three people go at a time. The others hear “Sorry, come back later”. The line stays short, and Murugan answers one question after another without a stop.',
-            'Innaiku board udanji pochu, so ellarume nadakanum. Avlo perukku Murugan-ala badhil solla mudiyadhu. So Kannan ore nerathula moonu per-a mattum anuppuranga. Mathavangaluku “Sorry, apram vaanga” nu solluranga. Line chinnadhave iruku, Murugan nikkama onnu pinnadi onna badhil solluranga.'),
+            'The board is broken today. Without it Kannan cannot keep track of who has gone for which bus. So nobody can wait for his call, and everybody would have to walk. Murugan could never answer all of them. So Kannan lets only three people go at a time. The others hear “Sorry, come back later”. The line stays short, and Murugan answers one question after another without a stop.',
+            'Innaiku board udanji pochu. Adhu illama, yaar endha bus-kaaga poirukanga nu Kannan-ala nyabagam vechuka mudiyala. So avanga solluvanga nu yaarum wait panna mudiyadhu, ellarume nadakanum. Avlo perukku Murugan-ala badhil solla mudiyadhu. So Kannan ore nerathula moonu per-a mattum anuppuranga. Mathavangaluku “Sorry, apram vaanga” nu solluranga. Line chinnadhave iruku, Murugan nikkama onnu pinnadi onna badhil solluranga.'),
           computer: words(
             'The cache is down today, so every request would go to the database. It could never answer all of them. So the app lets only three go at a time. The others get “Please try later” at once. The line at the database stays short, and it keeps on answering.',
             'Innaiku cache ninnu pochu, so ella request-um database-ku thaan poganum. Avlo request-ku adhu badhil solla mudiyadhu. So app ore nerathula moonu request-a mattum vidudhu. Mathadhuku udane “Please try later” nu badhil varudhu. Database la line chinnadhave iruku, adhu nikkama badhil sollitte iruku.'),
