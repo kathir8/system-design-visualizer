@@ -129,7 +129,7 @@ index 2af63a2..1149eaf 100644
      ['After a change the cache forgets its copy.', 'Maatrathuku apram cache andha copy-a marandhudum.'],
    ],
 diff --git a/src/topics/cdn/content.js b/src/topics/cdn/content.js
-index 93ff4ec..3105f04 100644
+index 93ff4ec..7119ccf 100644
 --- a/src/topics/cdn/content.js
 +++ b/src/topics/cdn/content.js
 @@ -40,10 +40,10 @@ export const steps = [
@@ -161,7 +161,7 @@ index 93ff4ec..3105f04 100644
    },
    {
      sim: { shops: all, numbers: true, changes: { page: N, first: 9, every: 12 }, show: 'old' },
-@@ -148,8 +148,8 @@ export const moods = {
+@@ -148,14 +148,14 @@ export const moods = {
      ['The city has a newer News, but a town shop still has the old one, and it does not know. Give each page a time limit, or let people ask for the number.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan, adhuku idhu theriyaadhu. Page-ku oru time limit kudu, illana number solli kekka sollu.'],
      ['The origin has a newer News, but an edge server still has the old one, and it does not know. Set a time to live, or give every new file a new name.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan, adhuku idhu theriyaadhu. Oru time to live vei, illana ovvoru pudhu file-kum pudhu peru kudu.']),
    oldShort: say(
@@ -172,6 +172,14 @@ index 93ff4ec..3105f04 100644
    good: say(
      ['Every town has a shop, and nobody rides far. Now print a new News in the city.', 'Ella oor layum kadai iruku, yaarum dhooram pogala. Ippo city la pudhu News print pannu.'],
      ['Every area has an edge server, and the answers come from close by. Now change the News on the origin.', 'Ella area layum edge server iruku, badhil pakkathula irundhe varudhu. Ippo origin la News-a maathu.'], true),
+   ttl: say(
+-    ['Each page is thrown away when its time is over, and a rider brings it again. Print a new News, and count the old papers.', 'Neram mudinja ovvoru page-aiyum thooki poduvanga, rider marubadiyum kondu varuvanga. Pudhu News print panni, evlo pazhaya paper pogudhu nu ennu.'],
+-    ['Each copy is deleted when its time is over, and the origin is asked again. Change the News, and count the old answers.', 'Neram mudinja ovvoru copy-um delete aagum, marubadiyum origin-a kekum. News-a maathi, evlo pazhaya badhil varudhu nu ennu.'], true),
++    ['Each page is thrown away when its time is over. When the next home asks for it, a rider brings it again. Print a new News, and count the old papers.', 'Neram mudinja ovvoru page-aiyum thooki poduvanga. Aduththa veetla irundhu ketta, rider marubadiyum kondu varuvanga. Pudhu News print panni, evlo pazhaya paper pogudhu nu ennu.'],
++    ['Each copy is deleted when its time is over. At the next request, the origin is asked again. Change the News, and count the old answers.', 'Neram mudinja ovvoru copy-um delete aagum. Aduththa request vandha, marubadiyum origin-a kekum. News-a maathi, evlo pazhaya badhil varudhu nu ennu.'], true),
+   numbers: say(
+     ['People ask for the newest number. Print a new News as often as you like: nobody who asks gets an old one.', 'Makkal pudhu number-a solli kekuranga. Evlo thadava venaalum pudhu News print pannu: kekura yaarukum pazhasu kidaikaadhu.'],
+     ['Every new file has a new name. Change the News as often as you like: nobody who asks gets an old one.', 'Ovvoru pudhu file-kum pudhu peru. News-a evlo thadava venaalum maathu: kekura yaarukum pazhasu varaadhu.'], true),
 diff --git a/src/topics/cdn/notes.js b/src/topics/cdn/notes.js
 index 60baa5d..84c6e65 100644
 --- a/src/topics/cdn/notes.js
@@ -351,18 +359,53 @@ index a1c5f2c..73f1bc0 100644
            { line: '- auto_explain.log_min_duration=500', en: 'For these slow queries, the plan is written down too. There you see if the whole table was read.', ta: 'Indha slow query-ku plan-um ezhudhi vekkapadum. Mulu table-aiyum padichudha nu anga theriyum.' },
            { line: 'POSTGRES_PASSWORD_FILE', en: 'The password is in its own file, and that file is never saved with the code.', ta: 'Password thaniya oru file la iruku. Andha file code kooda save aagadhu.' },
          ],
+diff --git a/src/topics/ip-dns/claims.js b/src/topics/ip-dns/claims.js
+index a26a2cf..3c7272f 100644
+--- a/src/topics/ip-dns/claims.js
++++ b/src/topics/ip-dns/claims.js
+@@ -39,7 +39,7 @@ export const claims = {
+     [
+       { says: 'The next home that calls gets the number at once.', from: 5, test: (s) => s.lost === 0 && s.answers.every((a) => (a.note ? a.seconds < 0.5 : a.seconds > 2.5)) },
+       { says: 'the desk writes the answer in a notebook', from: 5, share: 0.8, because: 'the note is wiped, and then the desk asks again', test: (s) => noteOf(s)?.no === 24 },
+-      { says: 'After some time the desk wipes the note and asks again', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
++      { says: 'After some time the desk wipes the note, because a shop can move.', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
+     ],
+     [
+       { says: 'People go there and get nothing.', share: 0.2, because: 'this is the middle part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 24 && s.lost > 0 },
 diff --git a/src/topics/ip-dns/content.js b/src/topics/ip-dns/content.js
-index b17849e..5c3ad82 100644
+index b17849e..d30bd40 100644
 --- a/src/topics/ip-dns/content.js
 +++ b/src/topics/ip-dns/content.js
-@@ -74,8 +74,8 @@ export const steps = [
-       ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichitu marubadiyum kekkuranga, yaen na kadai edam maaralam.',
+@@ -70,24 +70,24 @@ export const steps = [
+     sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 24, board: 'note', every: 1.4 },
+     title: 'The desk writes it down',
+     shop: {
+-      en: 'Asking everyone takes time. So the desk writes the answer in a notebook. The next home that calls gets the number at once. After some time the desk wipes the note and asks again, because a shop can move.',
+-      ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichitu marubadiyum kekkuranga, yaen na kadai edam maaralam.',
++      en: 'Asking everyone takes time. So the desk writes the answer in a notebook. The next home that calls gets the number at once. After some time the desk wipes the note, because a shop can move. At the next call it asks again.',
++      ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichiduvanga, yaen na kadai edam maaralam. Adutha call vandha, marubadiyum kekkuranga.',
      },
      computer: {
 -      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. Then DNS asks again.',
 -      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram DNS marubadiyum kekkum.',
 +      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. After that, DNS must ask again for the next phone.',
 +      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram, adutha phone-kaaga DNS marubadiyum kekkum.',
+     },
+   },
+   {
+     sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 22, noted: true, board: 'note', every: 1.6, events: [{ at: 7.5, move: ['cakes', 1] }], loop: 45 },
+     title: 'The shop moves',
+     shop: {
+-      en: 'Anbu Cakes moves to Door 37 and corrects its own list. But the notebook at the desk still says Door 24. People go there and get nothing. When the note is wiped, the desk asks again, and everyone finds the shop.',
+-      ta: 'Anbu Cakes Door 37-ku maaridhu, avanga list-aiyum maathitanga. Aana desk notebook la innum Door 24 thaan iruku. Anga poravangaluku onnum kidaikadhu. Note-a azhicha apram desk la marubadiyum kekkuranga, ellarum kadai-a kandupidikuranga.',
++      en: 'Anbu Cakes moves to Door 37 and corrects its own list. But the notebook at the desk still says Door 24. People go there and get nothing. When the note is wiped, the desk asks again at the next call, and everyone finds the shop.',
++      ta: 'Anbu Cakes Door 37-ku maaridhu, avanga list-aiyum maathitanga. Aana desk notebook la innum Door 24 thaan iruku. Anga poravangaluku onnum kidaikadhu. Note-a azhicha apram, adutha call vandha desk la marubadiyum kekkuranga, ellarum kadai-a kandupidikuranga.',
+     },
+     computer: {
+-      en: 'The website moves to a new server, and the name server has the new number. But the DNS cache still has the old one. Phones go there and get nothing. When the TTL ends, DNS asks again, and every phone finds the website.',
+-      ta: 'Website pudhu server-ku maarudhu, name server la pudhu number iruku. Aana DNS cache la innum pazhaya number thaan. Anga pora phone-ku onnum kidaikadhu. TTL mudinja apram DNS marubadiyum kekkum, ella phone-um website-a kandupidikum.',
++      en: 'The website moves to a new server, and the name server has the new number. But the DNS cache still has the old one. Phones go there and get nothing. When the TTL ends, DNS asks again for the next phone, and every phone finds the website.',
++      ta: 'Website pudhu server-ku maarudhu, name server la pudhu number iruku. Aana DNS cache la innum pazhaya number thaan. Anga pora phone-ku onnum kidaikadhu. TTL mudinja apram, adutha phone-kaaga DNS marubadiyum kekkum, ella phone-um website-a kandupidikum.',
      },
    },
    {
