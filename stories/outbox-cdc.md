@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 3
 
 # Outbox and CDC
