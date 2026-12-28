@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Pages of a long list
@@ -234,3 +234,18 @@ Words (`content.js`, `types.js`)**
 - **"Read one row more":** the Relay specification supports it. `HasNextPage` is true if there are more than `first` edges after the cursor.
 - **Link under an endless list:** WordPress' accessibility handbook has a page on infinite scroll, and a W3C WCAG discussion (w3c/wcag 3837) covers the same trouble. I saw both only as search results and did not open them.
 - **`viewWords`:** "page" and "token" in Home texts are only a school book, a bedtime story and a temple token. No Home text uses a computer word for a computer thing.
+
+## Problems of the Story checker, round 2
+
+(1)
+
+1. `types.js`, `keyset` bad, Home, English and Tanglish. Rule 1 ("The picture must match its words all the time") and "Can every sentence be seen in the picture?". The new sentence is: "But cards come and go so often that nobody here counts any more." / "Aana card adikadi varudhu pogudhu, so inga yaarum ippo ennuradhu illa." In the plan, no card comes and none goes in this scene: 24 cards (already the limit of 24 places) hang still for the whole loop of 22 s. The words tell of something that happens often, and the learner never sees it. The Computer text does not have this problem, because it only says "this server does not count, it only goes on after a post". The Home text needs a reason that does not promise movement.
+
+The other 15 problems are fixed, in both languages and both views where they apply. Problem 4 is fixed in Computer view, and in Home only the sentence above is wrong. I found nothing else wrong in the changed sentences, the two groups, the words around "cursor", or the new places.
+
+**"Try it yourself", with my own script** (80,000 random games of three runs, about a million rounds):
+- All 8 messages were true every time.
+- Never one twice or missed with the cursor, and never both in one round. At most two in one round, and at most 6 rounds in a run.
+- Rule 5 always came with something missed.
+
+**One note for the Builder, not a problem:** "at least 4.5 s" for a message is only true if the 0.4 s fade at the end of a run is counted. After "Nothing there" the times in the rules alone give 0.8 + 3 + 0.3 = 4.1 s. A test should use the time with the fade, or 4.1 s.
