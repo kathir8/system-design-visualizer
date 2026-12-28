@@ -97,7 +97,8 @@ test('everybody in the line is drawn, or counted beside it', () => {
   for (const scene of scenes) watch(scene, (s) => {
     for (const [skin, tall] of VIEWS) {
       const { people, more } = placesOf(s, tall, skin)
-      assert.equal(people.length + more, s.people.length, `${scene[0]} at ${s.clock.toFixed(1)}`)
+      const here = (list) => list.filter((p) => !['go', 'lost'].includes(p.phase)).length
+      assert.equal(here(people.map((q) => q.p)) + more, here(s.people), `${scene[0]} at ${s.clock.toFixed(1)}`)
       const { texts } = drawn(s, skin, tall)
       assert.equal(texts.some((t) => /^\+\d+$/.test(t.text)), more > 0)
     }
@@ -118,6 +119,22 @@ test('faces stay free: people do not stand on or walk through each other', () =>
       if (hit) bad++
     })
     if (looks > 20 && bad / looks > 0.05) report.push(`${scene[0]}, ${skin}, tall ${tall}: ${Math.round((bad / looks) * 100)}%`)
+  }
+  assert.deepEqual(report, [])
+})
+test('those who come to a table, leave it or give up hardly ever cover each other', () => {
+  const report = []
+  for (const scene of scenes) for (const [skin, tall] of VIEWS) {
+    let looks = 0
+    let bad = 0
+    watch(scene, (s) => {
+      if (s.curtain > 0) return
+      looks++
+      const { people } = placesOf(s, tall, skin)
+      // A crowd comes out of one door together. That is no mistake.
+      if (people.some((a, i) => a.p.phase !== 'come' && people.some((b, k) => k > i && b.p.phase !== 'come' && Math.hypot(a.x - b.x, a.y - b.y) < (tall ? 9 : 14)))) bad++
+    })
+    if (bad / looks > 0.08) report.push(`${scene[0]}, ${skin}, tall ${tall}: ${Math.round((bad / looks) * 100)}%`)
   }
   assert.deepEqual(report, [])
 })

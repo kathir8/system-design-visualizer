@@ -62,8 +62,23 @@ export function placesOf(sim, tall, skin) {
   const away = machine ? P(start.x, L.out) : P(-24, L.out)
   // Around the house or the bus, so that nobody covers its name.
   const come = (to) => (!start ? [P(-24, L.head.y), to] : to.x < start.x ? [start, P(start.x, L.below), P(to.x, L.below), to] : [start, to])
-  // Those who give up walk around it too.
-  const leave = ({ x, y }, from = P(x, y + (machine ? (tall ? 9 : 14) : 0))) => (start && from.x - 20 < start.x ? [from, P(from.x, L.below), P(start.x, L.below), P(start.x, L.out), away] : [from, P(from.x - 20, L.out), away])
+  const side = (tall ? 13 : 22) * (machine ? -1 : 1) // who comes to a table does not walk through who leaves it
+  // Those who give up walk side by side, above those who were served, and around a name that stands in the way.
+  const named = machine || sim.cfg.from === 'film'
+  const lanes = named && !machine && !tall ? 1 : tall ? 3 : 2
+  const leave = ({ x, y }, id) => {
+    const from = P(x, y + (machine ? (tall ? 9 : 14) : 0))
+    if (named && x - 20 < start.x) return machine ? [from, P(x, L.below), P(start.x, L.below), P(start.x, L.place.y + L.place.h / 2)] : [from, P(x, L.below), P(start.x, L.below), P(start.x, L.out), away]
+    const lane = L.out - (start ? 0 : tall ? 30 : 38) - (id % lanes) * (tall ? 14 : 18)
+    return [from, P(x - 20, lane), P(away.x, lane)]
+  }
+  // Everybody walks away at the same speed, so nobody runs into the one in front. At the end of the way they are gone.
+  const slow = tall ? 380 : 800
+  const quick = tall ? 460 : 966 // at this speed people from two tables do not meet; stage.test.js counts it
+  const walkAway = (path, t, far) => {
+    const way = path.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - path[i].x, p.y - path[i].y), 0)
+    return t * far > way ? null : along(path, (t * far) / way)
+  }
   const lane = L.sign.x - (tall ? 8 : 6)
   const line = sim.line
   let hidden = 0
@@ -72,11 +87,12 @@ export function placesOf(sim, tall, skin) {
     let at
     if (p.phase === 'come') at = along(come(slotAt(L, p.pos ?? line.indexOf(p))), p.t)
     else if (p.phase === 'wait') at = slotAt(L, p.pos ?? 0)
-    else if (p.phase === 'walk') at = along([slotAt(L, p.pos ?? 0), L.head, P(lane, L.head.y + 26), P(lane, L.in), P(seat(p.table).x, L.in), seat(p.table)], p.t)
+    else if (p.phase === 'walk') at = along([slotAt(L, p.pos ?? 0), L.head, P(lane, L.head.y + 26), P(lane, L.in), P(seat(p.table).x + side, L.in), seat(p.table)], p.t)
     else if (p.phase === 'sit') at = seat(p.table)
-    else if (p.phase === 'go') at = along([seat(p.table), P(machine ? Math.max(seat(p.table).x, away.x) : seat(p.table).x, L.out), away], p.t)
-    else at = along(leave(slotAt(L, p.pos ?? 0)), p.t)
+    else if (p.phase === 'go') at = walkAway([seat(p.table), P(machine ? Math.max(seat(p.table).x, away.x) : seat(p.table).x, L.out), P(away.x, L.out)], p.t, quick)
+    else at = walkAway(leave(slotAt(L, p.pos ?? 0), p.id), p.t, slow)
     if ((p.phase === 'come' || p.phase === 'wait') && (p.pos ?? 0) > wide - 0.6) { hidden++; continue }
+    if (!at) continue
     people.push({ p, ...at, k: p.phase === 'sit' ? L.s * 0.78 : L.k, sad: sim.sad(p) })
   }
   // Scooters come from the right, stop below the table, and go home to the left. So they never meet.

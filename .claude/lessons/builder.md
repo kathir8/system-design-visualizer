@@ -12,3 +12,4 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - If the words say "tap X", test real taps on X itself in both views. Something drawn on top must not catch the tap.
 - Test how long every message of "Try it yourself" stays, also the one that comes with the click, and also when two things are broken together.
 - A house, a label or a wall in the phone layout is easy to get wrong. Look at each phone picture in both views, not only at the wide one.
+- A message that promises something ("it gets shorter") must be calculated from those who wait now, and tested until they are served.

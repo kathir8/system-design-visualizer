@@ -165,7 +165,7 @@ function Station({ s, i, at, L, sim, skin }) {
           : machine ? <ServerBox {...{ s, tall }} arms={sim.arms} cores={Boolean(sim.cfg.grow)} /> : <ShopTable s={s} arms={sim.arms} own={!sim.cones} />}
         {machine && s.phase === 'changing' && <rect x="-24" y="-6" width={48 * s.t} height="7" rx="3" fill={YELLOW} stroke={INK} strokeWidth=".8" />}
         {coin !== null && (sim.arms > 1 ? (machine ? [-12, 6, 24] : [13, 32, 50]) : [machine ? 24 : 27]).map((cx) => (
-          <g key={cx} transform={`translate(${cx} ${-40 + 13 * Math.min(1, coin * 1.8)})`} opacity={coin > 0.75 ? (1 - coin) * 4 : 1}>
+          <g key={cx} transform={`translate(${cx} ${(sim.arms > 1 && !machine ? -52 : -40) + 13 * Math.min(1, coin * 1.8)})`} opacity={coin > 0.75 ? (1 - coin) * 4 : 1}>
             <circle r="7.500" fill={YELLOW} stroke={INK} strokeWidth="1.300" /><path d="M-3-3.500h6M-3-1h6M-1.500-3.500q4 0 2.500 2.600q-1 1.200-3.500 .9L1.500 4" fill="none" stroke={INK} strokeWidth="1.200" />
           </g>
         ))}
