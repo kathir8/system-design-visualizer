@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 1
 
 # Auto scaling
@@ -136,3 +136,26 @@ The Story checker said PASS in round 2 (8 problems in round 1, all fixed).
 - Type `zero` bad, "True all the time": "Every person waits for a whole ride" and "About every third person leaves" cannot both be proved. Prove this: everyone who is served waited for a whole ride, and the others left before the artist came.
 - Not confirmed on an official page: KEDA (keda.sh is blocked here, only seen in search results), and "a server starts in some seconds or some minutes".
 - How far the Builder is (28 December 2026, paused by the owner): nothing is built yet. Only the words are there (`content.js` and `types.js`). Missing: everything that the Builder makes.
+
+## Problems of the Final checker, round 1
+
+1. **Step 1, title** (rule 1, the picture must match its words all the time). The title says "Five artists, and nobody comes". The text says "only a few people come", and the learner sees a person served every few seconds, in both views.
+2. **Try it, "A full bus comes"** (rule 1; known mistake "a live message that promises something that does not happen"). With the first settings (rule off, 2 artists, 6 people), a green message says "There is still a line, but the open tables can serve it. It gets shorter." The line stays at 9 or 10, and 4 people of it give up. With 1 artist and 3 people in 10 seconds, 7 give up. The "shorter" message must check whether those who wait now will be served in time.
+3. **Try it, the first seconds** (rule 1, known mistake "All good" beside something red). From second 2.5 to 7.5 the green "All good … most artists have work" stands above a red "Paid for nothing ₹10", before the learner has touched anything.
+4. **Type `up`, good day and bad day, both views** (rules 1 and 7). After the change three artists work, but "Pay each hour" stays ₹100 and only one coin comes. Three cores also cost the same as one core. The learner sees two extra artists for free, although step 1 says that every artist is paid. "What it costs" does not say that a bigger table or server costs more either.
+5. **Type `predict`, good day and bad day** (rule 1, picture and words). At the end of the loop the picture says "The next day", and then the board says "Friday 6:30" again. So the day after Friday is Friday. "The next Friday" or no text would fit.
+6. **Step 6, end of the loop** (rule 1). After "With timer" comes "The next day", and then "No timer" with artists going home again. It looks as if Rani lost the timer that solved the problem.
+7. **Step 7, phone, Shop view** (known mistake "people drawn on top of each other"). In the evening new people walk straight through the others to the second row at the top left. Two people lie on each other in about 44% of the moments I measured, and faces are covered again and again.
+8. **Code, Terraform, "Open only when somebody comes", note 1, English and Tanglish** (rule 7; notes must be true, samples must agree). It says "AWS groups are for servers that stay". The other samples start and stop servers in such a group, and it may even have 0 servers. The true reason is that the group does not start a server by itself when a request comes.
+
+**What you asked me to check:**
+- The SQS metric `ApproximateNumberOfMessagesVisible` and its dimension `QueueName` are right on the AWS page.
+- `e2-medium` is right in the Terraform provider documentation. Google's own pages are blocked here, and I saw them only in search results.
+- C#: all calls agree with Microsoft's documentation and the ASP.NET Core source.
+- Angular: I checked `retry` with `count` and `delay` in the RxJS 7.8.1 source. I only read the rest of the sample.
+
+**Last line of `npm run check -- auto-scaling`:** "NOT DONE. Fix everything above and run this again." Only the review is NOT OK (version 4082c957fc). Tests, build, rules, screens and picture words are OK, and the `text-search` folder caused no failure.
+
+**Code samples not run:** C#, Angular, all Terraform files and the Kubernetes file. Node.js ran on localhost, and JavaScript ran with a fake `fetch`. Both work as their notes say.
+
+`reviews/auto-scaling.md` is written with every row. My test script first saved eight screenshots in the project's main folder by mistake. I moved them to my own folder, and the review is the only file I leave in the project.
