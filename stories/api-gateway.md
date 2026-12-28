@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # API gateway
@@ -127,3 +127,57 @@ Simpler than in real life, on purpose:
 - The clock starts for all cards at the same moment (a fixed window). Other ways to count come in "Rate limiting".
 
 For the checks: in `viewWords` use whole words, because "gateway" has "gate" in it. "Marks", "fees", "bus", "Nila", "the father of Varun", "token" (only Computer), "card" (only School) and "list" are used on purpose as written here. "list", "rule", "line" and "school app" may be in both views.
+
+## Problems of the Story checker, round 1
+
+Plan: numbers and pictures (`stories/api-gateway.md`)**
+
+1. Step 6, "give the Builder numbers that work". Sentence: "Part 1, 0 to 16 s: Sumathi comes three times (marks, fees, bus), about 5 s each". One trip with the plan's own speeds is 1.6 road + 0.4 window + 0.8 helper + 1 to 1.6 room + 0.8 helper + 1.6 road = 6.2 to 6.8 s. Three trips need about 19.5 s, so the third answer is not home at 16 s and "Trips: 3" is not true yet.
+
+2. Step 8, "the picture must match its words all the time". Sentences: "Soon nothing waits." / "Konja nerathula edhuvum wait pannala." (Computer). I simulated the plan's numbers. After the sums move back, the waiting moves to the tray of Fees (1.5 s for each sum). From about 22 s to the end at 32 s, 1 to 3 fee requests wait there nearly all the time. Only the line at the gateway is gone.
+
+3. Steps 3 and 4, "two steps that contradict each other". Step 4 says "Until now, every room had to look at the card itself" / "Until now, every service had to check the token itself". But the plan for step 3 says "Show **no** check in this step", so the rooms answer there without looking. The learner sees the check disappear before Geetha takes it over.
+
+4. Step 9 Computer, "a thing that the story never explains". The words say "your name, your last orders and today's offers". The plan keeps "same picture and colour for a kind in both views, on the room and on each slip" and changes only the labels for step 9. So a star stands at Name, a coin at Orders and a bus at Offers.
+
+5. Step 9, same rule. Plan: "**three** teachers in each room". Every step before had one teacher, and no word in Shop or Computer says why there are three now.
+
+6. Type `route` bad, plan contradicts itself and the words. Words: "the new teacher sits there alone". Row: "Food is open, the teacher sits there". But the phone layout says that with a fourth room the rooms are "88 units each, only sign and name", so there is no teacher to see.
+
+7. Type `check` bad, "a thing that the story never explains". Plan: "two child signs, say a kite for Nila and a ball for Varun". No sentence in Shop or Computer mentions a kite or a ball. The learner cannot see that the slip is about Nila and comes from the father of Varun, and that is the one idea of this day.
+
+8. Type `check`, 320 px. The four rooms (4 x 88 = 352 of 380) fit. The rest has no size or place:
+   - Good day: Geetha, the glass, a list of four lines and "Dots for each card" must share the window row. The number of cards is not given. About 12 slips from parents come in a 20 s round, so with the limit of 3 there must be at least 4 cards, or a parent is refused, which the words do not say.
+   - Bad day: each slip must carry the kind sign, the name (from step 4 on), "from", "about" and a red mark. No slip size is given.
+
+9. Type `own`, 320 px. Each window gets about 190 units for its line, Geetha or Salma, a scooter or a bench, and in window 2 a "sheet with six lines" whose three marks fields must be seen empty with a red edge. No size is given for the sheet or the note, and the only phone line layout is "two rows of seven" for one window. The bad day depends on reading this sheet.
+
+10. Type `own` good, "a thing that the story never explains". Plan: "Lunch comes from a small Food room". The words say only "like to read everything" / "shows everything". Neither lunch nor Food is named in this type.
+
+11. Type `team` bad, 320 px and "people drawn on top of each other". Plan: "first window, sent away, walks to the Bus window". No phone layout is given for two lines side by side at the bottom, nor a free way for the stranger past them.
+
+12. Type `translate`, numbers. "A parent every 2 s" and "The window needs 1 s for each way". One slip takes 1 s in and 1 s out, so the window is busy 2.0 of every 2.0 s. With the 0.4 s that Geetha needs for a slip and the check, which is "always at the window" from step 4 on, it is over the limit. Then a line grows that no word mentions.
+
+13. Try it yourself, table. "10 is too many when the parents come often" is not true with these numbers. At limit 10 the father gets 10 slips and the others about 5 into Marks in a 20 s round. That is 15 s of work for a room that needs 1 s each. The tray goes up to about 5 and is empty again in every round, so it never keeps growing.
+
+**Words: contradictions and facts**
+
+14. Type `join` bad against step 7, "what was introduced in one step stays, or the words say why not". Step 7: "So she waits only a short time" and then gives the sheet without Fees. `join` bad: "So the sheet lies on the table, and each parent waits for the slowest room" / "So the answer is not sent yet, and each phone waits for the slowest service". The words never say why the timeout does not help here. The reason ("its time is 10 s") is only in the plan.
+
+15. Quiz 1, "do not say that a tool protects more than it does". Sentence: "At the gate nobody can forget it." / "Gate laye check panna, yaarum marakka mudiyadhu." This contradicts `team` bad ("The Bus gateway was forgotten"). It is also not true for real gateways: in Amazon API Gateway the JWT authorizer is set for each route, so a new route can be left without it (https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html). For the same reason `check` good, "The team adds one route, and the same checks work for it at once", needs the condition that the rule is set for the whole gateway.
+
+16. Type `route`, "In real life" in Shop, "does the comparison stay true?". Sentence: "The first desk in a bank. It looks at your form and tells you which counter does it." This desk sends the person away to the counter. A gateway does the opposite: it carries the request there itself, and the person never learns the counter ("No parent has to know where a room is").
+
+**Tanglish**
+
+17. Step 7 Shop: "Inaiku Fees room kadhavu mooditte iruku". This means that the door is closing again and again. The English says "stays shut", which is "moodiye iruku", as in `src/topics/index/types.js`.
+
+18. Step 8 Shop, respectful form for people: "Geetha fees kanakkaiyum thaane poda aarambikuranga". "thaane" is the form for machines and things. For Geetha it is "avangale", as `own` and `team` already do ("avangale paathupanga").
+
+19. Step 5 Computer: "So gateway enna aarambikudhu". "enna" is read as "what", as everywhere else in this text ("enna venum nu"), so the sentence sounds like "so what does the gateway start". It must clearly say "starts to count", for example "ennika aarambikudhu".
+
+20. Step 5 Shop, does not say the same as the English: "Marks room tray nerambi vazhiyudhu" means that the tray overflows. The English says only "fills up", and in the plan nothing ever falls out of the tray.
+
+21. Type `check`, "Choose it when" in Shop: "adhe kanakku" for "the same counting". In step 8 "kanakku" is the word for the fee sums that must **not** be at the window, so this tells the learner the opposite of step 8.
+
+**Not opened:** the websites of Kong, KrakenD, Envoy Gateway and Apigee are blocked here too. The official READMEs of the first three confirm the sentences about them. The Writer's Microsoft page names Apigee as a tool; I did not open that page. The two Microsoft pages (gateway, offloading), the NGINX `auth_request` page and the AWS JWT page that I opened agree with the plan, except for problem 15.
