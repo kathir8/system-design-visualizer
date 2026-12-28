@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 3
 
 # Daily work and big reports
@@ -321,3 +321,7 @@ All 14 problems of round 1 are fixed in the words, in both languages and both vi
 - All 10 combinations of "Try it yourself" match your table, both the answers and the loops.
 - The days, the reason why Vasu's shop is closed, the 4.0 s and 3.0 s for writing into strips, and leaving after 6 s fit together in every scene.
 - I checked the changed places in the box and the new board with five bars by hand, for phone and wide. I found nothing over a name or a person. I did not measure the word widths in a browser.
+
+## For the Builder: hint of the Story checker (PASS in round 3)
+
+- "Try it yourself", Sudha as the reader: the slip needs 0.6 s to go back up, so Gopi has the answer at 39.2, not at 38.6. Start the last message when the slip arrives.
