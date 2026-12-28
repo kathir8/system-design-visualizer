@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Outbox and CDC
@@ -195,3 +195,61 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Only Shop: Kamala, Muthu, Anand, Deepa, book, note, lorry, stamp, tick, clip, blue. "copy" and "kitchen" are in both views (the relay puts a copy into the queue). "line" is only Shop. Only Computer: app, database, message, row, relay, queue, log, transaction, outbox, inbox, user, service, trigger.
 In step 2 and `trigger` bad some people get nothing, and the words say it. In step 3 Nisha changes her mind and does not count as lost.
+
+## Problems of the Story checker, round 1
+
+1. `types.js`, title of group 2 against type `trigger`. Rule: the picture must match its words all the time; no contradictions. The group is called "No note is written. Who sees the change?", but in `trigger` a note is written: "Each time she stamps a line, it prints the note beside it", "the rule writes a message beside it", type name "The stamp writes the note". The picture has the page "Notes" / "Outbox" again. The intro has the same split ("or must a helper see each change without one?" / "note illamaye"). `trigger` fits neither half.
+
+2. `types.js`, typesIntro, en and ta. Rules: Facts; no contradictions. "Each way is good for something, and each one misses something." ("ovvonnum edhaiyavadhu vittudum"). This is false for `log` ("Nothing is missed, also not a deleted row") and for `trigger` ("No message is forgotten, whichever program changes the row"). These two have a cost, but they miss no change. A learner would take away that log-based CDC loses changes.
+
+3. `types.js`, `tail` good and bad, Shop words, and the plan rows for both views. Rules: Facts; "Does the comparison stay true?".
+   - Good day: "but the blue copy shows only these notes" ("blue copy la note mattum thaan varudhu"). Bad day: "So nothing about Nisha comes out in the blue copy of the notes."
+   - Step 8 says "this book makes a blue copy of all that Kamala writes" and "the database writes every change into its own log". So Nisha's own line is in the copy or log. The helper only reads the note lines. The Computer text says this correctly ("reads only the changes of this table from the log").
+   - The plan says "The copy has only the notes" and "Nothing about Nisha is ever in the copy", and it draws the "Log" that way in Computer view too. That contradicts step 8 and teaches something wrong about the log.
+
+4. `content.js` step 8 Shop, and `types.js` `log` good Shop. Rules: "Does the comparison stay true?"; "Can every sentence be seen in the picture?".
+   - "this book makes a blue copy of all that Kamala writes … a name that is rubbed out: the kitchen hears all of it". Rubbing out is not writing, and a carbon copy keeps a name that was rubbed out on top.
+   - The picture shows something else: every change becomes a new line in the copy ("6 Balu out", "4 Rosy 1 to 2"), and no old line goes away. No sentence says this in either view, so the learner sees lines that Kamala never wrote and gets no reason.
+
+5. `content.js` step 3 Shop, en and ta, against the plan. Rule: the picture must match its words. "But while she walks to the kitchen, Nisha changes her mind and leaves." ("Aana avanga kitchen-ku nadakkum bodhe"). In the plan the note is in the box at 10, and Nisha says "No, thanks" at 10.4. Kamala is then already on the way back. If Nisha really said no on the way there, Kamala could still keep the note, and the point of the step would be lost.
+
+6. `content.js` step 3 Computer, English. Rule: Language. "So a new order does not help." In an app where people order lunch, and with "your order is saved" in step 9, a beginner reads "a new customer order". The sequence of the two writes is meant. Tanglish has the same double meaning: "So order-a maathi use illa".
+
+7. Plan, step 9 against `trigger` bad. Lesson: "If people at the same place in the picture can do something in one step but not in another, the words must say why".
+   - `trigger` bad: a person turns red after 5 s and gives up after 9.5 s.
+   - Step 9: Velan comes at 5 and gets to the counter only at 17.8, so he waits 12.8 s, but "Nobody leaves". Neither the words nor the plan give a reason.
+
+8. Plan, Paths, lorry. Rule: people and things must not be drawn on top of each other. "Nisha in step 2 is out of the picture 1.2 s after 9.6, so let the lorry roll in at 10 and stand at 11".
+   - I calculated the phone sizes. Nisha walks from x 86 to the left edge between 9.6 and 10.8. The lorry comes in over the same edge from 10 to 11. From about 10.3 to 10.8 they lie on each other (person y 352 to 428, lorry y 398 to 442). Kamala also goes down in the same passage.
+   - The same 0.4 s gap is in step 4 (Velan's stamp at 22, lorry at 22.4) and in "Try it yourself" with two writes (Sekar's name at 15.6, lorry at 16).
+
+9. Plan, Sizes. Rule: no label on top of another thing. Some labels have no place in the table, and beside them there is no free room on the phone.
+   - "Two times" beside note 4 (step 6): the box ends at x 110 and the board starts at x 124.
+   - The bubble "V?" / "meals?" (`log` bad): Muthu has the sign above him (y 8 to 24), the box word at his right from x 62 and his name below.
+   - So "nothing overlaps … checked with a script" is not shown for these labels.
+
+10. Plan, "Try it yourself". Lesson: calculate every combination.
+    - "N comes 1.5 s after the last tick, rounded up, so it is between 32 and 36". With "Note in the book", a forgotten note and no lorry, the last tick is Nisha's at 27.4. The rule then gives N = 29 (4 of the 26 combinations). Velan is served only until 29.2 to 30, so twelve o'clock comes while he is still at the counter, and before the red message ("from 30 s on"). The rule must also wait for the last customer.
+    - The lunch numbers of all 26 combinations are right.
+    - The plan does not say how the four switches stand at the start. If "Muthu writes down the numbers" starts on, the text "let Anand run off before the tick" breaks nothing.
+
+11. Plan, times of steps 1 and 2. Lesson: give the Builder numbers that are calculated.
+    - With the plan's own times (note 0.6, walk 1.2, into the box 0.2), a note is in the box 2.0 s after the name. Step 3 and all walks of Anand count it like this.
+    - Steps 1 and 2 leave out the 0.2. In step 1 the box must be 4.6, 11.6, 18.6 and the board 5.4, 12.4, 19.4, not 4.4 / 5.2 and so on. In step 2 Velan's note must be at 20.6 and the board at 21.4. "The board follows each name after 2.6 s" must be 2.8 s.
+
+12. Plan, `poll` bad. Same lesson. "A look every 4 s from 1 on, eight looks". Anand finds the note at 21 and is busy until his tick at 25.3 (look 0.8, copy 0.5, walk 1.2, box 0.2, back 1.2, tick 0.4). So he cannot look at 25. The rule "directly after each tick" from the good day is also missing here, or must be switched off in words.
+
+13. `types.js`, `tail`, "In real life", Shop. Rule: English and Tanglish must say the same. English: "You tear off only the small part that you need". Tanglish: "unaku thevaiyana chinna part-a mattum kizhichu tharuvanga", which means that the bank tears it off and gives it to you. The two say different people.
+
+14. `content.js`, Tanglish of recap "What it costs" and of quiz 3. Rule: Tanglish sounds like a friend. "vaanguradhu adha kandupidikanum" and "So vaanguradhu ID ellam oru list la vechukanum". "vaanguradhu" is read as "the buying / the receiving", not as "the system that receives", so the sentence is not clear when read aloud.
+
+Not reachable: microservices.io and debezium.io are blocked by the network here (403). I checked their facts in other official sources: the AWS outbox page, the Debezium documentation sources, PostgreSQL, SQL Server, AWS DMS and the source of the JDBC connector. I found no wrong fact except points 2 and 3.
+
+Points you asked about that are no problem:
+- The five types are common and really different, apart from the grouping in point 1.
+- The inbox is explained clearly in step 7.
+- Leaving out two-phase commit (it is listed under Saga in `stories/IDEAS.md`) and event sourcing is right.
+- "A message can come twice", and what a trigger or a query costs or misses, are said honestly.
+- Step 8 is one idea. With 77 and 83 words it is not longer than steps of other topics (up to 93).
+- I found no contradiction with the live topics, `event-streaming` or `oltp-olap`.
+- The queue of `trigger` bad is right: exactly Uma and Hari leave, the line has at most 6, and with a normal stamp at most 3.
