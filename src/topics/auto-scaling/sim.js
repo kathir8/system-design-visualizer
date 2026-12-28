@@ -75,6 +75,7 @@ export class Sim {
     this.rung = undefined
     this.lastCoin = 0
     this.arms = 1
+    this.span = this.line.length // how long the line looks: it follows the real one without a jump
     this.room = cfg.rooms ? { state: 'closed', t: 0, emptyFor: 0 } : null
     this.cones = cfg.grandma ? { queue: [], for: null, t: 0, busySince: null } : null
   }
@@ -104,6 +105,8 @@ export class Sim {
   get coming() { return this.slots.filter((s) => s && (s.phase === 'ride' || s.phase === 'door')).length }
   get tables() { return this.slots.filter((s) => s && ['open', 'closing', 'changing'].includes(s.phase)).length }
   get idle() { return this.slots.filter((s) => s && !s.guest && ['open', 'changing'].includes(s.phase)).length }
+  // How many are paid now. At a bigger table three artists work, and three cores cost more than one.
+  get paid() { return this.tables - 1 + (this.tables ? (this.slots[0]?.phase === 'open' && this.cfg.grow ? this.arms : 1) : 1) }
   get line() { return this.people.filter((p) => p.phase === 'come' || p.phase === 'wait') }
   get waiting() { return this.people.filter((p) => p.phase === 'wait').length }
   get timer() { return this.rule?.timer && this.clock >= (this.cfg.timerFrom ?? 0) ? this.rule.timer : 0 }
@@ -186,7 +189,9 @@ export class Sim {
     }
     this.people = this.people.filter((p) => p.phase !== 'gone')
     // The line moves up without a jump.
-    this.line.forEach((p, k) => { p.pos = p.pos === null ? k : p.pos + Math.max(-dt * 5, Math.min(dt * 5, k - p.pos)) })
+    // Nobody comes closer to the one in front than one place.
+    this.line.forEach((p, k, line) => { p.pos = Math.max(p.pos === null ? k : p.pos + Math.max(-dt * 5, Math.min(dt * 5, k - p.pos)), k ? line[k - 1].pos + 1 : 0) })
+    this.span += Math.max(-dt * 5, Math.min(dt * 12, this.line.length - this.span))
     for (const r of this.riders) r.t += dt / AWAY
     this.riders = this.riders.filter((r) => r.t < 1)
   }
@@ -366,9 +371,10 @@ export class Sim {
     this.lastCoin = this.clock
     this.slots.forEach((s, i) => {
       if (!s || !['open', 'closing', 'changing'].includes(s.phase)) return
-      this.coins++
-      if (!s.guest) this.idleCoins++
-      this.note('coin', { i, idle: !s.guest })
+      const n = this.cfg.grow && s.phase === 'open' ? this.arms : 1
+      this.coins += n
+      if (!s.guest) this.idleCoins += n
+      this.note('coin', { i, idle: !s.guest, n })
     })
   }
 
@@ -389,6 +395,26 @@ export class Sim {
   setMax(n) { this.rule.max = n; this.rule.min = Math.min(this.rule.min, n); this.touched = true }
   setTimer(on) { this.rule.timer = on ? this.cfg.timer : 0; this.flips = []; this.touched = true }
 
+  // Will everybody who stands there now get a table before the patience ends? Nobody overtakes, so this can be counted.
+  get inTime() {
+    const free = this.slots.flatMap((s) => {
+      if (!s || s.phase === 'closing') return []
+      const g = s.guest
+      return [s.phase === 'ride' ? (1 - s.t) * (this.cfg.ride ?? RIDE) : !g ? 0 : g.left + (g.phase === 'walk' ? (1 - g.t) * WALK : 0)]
+    })
+    if (!free.length) return !this.line.length
+    return this.line.every((p) => {
+      const k = free.indexOf(Math.min(...free))
+      const at = Math.max(free[k], p.phase === 'come' ? (1 - p.t) * COME : 0)
+      free[k] = at + WALK + p.need
+      return p.waited + at - (p.phase === 'come' ? (1 - p.t) * COME : 0) < p.patience - 0.2
+    })
+  }
+  // The line gets shorter so quickly that everybody can see it.
+  get shrinks() {
+    return !this.waiting || (this.here / (WALK + HAND) - this.rate) * 15 > this.waiting
+  }
+
   // One word for how things are going now.
   get state() {
     const { rule, waiting, here, coming } = this
@@ -398,14 +424,14 @@ export class Sim {
     const comesBack = recent.filter((f, k) => f.what === 'call' && recent.slice(0, k).some((g) => g.what === 'home')).length
     const unhappy = this.people.some((p) => this.sad(p)) || this.time - this.lostAt < 1.5
     if (rule && !this.timer && comesBack >= 2 && !(here >= max && long)) return 'flapping'
-    const tooMuch = this.rate > (0.96 * here) / (WALK + HAND)
+    const tooMuch = !this.inTime || !this.shrinks
     const shorter = unhappy ? 'shorterLate' : 'shorter'
     if (long && here >= max) return !tooMuch ? shorter : max < MOST ? 'atMax' : 'atMaxFive'
     if (long && coming) return 'onTheRoad'
     if (long) return rule ? 'onTheRoad' : tooMuch ? 'tooMany' : shorter
     if (unhappy || waiting > here) {
       if (coming) return 'onTheRoad'
-      return !tooMuch ? shorter : here >= max ? (max < MOST ? 'atMax' : 'atMaxFive') : rule ? 'slowly' : 'tooMany'
+      return !tooMuch ? shorter : rule && this.waiting && here < max ? 'slowly' : here >= max ? (max < MOST ? 'atMax' : 'atMaxFive') : rule ? 'slowly' : 'tooMany'
     }
     if (here >= 2 && this.free > 0.5) return !rule ? 'idle' : here > (rule.min ?? 1) ? 'goingHome' : 'idleMin'
     if (!this.rate && !this.people.length) return 'quiet'
@@ -416,6 +442,7 @@ export class Sim {
   watchMood(dt) {
     if (!this.cfg.hand5) return
     this.free += ((this.here ? this.idle / this.here : 0) - this.free) * Math.min(1, dt / 4)
+    if (this.bus?.left) return // wait until everybody is out of the bus
     const next = this.state
     if (this.touched) { this.touched = false; this.say(next); return }
     if (next === this.mood) { this.other = null; return }

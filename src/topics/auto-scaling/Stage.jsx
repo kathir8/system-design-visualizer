@@ -164,11 +164,11 @@ function Station({ s, i, at, L, sim, skin }) {
           ? <g transform="translate(9 0)"><rect x="-26" y="-14" width="52" height="24" rx="3" fill="#fff" stroke={RED} strokeWidth="2" /><rect x="-20" y="2" width={40 * s.t} height="4" rx="2" fill={YELLOW} /><Txt y="-1" s="11" c="s-bad">{say.changing}</Txt></g>
           : machine ? <ServerBox {...{ s, tall }} arms={sim.arms} cores={Boolean(sim.cfg.grow)} /> : <ShopTable s={s} arms={sim.arms} own={!sim.cones} />}
         {machine && s.phase === 'changing' && <rect x="-24" y="-6" width={48 * s.t} height="7" rx="3" fill={YELLOW} stroke={INK} strokeWidth=".8" />}
-        {coin !== null && (
-          <g transform={`translate(${machine ? 24 : 27} ${-40 + 13 * Math.min(1, coin * 1.8)})`} opacity={coin > 0.75 ? (1 - coin) * 4 : 1}>
+        {coin !== null && (sim.arms > 1 ? (machine ? [-12, 6, 24] : [13, 32, 50]) : [machine ? 24 : 27]).map((cx) => (
+          <g key={cx} transform={`translate(${cx} ${-40 + 13 * Math.min(1, coin * 1.8)})`} opacity={coin > 0.75 ? (1 - coin) * 4 : 1}>
             <circle r="7.500" fill={YELLOW} stroke={INK} strokeWidth="1.300" /><path d="M-3-3.500h6M-3-1h6M-1.500-3.500q4 0 2.500 2.600q-1 1.200-3.500 .9L1.500 4" fill="none" stroke={INK} strokeWidth="1.200" />
           </g>
-        )}
+        ))}
       </g>
       <Txt y={y1} s={tall ? 12.5 : 16} halo={halo}>{name}</Txt>
       {label(...state)}
@@ -510,7 +510,7 @@ export function Stage({ sim, skin, tall, step }) {
       <Boss {...{ L, sim, skin }} />
       <g pointerEvents="none">{order.filter((q) => !sit(q)).map((q) => <g key={q.p.id} data-who={q.p.phase} transform={`translate(${q.x} ${q.y})`}><Traveller {...q} machine={machine} /></g>)}</g>
       {more > 0 && <Txt {...moreAt} s={tall ? 12.5 : 16} c="s-bad">{`+${more}`}</Txt>}
-      {sim.curtain > 0 && <g opacity={sim.curtain}><rect width={L.W} height={L.H} fill="#eef1fa" /><Txt x={L.W / 2} y={L.H / 2} s={tall ? 20 : 30}>The next day</Txt></g>}
+      {sim.curtain > 0 && <g opacity={sim.curtain}><rect width={L.W} height={L.H} fill="#eef1fa" /><Txt x={L.W / 2} y={L.H / 2} s={tall ? 20 : 30}>From the start</Txt></g>}
     </svg>
   )
 }

@@ -103,6 +103,32 @@ test('everybody in the line is drawn, or counted beside it', () => {
     }
   }, 60)
 })
+test('faces stay free: people do not stand on or walk through each other', () => {
+  const report = []
+  for (const scene of scenes) for (const [skin, tall] of VIEWS) {
+    let looks = 0
+    let bad = 0
+    watch(scene, (s) => {
+      if (s.curtain > 0 || s.line.length < 2) return
+      looks++
+      const { people } = placesOf(s, tall, skin)
+      // Those who stand in the line, and everybody who walks somewhere.
+      const near = tall ? 9 : 14
+      const hit = people.some((a) => a.p.phase === 'wait' && people.some((b) => b !== a && b.p.phase !== 'walk' && Math.hypot(a.x - b.x, a.y - b.y) < near))
+      if (hit) bad++
+    })
+    if (looks > 20 && bad / looks > 0.05) report.push(`${scene[0]}, ${skin}, tall ${tall}: ${Math.round((bad / looks) * 100)}%`)
+  }
+  assert.deepEqual(report, [])
+})
+test('one row: nobody has to pass the others to reach the end of the line', () => {
+  for (const scene of scenes) watch(scene, (s) => {
+    for (const [skin, tall] of VIEWS) assert.equal(new Set(placesOf(s, tall, skin).people.filter((q) => q.p.phase === 'wait').map((q) => q.y)).size <= 1, true)
+  }, 60)
+})
+test('the words between two rounds never say that another day begins', () => {
+  for (const scene of scenes) if (scene[1].cut) watch(scene, (s) => { if (s.curtain > 0.5) assert.ok(drawn(s, 'shop', true).texts.some((t) => t.text === 'From the start') && !drawn(s, 'shop', true).texts.some((t) => /day begins|next/i.test(t.text) && t.text !== 'Next,')) }, 6)
+})
 test('nobody jumps: people and scooters move in small steps', () => {
   for (const scene of scenes) {
     let before = null

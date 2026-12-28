@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Sim } from './sim.js'
 import { allTypes } from './types.js'
+import { scores } from './scores.js'
 
 // A good day must really go well, and a bad day must really show the problem in its text.
 const run = (id, day, seconds, look = () => {}) => {
@@ -59,4 +60,15 @@ test('room: never more than three tables in a room, and the next room is closed 
     assert.ok(s.slots.slice(0, 3).filter(Boolean).length <= 3)
     assert.ok(s.slots.slice(3).every((t) => !t || ['ride', 'door'].includes(t.phase) || s.room.state === 'open'))
   })
+})
+test('up: three artists or three cores are paid three times, before that one', () => {
+  for (const day of ['good', 'bad']) run('up', day, 34, (s) => {
+    const three = s.arms === 3
+    assert.equal(scores(s, 'shop')[3].value, three ? '₹300' : '₹100')
+    const last = all(s, 'coin').at(-1)
+    if (last && last.at > s.first('bigger')) assert.equal(last.n, 3)
+  })
+})
+test('every artist who sits there is paid, in every type', () => {
+  for (const { id } of allTypes) for (const day of ['good', 'bad']) run(id, day, 60, (s) => assert.ok(s.paid >= s.tables && (s.paid === s.tables || s.arms > 1), `${id} ${day}`))
 })

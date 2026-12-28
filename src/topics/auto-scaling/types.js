@@ -266,8 +266,8 @@ export const typeGroups = [
           computer: words('One big job can get faster, and the app can stay on one server.', 'Oru periya velai vegama mudiyalam, app-um ore server laye irukalam.'),
         },
         cost: {
-          shop: words('The table is closed while it changes. And no table can be bigger than the room.', 'Maathura varaikum table moodi irukum. Room-a vida perusa oru table poda mudiyadhu.'),
-          computer: words('Often the app must start again to change its size. Newer tools can sometimes do it while it runs. And one machine has a limit.', 'Size maatha neraya neram app marubadiyum start aaganum. Pudhu tool sila neram odum bodhe maathum. Oru machine-ku oru limit-um iruku.'),
+          shop: words('The table is closed while it changes, and three artists cost more than one. And no table can be bigger than the room.', 'Maathura varaikum table moodi irukum, moonu artist-ku oruthara vida adhiga kaasu. Room-a vida perusa oru table poda mudiyadhu.'),
+          computer: words('Often the app must start again to change its size. Newer tools can sometimes do it while it runs. A bigger machine costs more, and it has a limit.', 'Size maatha neraya neram app marubadiyum start aaganum. Pudhu tool sila neram odum bodhe maathum. Periya machine-ku kaasu adhigam, adhukum oru limit iruku.'),
         },
         when: {
           shop: words('Each person needs a lot of work, and a short stop is fine.', 'Ovvoruthar-kum neraya velai iruku, konja neram moodinaalum paravailla na.'),

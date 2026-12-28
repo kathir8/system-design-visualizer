@@ -5,7 +5,7 @@
 export const steps = [
   {
     sim: { tables: 5, rate: 0.42, money: 'idle', show: ['none'] },
-    title: 'Five artists, and nobody comes',
+    title: 'Five artists, and few people come',
     shop: {
       en: 'Rani has a small henna shop. Artists draw red patterns on people’s hands there. Yesterday evening was very full, so today she calls five artists. But it is afternoon, and only a few people come. Most artists have nothing to do, and Rani must pay all five.',
       ta: 'Rani oru chinna marudhani kadai vechirukanga. Anga artists kaila marudhani poduvanga. Nethu saayangalam semma kootam, so inniku anju artist-a koopiduranga. Aana ippo madhiyaanam, konjam per thaan varanga. Mukkavaasi artist-ku velaiye illa, aana Rani anju perukum kaasu kudukanum.',
@@ -167,8 +167,8 @@ export const moods = {
     ['Some people waited too long. But the open tables can serve everybody who comes now, and the line gets shorter.', 'Sila per romba neram wait pannitanga. Aana ippo varravangala open-a irukura table samaalichidum, line-um kammi aagudhu.'],
     ['Some requests waited too long. But the running servers can answer all that come now, and the line gets shorter.', 'Sila request romba neram wait pannuchu. Aana ippo varradha odura server samaalichidum, line-um kammi aagudhu.']),
   slowly: say(
-    ['More people come than the open tables can serve. When the line is long enough for the rule, Rani phones one more artist.', 'Open-a irukura table samaalikuradha vida adhigam per varanga. Rule solra alavuku line neelama aana, Rani innoru artist-ku phone pannuvanga.'],
-    ['More requests come than the running servers can answer. When the line is long enough for the rule, one more server starts.', 'Odura server samaalikuradha vida adhigam request varudhu. Rule solra alavuku line neelama aana, innoru server start aagum.']),
+    ['There is a line, but it is still too short for the rule. When it is long enough, Rani phones one more artist.', 'Line iruku, aana rule solra alavuku innum neelama illa. Neelama aana, Rani innoru artist-ku phone pannuvanga.'],
+    ['Some requests wait, but the line is still too short for the rule. When it is long enough, one more server starts.', 'Sila request wait pannudhu, aana rule solra alavuku line innum neelama illa. Neelama aana, innoru server start aagum.']),
   onTheRoad: say(
     ['The line is too long, so one more artist is called. New artists need time to come, and until then people wait.', 'Line romba neelama iruku, so innoru artist-a koopiduranga. Pudhu artists vara neram aagum, adhu varaikum ellarum wait pannanum.'],
     ['The line is too long, so one more server is started. New servers need time to start, and until then requests wait.', 'Line romba neelama iruku, so innoru server start aagudhu. Pudhu server start aaga neram aagum, adhu varaikum request wait pannanum.']),

@@ -103,7 +103,7 @@ export const areas = [
           {
             id: 'zero', name: 'Open only when somebody comes', file: 'devops.terraform.zero.tf',
             notes: [
-              { line: 'google_cloud_run_v2_service', en: 'AWS groups are for servers that stay. For this type we use Google Cloud Run, which starts a copy when a request comes.', ta: 'AWS group nikkama odura server-ku. Indha type-ku Google Cloud Run use pannurom, request vandha thaan adhu oru copy-a start pannum.' },
+              { line: 'google_cloud_run_v2_service', en: 'An AWS group does not start a server by itself when a request comes. Google Cloud Run does, so we use it for this type.', ta: 'Request vandha odane AWS group thaanave oru server-a start pannadhu. Google Cloud Run pannum, so indha type-ku adha use pannurom.' },
               { line: 'min_instance_count = 0', en: 'Zero copies when nobody comes. With 1 there is no cold start, but you pay for it all day.', ta: 'Yaarum varala na zero copy. 1 nu vechaa cold start irukadhu, aana naal muzhukka kaasu kattanum.' },
               { line: 'max_instance_count = 1', en: 'Never more than one copy here, as in the picture.', ta: 'Picture la maariye, inga oru copy-ku mela varadhu.' },
             ],

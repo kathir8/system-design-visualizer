@@ -4,28 +4,14 @@ import { Types } from '../../Types.jsx'
 import { Recap } from '../../Recap.jsx'
 import { CodeSamples } from '../../CodeSamples.jsx'
 import { Quiz } from '../../Quiz.jsx'
+import { scores } from './scores.js'
 import { MOST, Sim } from './sim.js'
 import { labels, moods, quiz, recap, steps, tryIt } from './content.js'
 import { allTypes, typeGroups, typesIntro } from './types.js'
 import { Stage } from './Stage.jsx'
 import { code } from './code.js'
 
-const COIN = 10 // rupees
-const HOUR = 100 // rupees for one artist or one server
-
 const mood = (sim, skin) => ({ ok: moods[sim.mood].ok, ...moods[sim.mood][skin] })
-const scores = (sim, skin) => {
-  const show = (key, value, bad) => ({ label: labels[key][skin], value, bad })
-  // Where many are paid and have no work, show that. In the other pictures show what an hour costs.
-  const nothing = sim.idleCoins > 0.4 * sim.coins && !sim.cfg.far
-  return [
-    show('served', sim.done),
-    show('waiting', sim.waiting, sim.people.some((p) => p.phase === 'wait' && sim.sad(p))),
-    show('lost', sim.lost, sim.lost > 0),
-    sim.cfg.money === 'idle' ? show('idle', `₹${sim.idleCoins * COIN}`, nothing) : show('cost', `₹${sim.tables * HOUR}`),
-  ]
-}
-
 export function AutoScaling() {
   const [skin, setSkin] = useState('shop')
   const [typeId, setType] = useState('target')

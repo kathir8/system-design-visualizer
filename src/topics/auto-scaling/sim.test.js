@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { OK, Sim } from './sim.js'
 import { moods, steps, tryIt } from './content.js'
 import { claims } from './claims.js'
+import { scores } from './scores.js'
 
 const run = (s, seconds, look = () => {}) => {
   for (let i = 0; i < seconds * 60; i++) { s.step(1 / 60); look(s) }
@@ -185,4 +186,45 @@ test('try it: a green message never stays while people are angry, and each messa
     if (['idleMin', 'goingHome', 'slowly', 'onTheRoad', 'atMax', 'flapping'].includes(s.mood)) assert.ok(s.rule || s.coming || s.mood === 'onTheRoad', s.mood)
     if (s.mood === 'quiet') assert.equal(s.waiting, 0)
   })
+})
+
+const SHORTER = ['shorter', 'shorterLate']
+test('try it: “it gets shorter” is only said when everybody who waits is served in time, and the line really shrinks', () => {
+  let times = 0
+  const promise = (s, seconds) => {
+    const inLine = new Set()
+    let from = null
+    run(s, seconds, () => {
+      if (!SHORTER.includes(s.mood)) { from = null; return }
+      from ??= { at: s.time, waiting: s.waiting }
+      s.people.forEach((p) => p.phase === 'wait' && inLine.add(p))
+      if (s.time - from.at > 6 && from.waiting > 2) { times++; assert.ok(s.waiting < from.waiting, `${from.waiting} waited, and 6 seconds later ${s.waiting}`) }
+      for (const p of inLine) assert.notEqual(p.phase, 'lost', `somebody gave up while the message said ${s.mood}`)
+    })
+  }
+  learners(promise)
+  // What the checker did: a bus with the first settings, and with one artist and few people.
+  for (const [want, n] of [[2, 0.6], [1, 0.3], [2, 0.2], [3, 0.6], [4, 0.6], [5, 0]]) {
+    const s = start((x) => x.setWant(want), rate(n))
+    run(s, 8)
+    s.sendBus()
+    promise(s, 40)
+  }
+  assert.ok(times > 0)
+})
+test('try it: a bus that is too much for the open tables is called too much', () => {
+  const s = start()
+  s.sendBus()
+  run(s, 6)
+  assert.equal(s.mood, 'tooMany')
+  run(s, 20)
+  assert.ok(s.lost > 0)
+})
+test('try it: no red number stands beside a green message, also in the first seconds', () => {
+  const look = (s) => { if (OK.has(s.mood)) for (const skin of ['shop', 'computer']) for (const n of scores(s, skin)) assert.ok(!n.bad, `${n.label} ${n.value} beside ${s.mood}`) }
+  run(new Sim(tryIt.sim), 60, look)
+  learners((s, seconds) => run(s, seconds, look))
+  const s = start((x) => x.setWant(5), rate(0.2))
+  run(s, 30)
+  assert.ok(scores(s, 'shop')[3].bad)
 })
