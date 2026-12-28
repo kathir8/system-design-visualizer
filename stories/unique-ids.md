@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Unique IDs
@@ -160,3 +160,44 @@ Things that are simpler than in real life, on purpose:
 - A real database would refuse the same main key twice **in one table**. In step 4 each server saves in its own database, so nobody sees it.
 
 For the checks: in `viewWords`, do not use "order", "number" or "count", which both views need. Good ones are tree, maram, Tara, Velu, group, tag, card, bundle, watch and village, and on the other side server, database, booking, app, request, random, ID and UUID.
+
+## Problems of the Story checker, round 1
+
+1. `types.js` line 169, and lines 167, 168 and 170 (`timerandom` good, both views, en and ta). Rule: "The picture must match its words all the time". Sentence: "A new tree has a new time, so it always belongs on the last page" / "Pudhu marathuku pudhu neram". This is false for half of the trees in the picture. By the plan two trees share every minute ("10:01 72" and then "10:01 18"), and 18 is written above 72. The bad day of the same type depends on this same fact, that trees of one minute have the same time.
+
+2. `types.js` line 218 (`snowflake`, What you gain, Computer, en and ta). Rules: "Everything taught must be correct", and the lesson about "all" and "always". Sentence: "new ones come after old ones" / "pazhasuku apram thaan pudhusu varum".
+   - This is not true between servers in the same moment. The plan's own fact says "Nearly in the order of time, not exactly".
+   - The good day of this type shows the opposite: "10:01 B 1" is made at 2.2 s, and "10:01 A 3" only at 2.9 s, but A 3 sorts before B 1.
+   - "What it costs" does not mention it. Only "Choose it when" says "nearly".
+
+3. `types.js` line 159 (`random`, In real life, Shop). Rules: "Does the comparison stay true?" and a real-life example for each type. Sentence: "A paper number in a lucky draw box. Nobody can say which one comes next." The papers in such a box were numbered 1, 2, 3 by one person before the draw. Luck only chooses one of them and does not make the number. No number comes twice there because somebody counted, which is the type `counter`. So the example teaches the wrong reason why this type works.
+
+4. `types.js` line 194 (`timerandom`, In real life, Shop). Rule: "Real-life examples should be things people in India know". Sentence: "On the back of each photo is the date, and then a funny word that somebody made up." Nobody knows this habit. It is invented to fit the type.
+
+5. `content.js` lines 46 and 47 (step 4, Computer). Rule: the lesson "If the plan says that something is simpler than in real life, the sentence itself must say…". Sentence: "So there are three bookings with ID 1, three with 2 and three with 3."
+   - The plan says that this is only possible because "each server saves in its own database", since a real database refuses the same main key twice in one table. No word on the page says this.
+   - Steps 2 and 3 had one database, and the live topic Index teaches "a unique index refuses the same value twice". So the learner takes the step as "a database accepts doubles".
+
+6. `types.js` lines 100 and 101 (`blocks` bad, Shop). Rule: "Can every sentence be seen in the picture?" Sentence: "then the bundle falls into the lake" / "kattu eri la vizhundhuduchu". The plan has no lake. The bundle only "falls from the slot over the lower edge and is gone".
+
+7. Plan, `blocks` bad: "the bundle of B falls from the slot over the lower edge". Rule: "a label on top of another label". The path goes over the name of the group, and it is missing in the list "Paths".
+   - Phone: the slot is x 205 to 250. The name "Group B" (50 wide, middle 190) is x 165 to 215 at y 440 to 456, exactly below. They overlap by about 10 units.
+   - Wide: the slot starts 20 right of the middle and the name ends 25 right of it. "Server B" ends at 26.5. They overlap by 5 to 7 units.
+
+8. Plan, step 9 and "Try it yourself": "the group's field slides away to the left". Rules: "People drawn on top of each other, or a label on top of another label" and "cut at the edge of the phone picture". This path is also missing in "Paths".
+   - Phone: the field of B (x 130 to 250) slides over the trees and tags of A (x 3 to 123). The field of C slides over B and A. The field of A is cut at the left edge.
+   - With "Ask Tara" in "Try it yourself" it also goes over the runners in the lanes.
+   - The plan does not say how far it slides, or whether it fades before it reaches the next field.
+
+9. Plan, step 3: "Loop 34 s … Then they get 7 to 15". Rule: the lesson "Give the Builder the numbers … and calculate". By the plan's own times (they give exactly 14.5 and 16.2 in step 2), Tara gives the 15 to the runner at 33.0. It reaches the tree of Group C (bottom row, +1.5) only at 34.5, after the end of the loop. So the learner sees only 7 to 14 on the trees.
+
+10. Tanglish, people get the respectful form (rule 3). The groups are children, but they get the form for machines. Other sentences have the right form: "group ellam … ezhudhuranga", "aarambikuranga".
+    - `content.js` line 43: "nu group ellam solludhu"
+    - `content.js` line 54: "group ellam vela seiyudhu"
+    - `content.js` line 98: "Ovvoru group-um second-ku oru maram nadudhu" and "andha group adutha field-ku poidum"
+    - `types.js` line 101: "Group B 5-a mattum thaan use pannuchu" (the next sentence says "Avanga")
+    - `types.js` line 133: "Apram Group C-um varudhu" (the same text ends with "aarambikuranga")
+
+11. `types.js` line 85 (`steps`, In real life, Computer, ta). Rule: Tanglish must sound natural. Sentence: "Rendu building la aaluku oru database vechiruka school app". "aaluku" means "for each person", but here it is each building.
+
+12. `types.js` line 195 (`timerandom`, In real life, Computer, ta). Rule: Tanglish, wrong word form. Sentence: "Oru naalaiku latcha kanakula payment vechika payment app." "vechika" means "to keep". "That keeps" is "vechukura" or "vechiruka", as in line 50.
