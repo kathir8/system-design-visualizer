@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Rate limiting
@@ -207,3 +207,61 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Only Mill: Vicky, Usha, Joseph, Pushpa, Bhaskar, Kala, tin, mill, bell, coin, cup, rack, flour, maavu, pulli, slip. Only computer: server, request, app, API, IP, limiter, gateway, token, window, 429, Retry-After, Redis. "bucket" is only in Computer view. The files were checked with this list, both ways and in both languages.
 Who is sent home in the picture, and the words say it: steps 2, 3, 4, 6, 7, 9, and `bell` bad, `times` good, `guess` both, `rack` good, `gate` good, `machine` both.
+
+## Problems of the Story checker, round 1
+
+My own script gives the plan's numbers for all scenes, apart from small differences. The facts, including GitHub's from its source repository, are right. All 7 types are common and really different, and leaving out the concurrency limiter is fine. The geometry I read in the Writer's `geo.mjs` and re-ran. The 50 combinations and random games ran on the Writer's `try.mjs` with my own extra tests.
+
+**Teaching and picture**
+
+1. `content.js` step 6, shop and computer, en and ta. Rule: the picture matches its words all the time. "Three coins are gone at once. The other tins must come back later, one for each new coin." / "The others get a 429 and must come back later". In the picture the first three go in at 7.53, 7.96 and 8.66 s, and the 4th goes in on its first try at 9.83 s, with the coin of 9 s. Only two tins are sent home, so "the other tins" and "the others" are false. Change the times or the words.
+
+2. `content.js` steps 5 and 6. Rule: "A picture that shows the idea only a little".
+   - Step 5: "The line gets long". There are 4 tins for only about 0.4 s in 20 s, and 3 or more for about 3 s. Step 2 calls a line of 2 "short", and step 1 has 13.
+   - Step 6: "The line stays shorter than before". That is 3 against 4, one tin for a moment.
+   - A learner sees neither. Bring more tins, make the mill slower for these two steps, or let the words speak about the number "in 5 seconds".
+
+3. `types.js` `guess` bad, shop and computer, en and ta. Rule: facts. "so she guesses that two of them still count. The tin is sent home" / "it guesses that two of them still count. The request gets a 429". With a limit of 3 and two that count, one more is allowed, so the reason teaches a wrong sum. The real reason is that the guess is 2.1, a little more than two, and 2.1 + 1 is more than 3. The words must say this.
+
+4. `types.js` `gate` bad and `machine` good, shop and computer, en and ta. Rule: facts, and two scenes that contradict each other. "Each needs four times as long" (big tin 3.6 s against 0.9 s), then "A small tin is one dot, a big one is three", with "he can count what a tin really costs". By this work a big tin is four dots, not three. Make the big one three times the work and calculate again, or change the limit.
+
+5. `types.js` `times` good, shop. Rule: each sentence can be seen. "and crosses it out when it is 9 seconds old" / "adha adichuduranga". In the plan the strip moves to the left and the mark is gone after 9 s. Nothing is crossed out.
+
+**Plan**
+
+6. `stories/rate-limiting.md`, people and places table and wide layout. Rule: things drawn on top of each other. "20 x 22 each, a big tin 28 x 22 ... first place at x 40, then every 23" (wide "every 26"). Two big tins side by side overlap by 5 units on the phone and 2 on wide, and `gate` bad has such pairs. The Writer's script gives a big tin 8 units more room, but the plan does not say so. Write it into the plan.
+
+7. `stories/rate-limiting.md`, `machine` bad. Rule: right numbers for the Builder. "The line grows to 14 ... they wait up to 7 s in the line". The longest line is 15 (the plan's own second table says 15), and the longest wait in the line is 7.7 s.
+
+8. Live message `catchUp`, both views, en and ta. Rule: a message must be true as long as it is shown. "But now fewer tins go in than it can grind". This is false after a new rule, because the boards are empty or the cups are full. Two examples:
+   - Start, 8 at 10 s, whole house at 11 s, coins at 12 s: the message is there from 11 s, and the line grows from 7 to 14 by 18.5 s.
+   - Start, 3 at 10 s with the bell: the line grows from 7 to 9 under the message.
+   - It also happens with 8, whole house and the bell (7 to 11). So the plan's sentence "no message was false while it was shown" is not right.
+
+9. Live message `goodCalm`, both views, en and ta. Same rule. "All good. Everybody stays under the limit." With limit 3 for each family, switch Vicky from tin after tin to now and then. At 21.5 s, for example, the message appears at once, and Vicky's tins are sent home at 21.66, 22.36 and 23.33 s. In 4,000 random games one of his tins was sent home under `goodCalm`, `houseRoom` or `goodNone` 470 times, so check `houseRoom` ("today it has enough room") too. It happens with 8, whole house, bell, Vicky reads the slip.
+
+**English**
+
+10. `content.js` quiz 2, option 2. Rule: simple and correct English. "Each student has an own limit" is not English. Write "Each student has their own limit".
+
+**Tanglish** (rule 3: natural, no spelling mistakes)
+
+11. `content.js` step 7 computer: "ovvonnum moonu request-a viduthu" should be "vidudhu", as in the other topics.
+
+12. `content.js` step 8 computer "Ellarum sera adhigama vandha", and recap "You may not need it when" "Ellarum sera adhigama vandhaalum". "sera" alone is not "together". Write "Ellarum onna serndhu adhigama vandha".
+
+13. `content.js` quiz 4: "aana serndhu paatha romba adhigam" should be "serthu paatha", as step 7 writes it.
+
+14. `content.js` tryIt computer: "Edhu avangaluku 429 kudukudhu?" App 2 and App 3 are machines, but "avangaluku" is the form for people. Write "Edhu adhungaluku 429 kudukudhu?" or name the apps.
+
+15. `types.js` `guess` good computer: "App 1 maarura-ku munnadi moonu" is broken. Write "window maaruradhuku munnadi moonu".
+
+16. `types.js` `coins` good computer: "Moonukum ulla poi, seekiram badhil varudhu" mixes two forms ("to all three, went in"). Write "Moonum ulla poi, adhuku seekiram badhil varudhu".
+
+17. `types.js` `coins` cost shop: "coin evlo neram-ku oru thadava vizhum" should be "evlo nerathuku oru thadava".
+
+18. `types.js` `machine` good shop: "Moodiya thoraandhu" is a spelling mistake. Write "thorandhu", as in the other topics.
+
+19. `types.js` `machine` when computer: "user evlo kattirukanga nu poruthu limit maarum na" should be "evlo kattirukanga ngura-dha poruthu" or "user kattura kaasa poruthu".
+
+20. `types.js` `bell` when shop: "bell apram konja neram kootam vandhaalum" should be "bell-ku apram" or "bell adicha apram", as the same file writes it elsewhere.
