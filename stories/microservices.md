@@ -1,5 +1,5 @@
-State: problems
-Round: 1
+State: written
+Round: 2
 
 # Monolith and microservices
 
@@ -28,7 +28,7 @@ Only pointed to: Timeouts and retries, Circuit breaker (step 7), Saga, Logs, met
 | The panel under the counter, with a few words when something happens | the same | the lower part of the cart | the words are in the lists below |
 | "One book", columns "Item" and "Price" | "One database", columns "What" and "Seat" | top, left | steps 1 to 6, `one`, `modular`, `shared`, and the old cart in `fig` and `once`. Four newest lines. Each one served writes one line: "Tea 10", "Dosa 40", "Juice 30" ("Ticket E5", "Seat B2", "Review C4") |
 | Own book: the last two lines | own database: the last two rows | in the panel of each small cart | from the second part of step 6 on. With five carts only two short dark lines, no words |
-| Prakash with a slip, later with a cup | an envelope, going there and back. In `fig` a box "Proxy" | the way behind the carts. In `fig` at the entrance | in steps 1 to 6 he is not there. In Computer view there is no name on the way |
+| Prakash with a slip, later with a cup | an envelope, going there and back. In `fig` a box "Proxy" | the way behind the carts. In `fig` at the entrance | in steps 1 to 6 he is not there. Step 7 says who he is: a helper whom they need because the carts stand apart. In Computer view there is no name on the way |
 | A customer | a phone | one line below each part, coming from the bottom | red face (red edge) after 5 s of waiting |
 | A set: dosa and tea | a booking: seat and ticket | ordered at the dosa place | only in steps 7 and 8, `one` good, `modular` good, "Try it yourself" |
 | Jothi, with her name | the same name beside her phone | front of the dosa line | step 8 only |
@@ -50,33 +50,33 @@ All scenes are fixed, without chance, and every moment was calculated with a scr
 - Lists of customers are written as "from, each, last". T, D, J are the lines for tea, dosa and juice.
 - When a loop begins again, everything is empty. In step 4 two people already stand in the line for dosa.
 
-**Live numbers.** "Served" ("Answered") goes up by one at each moment when somebody gets it. "Waiting" are all in the lines for whom nobody works at this moment, also the one in front of a dark part. Red from 5 on. The third number changes with the scene:
+**Live numbers.** "Served" ("Answered") goes up by one at each moment when somebody gets it. "Waiting" are all in the lines but the first one of each line. The first one counts only while this part is dark, closed or stopped. Calculated for each 0.01 s. Red from 5 on. The third number changes with the scene:
 
 | Scene | Served at the end | Waiting, at most | Third number, and what it shows |
 |---|---|---|---|
 | 1 | 14 | 0 | "Carts to look after" ("Programs to run"): 1 |
-| 2 | 15 | 8, at 11 | "Parts open": 3, red 0 from 5 to 12, 3 |
-| 3 | 15 | 8, at 11 | "Parts open": 3, red 0 from 5 to 12, 2 until 16, 3 |
-| 4 | 28 | 4, at 9 | "Parts you pay for": 3, from 11 on 6 |
+| 2 | 15 | 9, from 11.8 to 12 | "Parts open": 3, red 0 from 5 to 12, 3 |
+| 3 | 15 | 9, from 11.8 to 12 | "Parts open": 3, red 0 from 5 to 12, 2 until 16, 3 |
+| 4 | 28 | 4, from 7.4 on again and again until 12.8 | "Parts you pay for": 3, from 11 on 6 |
 | 5 | 43 | 3 | "Parts you pay for": 3, from 30 on 4. Second one here: "Parts open" 3, 2 from 5 to 8.5 and from 15 to 20, 3, and 4 from 30 on. "Waiting" stays too |
-| 6 | 34 | 4, at 11 | "Parts open": 3, 2 from 5 to 7, red 1 from 7 to 13, 3, 2 from 22 to 24, 3 |
+| 6 | 34 | 5, from 12.6 to 13 | "Parts open": 3, 2 from 5 to 7, red 1 from 7 to 13, 3, 2 from 22 to 24, 3 |
 | 7 | 9 | 0 | "One set takes" ("One booking takes"): "-", 2.0 s from 3 on, "-" at 9, 4.4 s from 15.4 on, red "No tea" ("No ticket") from 29.7 on |
 | 8 | 0, then 1 at 16.2 | not shown | "Books read" ("Databases read"): 0, 1 at 3.5, 2 at 6.4. "Books agree" ("Databases agree"): red "No", "Yes" from 14.4 on |
 | 9 | 9, then from 0 again up to 48 | 2 | "Carts to look after": 1, then 5 |
 | `one` good | 8 | 0 | "One set takes": 2.0 s from 3 on |
-| `one` bad | 16 | 11, at 15 | "Parts open": 3, red 0 from 5 to 16, 3 |
-| `modular` good | 11 | 1 | "One set takes": 2.0 s from 3 on |
-| `modular` bad | 15 | 8, at 11 | as step 3 |
-| `small` good | 29 | 1 | "Parts open": 3, and 2 while the juice cart is closed |
+| `one` bad | 16 | 11, from 15 to 16 | "Parts open": 3, red 0 from 5 to 16, 3 |
+| `modular` good | 11 | 2, from 9.3 to 10 | "One set takes": 2.0 s from 3 on |
+| `modular` bad | 15 | 9, from 11.8 to 12 | as step 3 |
+| `small` good | 29 | 2, for 0.1 s at 8.4, 17.4 and 26.4 | "Parts open": 3, and 2 while the juice cart is closed |
 | `small` bad | 4 | 2 | "One plate takes": 7.6 s at 8.6, red 14.0 s at 23, 7.6 s at 31 |
-| `shared` good | 18 | 0 | "Books to ask" ("Databases to ask"): 1 |
-| `shared` bad | 17 | 8, at 12 | "Parts that can write": 3, red 1 from 6 to 13, 3 |
+| `shared` good | 14 | 0 | "Books to ask" ("Databases to ask"): 1 |
+| `shared` bad | 17 | 9, from 12.6 to 13 | "Parts that can write": 3, red 1 from 6 to 13, 3 |
 | `own` good | 18 | 1 | "Kinds of books" ("Kinds of databases"): 1, from 10.5 on 2 |
-| `own` bad | 18 | 0 | "Books to ask": 3 |
+| `own` bad | 16, all of them before 16.8 | 0 | "Books to ask": 3 |
 | `fig` good | 30 | 0 | "Parts moved": 0, 1 at 10, 2 at 24 |
-| `fig` bad | 21 | 8 at the entrance, at 17.9 | "Parts moved": 1. Here "Waiting" also counts the people at the entrance who stand still |
+| `fig` bad | 21 | 8 at the entrance, from 17.6 to 18 | "Parts moved": 1. Here "Waiting" also counts the people at the entrance who stand still |
 | `once` good | 17 | 0 | "Parts moved": 0, 3 from 16 on |
-| `once` bad | 18 | 9, at 27 | "Parts open": 3, 0 from 9 on (night, not red), red 0 from 17 to 28, 3 |
+| `once` bad | 18 | 9, from 26.4 to 28 | "Parts open": 3, 0 from 9 on (night, not red), red 0 from 17 to 28, 3 |
 
 ## Steps
 
@@ -89,7 +89,7 @@ All scenes are fixed, without chance, and every moment was calculated with a scr
 | 5 | Each part alone: microservices | Loop 43 s, four places, the third is free until 30. T 0.6, 3.2, 35.8. J 2.2, 3.2, 37.4. D 1.4, 3.2, 17.4, then 20.6, 1.25, 35.6. Juice closed 5 to 8.5 ("New juicer", "Checking"), dark with a spark 15 to 20. The second dosa cart comes from above from 28.5 to 30, at x 193 to 278, so not through the free corner. Last one 38.6 | only the box of the reviews is grey, only the seats get a second box | Tea and dosa are never dark. The one book is still there, narrower than before |
 | 6 | An own book for each: database per service | Loop 38 s, three small carts. T 0.6, 3, 33.6. D 1.6, 3, 31.6. J 2.2, 3, 32.2. Part 1: 5 to 7 Rafi draws, and the heads of the columns change from "Item, Price" to "Kind, Size, Price". From 7 to 13 "Item?" at tea and dosa, and Rafi sells. At 13 they know it. Part 2: from 16 to 17 the one book fades, and each panel gets its own book. 22 to 24 Rafi draws in his own | "What, Seat" becomes "What, Row, No.". The other two show "Seat?" | From 7 to 13 only juice is sold. From 17 on there is no book at the top, and tea and dosa never stop again |
 | 7 | A call over the road is slower, and it can fail | Loop 33 s. "Before" (0 to 9): the big cart, sets at 1 and 5, ready at 3 and 7. From 9 to 10 the picture changes. "Now" (10 to 33): small carts, sets at 11 and 17, ready at 15.4 and 21.4. The tea cart is dark from 22.5 on. Set at 23.5: Prakash is there at 24.9, waits until 27.9, "No tea", is back at 29.3, and the customer goes at 29.7 with a dosa only. Juice at 3, 13, 19, 25. Nobody stands in the line for tea | "Before", "Now". A line inside the box, then an envelope behind the boxes. "No ticket" | In "Before" nobody walks behind the cart. In "Now" no set is ever ready before Prakash is back |
-| 8 | Nobody sees all of it: books that do not agree | Loop 21 s, evening, only Jothi is there. Books here have names: Bhanu "Mani: dosa", "Jothi: set", Gopal "Arul: tea", "Nila: tea". At 1 she asks "Where is my tea?". Prakash reads Bhanu's book from 2 to 3.5 (the line lights up, bubble "Jothi: set"), walks, reads Gopal's from 4.9 to 6.4, bubble "No Jothi here" until 8.4, is back at 9.8. Bubble "Tea for Jothi" until 11.8. He walks again, tea from 13.2 to 14.4, and at 14.4 the line "Jothi: tea" is there. Back at 15.8, she has it at 16.2 and goes | "Mani: B2", "Jothi: E5", then "Arul: ticket", "Nila: ticket", later "Jothi: ticket". Bubble "Where is my ticket?" | Before 14.4 there is no Jothi in the book of Gopal. The tea cart has power all the time here |
+| 8 | Nobody sees all of it: books that do not agree | Loop 21 s, evening, only Jothi is there. Books here have names: Bhanu "Mani: dosa", "Jothi: set", Gopal only "Nila: tea". At 1 she asks "Where is my tea?". Prakash reads Bhanu's book from 2 to 3.5 (the line lights up, bubble "Jothi: set"), walks, reads Gopal's from 4.9 to 6.4, bubble "No Jothi here" until 8.4, is back at 9.8. Bubble "Tea for Jothi" until 11.8. He walks again, tea from 13.2 to 14.4, and at 14.4 the line "Jothi: tea" is there. Back at 15.8, she has it at 16.2 and goes | Seats: "Arul: B2", "Jothi: E5". Tickets: only "Arul: ticket", later also "Jothi: ticket". So everybody with a ticket has a seat, and from 14.4 on everybody with a seat has a ticket. Bubble "Where is my ticket?" | Before 14.4 there is no Jothi in the book of Gopal. The tea cart has power all the time here |
 | 9 | When which one | Loop 45 s. "Quiet street" (0 to 15): the big cart, T 0.6, 4, 8.6. D 1.8, 4, 9.8. J 3, 4, 11. "Festival" (15 to 45): five small carts, tea, three times dosa, juice. From 15 on: D 0.4, 0.7, 21.4. T 0.8, 2.4, 20. J 1.6, 2.6, 19.8. The juice cart is dark from 23 to 28 | "Small app", "Big app" | In part 1 nobody waits. In part 2 tea and dosa never stop, and no line for them has more than one behind the one in front |
 
 Each step uses the one before. The one book stays until step 6, and after that every small cart has its own, except in `shared`, where the words say "still".
@@ -97,7 +97,7 @@ Step 5 says that the others go on. Step 7 says when they cannot: when they need 
 
 ## Types
 
-Three questions, and the intro says so: how many pieces (`one`, `modular`, `small`), who keeps the data (`shared`, `own`), how to get there (`fig`, `once`). One from each group is used together. The list of the owner (modular monolith, database per service, strangler fig) is in it.
+Three questions, and the intro says so: how many pieces (`one`, `modular`, `small`), with many pieces who keeps the data (`shared`, `own`), how to get there (`fig`, `once`). With `one` and `modular` there is usually one database, so the choice ends there. Only with `small` one of each other group is used together with it. The list of the owner (modular monolith, database per service, strangler fig) is in it.
 Left out on purpose: serverless functions (type `zero` of "Auto scaling"), service-oriented architecture (an older way with a common bus, and no beginner meets it), how services talk (own topics). The distributed monolith is no type that anybody chooses, so it is the bad day of `small`.
 
 | Type and day | The one idea | What moves (in the computer the same with requests) | True all the time |
@@ -107,13 +107,13 @@ Left out on purpose: serverless functions (type `zero` of "Auto scaling"), servi
 | `modular` good | Order inside, still one cart | Loop 24 s. Two walls in the cart, with a small window between tea and dosa. The book has three pages side by side, one for each. Sets at 1, then each 3.6, last 19. J 2.5, 3.4, 16.1. From 6 to 10 "New columns" at Rafi, and only his page changes | The two other pages never change. Tea and dosa never stop. The cup goes through the window |
 | `modular` bad | The walls do not stop a fault | As step 3, with the walls | All three are dark from 5 to 12 |
 | `small` good | Released alone, as often as you like | Loop 33 s. T 0.6, 3, 27.6. D 1.6, 3, 28.6. J 2.4, 3, 26.4. Juice closed from 5, 14 and 23 on, 3.5 s each ("New juicer", "Cooler", "New lamp", or "New version" three times) | Tea and dosa never stop |
-| `small` bad | Cut in the wrong place: distributed monolith | Loop 42 s, small carts. Only full plates, at the dosa line, at 1, 4, 8, 13. Prakash goes from dosa to tea (1.4), tea 1.2, to juice (2.0), juice 1.2, back (1.4), hand over 0.4: 7.6 s for one plate. A thin rope joins the three carts. Plate 1 is ready at 8.6. Juice is dark from 12 to 20. Plate 2: he is at the juice at 13.6, waits with a "?", goes on at 20, ready at 23. Plate 3 at 31, plate 4 at 39 | From 8.6 to 23 no plate is ready, and tea and dosa have power all the time |
-| `shared` good | One look answers everything | Loop 24 s, small carts, one book. T 0.6, 3, 15.6. D 1.4, 3, 16.4. J 2.2, 3, 17.2. Prakash stands behind the dosa cart from the start. From 8.5 to 10 Bhanu has a bubble "How much so far?" ("How many so far?"), right of him. From 10 to 11.3 the one book lights up while he reads, and in the same place comes "250 in all" ("10 in all") until 13.5 | 250 is right at that moment (4 teas, 3 dosas, 3 juices), and stays right until 11.9 |
+| `small` bad | Cut in the wrong place: distributed monolith | Loop 42 s, small carts. Only full plates, at the dosa line, at 1, 4, 8, 13. Prakash goes from dosa to tea (1.4), tea 1.2, to juice (2.0), juice 1.2, back (1.4), hand over 0.4: 7.6 s for one plate. Only in Shop view a thin rope joins the three carts, because only those words speak of it. In Computer view there is no rope, and one sees it by the envelope that goes to all three. Plate 1 is ready at 8.6. Juice is dark from 12 to 20. Plate 2: he is at the juice at 13.6, waits with a "?" (not only 3 s as in step 7, because nobody wants a plate without juice, and the words say so), goes on at 20, ready at 23. Plate 3 at 31, plate 4 at 39 | From 8.6 to 23 no plate is ready, and tea and dosa have power all the time |
+| `shared` good | One look answers everything | Loop 24 s, small carts, one book. T 0.6, 3.6, 6.6, then 13.6, 16.6. D 1.4, 4.4, 7.4, then 14.4, 17.4. J 2.2, 5.2, 8.2, then 15.2. So it is quiet in the middle: nobody is served between 9.4 and 14.8. Prakash stands behind the dosa cart from the start. From 8.5 to 10 Bhanu has a bubble "How much so far?" ("How many so far?"), right of him. From 10 to 11.3 the one book lights up while he reads, and in the same place comes "240 in all" ("9 in all") until 14 | 240 is right (3 teas, 3 dosas, 3 juices) all the time while it stands there, and it is the same as the lines in the book and as "Served" |
 | `shared` bad | One who needs long holds up the others | Loop 24 s. T 0.6, 3, 15.6. D 1.6, 3, 16.6. J 2.4, 3, 14.4. From 6 to 13 the whole book lights up in the colour of Rafi, with a lock, and he counts. "Book busy" at the other two, their lamps stay on | From 6 to 13 nobody is served, also not at the juice, because he counts |
-| `own` good | Each takes the kind that fits | Loop 24 s, the same customers as `shared` good. From 8 to 10.5 Gopal changes his book ("New book") for a board with marks. Then his panel has rows of small marks and no lines | Dosa and juice never stop, and their books stay as they are |
-| `own` bad | A question about everything is a long way | Loop 24 s, the same customers. The bubble of Bhanu as in `shared` good. Prakash at the dosa cart reads from 10 to 11 (3 dosas, 120), at the tea cart from 12.4 to 13.4 (4 teas, 40), at the juice cart from 15.4 to 16.4 (5 juices, 150), is back at 17.4 and says "310 in all" ("12 in all") until 20.5. A small red "410 by now" ("16 by now") stands in the tag place at the top from 17.4 to 20.5 | At 17.4 the real sum is 6 teas, 5 dosas, 5 juices: 410, and 16. They sell all the time |
-| `fig` good | Part by part, and nobody notices | Loop 43 s, five places: big cart on the first three, two free. Everybody comes in from the right edge along the bottom to Prakash, passes him (0.5 s each), and goes along the upper way to the line. At the entrance at T 0.6, 3.4, 31.2. D 1.7, 3.4, 32.3. J 2.8, 3.4, 33.4. From him to the line 1.4 s (tea), 1.8 s (dosa), 2.2 s (juice), to the new tea cart 2.4 s. The juice cart comes from 6 to 8, the sign changes at 9 to "Juice: new cart", the old juice part has "Moved" from 10 on. The tea cart comes from 20 to 22, the sign changes at 23.5 to "Juice, tea: new carts", the old tea part has "Moved" from 24 on | "All: old app", "Reviews: new", "Reviews, tickets: new" | Everybody is served, nobody waits. After the sign changed, nobody goes to the old part. The part with "Moved" keeps its place, so one could go back |
-| `fig` bad | The one who shows the way must not be missing | Loop 33 s, four places: big cart, its juice part has "Moved", and the juice cart. The same customers, the last ones at the entrance at 21, 22.1 and 23.2. Prakash is there until 9 and from 18 on. In between there is "Gone to eat" ("Proxy down") in the place of the sign. At 18 there are eight people at the entrance, then one passes each 0.5 s, and at 24 the entrance is empty again | From 12 to 19.5 nobody is at any cart, and all carts have light. Nobody leaves |
+| `own` good | Each takes the kind that fits | Loop 24 s, T 0.6, 3, 15.6. D 1.4, 3, 16.4. J 2.2, 3, 17.2. From 8 to 10.5 Gopal changes his book ("New book") for a board with marks. Then his panel has rows of small marks and no lines | Dosa and juice never stop, and their books stay as they are |
+| `own` bad | A question about everything is a long way | Loop 23 s, T 0.6, 3, 15.6. D 1.4, 3, 13.4. J 2.2, 3, 14.2. The bubble of Bhanu as in `shared` good. Prakash at the dosa cart reads from 10 to 11 (3 dosas, 120), at the tea cart from 12.4 to 13.4 (4 teas, 40), at the juice cart from 15.4 to 16.4 (5 juices, 150), is back at 17.4 and says "310 in all" ("12 in all") until 20.5. A small red "410 by now" ("16 by now") stands in the tag place at the top from 17.4 to 20.5 | They sell while he walks: four things are sold after he read that book, and before he is back. The last one is served at 16.8, so the real sum is 410 and 16 (6 teas, 5 dosas, 5 juices) from then until the end, the same as "Served" |
+| `fig` good | Part by part, and nobody notices | Loop 43 s, five places: big cart on the first three, two free. Everybody comes in from the right edge along the bottom to Prakash, passes him (0.5 s each), and goes along the upper way to the line. At the entrance at T 0.6, 3.4, 31.2. D 1.7, 3.4, 32.3. J 2.8, 3.4, 33.4. The way from him to the line is the same movement for everybody, so nobody catches up with another one: up in 0.4 s, then to the side, 0.5 s to the first column (tea to the left, all others to the dosa column on the right) and 0.5 s more for each column after it, then up to the line in 0.5 s. That is 1.4 s for tea and dosa on the big cart, 1.9 s for the old juice part, 2.4 s for the new juice cart (fourth place), 2.9 s for the new tea cart (fifth place). The juice cart comes from 6 to 8, the sign changes at 9 to "Juice: new cart", the old juice part has "Moved" from 10 on. The tea cart comes from 20 to 22, the sign changes at 23.5 to "Juice, tea: new carts", the old tea part has "Moved" from 24 on | "All: old app", "Reviews: new", "Reviews, tickets: new" | Everybody is served, nobody waits. After the sign changed, nobody goes to the old part. The part with "Moved" keeps its place, so one could go back |
+| `fig` bad | The one who shows the way must not be missing | Loop 33 s, four places: big cart, its juice part has "Moved", and the juice cart. The same customers, the last ones at the entrance at 21, 22.1 and 23.2. Prakash is there until 9 and from 18 on. In between there is "Gone to eat" ("Proxy down") in the place of the sign. At 18 there are eight people at the entrance, then one passes each 0.5 s, and at 24 the entrance is empty again. The same movement as in `fig` good (juice 2.4 s, because the cart is on the fourth place). When one passes, the others at the entrance move up after 0.2 s, in 0.25 s | From 12 to 19.5 nobody is at any cart, and both carts have light. Nobody leaves |
 | `once` good | One night, and it is done | Loop 34 s. T 0.6, 3.4. D 1.4, 4.2. J 2.2, 5. "Night" from 9 to 17, the picture gets darker, the words stay clear. From 10 to 12 the big cart goes out to the left, from 12 to 16 the three small ones come in from the right, tea first. Morning at 17. T 18.4, 2.8, 26.8. D 19.2, 2.8, 27.6. J 20, 2.8, 25.6 | the same boxes | No customer from 7.5 to 17. Never an old and a new cart together |
 | `once` bad | All of it at once, also the trouble | Loop 38 s. As above, but all three small carts have "Not ready" and no light from 16 to 28. T 18.4, 3.2, 28. D 19.2, 3.2, 28.8. J 20, 3.2, 29.6. Last one 35.6 | "Not ready", because the database cannot be reached | From 17 to 28 nobody gets anything, and there is no old cart in the picture. Nobody leaves |
 
@@ -145,12 +145,12 @@ All 56 combinations were calculated for 100 s: two ways, crowd, sets, second car
 | crowd | 1.43 | 0.71 | 1.43 | 0.71 |
 | crowd, sets | 1.71 | 0.86 | 3.43 | 1.71 |
 
-Live messages. The first one of the list that fits is shown, and each one stays at least 4 s if the learner changes nothing.
+Live messages. The first one of the list that fits is shown. None is held longer than it is true. Each one was calculated to stay at least 4 s if the learner changes nothing.
 
 | Nr | When | Message |
 |---|---|---|
-| 1 | big, new juicer, for 9 s | Red: only the juicer is new, but the whole cart is closed, and all of it is checked |
-| 2 | small, new juicer, for 7 s | Green: only the juice cart closes for the new juicer |
+| 1 | big, new juicer, the 7 s while it is closed | Red: only the juicer is new, but the whole cart is closed, and all of it is checked |
+| 2 | small, new juicer, for 7 s | Green: a new juicer closes only the juice cart, and only for a moment. The others go on (true while it is closed, and also after that) |
 | 3 | big, dark, one cart | Red: one fuse burnt out, and all three parts are dark. Tap it again, or try three small carts |
 | 4 | big, dark, two carts, no crowd | Green: one big cart is dark, and the other one does the work of all three parts |
 | 5 | big, dark, two carts, crowd | Red: one big cart is left, and that is too little for this crowd. Tap the dark one again |
@@ -162,7 +162,7 @@ Live messages. The first one of the list that fits is shown, and each one stays 
 | 11 | small, juice dark, or tea dark without sets, else | Green: only this cart is dark, and only its customers wait or go home. The others go on |
 | 12 | small, crowd, sets | Red: each set needs a walk over the road, and that is too slow for this crowd. Turn off the sets, or take big carts |
 | 13 | crowd, one cart (also big with sets) | Red: too many want dosa. Add one more cart |
-| 14 | a line of three or more after one of the red ones | Green: the lines are still long, but they get shorter. It is true: after a dark time of 30 s the lines need between 9 s and 64 s |
+| 14 | one of the red ones ends, and a line has five or more. Until every line has two or less | Green: the lines are still long, but they get shorter. Calculated for dark times from 2 to 90 s: it stays between 5 and 75 s |
 | 15 | big, crowd, two carts | Green: it works. But the second tea and the second juice have almost nothing to do |
 | 16 | small, crowd, two dosa carts, no sets | Green: it works, with only one more dosa cart |
 | 17 | small, no crowd, sets | Green: it works, but a set takes 4.4 s here, and 2.0 s on the big cart |
@@ -177,7 +177,7 @@ The parts of this page are the types `one`, `small` and `own`.
 ## Sizes
 
 Phone box 380 x 460, wide box 860 x 480. The corner from x 282 to 380, y 0 to 121 stays empty on the phone (on the wide one from x 762). All words have size 14, weight 600. Their widths were measured in Chrome with the fonts of the site.
-Checked with a script for both boxes and both views, and for the people at each 0.05 s in all scenes and in 72 scenes of "Try it yourself" (with repairs and with new juicers): nothing overlaps, nothing is outside or in the corner.
+Checked with a script for both boxes and both views, and for each person on each way at each 0.02 s (also the entrance and the ways of `fig`), in all scenes and in 72 scenes of "Try it yourself" (with repairs and with new juicers): nothing overlaps, nothing is outside or in the corner.
 
 | Thing | Phone (x, y) | Wide (x, y) |
 |---|---|---|
@@ -200,10 +200,10 @@ Checked with a script for both boxes and both views, and for the people at each 
 | Way out | 29 right of the line, straight down | 38 right of the line |
 | Jothi, name right of her (29), bubble below her, "Where is my ticket?" 119 and 12 | x 163, name x 191, bubble x 163 to 294, y 293 to 317 | x 394, name x 428, bubble x 394 to 525, y 312 to 336 |
 | `fig`: Prakash, name below him ("Prakash" 48, "Proxy" 34) | 8 to 30, 386 to 416. Name y 418 to 434 | 24 to 52, 402 to 434. Name y 436 to 452 |
-| `fig`: sign, at most "Reviews, tickets: new" 129 and 12 | 94 to 235, 389 to 415 | 130 to 271, 404 to 432 |
-| `fig`: way in, from the right edge to x 64 (90). The line there has 26 (32) for each | y 424 to 454 | y 440 to 472 |
-| `fig`: way on, up at x 64 (90), then left or right, then up in the column | y 352 to 382 | y 366 to 398 |
-| `fig`: lines have at most two people, who go out fade at y 348 (356) | | |
+| `fig`: sign, at most "Reviews, tickets: new" 129 and 12 | 94 to 235, 389 to 415 | 170 to 311, 404 to 432 |
+| `fig`: way in, from the right edge to x 64 (130), in 1.6 s. The line there has 26 (32) for each | y 424 to 454 | y 440 to 472 |
+| `fig`: way on, up at x 64 (130), then left or right, then up in the column | y 352 to 382 | y 366 to 398 |
+| `fig`: lines have at most two people, who go out fade before their feet are at y 346 (348) | | |
 
 Paths:
 - The second big cart in step 4 comes over the right edge at the height of the carts. The people are below it.

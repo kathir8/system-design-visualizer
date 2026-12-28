@@ -35,3 +35,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - If the types answer different questions, say so, say which ones are used together, and say it when one word has two meanings.
 - If a thing records everything (a log, a copy), it must hold everything in every scene. The reader may skip lines, but the lines are there.
 - If two types differ in who does something (who makes the number), the story step must have the same person do it in Shop and in Computer view.
+- A sum, tag or message must stay true as long as it is shown. Stop what changes it, or end it earlier, and calculate in steps of 0.05 s or finer.

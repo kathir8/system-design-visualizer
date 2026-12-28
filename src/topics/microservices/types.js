@@ -7,8 +7,8 @@ const day = (shop, computer) => ({ shop: both(...shop), computer: both(...comput
 export const typesIntro = {
   title: 'Many ways to cut, and to stay whole',
   text: {
-    en: 'There are three questions here. Into how many pieces do you cut? Who keeps the data? And how do you get from one big piece to many small ones? One answer does not fit all, because a team of three has other troubles than a company with a hundred teams. You choose one answer for each question. The third question is only for those who really want to split.',
-    ta: 'Inga moonu kelvi iruku. Ethana thunda pirikuradhu? Data yaar kitta irukum? Oru periya thundula irundhu neraya chinna thunduku eppadi maaruradhu? Ellarukum ore badhil set aagadhu, yen na moonu per irukura team-ku vera kashtam, nooru team irukura company-ku vera kashtam. Ovvoru kelvikum oru badhil select pannanum. Moonavadhu kelvi, nijamave pirika poravangaluku mattum thaan.',
+    en: 'Into how many pieces do you cut? One answer does not fit all, because a team of three has other troubles than a company with a hundred teams. If it stays one piece, with or without walls inside, the data is usually in one place too, and you are done. Only with many small pieces do two more questions come. Who keeps the data? And how do you get there from one big piece? For these you choose one answer each.',
+    ta: 'Ethana thunda pirikuradhu? Ellarukum ore badhil set aagadhu, yen na moonu per irukura team-ku vera kashtam, nooru team irukura company-ku vera kashtam. Ulla suvar irundhaalum illanaalum, adhu ore thunda irundha, data-um mostly ore edathula thaan irukum, avlo thaan mudinjudhu. Neraya chinna thunda pirichaa mattum innum rendu kelvi varum. Data yaar kitta irukum? Oru periya thundula irundhu anga eppadi poradhu? Indha rendu kelvi-kum ovvoru badhil select pannanum.',
   },
 }
 
@@ -54,7 +54,7 @@ export const typeGroups = [
           ['The reviews use up all the memory, and the program stops. The clean modules do not help here, because it is still one program. Tickets, seats and reviews are all down, and everybody waits until the team starts the app again.',
             'Reviews memory muzhusaiyum saaptududhu, program ninnududhu. Suthama pirichu vecha modules inga help pannaadhu, yen na innum ore program. Tickets, seats, reviews moonum down. Team app-a marubadi start pannura varaikum ellarum wait pannuranga.']),
         gain: facts(
-          ['Each friend can keep order on their own side. And if they want a small cart later, they already know where to cut.', 'Ovvoruthar-um avanga pakkatha avanga ishtam pola vechukalam. Apram chinna vandi venum na, enga vettanum nu munnadiye theriyum.'],
+          ['Each friend can keep order on their own side. And if they want a small cart later, they already know where to cut.', 'Ovvoruthar-um avanga pakkatha ozhunga vechukalam. Apram chinna vandi venum na, enga vettanum nu munnadiye theriyum.'],
           ['Each team can work on its own module, and there is no network in between. If you want to split later, you already know where to cut.', 'Ovvoru team-um avanga module la vela seiyalam, naduvula network illa. Apram pirikanum na, enga vettanum nu munnadiye theriyum.']),
         cost: facts(
           ['Everybody must respect the walls, also on a busy day. And one fuse and one plug are still for all.', 'Busy-ana naal la kooda ellarum suvar-a madhikanum. Fuse-um plug-um innum ellarukum onnu thaan.'],
@@ -74,10 +74,10 @@ export const typeGroups = [
           ['The reviews team releases three new versions today. Each time, only the reviews stop for a moment, in our picture. The tickets and seats services are not released at all, and they go on answering.',
             'Reviews team innaiku moonu pudhu version release pannuranga. Namma padathula ovvoru thadavaiyum konja neram reviews mattum thaan nikkudhu. Tickets service-um seats service-um release aagave illa, adhu badhil anuppite iruku.']),
         bad: day(
-          ['Here everybody orders a full plate: dosa, tea and juice. So Prakash must go to all the carts for each order. Then the juice cart has no power. Tea and dosa are fine, but nobody gets a plate until it is back. The carts are cut in the wrong place. They look free, but they hang together like on one rope.',
-            'Inga ellarum full plate order pannuranga: dosa, tea, juice. So ovvoru order-kum Prakash ella vandi-kum poganum. Apram juice vandi la current illa. Tea-um dosa-um nalla thaan iruku, aana juice thirumba vara varaikum yaarukum plate kidaikadhu. Vandi ellam thappana edathula vettiyachu. Paaka thaniya theriyum, aana ore kayiru la kattina maari iruku.'],
-          ['Here every booking needs all three services, one after the other. Then the reviews service is down. Tickets and seats are fine, but no booking is finished until it is back. The app is cut in the wrong place. The services look free, but they can only work together. This is called a distributed monolith.',
-            'Inga ovvoru booking-kum moonu service-um venum, onnu pinnadi onna. Apram reviews service down. Tickets-um seats-um nalla thaan iruku, aana adhu thirumba vara varaikum endha booking-um mudiyala. App thappana edathula vettiyachu. Services paaka thaniya theriyum, aana onna irundha thaan vela seiya mudiyum. Idhuku peru distributed monolith.']),
+          ['Here everybody orders a full plate: dosa, tea and juice. Nobody wants a plate with something missing. So Prakash must go to all the carts for each order, and wait until he has everything. Then the juice cart has no power. Tea and dosa are fine, but nobody gets a plate until it is back. The carts are cut in the wrong place. They look free, but they hang together like on one rope.',
+            'Inga ellarum full plate order pannuranga: dosa, tea, juice. Edhavadhu kammiya irundha andha plate yaarukum vendam. So ovvoru order-kum Prakash ella vandi-kum poi, ellam kidaikura varaikum wait pannanum. Apram juice vandi la current illa. Tea-um dosa-um nalla thaan iruku, aana juice thirumba vara varaikum yaarukum plate kidaikadhu. Vandi ellam thappana edathula vettiyachu. Paaka thaniya theriyum, aana ore kayiru la kattina maari iruku.'],
+          ['Here every booking needs all three services, one after the other. It was built so that a booking without one of them does not count, so it waits. Then the reviews service is down. Tickets and seats are fine, but no booking is finished until it is back. The app is cut in the wrong place. The services look free, but they can only work together. This is called a distributed monolith.',
+            'Inga ovvoru booking-kum moonu service-um venum, onnu pinnadi onna. Adhula onnu illana kooda booking sellaadhu nu katti irukanga, so adhu wait pannum. Apram reviews service down. Tickets-um seats-um nalla thaan iruku, aana adhu thirumba vara varaikum endha booking-um mudiyala. App thappana edathula vettiyachu. Services paaka thaniya theriyum, aana onna irundha thaan vela seiya mudiyum. Idhuku peru distributed monolith.']),
         gain: facts(
           ['Each cart can change, stop and grow alone, and each friend works at their own speed.', 'Ovvoru vandi-um thaniya maaralam, thaniya nikkalam, thaniya valaralam. Ovvoruthar-um avanga speed la vela seiyalam.'],
           ['Each service can change, stop and grow alone, and each team releases when it is ready.', 'Ovvoru service-um thaniya maaralam, thaniya nikkalam, thaniya valaralam. Ovvoru team-um ready aana udane release pannalam.']),
@@ -94,7 +94,7 @@ export const typeGroups = [
     ],
   },
   {
-    title: 'Who keeps the data?',
+    title: 'Many pieces: who keeps the data?',
     types: [
       {
         id: 'shared', name: 'One book for all', tech: 'Shared database',
@@ -149,7 +149,7 @@ export const typeGroups = [
     ],
   },
   {
-    title: 'How do you get there?',
+    title: 'Many pieces: how do you get there?',
     types: [
       {
         id: 'fig', name: 'One part at a time', tech: 'Strangler fig pattern',

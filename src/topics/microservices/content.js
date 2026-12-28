@@ -72,12 +72,12 @@ export const steps = [
   {
     title: 'One order, two carts',
     shop: {
-      en: 'Some people order a set: a dosa and a tea. On the big cart, Gopal just handed the tea to Bhanu. Now Prakash must walk to the tea cart with a slip, and come back with the tea. In our picture, a set now takes twice as long, and a bit more. Then the tea cart has no power. Prakash waits there, and comes back with nothing. The customer gets only the dosa.',
-      ta: 'Sila per set order pannuvanga: oru dosa, oru tea. Periya vandi la Gopal tea-a apdiye Bhanu kaila kuduthuduvanga. Ippo Prakash oru slip-oda tea vandi-ku nadandhu poi, tea-oda thirumbi varanum. Namma padathula oru set-ku ippo double-ku mela neram aagudhu. Apram tea vandi la current illa. Prakash anga wait pannitu, verum kaiyoda varanga. Customer-ku dosa mattum thaan kidaikudhu.',
+      en: 'Some people order a set: a dosa and a tea. On the big cart, Gopal just handed the tea to Bhanu. Now the carts stand apart, so they need a helper, Prakash. He walks to the tea cart with a slip, and comes back with the tea. In our picture, a set now takes twice as long, and a bit more. Then the tea cart has no power. Prakash waits there, and comes back with nothing. The customer gets only the dosa.',
+      ta: 'Sila per set order pannuvanga: oru dosa, oru tea. Periya vandi la Gopal tea-a apdiye Bhanu kaila kuduthuduvanga. Ippo vandi ellam thani thaniya nikkudhu, so avangaluku oru helper venum, avanga peru Prakash. Avanga oru slip-oda tea vandi-ku nadandhu poi, tea-oda thirumbi varanga. Namma padathula oru set-ku ippo double-ku mela neram aagudhu. Apram tea vandi la current illa. Prakash anga wait pannitu, verum kaiyoda varanga. Customer-ku dosa mattum thaan kidaikudhu.',
     },
     computer: {
       en: 'To book, you need a seat and a ticket. In the monolith, one part just called the other, inside the same program. Now the seats service must send a request over the network, and wait for the answer. That is slower. And it can fail: the tickets service is down, so the seat is taken, but there is no ticket. How long to wait, and when to stop asking, comes later in “Timeouts and retries” and “Circuit breaker”.',
-      ta: 'Book panna oru seat-um oru ticket-um venum. Monolith la oru part innoru part-a ore program-kulla neraa kooptudum. Ippo seats service network vazhiya oru request anuppi, badhilukku wait pannanum. Adhu slow. Adhu fail-um aagalam: tickets service down, so seat eduthaachu, aana ticket illa. Evlo neram wait pannanum nu “Timeouts and retries”, “Circuit breaker” topic la paapom.',
+      ta: 'Book panna oru seat-um oru ticket-um venum. Monolith la oru part innoru part-a ore program-kulla neraa kooptudum. Ippo seats service network vazhiya oru request anuppi, badhilukku wait pannanum. Adhu slow. Adhu fail-um aagalam: tickets service down, so seat eduthaachu, aana ticket illa. Evlo neram wait pannanum, eppo kekuradha niruthanum nu “Timeouts and retries”, “Circuit breaker” topic la paapom.',
     },
   },
   {
