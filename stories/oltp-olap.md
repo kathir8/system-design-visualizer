@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Daily work and big reports
@@ -193,3 +193,60 @@ Things that are simpler than in real life, on purpose:
 - A new ride in strips takes 3 s. In a real column database the new row first waits in a small extra place, but the work is still there.
 
 For the checks: in `viewWords`, "line" is used in both views ("Line by line" is a name), and "cycle" too. Good words for the shop are Sudha, Gopi, Vasu, book, strip, sheet, desk, box, and for the computer database, row, column, warehouse, report, file, request. In `summary` In real life, Shop has "medal table", and `elt` In real life has "shopping app", so do not use "table" or "shop" without a word limit.
+
+## Problems of the Story checker, round 1
+
+1. `content.js` recap, "Tools people use" (en, ta). Rule 7 Facts. "For a data lake: **file storage such as Amazon S3**". S3 is object storage. The topic `object-storage` teaches this difference: its step 3 names shared drives "file storage", step 5 names "object storage", and its recap says "Amazon S3 ... are object storage". The learner gets the opposite here.
+
+2. `content.js` recap, "You may not need it when" (en, ta). Rule 7 Facts. "If **reports are only a little too slow**, a read replica from the Replication topic can be enough." A replica has the same rows in the same row storage, so one report still reads every row and takes about as long. What it helps with is the app, because the report no longer disturbs it. The sentence promises the wrong thing.
+
+3. `types.js` `lakehouse`, computer: good day, gain, real life (en, ta). Rule 7 Facts. "This lake has a list that names every file in it ... the same list leads to the photo", "The list also makes sure that a change is there completely or not at all", "keeps the videos and the scores ... **Delta Lake and Apache Iceberg are popular for such lists**".
+   - Delta Lake and Iceberg list only the data files of one table, not loose photos or videos (Iceberg `format/spec.md`, Delta `PROTOCOL.md`).
+   - A catalog finds the loose files. In Databricks, tables govern tabular data and "volumes" govern the other files (learn.microsoft.com/azure/databricks/volumes).
+   - "Completely or not at all" is true for the tables, not for the photos. Two different things are taught as one list.
+
+4. `types.js` `elt`, computer, gain against real life. Rule 7 Facts, and two sentences that contradict each other. Gain: "**No extra program is needed for the cleaning**" ("Clean panna innoru program vendam"). Real life of the same type: "Many people do this step with a **tool called dbt**". What is true is that no separate engine is needed, because the cleaning runs inside the warehouse.
+
+5. `types.js`, group "How does the new data get there?", and "Try it yourself". Rule 1: "Every type offered in 'Try it yourself' must be explained in the types section."
+   - Try it offers "in the evening, or each at once (**batch**, streaming)". The word "batch" is nowhere in `types.js`.
+   - The plan says that `etl` explains it, but `etl` explains the cleaning. `elt` and even `stream` can be combined with either. The choice "batch" has no type that names it, and no gain, cost or "choose it when".
+
+6. Plan, "Try it yourself", with lines and evening. Rule 1: the picture must match its words all the time. The last answer never comes.
+   - The question at 25 over 12 whole lines ends at 37. Only then are the 4 lines written, until 41. The question of 39 then needs 16 s, until 57. The loop ends at 46.
+   - With "lines, each at once" the question at 25 also takes 16 s, until 41, so the one at 39 is cut too.
+   - With many children it is 17 lines, which is longer still.
+
+7. Plan, "Try it yourself", with strips and evening. Lesson: "A live message that is gone before it can be read", and the plan's own "Each stays for at least 3 s". The answer to the question at 39 comes at 45.4 (16 rides x 0.4 s), or at 45.8 with many children. The loop ends at 46. The answer Pink and the green message "the answer has today in it" are seen for 0.6 s or 0.2 s.
+
+8. Plan, "Times": "Write a line into the big book: 1.0 s, **in lines and in strips**". Rule 1 (picture and words), and the lesson "if people can do something in one step but not in another, the words must say why".
+   - `columns` bad shows and says that writing one ride into strips takes much longer: 3.0 s, against 1.2 s in a line.
+   - `columns` cost says "Saving or changing one row at a time is slow".
+   - In steps 3, 5 and 8 and in `stream` good, one ride goes into five strips in 1.0 s, as quickly as into one line, and in `stream` even one single line at a time. The picture shows no cost of strips there, and no words say why.
+
+9. Plan, "Times" against step 2 and "Try it yourself". The numbers contradict each other. "A question reads the lines that are **finished** when it begins", but in step 2 Sudha reads **14** lines from 4.9 to 18.9. Two of them, H and N, are not finished: they get their hours only at 20.1 and 21.3. "Sudha: she reads from 6 to about 20" also counts two open lines. By the plan's own rule both would take 12 s. The Builder cannot follow both.
+
+10. Plan, `stream` bad: "The answer comes at **15.0**, not after 4.8 s". H's line arrives at 6.2 and is written until 7.2, so the reading begins at 7.2 with 13 finished rides. That is 5.2 s of reading and 3 stops (10.5, 11.7, 12.9), so 15.4. 15.0 is right only if 12 rides are read. Then the line that he has just written is left out, against the rule in "Times".
+
+11. Steps 2 and 3, the order of the days. "Is the story good?": does each step follow from the one before? Step 2 plays on **Day 4**, with H and N already in the book. Step 3 says "In the evening ... **The next day** he asks his own book", but it begins on the evening of **day 3**, without today's lines, and then the sign says **Day 4** again. The learner sees Day 4, then an evening, then "the next day", which is Day 4 again.
+
+12. Steps 7 and 8, the second shop and the desk. Lesson: "What was introduced in one step ... stays in the later steps, or the words say why not."
+   - Step 6 brings a second shop with Vasu (a second app) and the desk (ETL). In step 7 the big book has 16 rides, not the 17 of step 6: Vasu's two rides are gone and K's ride is back.
+   - In step 8 only Sudha's shop is there, and her sheet goes straight up, without the desk. The words do not say why.
+   - Step 8, computer, says "**as in our picture**: small requests go to **one** database", but step 6 has two.
+
+13. Step 7 against `lake` good. Two sentences about the same box contradict each other. Step 7, computer: "**Only the day** is written on them." `lake` good, computer, with "the things of step 7": "Each file has its day **and its kind** on it, so only the bills are opened." The plan puts only "Day 1" below each thing, so the learner cannot see "its kind on it" either.
+
+14. `types.js`, Tanglish. Rule 3: natural Tanglish, and spelling.
+   - `stream` gain, shop: "big book **la-um** iruku". All other topics, and this file too ("shop layum"), write "layum".
+   - `warehouse` bad, shop and computer: "yaar helmet eduthanga **nu-um** Sudha ezhudhuranga / app save pannudhu". A friend says "nu kooda". "nu-um" is glued on from the English "also".
+
+**What I checked, and where I saw it**
+
+- **Data mart** (a part of a warehouse for one team; marts can disagree): I opened Wikipedia, "Data mart", which says both. IBM, Oracle and Databricks say the same, but I saw those only in search results.
+- **Snowflake materialized views**: I opened Snowflake's own Terraform provider documentation on GitHub (`snowflake_materialized_view`, `CREATE OR REPLACE MATERIALIZED VIEW`). I saw docs.snowflake.com only in search results.
+- **BigQuery stores by column**: I opened Google's `spark-bigquery-connector` README on GitHub ("backed by a columnar datastore"). I saw the storage overview page only in search results.
+- **dbt** (transforms raw data inside the warehouse): I opened the dbt introduction page and README on GitHub.
+- All four facts are right as they are written, except the contradiction in problem 4.
+- **Types**: all 10 are commonly used and really different. Leaving out the star schema and HTAP is right. Only batch is missing (problem 5).
+- **Numbers**: I calculated the sums and the lines of children with my own script. The sums, who leaves, the longest waits and the end times are right, except for problems 6, 7, 9 and 10.
+- **Paths and sizes**: I checked these by hand from the plan's numbers, wide and phone. I found nothing over a name or a person, and nothing under the buttons. I did not measure the word widths in a browser again.
