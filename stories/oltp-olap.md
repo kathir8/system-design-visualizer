@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Daily work and big reports
 
@@ -140,7 +140,7 @@ Checked with a script for both boxes and both views: nothing overlaps, nothing i
 | Bubble ("Which colour?" 85. "How many children?" is 123, so on the phone on two lines, "How many users?" in Computer view too. "Only today?" 72) | x 68 to 170, y 8 to 60 | x 100 to 224, y 14 to 64 |
 | The photo of step 7 and `lakehouse` good | x 68 to 170, y 64 to 118 | x 100 to 224, y 72 to 146 |
 | Board: heading ("Hours by colour" 97), up to four bars of 20, or five of 18. Name 36, bar at most 40, number 21 | x 174 to 280, y 8 to 118 | x 20 to 262, y 154 to 280 |
-| Big book: title ("Data warehouse" 99, "Table format" 79) | x 26 to 166, y 126 to 142 | x 300 to 460, y 8 to 24 |
+| Big book: title ("Data warehouse" 99). In `lakehouse` the title is "List of the box" 89, in Computer view "Catalog" 47 | x 26 to 166, y 126 to 142 | x 300 to 460, y 8 to 24 |
 | Big book in lines: pictures 14, then six lines of 15, three pages of 112, 6 apart, five cells of 22 | x 26 to 374, y 142 to 248 | x 300 to 840, y 26 to 190, pages of 174, 9 apart |
 | Big book in strips: five strips of 19, name at the left ("Colour" 40), then 17 cells of 17 ("60" is 16) | names x 26 to 80, cells x 82 to 374 | names x 300 to 360, cells of 28 from x 364 |
 | List of the box: two columns of six ("Day 1 rides" 66, "Day 1 photo" 73) | same place, lines of 17 | same place, lines of 26 |
@@ -182,7 +182,7 @@ All ten combinations, calculated:
 | Gopi, strips, at once | few | 7.6 Blue | 30.6 Pink 14 | none | none | 36.6 |
 | Gopi, strips, at once | many | 7.6 Blue | 31.4 Pink 13 | none | none | 37.4 |
 
-With Sudha the sums are smaller, because the children who left had no ride. Rides that go up at once arrive at 8.5, 18, 19.6 (few) or 9, 10.2, 13.5, 14.7, 15.9 (many). In strips the last one is written at 22.6 or 24, before the second question. The first answer never has today in it, because no cycle is back yet when he begins.
+With Sudha the sums are smaller, because the children who left had no ride. Rides that go up at once arrive at 8.5, 18, 19.6 (few) or 9, 10.2, 13.5, 14.7, 15.9 (many). In strips the last one is written until 24 in both cases, before the second question. The first answer never has today in it, because no cycle is back yet when he begins.
 
 | The learner can | What breaks | How to fix it |
 |---|---|---|
@@ -194,7 +194,8 @@ With Sudha the sums are smaller, because the children who left had no ride. Ride
 The answer to the question in the words: Gopi at home, strips, each line at once.
 A changed control starts the loop again at its beginning.
 
-Live messages that are needed: all good, quick and with today (green, from the second answer until the end, at least 6 s); Sudha reads the whole book, and children wait or leave (red, let Gopi answer); nobody waits, but the answer takes long, because he reads whole lines (red, strips); the answer is quick, but today is not in it yet (red from the second answer until the third question, "each at once", or wait for the evening); the evening sheet is there, and the answer has today in it (green, from the third answer until the end, 6 s); Gopi writes a new line into strip after strip (green, at once 3 s). Each stays for at least 3 s.
+Live messages that are needed: all good, quick and with today (green, from the second answer until the end, at least 6 s); Sudha reads the whole book, and children wait or leave (red, let Gopi answer; from the first question until the last child who waited is served, at 20.1 or 19.2);
+no child is here now, but somebody gave up while Sudha read the whole book (red, let Gopi answer; from then until she begins to read again at 25.6); Sudha reads the whole book again, nobody is here now, but a child who came would have to wait (red, let Gopi answer; from 25.6 to 38.6); the answer is there and has today in it, but it took long, and somebody gave up before (red, let Gopi answer; from 38.6 until the end at 45.2). In Computer view the same with requests that failed. With few children it is one child, so these messages must not give a number or must use the real one; nobody waits, but the answer takes long, because he reads whole lines (red, strips); the answer is quick, but today is not in it yet (red from the second answer until the third question, "each at once", or wait for the evening); the evening sheet is there, and the answer has today in it (green, from the third answer until the end, 6 s); Gopi writes a new line into strip after strip (green, at once 3 s). Each stays for at least 3 s.
 No message may speak of Vasu, minutes, the desk, the box or a card.
 Everything that can be chosen is explained in the types `rows`, `columns`, `warehouse`, `batch` and `stream`.
 

@@ -402,7 +402,7 @@ export const typeGroups = [
         },
         cost: {
           shop: { en: 'Until the sheet comes, the big book does not know about today.', ta: 'Sheet vara varaikum, inaiku nadandhadhu big book-ku theriyadhu.' },
-          computer: { en: 'Reports are always some hours old. If the job fails one evening, the rows of a whole day are missing until it runs again.', ta: 'Report eppovum sila mani neram pazhasa thaan irukum. Oru naal saayandhiram adhu fail aana, marubadi odura varaikum andha naal muzhukka vandha row irukadhu.' },
+          computer: { en: 'Until the next batch comes, a report does not know about today. If the job fails one evening, the rows of a whole day are missing until it runs again.', ta: 'Adutha batch vara varaikum, inaiku nadandhadhu report-ku theriyadhu. Oru naal saayandhiram adhu fail aana, marubadi odura varaikum andha naal muzhukka vandha row irukadhu.' },
         },
         when: {
           shop: { en: 'It is enough to know tomorrow how today was.', ta: 'Inaiku epdi ponuchu nu naalaiku therinja podhum na.' },
