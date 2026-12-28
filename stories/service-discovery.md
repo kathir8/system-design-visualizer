@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Service discovery
@@ -249,3 +249,51 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Only Harbour: Stella, Anto, Das, Raja, Siva, Pandi, Rekha, Nancy, Meena, ice, cart, vandi, pole, board, slip, bell, mani, harbour, paper, fish, meen. Only computer: server, service, registry, address, request, copy, Orders, Payments, Booking, Refunds, DNS, TTL, sidecar, proxy, heartbeat, network, code, program. The words in `content.js` and `types.js` were checked with this list, both ways and in both languages.
 Who gets nothing in the picture, and the words say it: step 2, and the bad days of `self`, `counter`, `slip`, `mate` and `bell`.
+
+## Problems of the Story checker, round 1
+
+1. **Plan, step 9 (rule: the picture must match its words all the time).** "Every helper comes back with ice" / "No walk is for nothing". Stella's fifth walk (32.6) reads the board at 34.0 and sees 2 and 3. Her last ice was from 5, so Anto goes to Pole 2. He arrives at 35.6 and buys until 36.4, but Pandi says "Bye!" at 34.5 and rolls away at 35.7. So the cart leaves 0.1 s after Anto starts to buy.
+
+2. **Plan, step 9 (rule: the live numbers must be right).** "15" for "Ice brought". The walks are Stella 6 (0.6 to 40.6), Meena 5 and Zeenat 5. That is 16.
+
+3. **Plan, `mate` good (rule: the picture must match its words).** "Walks for nothing 0" and "Raja says bye at 14.6, gone 15.8". The plan says "The first ice comes from the lowest pole, if nothing else is said", so Zeenat gets 1 first and then 3. Her second walk (13.9) reaches Pole 3 at 15.7 and buys until 16.5, but Raja rolls away at 15.8. The last ice of Zeenat, or the times, must change.
+
+4. **Plan, `mate` bad (rules: the live numbers must be right; give the Builder the numbers).**
+   - The Computer text says "All requests of Booking must go through it, so they fail", but "Failed tries" stays at 0 for the whole scene. `counter` bad and `bell` bad change to "Failed requests" for this reason, this scene does not.
+   - "The same carts and times" does not fit "She gets nothing from 11.8 to 29.7" and "10". With the same times her walk at 27.8 comes back at 32.2. For 29.7 she must start at 25.3. The plan never says this, nor what happens to her calls at 11.8 and 19.8 (wait or fail).
+
+5. **Plan, live numbers in Shop view (rule: the picture must match its words).** "Walks for nothing counts each arrival where nobody is". In step 2 the number says 6, but Anto made only 3 walks for nothing. In `slip` bad it says 4, while the text beside it says "So twice he runs to two empty poles". In step 5 it goes to 3, although every walk brings ice. The number counts empty poles, not walks. "Failed tries" in Computer view is right.
+
+6. **Plan, `slip` good (rule: give the Builder the right numbers).** "Walks 0.6, each 5.4, last 27.6 (no walk after 22.2)" contradicts itself. With a walk at 27.6 there are 6 ices, but the table says 5. The last walk must be 22.2, and 27.6 is not a walk.
+
+7. **`types.js`, `visit` good, Computer (rule: the picture must match its words).** "When its database is back, it answers yes and gets requests again." In the scene the ice comes from 1, 5, 1, 5, 1. The "Yes" comes at 26.3 and the line is back at 27.0, but the last walk (32.6) goes to 1. Copy 1 never gets one request in the whole loop. The Tanglish says the same ("marubadi request vaangudhu").
+
+8. **"Try it yourself", messages 1, 2, 4, 5, 6, 7 and 14 (listed mistake: a message that asks the learner to do something the page does not allow at that moment).** "Tap an empty pole, and a cart comes", "Turn on the bells", "Let him read the board", "Open the board again", "Tap one".
+   - After each tap of a cart all poles, buttons and switches rest for 3 s, and after each tap of an empty pole for 4 s. The red message with its order appears exactly at the start of these 3 s.
+   - Message 1 still says "Tap an empty pole" for the 4 s in which the tapped cart already rolls in. Message 14 says "Tap one" while a cart rolls in and nothing can be tapped.
+   - All of this happens in the random games. The note "say what can be done after that, and never 'now'" does not solve it, because the sentences are orders.
+   - No word on the page tells the learner why a tap does nothing. The only sign is that things "look lighter".
+
+9. **"Try it yourself", message 5 (listed mistake: a message that is gone before it can be read).** "Before that write only 'still runs there'". The words change at the moment Anto has his ice from the other pole. If a cart is tapped just before that, the first wording stands for as little as 0.02 s, and often under 2 s. So "each message stays at least 4 s" is not true for the wording. The rule "as soon as he got ice once at the other pole" is also unclear: it is only true if his **last** ice came from the other pole. If he once had ice there but the last ice came from the pole that is now empty, he tries the good pole first, and "tries it first" is false.
+
+10. **`types.js`, `typesIntro` (rule: say which types are used together and what the difference is).** "Three questions, and one answer from each" / "You choose one answer from each group, and they work together."
+    - `boss` contradicts it: Nancy also notices the empty pole herself ("She passes the empty pole, and it is wiped"), with no bell and no question from Das. So with `boss` the third question is already answered.
+    - `slip` and `mate` stand beside `self` as if they were something else, but in both the caller's side picks the copy, so they are kinds of client-side discovery. Only the plan says this for `mate`, and no word on the page says it.
+    - No real set is named, although the examples have the parts: Eureka is `self` + `tell` + `bell`, and Kubernetes is `counter` + `boss` + `visit`. The learner only sees Kubernetes as the example of four different types.
+
+11. **`types.js`, `slip` good, Computer (rule: facts).** "Orders asks for a name and gets the addresses". This is the wrong way round. Orders knows the name and asks for the addresses, as step 3, the recap ("You ask with a name") and the IP address and DNS topic ("Your phone sends the name") say. The Tanglish has the same mistake: "Orders oru per kekudhu".
+
+12. **`types.js`, `mate`, "In real life", Shop (rule: real-life examples should be things people in India know).** "A big wedding hall that gives every family its own guide." Wedding halls do not do this, so it is an invented example and nobody can recognise it.
+
+13. **`types.js`, `bell`, "In real life", Computer (rule: very basic words, say what the word means).** "In etcd an address can have a lease that ends if nobody renews it." "Lease" and "renews" are never explained, and a ten-year-old does not know them. The Tanglish also uses "lease" and "renew" without an explanation.
+
+14. **Tanglish (rule: sound like a friend, and the lesson "who cannot do something takes -aala").**
+    - `mate` bad, Shop: "Meena vera yaaraiyum anuppa mudiyadhu" needs "Meena-aala", or "anuppa koodadhu", because the English says "may not".
+    - `counter`, "Choose it when", Shop: "ellarukum board padika solli tharadhu mudiyadhu na" is wrong. It is "solli thara mudiyadhu", as `boss` has it.
+    - Quiz question 2: "mani satham nindhuchu" is a spelling mistake for "ninnuduchu" (stopped).
+
+15. **Plan, Sizes and People table (rule: give the Builder the right facts).** "Only one stands at a time, except in step 7 at 30". In `slip` bad two bubbles stand together twice: "Bye!" of Pandi (7.6 to 8.8) with "Bye!" of Raja (8.2 to 9.4), and "Ice at 2!" (from 12.8) with "Ice at 5!" (from 13.4). When the learner opens the cover in "Try it yourself", up to five stand together. They do not overlap, but a Builder who draws only one bubble will lose some.
+
+**Not fully checked:** microservices.io is blocked here, so its pattern pages were not read. I opened the Istio page on GitHub (1.22 is right), the Spring page on GitHub, and parts of the Kubernetes DNS and Consul DNS pages. The Eureka wiki pages gave me no text. The other facts I checked only from my own knowledge, and found nothing wrong in them.
+
+I calculated the moving helpers of step 9, `self` and `mate` in 0.01 s steps, on phone and wide, and they never overlap. For the rest of the sizes I only compared the numbers in the table. I did not measure text widths or calculate the rolling carts.
