@@ -21,6 +21,14 @@ const lostBefore = (s, time) => at(s, 'lost').every((l) => l.at < time)
 const lastOpen = (s) => Math.max(...at(s, 'open').map((l) => l.at))
 const goneEarly = (s) => at(s, 'sit').every((l) => !at(s, 'home').some((h) => h.i === l.i && l.at > h.at && !at(s, 'call').some((c) => c.i === l.i && c.at > h.at && c.at < l.at)))
 
+// The line really grows from second `from` to second `to`: it is longer than `span` seconds before, all the time,
+// and at the end at least `by` more wait than at the start.
+const grows = (s, from, to, by, span = 6) => {
+  const seen = s.lengths.slice(Math.floor(from), Math.floor(to) + 1)
+  return seen.every((n, k) => k < span || n > seen[k - span]) && (s.clock < to + 1 || seen.at(-1) - seen[0] >= by)
+}
+const longest = (s) => Math.max(...s.lengths)
+
 export const claims = {
   steps: [
     [
@@ -30,19 +38,19 @@ export const claims = {
     ],
     [
       { says: 'Rani calls only one artist', test: (s) => tables(s) === 1 && noScooter(s) },
-      { says: 'The line gets long', from: 12, test: (s) => s.waiting >= 6 && busy(s, 0) },
+      { says: 'The line gets long', from: 12, test: (s) => s.waiting >= 6 && busy(s, 0) && grows(s, 2, 14, 6) },
       { says: 'some people give up and leave', from: 16, test: (s) => s.lost > 0 && s.time - s.lostAt < 4 },
     ],
     [
       { says: 'When more than two people wait for each artist, she phones one more.', test: (s) => callsByRule(s) && (s.clock < 14 || at(s, 'call').length >= 1) },
       { says: 'The new artist comes by scooter and opens a table.', test: (s) => opensAfterCall(s) && (s.clock < 40 || tables(s) === 4) },
-      { says: 'the line never gets very long', test: (s) => served(s) && s.waiting <= 3 * tables(s) + 5 && !at(s, 'home').length && s.people.every((p) => !s.sad(p)) },
+      { says: 'the line never gets very long', test: (s) => served(s) && s.waiting <= 3 * tables(s) + 5 && longest(s) <= 8 && !at(s, 'home').length && s.people.every((p) => !s.sad(p)) },
     ],
     [
       { says: 'Rani phones more artists right away.', test: (s) => s.clock < 6 || at(s, 'call')[0].at - at(s, 'group')[0].at < 2 },
       { says: 'they are still on the road, and only one table is open', test: (s) => s.clock >= s.first('open') || tables(s) === 1 && (s.clock < 9 || s.coming === 4) },
       { says: 'Some people do not want to wait and leave.', test: (s) => lostBefore(s, s.first('open')) && (s.clock < 12.2 || at(s, 'lost').length >= 4) },
-      { says: 'When the artists are here, the line gets short again.', test: (s) => s.clock < 17 || tables(s) === 5 && s.waiting <= 3 },
+      { says: 'When the artists are here, the line gets short again.', test: (s) => s.clock < 17 || tables(s) === 5 && s.waiting <= 3 && longest(s) >= 10 },
     ],
     [
       { says: 'When nobody waits, Rani lets one artist go home, then the next.', test: (s) => at(s, 'home').every((h) => h.line === 0) && s.slots.filter((t) => t?.phase === 'closing').length <= 1 && (s.clock < 20 || tables(s) === 1) },
@@ -57,8 +65,8 @@ export const claims = {
     [
       { says: 'at least 1, at most 5', test: (s) => tables(s) >= 1 && tables(s) + s.coming <= 5 },
       { says: 'nobody comes, but one artist is there for the first person', test: (s) => s.clock > 5 ? at(s, 'walk').length < 1 || at(s, 'walk')[0].waited < 0.1 : tables(s) === 1 && !s.people.length },
-      { says: 'All five tables are full, and the line still grows.', test: (s) => s.clock < 24 || tables(s) === 5 && s.waiting >= 7 },
-      { says: 'some people leave', test: (s) => at(s, 'lost').every((l) => l.at > lastOpen(s) && at(s, 'open').length === 4) && (s.clock < 32 || at(s, 'lost').length >= 1) },
+      { says: 'All five tables are full, and the line still grows.', test: (s) => at(s, 'open').length < 4 || tables(s) === 5 && s.slots.every((t) => t.guest || s.waiting === 0 || s.line[0].phase === 'come') && lastOpen(s) < 22 && grows(s, lastOpen(s), 46, 10) },
+      { says: 'some people leave', test: (s) => at(s, 'lost').every((l) => l.at > lastOpen(s) && at(s, 'open').length === 4) && (s.clock < 38 || at(s, 'lost').length >= 1) },
     ],
     [
       { says: 'only Rani’s grandmother can make more, one cone at a time', from: 8, test: (s) => s.cones.for !== null && s.slots.filter((t) => t?.cone === 'bring').length <= 1 },
@@ -156,7 +164,7 @@ export const claims = {
       ],
       bad: [
         { says: 'she must close the table while she changes it. Nobody can sit down', test: (s) => tables(s) === 1 && (s.slots[0].phase !== 'changing' || !s.slots[0].guest) && (s.clock < 12 || at(s, 'change').length === 1) },
-        { says: 'some people leave', test: (s) => at(s, 'lost').every((l) => l.at > s.first('change')) && (s.clock < 20 || at(s, 'lost').length >= 2) },
+        { says: 'the line grows, and some people leave', test: (s) => at(s, 'lost').every((l) => l.at > s.first('change')) && grows(s, s.first('change'), 16, 4) && (s.clock < 20 || at(s, 'lost').length >= 2) },
       ],
     },
     room: {
@@ -168,7 +176,7 @@ export const claims = {
       bad: [
         { says: 'she must stand and wait until the room is clean', test: (s) => s.room.state !== 'opening' || (s.slots[3].phase === 'door' && !s.slots[3].guest) },
         { says: 'That takes longer than her way to the shop.', test: (s) => s.clock < 31 || s.first('roomOpen') - s.first('door') > s.first('door') - s.first('call') + 1 },
-        { says: 'The line grows, and some people leave.', test: (s) => at(s, 'lost').every((l) => l.at > s.first('call')) && (s.clock < 29 || at(s, 'lost').length >= 2) },
+        { says: 'The line grows, and some people leave.', test: (s) => at(s, 'lost').every((l) => l.at > s.first('call')) && grows(s, 8, 24, 8) && (s.clock < 29 || at(s, 'lost').length >= 2) },
       ],
     },
   },

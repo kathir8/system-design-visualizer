@@ -76,7 +76,7 @@ export const steps = [
     },
   },
   {
-    sim: { tables: 1, hand: 3, rate: [[0, 0], [5, 0], [5, 0.3], [7, 0.1], [9, 1.7], [60, 1.7]], first: 0.99, patience: 7.5, rule: { kind: 'line', per: 2, timer: 6 }, loop: 48, cut: true, show: ['limits', 'timer', 'sky'], day: [[0, 'Morning'], [8, 'Evening']] },
+    sim: { tables: 1, hand: 3, rate: [[0, 0], [5, 0], [5, 0.3], [7, 0.1], [9, 1.7], [15, 1.7], [16, 1], [20, 1], [21, 2.2], [60, 2.2]], first: 0.99, patience: Array.from({ length: 90 }, (_, k) => (k > 24 && k % 5 === 4 ? 7 : 26)), rule: { kind: 'line', per: 2, timer: 6 }, loop: 48, cut: true, show: ['limits', 'timer', 'sky'], day: [[0, 'Morning'], [8, 'Evening']] },
     title: 'Never less than one, never more than five',
     shop: {
       en: 'Rani writes two numbers on the wall: at least 1, at most 5. In the morning nobody comes, but one artist is there for the first person. In the evening a very big crowd comes. All five tables are full, and the line still grows. Rani cannot pay for more artists, so some people leave.',

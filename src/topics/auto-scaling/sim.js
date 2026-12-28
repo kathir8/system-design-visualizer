@@ -51,6 +51,7 @@ export class Sim {
     this.clock = 0
     this.log = [] // what happened in this round: { what, at, i, id }
     this.people = []
+    this.lengths = [0] // how many waited after each second of this round
     this.riders = [] // artists on their way home
     this.slots = noTables(cfg.slots ?? MOST)
     for (let i = 0; i < cfg.tables; i++) this.slots[i] = this.table('open')
@@ -137,6 +138,7 @@ export class Sim {
     this.seat()
     this.decide(dt)
     this.pay()
+    if (this.clock >= this.lengths.length) this.lengths.push(this.waiting)
     this.watchMood(dt)
   }
 
