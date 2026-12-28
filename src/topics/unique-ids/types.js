@@ -168,7 +168,7 @@ export const typeGroups = [
             'Ippo tag la mudhalla neram, apram adhirshtathula varra rendu digit. Tara marubadiyum maratha ellam book la ezhudhuranga. Neram munnadi thaan pogum, so pudhu maram pazhaya page ku pogadhu. Inga adhu eppovum kadaisi page la thaan varudhu. Andha page full aana, oru kaali page edutha podhum. Page-a pirikave vendam.'),
           computer: words(
             'Now the ID starts with the time, and then comes a random part, here two digits. The database saves the bookings in the order of the IDs again. The time only goes up, so a new booking hardly ever belongs on an old page. Here it is always the last page. When that page is full, the database takes an empty one. In our picture there is no page split.',
-            'Ippo ID la mudhalla neram, apram oru random paadhi, inga rendu digit. Database marubadiyum booking ellam ID order la save pannudhu. Neram munnadi thaan pogum, so pudhu booking pazhaya page ku poradhu romba arudhu. Inga adhu eppovum kadaisi page la thaan varudhu. Andha page full aana, database oru kaali page edukum. Namma picture la page split-e illa.'),
+            'Ippo ID la mudhalla neram, apram oru random paadhi, inga rendu digit. Database marubadiyum booking ellam ID order la save pannudhu. Neram munnadi thaan pogum, so pudhu booking pazhaya page ku poradhu romba aridhu. Inga adhu eppovum kadaisi page la thaan varudhu. Andha page full aana, database oru kaali page edukum. Namma picture la page split-e illa.'),
         },
         bad: {
           shop: words(
@@ -179,7 +179,7 @@ export const typeGroups = [
             'Inaiku mudhal booking-ku oru gift. Namma picture nerathai nimishama thaan ennudhu, moonu server-um ore nimishathula save pannudhu: mudhalla A, apram B, apram C. ID la neram onnu thaan, so random paadhi thaan order-a mudivu pannudhu. C oda ID mudhalla varudhu, gift thappana booking-ku pogudhu.'),
         },
         gain: {
-          shop: words('Nobody is asked, and a later time means a newer tree.', 'Yaaraiyum kekka vendam, neram apram na adhu pudhu maram.'),
+          shop: words('Nobody is asked, and a later time means a newer tree.', 'Yaaraiyum kekka vendam, tag la late-ana neram irundha, adhu pudhu maram.'),
           computer: words('Nobody is asked, no server needs a number, and saving into a big table stays quick.', 'Yaaraiyum kekka vendam, server-ku number-um vendam, periya table la save pannuradhum fast-a irukum.'),
         },
         cost: {

@@ -73,7 +73,7 @@ export const steps = [
     title: 'Time, who, and count',
     shop: {
       en: 'Luck does not tell you which tree is old and which is new. So the groups write three things on the tag: the time, the letter of the group, and a count. The second tree of Group A at 10:01 gets “10:01 A 2”. In the next minute the count starts at 1 again. No tag comes twice, nobody asks Tara, and a later time means a newer tree.',
-      ta: 'Adhirshtathula vandha number-a paatha, edhu pazhaya maram, edhu pudhusu nu theriyadhu. So group ellam tag la moonu vishayam ezhudhuranga: neram, group oda letter, apram oru count. 10:01 ku Group A oda rendavadhu marathuku “10:01 A 2”. Adutha nimisham count marubadi 1 la irundhu. Endha tag-um rendu thadava varadhu, Tara kitta yaarum kekka vendam, neram apram na adhu pudhu maram.',
+      ta: 'Adhirshtathula vandha number-a paatha, edhu pazhaya maram, edhu pudhusu nu theriyadhu. So group ellam tag la moonu vishayam ezhudhuranga: neram, group oda letter, apram oru count. 10:01 ku Group A oda rendavadhu marathuku “10:01 A 2”. Adutha nimisham count marubadi 1 la irundhu. Endha tag-um rendu thadava varadhu, Tara kitta yaarum kekka vendam, tag la late-ana neram irundha, adhu pudhu maram.',
     },
     computer: {
       en: 'A random ID does not tell you which booking is old and which is new. So the servers put three things together: the time, the letter of the server, and a count. The second booking of Server A at 10:01 gets “10:01 A 2”. This is called a Snowflake ID. A real one counts in thousandths of a second, has a number for each server, and packs it all into one long number.',
@@ -94,8 +94,8 @@ export const steps = [
   {
     title: 'You use this every day',
     shop: {
-      en: 'Today is the big planting day. Each group plants almost one tree every second. When a field is full, the group goes on to the next one. In less than a minute there are more than a hundred trees. Nobody runs to a table and no tree waits, and still no number comes twice.',
-      ta: 'Inaiku periya maram nadura naal. Ovvoru group-um kitta thatta second-ku oru maram nadranga. Oru field full aana, adutha field-ku poidranga. Oru nimishathukullaye nooru marathuku mela aagiduchu. Yaarum table-ku oda vendam, endha maramum wait pannala. Appavum endha number-um rendu thadava varala.',
+      en: 'Today is the big planting day. Each group plants one tree after the other, with hardly a break. When a field is full, the group goes on to the next one. In the end there are more than a hundred trees. Nobody runs to a table and no tree waits, and still no number comes twice.',
+      ta: 'Inaiku periya maram nadura naal. Ovvoru group-um onnu pinnadi onna, kitta thatta niruthaama nadranga. Oru field full aana, adutha field-ku poidranga. Kadaisila nooru marathuku mela aagiduchu. Yaarum table-ku oda vendam, endha maramum wait pannala. Appavum endha number-um rendu thadava varala.',
     },
     computer: {
       en: 'It is midnight on New Year, and lakhs of people send a wish. It is the same when everybody books a train for Deepavali. Many servers save at the same moment, and each one makes its own IDs. No server has to ask, no booking waits, and still no ID comes twice. In a chat app, such an ID also helps to keep the messages in the right order.',
