@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Service discovery
 
@@ -151,6 +151,8 @@ At the start: one stall, the paper with 1 and 3, R1, S3. The next walk begins 1 
 - "Paper" and "Board" start Anto again at home, with a normal face. The carts stay. With "Board" all carts that stand there are on the board at once, and the slip has the same numbers. The cover is off.
 - When the bells are turned on, the bar of a number without a cart starts at two thirds, so it is wiped after 4 s. All other bars start full.
 - When the board is covered while Anto reads, he goes on with his slip.
+- **A cart arrives while Anto waits at that pole ("Nobody"):** the word goes away, and he buys from the moment the cart stands (0.8 s), and walks home with ice. He never leaves a standing cart with nothing. If a cart is already rolling to this pole when he comes, "Stops for nothing" goes up only if he leaves before it stands. In all other cases it goes up when he comes, as in the story.
+- **The board is covered and the slip has no number:** Anto stays at home with a red face and does not walk. Each second he looks at the slip again. When the board is open again, he goes to it at his next look. If the board is covered while he reads and the slip is empty, he walks home with nothing (0.6 s) and then does the same. Message 1 or 6 is there all this time.
 - The four numbers are the same as in the story. "On the board" is "On the paper" or, while the board is covered, "On the slip".
 
 Live messages. The list in use is the paper, or the board, or the slip while the board is covered. A number is old when no cart stands there. The first line that fits is shown.
@@ -176,7 +178,7 @@ Each message has only this one wording, and it never changes while it stands. "W
 "Still runs there" in 5 does not say that he goes there first, because that depends on where he got his last ice.
 
 All settings were calculated for 160 s each (32 sets of poles, paper or board, bells, cover before or after the change): ice is missing for ever only under 1, 4 and 6. Under 5 and 7 half of the poles that he reaches are empty, or a part of them. Under 9 to 14 there is never an empty walk.
-A script played 10,000 random games of 110 s with up to 14 changes at any moment, and looked at each 0.02 s: no green message stands beside a red face, "Nobody", empty hands, or a walk to an empty pole. He never buys from a cart that rolls. When the learner does nothing, each message, with its one wording, stays at least 4 s.
+A script played 10,000 random games of 110 s with up to 14 changes at any moment, and looked at each 0.02 s: no green message stands beside a red face, "Nobody", empty hands, or a walk to an empty pole. He never buys from a cart that rolls, never leaves a standing cart with nothing, and never walks with an empty slip. When the learner does nothing, each message, with its one wording, stays at least 4 s.
 
 ## Sizes
 
