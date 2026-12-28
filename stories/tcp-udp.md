@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # TCP and UDP
@@ -187,3 +187,26 @@ For the checks: in `viewWords` use whole words. The Tanglish "ther" (temple car)
 - **`stories/IDEAS.md`:** sure and in order, fast with some loss, and ports are all taught.
 - **Level 1:** easy enough.
 - **"A registered letter" (`tcp`, In real life, shop):** India Post joined Registered Post into Speed Post on 1 September 2025. I could not confirm in an official source whether a signed "registered" letter can still be sent. The Writer should check it, or say "Speed Post".
+
+## Problems of the Story checker, round 2
+
+All 12 old problems are fixed, in both languages and both views. The changed step 8 brings two new ones, both in the plan.
+
+1. **stories/tcp-udp.md, sizes, step 8** (Rule 6; "a label on top of another label", which `npm run check` refuses). "In step 8 the windows stand at y 300 to 364, the heap below at y 372 to 454."
+   - The street is above the windows. Together the three windows are 354 wide in a box of 380, with gaps of only 12. In part 1 every plane is 72 wide and flies to the heap below them.
+   - So each plane with "House 12" flies over a window, and probably over its number or name. No path is given that avoids this. The place of the door, the sign "House 12" and Dev's long speech bubble is not given for the phone either.
+
+2. **stories/tcp-udp.md, step 8, column "In the computer"** ("Do Shop and Computer show the same thing"; the picture must match its words). "Three programs: 443 Website, 25 Mail, 53 DNS. Part 1 only the IP address, part 2 with the port"
+   - The new parts exist only for the balcony: the closed curtains, and from 9 to 10.8 Dev who "calls the three numbers". The plan does not say what these are in Computer view.
+   - If the program calls out its port there, the words never explain it, and it is not how it works. The usual port numbers are known before, as the text itself says ("Websites usually use port 443"). The plan must say what the learner sees in Computer view at that moment.
+
+**Your questions, no problem found**
+- **Steps 1 to 7 with the closed curtains:** they still fit. Dev was on his balcony there, where Kayal could see him. Step 8 says that he is now in his room, and why she cannot aim.
+- **Step 6:** the Writer is right. The car is 4 or more posts behind from 11.2 to 16.2 and from 21.2 to 26.2, so 10 s of 32, about 31%. My 36% was wrong: it is the share of the 27.8 s from the first plane on, not of the whole loop.
+- **Other new sizes:** the arithmetic is right for the heap, the pile, the two rows in `quic` and the planes with words.
+- **"Try it yourself":** a light wind takes page 3 and a strong wind takes pages 2 and 5, and 15 s for the story is right. For car + careful + light wind I get about 63 to 65%, not 77%. "Most of the time" stays true, and the plan already tells the Builder to measure again.
+
+**QUIC sources**
+- I could not open the study or the Chromium blog either. Both are blocked here (403). In round 1 I knew them only from search results and should have said so. The Facts table should not say more than that.
+- I could open https://blog.cloudflare.com/http3-usage-one-year-on, a public source. It says that between about 23% and 30% of the requests it measured in 2022 used HTTP/3, which runs on QUIC. That supports wide use of QUIC, but it does not name Google or Facebook as websites that use it.
+- The draft about starting QUIC and TCP nearly together opens, and it does cover both.
