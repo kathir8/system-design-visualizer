@@ -1,0 +1,129 @@
+State: written
+Round: 1
+
+# API gateway
+
+Folder: `src/topics/api-gateway/`. Words: `content.js` and `types.js`. The Builder adds every `sim:`, `labels` and `moods`.
+
+## The story
+
+Sumathi wants to know the marks, the fees and the bus time of her daughter Nila, so she walks to three rooms at school and shows her parent card three times.
+Then a new teacher in one room does not look at the cards, and a stranger gets the marks of Nila.
+So the school closes the doors to the road and opens one window at the gate, where Geetha checks the card once, counts the slips, sends helpers to the right rooms, and puts three answers on one sheet.
+
+Why it differs from the nearest topics: in "Proxy and reverse proxy" Selvi's desk hides rooms that change places, and opens locks. That part is only step 3 here, in one sentence. In "Load balancer" all counters do the **same** work, and the question is which one is free.
+In "What is an API" the question is how to ask one shop. Here the rooms do **different** work, and the new ideas are: check who comes once for all, count for each person, join several answers, and what does **not** belong at the window.
+HTTPS locks and moving rooms are left out, because "Proxy" shows them. Rate limiting, tokens and microservices have own topics later, so here is only one step or one word for each.
+
+The view button and the headings say **School** and "In the school".
+
+## People and places
+
+| In the school | In the computer | Notes |
+|---|---|---|
+| Three rooms: Marks (star), Fees (coin), Bus (bus), each with one teacher and a small tray | three services with these names | Same picture and colour for a kind in both views, on the room and on each slip |
+| A parent with a card | a phone with a token (a small key sign) | Sumathi and the father of Varun have a name label where they are named. The others have none |
+| The stranger, grey clothes, **no** card in the hand | a request without a token, in grey | Never drawn with a card, except the old white one in `team` bad |
+| A slip | a request | After the check in step 4 the name of the parent stands on it |
+| Geetha at the gate window, with a list on the wall | the API gateway, with its list of routes | From step 3 on. Before that no window and no gateway in the picture |
+| Helpers who run in the yard | requests on the short way inside | Enough of them all the time. Nobody ever waits for a helper |
+| The long road outside | the mobile network | |
+| The answer: a small paper. The sheet: one paper with three fields | an answer, a joined answer | The three fields fill one by one |
+
+Phone layout (drawing 380 wide, for a 320 px phone): the three rooms side by side at the top, 116 units each. The yard with the helpers in the middle. The window below it, full width. The line of parents at the bottom, in two rows of seven. Put no name label on a helper.
+Wide layout: line on the left, window in the middle, the rooms one above the other on the right. With a fourth room or two windows (types) the four rooms are 88 units each, only sign and name.
+
+Speeds, when a row says nothing else: Geetha needs 0.4 s for a slip, a helper runs 0.8 s each way, a room needs 1 s for a slip and does one at a time. A parent who gave the slip steps aside, so only slips that are not taken yet make the line long.
+
+## Steps
+
+| Step | The one new idea | In the school, what moves | In the computer | True all the time |
+|---|---|---|---|---|
+| 1 | Each room does the same check again | Sumathi and two other parents go round the three rooms (1-2-3, 2-3-1, 3-1-2), so that nobody waits. In each room: card check 1.5 s (a magnifying glass over the card), answer 0.6 s, walk 1.2 s. Counters "Cards checked" and "Answers" | Three phones, each sends to three addresses, one after the other | Every answer has its own check before it. A check lasts longer than an answer. Per parent three checks in one round. Nobody leaves without an answer |
+| 2 | One place that forgets is enough | The new teacher in Marks answers at once, without the glass. Every 8 s the stranger comes from the road to Marks and gets the marks of Nila (red mark on this answer). First time at 3 s. The parents go on as in step 1 | A small tag "new code" at Marks | Fees and Bus check every card. Marks checks none. The stranger always gets the answer, and only from Marks |
+| 3 | One place to go to, and it knows the way | The doors to the road are shut, with a bar. A parent every 1.6 s at the window, kinds in turn. The helper runs to the room, the answer comes back the same way to the window | Name: API gateway | Nobody outside ever gets nearer than the window. Each slip goes to the room of its kind. Each answer comes back through the window. Show **no** check in this step, and no stranger |
+| 4 | Check once, for all rooms | Glass at the window (0.4 s), the name appears on the slip. The rooms have no glass any more and answer in 0.6 s. A parent every 1.4 s, every sixth is the stranger | 401 at the gateway | No slip of the stranger is ever behind the window. Each slip in the yard has a name. The rooms never check. "Cards checked" goes up by one for each parent |
+| 5 | Count for each person | All slips are for Marks. Part 1, 0 to 12 s, no rule: the father of Varun a slip every 0.8 s, others one every 2.5 s. 1.65 come and 1 is done each second, so the tray is at about 8. Part 2, 12 to 36 s: a board "3 for each card" with three dots for each card and a clock that needs 20 s for a round, starts at 12 s. His first three pass (tray at most about 10), then he is sent away, and tries again every 2.5 s. After that 0.4 to 0.55 come each second, so the tray has 0 to 2 at about 28 s. The dots are free again at 32 s. Loop 36 s | 429 at the gateway | His slips have an own colour edge, and are more than half of the tray after 5 s in part 1. In part 2 never more than three of his slips pass in one round of the clock. Nobody else is ever sent away |
+| 6 | One question for everything, asked inside at the same moment | Road 1.6 s each way. Part 1, 0 to 16 s: Sumathi comes three times (marks, fees, bus), about 5 s each. Part 2, 16 to 32 s: one slip with three signs, three helpers start at the same moment, rooms need 1, 1.6 and 1.3 s, the fields of the sheet fill one after the other, she walks home. Counter "Trips": 3, then 1. Two other parents may do the same, later by 3 s | "Requests over the mobile network": 3, then 1. The name: aggregation | The sheet leaves the window only when all three fields are full. In part 2 the three helpers always start together |
+| 7 | Do not wait for ever | The door of Fees is shut all the time. A parent with one slip every 2.5 s. The helper at Fees stands at the door. A small clock at the window: after 3 s he is called back, "Ask later" is written in the field Fees, and the sheet goes out | Fees grey, "down". Timeout | No sheet ever has a fee on it, all have marks and bus time. Each parent gets a sheet, about 3.5 s after the slip. While one sheet waits Geetha takes the next slips |
+| 8 | What does **not** belong there | A parent every 1.2 s, kinds: fees, bus, fees, marks. Start with 2 in the line. Part 1, 0 to 16 s: for each fees slip Geetha needs 3 s more (thick book, numbers). About 0.83 come and 0.53 leave each second, so the line is about 7 at 16 s. Part 2, 16 to 32 s: the book is carried to the Fees room, that teacher needs 1.5 s for it. The window takes 2.5 a second, the line is gone at about 21 s | A box "Fee sums" in the gateway, then in the Fees service | In part 1 the line grows (compare over 5 s) and there are always people in it who do not want fees. In part 2 the book is never at the window. Nobody leaves |
+| 9 | Where you meet it, and why there are two | Two windows, two lines. A parent every 0.7 s with one slip for all three, and **three** teachers in each room. Geetha finishes the slip in her hand, goes for tea from 12 to 24 s, her line moves over to Salma. Loop 36 s | Two gateways, one stops. A food app: name, orders, offers | Each parent gets a full sheet. At least one window is always open. Nobody is turned away, and the lines never have more than 4 together after a few seconds |
+
+Steps 1 and 2 have no window. From step 3 on the doors to the road stay shut. From step 4 on the check is always at the window.
+Step 9 in Computer view: the three services are called Name, Orders and Offers in the words. The labels in the picture follow the words in this step.
+
+## Types
+
+Group 1 is what a gateway does (one can do all four), group 2 is how many there are. BFF from the list of the owner is the type `own`.
+Rate limiting is inside `check`. Left out on purpose: service mesh and sidecars (they are about services that talk to each other, and are planned for "Service discovery"), and "cloud service or own machine", because no picture shows a difference.
+
+| Type and day | The one idea | What moves (in the computer the same with requests) | True all the time |
+|---|---|---|---|
+| `route` good | It looks at the slip and knows where to go | Marks has two teachers, "Old form" and "New form". A parent every 1.6 s, two old forms, then a new one. All want marks | An old form is never at the new teacher, and the other way round. Everybody gets an answer |
+| `route` bad | What is not on the list does not exist | Four rooms, Food is open, the teacher sits there. A parent every 1.6 s, every third wants Food and gets a red "Not on my list" at the window | Food never gets a slip. All others get an answer. The list has three lines |
+| `check` good | One rule guards all, also a new one | A parent every 1.4 s, every sixth is a stranger. Dots for each card. At 8 s Food opens and gets its line in the list, after that slips go there too. The first stranger after 8 s asks for Food. Loop 30 s | No slip without a card behind the window. No room ever checks |
+| `check` bad | Who you are is checked, what is yours is not | Marks slips with "from" and "about": two child signs, say a kite for Nila and a ball for Varun. A parent every 2 s, every fourth is the father of Varun with a slip about the kite. He gets the marks of Nila, red mark | His card is checked and good. The room looks at no name. All other slips are about the own child |
+| `join` good | One trip | A parent every 3 s, one slip for all, rooms need 1, 1.2 and 1.4 s | Three helpers for each slip start together. Each sheet is full. One trip for each |
+| `join` bad | As slow as the slowest | A parent every 6 s, Bus needs 5 s. Marks and fees are on the sheet after about 3 s, bus after about 7 s. Every third parent has a bubble "Only marks" and still waits | The sheet with two full fields lies on the table for more than half of the time. No timeout here (its time is 10 s) |
+| `translate` good | Two languages | A parent every 2 s, all want fees. A slip has the tag "Hindi", at the window it gets the tag "Tamil", the answer the other way round. Computer: "JSON" and "XML". The window needs 1 s for each way | No "Hindi" ever in the yard or the room, no "Tamil" ever in the hand of a parent |
+| `translate` bad | A new part gets lost | The same, but the answer of the room has two lines ("₹900", "Last day: Friday"). At the window the second line stays behind and falls into a basket | Every answer in the yard has two lines, every answer outside has one. No red alarm at the window, because nobody notices |
+| `one` good | One change for all | A parent every 1.6 s. All have a white card in the hand and the new blue one in the pocket. At 10 s Geetha turns her board from white to blue, and from then on they show blue. Loop 26 s | Before 10 s only white, after only blue. The board is changed once, the rooms not at all. Nobody is sent away |
+| `one` bad | One crowd stops all | Rain. Window 1 s for a slip. Bus parents every 0.95 s, others every 2.4 s, all in one line. Start with 2, 1.47 come and 1 leaves each second, so 11 to 13 after 20 s (calculated with a small script). Loop 20 s | The line grows. After 3 s at least one with marks or fees stands in it. Marks and Fees are idle for more than half of the time |
+| `own` good | Each kind gets what fits | Window 1: a scooter every 2 s, a note with two short lines. Window 2: a grandparent on a bench every 5 s, a sheet with six lines (three marks, fees, bus, lunch). Lunch comes from a small Food room. Both send helpers to the same rooms. Rooms need 0.5 s here | No long sheet at window 1, no small note at window 2 |
+| `own` bad | Everything twice | The same, Marks gives "A" and "B". Notes at window 1 show the letter. On each long sheet the three fields for marks are empty with a red edge, the rest is full | Every long sheet has empty marks. Every note is right |
+| `team` good | A crowd stays at its own window | Rain as in `one` bad, with the same numbers. Window for Marks and Fees (0.42 come each second, 1 can leave) and window for Bus (1.05 come, 1 can leave). The Bus line starts with 4 and has 4 to 6. Loop 20 s | The Bus line never has less than 2, the other never more than 1. Each window serves only its own rooms |
+| `team` bad | Rules drift apart | Two windows. The first has a board "Blue only", the Bus window has "Blue or white". A parent every 1.8 s with a blue card. Every 9 s the stranger with a white card: first window, sent away, walks to the Bus window, gets the bus time (red mark) | He never gets anything at the first window, and always at the second |
+
+## Try it yourself
+
+Scene: three rooms, a parent every 1.4 s with one kind each, a stranger every 7 s, the father of Varun every 5 s. Marks has the new teacher who does not check. At first there is no window, so the parents walk from room to room.
+
+| The learner can | What breaks | How to fix it |
+|---|---|---|
+| Switch: window at the gate (API gateway) | Without it each room checks, and the stranger gets the marks | Open the window **and** let it check |
+| Switch: check the card at the window (check tokens). Only with the window | Off: then nobody checks, because the rooms trust the window, and the stranger gets in everywhere | On |
+| Slider: how often the father asks (every 5 s down to every 0.6 s) | The tray of Marks grows and everybody waits | A limit, or he asks less often |
+| Choice: limit for each card: none, 3 or 10 in one round of the clock (20 s). Only with the window | 10 is too many when the parents come often, 3 is fine here | 3 |
+| Switch: one slip for everything (join the answers). Only with the window | With one room closed all sheets have an empty field | Open the room |
+| Tap a room: closed or open | Only slips for this room get no answer. With "one slip" the sheet says "Ask later" | Tap again |
+| Tap the window: closed or open | Nobody gets anything, and all three rooms are idle | Tap again. No message may promise a second window, because there is none here |
+
+Live messages that are needed: no window, and the stranger got in; window without check; all good with check; one asks too often and the tray grows; the limit works; some still wait, but the tray gets smaller (only when it really does); a room is closed; a room is closed, but the sheet still brings the rest; the window is closed, nobody gets anything.
+The parts of this page are the types `route`, `check`, `join` and `one`.
+
+## Ideas for the code (the Builder decides)
+
+- Backend ("Mainly used here"): a small gateway without packages. `node:http` with a table of routes, a check of the header `Authorization`, a count for each user in a `Map`, and `GET /home` that asks three services with `Promise.allSettled` and `AbortSignal.timeout`. C#: minimal API with `HttpClient` and `Task.WhenAll`.
+- Frontend ("Small part"): one `fetch('/api/home')` instead of three, and what to show when `fees` is `null`, and for 401 and 429.
+- DevOps ("Important part"): NGINX (`location`, `auth_request`, `limit_req` with `limit_req_status 429`) and Kong (declarative file with services, routes, `key-auth`, `rate-limiting`). NGINX itself joins no answers.
+- "Which type?" fits: `route`, `check`, `join`, `own`. The pages of Kong could not be opened here, see Facts.
+
+## Facts
+
+Read on the official page itself, except where it says otherwise.
+
+| Fact | Page |
+|---|---|
+| An API gateway is one entry point, acts as a reverse proxy, sends requests to the right service, and can do authentication and rate limiting. Without it: many addresses in the app, more round trips, and each service must do these checks. Routing, aggregation and offloading are the three patterns. NGINX and HAProxy can be used as one. Routes must be updated when services change. | https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway |
+| Routing: the app needs only one address. Two versions of a service can run next to each other. It can become a bottleneck and a single point of failure. Not suitable for a simple app with only one or two services. | https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing |
+| Aggregation: one request, the gateway asks several services and joins the answers. Good for slow mobile networks. When a service takes too long, a timeout and a partial answer can be fine. | https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation |
+| Offloading: check of tokens, limits and logs in one place. "Never offload business logic to the gateway." Run more than one. Services must accept requests only through the gateway, or the checks can be bypassed. Each function adds some time. | https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading |
+| BFF: one backend for each kind of app, such as a phone app and a website. More to run, and code is often written twice. Not useful when all apps ask about the same. | https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends |
+| Split gateways by app **and** by business area. One gateway for all can grow too big, and one team for it can become a bottleneck for the others. Tools: Azure API Management, Ocelot, Apigee, Kong. | https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/direct-client-to-microservice-communication-versus-the-api-gateway-pattern |
+| The gateway can check a JWT token before the service gets the request, and passes on who the user is. | https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html |
+| Amazon API Gateway answers 429 when there are too many requests. Limits can be set for each client. They are targets and not exact. | https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html |
+| 429 means too many requests in a given time. | https://www.rfc-editor.org/rfc/rfc6585 (section 4) |
+| 401 means that there is no valid proof of who asks. 504 is the answer of a gateway when a server behind it is too slow. | https://www.rfc-editor.org/rfc/rfc9110 (sections 15.5.2 and 15.6.5) |
+| Each service must check itself whether **this** user may see **this** thing. This is the first risk in the OWASP list for APIs. | https://github.com/OWASP/API-Security, `editions/2023/en/0xa1-broken-object-level-authorization.md` |
+| A gateway can turn JSON into XML and back, and change an answer with a template. | https://learn.microsoft.com/en-us/azure/api-management/json-to-xml-policy and https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html |
+| NGINX: `auth_request` lets a request pass on 2xx and stops it on 401 or 403. The module is not built by default. `limit_req` needs a zone. | https://nginx.org/en/docs/http/ngx_http_auth_request_module.html and https://nginx.org/en/docs/http/ngx_http_limit_req_module.html |
+| Kong does routing, authentication and more with plugins. KrakenD joins answers. Envoy Gateway manages Envoy as a gateway for Kubernetes or alone. | Only the official repositories were read (README of Kong/kong, krakend/krakend-ce, envoyproxy/gateway), because the websites are blocked here |
+
+Simpler than in real life, on purpose:
+- Often a token can be checked quickly. In step 1 the check is slow so that one can see it. Each service has the work and the code again, that is the real point.
+- Sometimes services check the token once more, because they trust nobody. The story shows it only in `check` bad.
+- In step 6 the app sends its three requests one after the other. A real app can send them together, but each still uses the slow network.
+- `translate` bad: a gateway that passes everything on unchanged would keep the new field. So the words say "this gateway passes on only the fields in its list".
+- The clock starts for all cards at the same moment (a fixed window). Other ways to count come in "Rate limiting".
+
+For the checks: in `viewWords` use whole words, because "gateway" has "gate" in it. "Marks", "fees", "bus", "Nila", "the father of Varun", "token" (only Computer), "card" (only School) and "list" are used on purpose as written here. "list", "rule", "line" and "school app" may be in both views.
