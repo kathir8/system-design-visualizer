@@ -1,5 +1,5 @@
-State: problems
-Round: 1
+State: written
+Round: 2
 
 # Text search
 
@@ -51,7 +51,7 @@ The learner can read each text on the desk. All numbers below come from these re
 Before cleaning (steps 2, 3 and the start of 4) the list has 15 lines: `boat` and `Boats!` are two lines, one below the other. The commas are never part of a word. After cleaning 14 lines, with Song 9 there are 15 (`drum` is new).
 Nothing in step 2 or 3 asks for a boat, so no wrong answer is seen there before step 4 explains it.
 
-Score from step 6 on and in all types: BM25 as Lucene has it, k1 = 1.2, b = 0.75, rarity = ln(1 + (N - n + 0.5) / (n + 0.5)). In a fuzzy search the line of a near word counts 1 - steps / length of the shorter word. A pair of synonyms counts as one word. Prefix: no score, order of the numbers (Elasticsearch does the same).
+Score from step 6 on and in all types: BM25 as Lucene has it, k1 = 1.2, b = 0.75, rarity = ln(1 + (N - n + 0.5) / (n + 0.5)). In a fuzzy search a near word gets the points times (1 - steps / length of the shorter word), and all words of one fuzzy search count as equally rare: the number of songs of the most common one is taken for each. Lucene and Elasticsearch do the same ("blended"), so that a rare near word does not win. A pair of synonyms counts as one word. Prefix: no score, order of the numbers (Elasticsearch does the same).
 "By count" in step 5 and at the start of step 6: only how often the words come, the same count goes by number. Cleaning: small letters, no marks, "s" away, "ing" to "e". Real tools make "danc" of "dance" and "dancing". Here "dance" stays, so that it can be read.
 
 ## Times, the same in every scene
@@ -75,7 +75,7 @@ In the column "What moves" each entry is: time, message, answer (the song that t
 | 5 | Ranking: how often | Loop 30 s. Board "By number": 0.5 "rain" 1 2 4 6 (6, fourth try). At 9.5 the board changes to "By count": 11 "rain" 6 1 2 4, with 3× 1× 1× 1×, first try. 16 "river" 1 3 7 (1, it has 2×). 21 "rain" again | "By count", "score 3" | Before 9.5 the numbers go up. After it a song with a bigger count is never below one with a smaller count. After it always the first try |
 | 6 | Rare words count more | Loop 30 s. "By count": 0.5 "the rain" 1 2 6 4 with 5× 4× 4× 3× (6, third try). At 9.5 "Rare words count more": each word on the slip gets a weight, a big one for rain and a tiny one for the. 11 "the rain" 6 4 2 1. 17 "the river" 1 3 7 (1). 22.5 "the rain" again | "BM25 score" | The line `the` is full, all eight numbers. Before 9.5 Song 1 is first, after it Song 6 for "the rain" |
 | 7 | A word that is nearly the same | Loop 30 s. 0.5 "trian" nothing. At 8 the rule. 9.5 "trian": "train" appears under it, the two letters that changed places are marked, 7 2 (7). 16 "scool", "school", the missing letter is marked, 8 2 (8). 21.5 "kite" 5 without comparing | "1 step" beside the word | Before 8 nothing is found. A word that is in the book is never compared |
-| 8 | A new text must first go into the list | Loop 30 s. 0.5 "kite" 5. At 3 Sheet 9 comes in from the right edge onto the shelf, with a small mark "new". 4.5 "drum" nothing. 12 to 14.5 she takes it into the book: four lines light up, `drum` is a new one between `dance` and `kite`, and the mark "new" goes. 13 "moon" waits until 14.5, 4 3 (4). 17.5 "drum" 9. 22 "bird" 8 | "not in the index yet" for the mark "new" | Between 3 and 14 Sheet 9 is on the shelf and in no line. She has time between 8 and 12 and does nothing: the words say "a little later" |
+| 8 | A new text must first go into the list | Loop 30 s. 0.5 "kite" 5. At 3 Sheet 9 comes in from above, over the top edge, to its place on the shelf. It has a red dashed edge as long as it is not in the book. 4.5 "drum" nothing. 12 to 14.5 she takes it into the book: four lines light up, `drum` is a new one between `dance` and `kite`, and then the edge is normal. 15.5 "drum" 9. 20 "moon" 4 3 (4). 24.5 "bird" 8 | The same. The dashed edge has no label in both views, the words say what is missing | Between 3 and 14 Sheet 9 is on the shelf and in no line. She has time between 8 and 12 and does nothing: the words say "a little later". Nobody waits while the song is taken in, because a real search engine goes on answering |
 | 9 | Where you meet it | Loop 36 s, nine songs, all rules are on. Every 4 s one: "kite" 5, "rain moon" 4, "Boats" 3 7 (3), "trian" 7 2 (7), "the rain" 6 4 2 1 (6), "drum" 9, "school night" 2, "bird" 8 | Rename nothing. Mail and shopping are only in the words | Always the first try. Nobody waits. No sheet is opened. More messages in the same time than in step 1 |
 
 The steps fit together: from step 3 on, two words mean that both must be there. In step 6 this stays: `the` is in all songs, so only the order changes. Rules that came stay in the later steps.
@@ -97,40 +97,50 @@ In all types the words are cleaned and the order is the BM25 score, except where
 | `start` good | Lines that stand together | Loop 24 s. 0.5 "ri…" 1 3 7 (1). 6 "mo…" 3 4 5 (4). 11.5 "sch…" 2 8 (2). 17 "ki…" 5. In Computer view the box shows "ri" and a cursor | The yellow lines are always neighbours. Order by number |
 | `start` bad | Too short | Loop 26 s. 0.5 and 17.5 "m…": three lines, 3 4 5 8 (8, fourth try). 8.5 "r…" two lines, 1 2 3 4 6 7 (7, sixth try) | Never the first try, always the last one |
 | `close` good | One small step | Loop 24 s. 0.5 and 17 "scool" 8 2 (8). 6 "mnago" 8. 11.5 "kyte" 5. The right word appears under the wrong one, the letter is marked | Every listener gets a song at the first try |
-| `close` bad | A right word is taken for another | Loop 26 s. "rain" at 0.5, 8.5 and 16.5: the lines rain **and** train are yellow, 2 6 7 4 1 (4, fourth try). On the board a small "train" stands beside 7 | Song 7 is always above Song 4. Song 7 has no rain |
+| `close` bad | A right word is taken for another | Loop 24 s. "rain" at 0.5, 8 and 15.5: the lines rain **and** train are yellow, 2 6 4 1 7 (6, second try). Points: 1.14, 1.13, 0.74, 0.61, 0.52. So the bars of 2 and 6 are nearly equal, and the bar of 2 has two colours: rain 0.65 and train 0.49. The bar of 7 is only train. Without the near word the order would be 6 4 2 1 | Song 7 is in every answer, at the end, and has no rain. Song 2 is always first and Song 6 second |
 | `stem` good | The ending goes | Loop 24 s. 0.5 and 16 "dancing", under it "dance", 6. 5.5 "kites" 5. 10.5 "rivers" 1 3 7 (1). The ending is cut off with a small line | Always the first try |
 | `stem` bad | A word that follows no rule | Loop 22 s. 0.5 and 11.5 "children" stays "children", nothing (5). 6 "kites" 5, so that the learner sees that the rules do work | "children" never gets a song, and the line `child` never turns yellow |
 | `pieces` good | Pieces, also from the middle | Loop 26 s. In place of the lines 34 small tiles with three letters, below them the numbers of the lit tiles: "ang 8", "ngo 8". 0.5 and 15.5 "…ango": two tiles, reads Sheet 8, 8. 7.5 "…hool": hoo and ool "2 8", reads 2 and 8, 2 8 (8) | She opens only sheets whose number stands behind all lit tiles |
 | `pieces` bad | Too short for a piece | Loop 40 s. 0.5 "go": no tile, all eight sheets, 8, until 12.9. 5 "…ango" waits until 12.9, 8. 17.5 "ki" all eight, 5, until 29.9. 22 "…hool" waits until 29.9, 2 8 (8). Nobody gives up | For two letters no tile is lit and all eight sheets are read |
 | `same` good | A card with pairs | Loop 24 s. The card "ship = boat", "kid = child". 0.5 "ship" 3 7 (7). 6.5 "kid" 5. 12 "ship" 3 7 (3). 17 "kid" 5. The pair on the card lights up, then the line in the book | Every listener gets a song. No line `ship` or `kid` |
 | `same` bad | A pair that is wrong for this listener | Loop 24 s. The card "kite = bird". 0.5, 6.5 and 18 "kite" 8 5 (5, second try). 12.5 "bird" 8 5 (8) | For "kite" Song 8 is always above Song 5. Both lines are yellow |
-| `inside` good | Song and words together | Loop 26 s. 0.5 "kite" 5. At 5 Sheet 9 lies on the desk, four lines, and at 7.5 it is on the shelf. 6.5 "drum" waits until 7.5, 9. 12.5 "moon" 4 3 (4). 18 "drum" 9. No Ads book | No sheet on the shelf is ever missing in the book |
-| `inside` bad | One for all the work | Loop 38 s. A message every 3.1 s from 0.5 on, nine in all: kite, bird, dance, child, mango, and again. An ad at 2, 8, 14, 20, 26. At 16 to 20 s four are waiting. The listener of 16.0 gives up at 22.4, the one of 22.2 at 28.6 (after 6.4 s). Shop owners do not give up | One thing at a time. Up to six are seen, up to four wait. After the first 3 s she never rests until 35 |
+| `inside` good | Song and words together | Loop 26 s. 0.5 "kite" 5. At 5 Sheet 9 lies open on the desk, four lines light up, and at 7.5 it goes from behind the upper edge of the desk straight up to its place on the shelf. 8 "drum" 9. 13 "moon" 4 3 (4). 18 "drum" 9. No Ads book | No sheet on the shelf is ever missing in the book. Nobody waits. While the song is taken in nobody asks, so no wrong idea comes up: in PostgreSQL a search during the save does not wait, it only does not see the new row yet |
+| `inside` bad | One for all the work | Loop 38 s. A message every 3.1 s from 0.5 on, nine in all: kite, bird, dance, child, mango, and again. An ad at 2, 8, 14, 20, 26. From 6.7 to 32.1 s somebody always waits, mostly two or three, four only for a moment. The listener of 16.0 gives up at 22.4, the one of 22.2 at 28.6 (after 6.4 s). Shop owners do not give up | One thing at a time. Up to six are seen. After the first 3 s she never rests until 35 |
 | `own` good | One for searching | Loop 36 s. Exactly the same messages and ads. Vimal needs 2.8 s for each, Anjali 3.0 s | Nobody waits, nobody gives up. The two work at the same time |
-| `own` bad | Two that must agree | Loop 28 s. "boat" at 0.5: 3 7 (3), found. At 5 Sheet 3 leaves the shelf over the left edge, an empty place stays. 6 "boat" 3 7 (3): the 3 is gone, a red cross "gone", 7 is not the right one, a sad face. 11.5 "boat" 3 7 (7): 3 gone, then 7. At 17 an envelope goes from Anjali to Vimal, and the 3 is deleted from `boat`, `moon`, `river` and `the`. 20 "boat" 7. No ads here | Between 5 and 17 the 3 stands in the book, but not on the shelf. After 18 never |
+| `own` bad | Two that must agree | Loop 28 s. "boat" at 0.5: 3 7 (3), found. At 5 Sheet 3 leaves the shelf straight up over the top edge, an empty place stays. 6 "boat" 3 7 (3): the 3 is gone, a red cross "gone", 7 is not the right one, a sad face. 11.5 "boat" 3 7 (7): 3 gone, then 7. At 17 an envelope goes from Anjali to Vimal, and the 3 is deleted from `boat`, `moon`, `river` and `the`. 20 "boat" 7. No ads here | Between 5 and 17 the 3 stands in the book, but not on the shelf. After 18 never |
 
 ## Sizes
 
-Phone box 380 x 460, checked with a script: no two things overlap, and no envelope touches a thing on its way. All words have size 14, the numbers on the sheets 16.
+Phone box 380 x 460. The corner x 290 to 380, y 0 to 125 stays empty, because Pause and Restart lie there. From top to bottom: shelf, desk, lane, listeners, and the book at the bottom. In the wide picture (860 x 480) the book is at the left of the desk and the listeners are at the bottom.
+Checked with a script for both boxes and for all four desks: no two things overlap, nothing lies under the buttons, no envelope and no sheet touches another thing or a name on its way, and every word below fits. The widths were measured in the site's font, weight 600, size 14. All words have size 14, the numbers on the sheets 16.
 
-| Thing | Phone | Wide, box 860 x 480 |
+| Thing | Phone | Wide |
 |---|---|---|
-| Shelf: nine places for sheets, each 36 x 36 | x 8, then every 40.5, y 6 to 42 | 80 x 46, x 20, then every 91, y 8 to 54 |
-| The list: heading, then two columns of eight lines, 180 wide, 20 high | heading y 48 to 64. Lines x 6 to 186 and 194 to 374, from y 66 on, the last ends at y 225 | x 20 to 430, heading y 62 to 80, lines y 82 to 250, every 21, 200 wide |
-| In a line: the word at the left, then the places 1 to 9, 14 apart, from 54 on | "mother" and "school" are the longest (about 48) | the places 15 apart, from 62 on |
-| `pieces`: 34 tiles of 34 x 20, ten in a row | every 36.5 from x 8 on, y 66 to 150. Below, y 160 to 220, up to three lines "ang 8" | the same, from x 24 on |
-| Anjali (`own`: Vimal) | x 6 to 34, y 248 to 312 | x 450 to 490, y 130 to 210 |
-| The slip: up to two words, and under each its cleaned or corrected form | x 40 to 124, y 234 to 314 | x 500 to 600, y 80 to 200 |
-| The desk board: a heading of 16 and four lines of 16, or the open sheet "Song 5" with its text in two or three lines (the longest text is about 245 wide) | x 130 to 374, y 234 to 314 | x 610 to 840, y 70 to 210 |
-| Only in `same`, `inside` bad and `own`: the board is x 130 to 250, and the card, the book "Ads" or Anjali with the book stand at the right | card x 256 to 374. Ads x 290 to 374, Anjali x 256 to 284 | board x 610 to 720, card or Ads x 750 to 840, Anjali x 724 to 746 |
-| The lane of the envelopes (22 x 12), with no name in it | y 318 to 338, up to the slip at x 82, to Anjali in `own` at x 270 | y 256 to 280, up at x 550, and at x 735 |
-| Six places for listeners, each 58 wide | x 7, then every 61 | 130 wide, x 20, then every 137 |
-| In a place: the bubble 58 x 36 (two words on two lines), the person 24 x 36, the answer 58 x 36 (two rows of four numbers) | y 342, 380 and 420 | y 290, 334 and 384, the bubble 110 wide on one line, 28 high |
+| Shelf: nine places for sheets | 28 x 32, x 6, then every 31 (the last ends at 282), y 6 to 38 | 80 x 46, x 20, then every 91, y 8 to 54 |
+| The one who searches: Anjali, in `own` Vimal | figure x 18 to 46, y 44 to 90 | figure x 456 to 496, y 70 to 150 |
+| The name below: "Anjali" 35, "Vimal" 35, "Search" 41, "Database" 57. "Search engine" would be 86, so it stands on two lines, "Search" and "engine" | x 2 to 60, y 92 to 124 | x 446 to 506, y 154 to 186 |
+| The slip: up to two words, and under each its cleaned or corrected form. Two-word titles on two lines | x 64 to 122, y 44 to 124 | x 512 to 602, y 70 to 190 |
+| The desk board: a heading of 16 and four lines of 16 ("Rare words count more" is 142 wide). Or the open sheet: "Song 5" and the text on two lines (the longest is "the mango, the school," with 138) | x 126 to 286, y 44 to 124 | x 612 to 840, y 70 to 210 |
+| Board with a short width, no heading, only numbers with a bar or the word "gone" (never more than two numbers): `inside` bad and `own` | x 126 to 186 | x 612 to 686 |
+| `same`: board without a heading (two numbers), and the card with the heading "Pairs" ("Synonyms") and up to two lines ("ship = boat" is 68) | board x 126 to 200, card x 206 to 286 | board x 612 to 740, card x 750 to 840 |
+| `inside` bad and `own`: the book with tally marks, heading "Ads". In Computer view "Paid" on the phone and "Payments" in the wide picture (59) | x 252 to 286, y 44 to 124 | x 760 to 840, y 70 to 210 |
+| `own`: Anjali (or the database) at her own place | figure x 205 to 233, y 44 to 90. Name x 190 to 248, y 92 to 108 | figure x 702 to 742, y 70 to 150. Name x 692 to 752, y 154 to 170 |
+| The lane of the envelopes (22 x 12), with nothing in it | middle at y 138 (132 to 144) | middle at y 268 (262 to 274) |
+| Six places for listeners | 58 wide, x 7, then every 61 | 137 apart, from x 20 on. Bubble and answer 110 wide, x 30, then every 137 |
+| In a place: the bubble | y 152 to 188, two words on two lines ("Far Away" 55, "children" 49) | y 290 to 318, one line |
+| the person 24 wide in the middle, and the clock at the right | person y 190 to 226, clock 13 wide, from 44 on in the place, y 192 to 205 | person y 326 to 376, clock 16 wide, y 328 to 344 |
+| the answer, two rows of four numbers, or "gave up" (48) | y 228 to 264 | y 384 to 420 |
+| The list: heading, then two columns of eight lines | heading y 268 to 284. Lines 180 wide, x 6 and x 194, y 286, then every 20, to y 445 | heading x 20 to 430, y 62 to 80. Lines 200 wide, x 20 and x 230, y 82, then every 21, to y 249 |
+| In a line: the word at the left ("mother" is 45), then the places 1 to 9 | 14 apart, from 54 on | 15 apart, from 62 on |
+| `pieces`: 34 tiles of 34 x 20, ten in a row, every 36.5. Below them the numbers of the lit tiles, "ang 8" | tiles from x 8 on, y 288 to 374, every 22. Numbers y 384 to 444 | tiles from x 24 on, y 84 to 170. Numbers y 180 to 240 |
 
-An envelope ends at the top of the bubble and disappears there, and then the answer appears under the person. So it never crosses a bubble or a face.
-Before 13 letters are written in one bubble line, look at the width: "children", "dancing" and "Garden" fit in 58 (about 55, 52 and 46).
-Free places are taken from the left. In `own` ads always use places 5 and 6, and listeners 1 to 4 (never more than three at once). So two envelopes that fly at the same moment stay in their own part of the lane.
-The most listeners at once: 4 in step 1, 6 in `inside` bad, 3 in `own` good, 2 or fewer in all others. Listeners who still try their numbers are counted.
+Paths, all of them straight:
+- An envelope starts in the lane above its bubble, goes along the lane and ends in the lane below the slip (phone x 93, wide x 557), or for ads in `own` below Anjali (phone x 219, wide x 722). It never leaves the lane. When it is there, the words appear on the slip. The answer goes the same way back and then appears under the person.
+- In `own` ads always use places 5 and 6, and listeners take the first free place from the left (never more than three at once). So their envelopes stay in two parts of the lane that do not touch. The envelope from Anjali to Vimal goes along the same lane, when no other one flies.
+- Sheet 9 (step 8) comes from above the top edge straight down to its place, Sheet 3 (`own` bad) goes from its place straight up. In `inside` good Sheet 9 comes from behind the upper edge of the board straight up to its place, which is right above it, and is drawn behind the board.
+- Nothing flies between the desk and the book. A sheet that is read stays on the shelf, only its text is seen on the desk.
+
+The most listeners at once: 4 in step 1, 6 in `inside` bad, 3 in `own` good, 2 or fewer in all others. Listeners who still try their numbers are counted. A shop owner is counted too.
 Live numbers: sheets opened (documents read), lines looked at, tries until the right song, waiting. In step 1 and `inside` bad: gave up (failed).
 
 ## Try it yourself
@@ -141,7 +151,7 @@ Scene: eight songs, listeners send the chosen message again and again, one every
 |---|---|---|
 | Choose the message: kite, rain moon, Boats, the rain, trian, mango rain, drum. They want 5, 4, 3, 6, 7, 8, 9 | see below | |
 | Speed: calm, one every 6 s, or busy, one every 4 s | Without the book each takes 12.4 s, so in both cases listeners give up. With the book at most 3.8 s, so nobody has to wait long | Write the book |
-| Switch: the book of words (inverted index). Writing it takes 5 s here, and messages wait | Off: reads every sheet, and finds what a person finds: every word in any form, but no wrong spelling. "mango rain" and "trian" get nothing, the order is by number | On |
+| Switch: the book of words (inverted index). Writing it takes 5 s here, and messages wait. The live message in Computer view says "In our picture the searches wait while the index is built" | Off: reads every sheet, and finds what a person finds: every word in any form, but no wrong spelling. "mango rain" and "trian" get nothing, the order is by number | On |
 | Switch: clean the words | Off: "Boats" gets nothing, or with "Forgive one letter" only Song 7, the wrong one | On: 3 7 |
 | Switch: forgive one letter (fuzzy), only when the word is missing | Off: "trian" gets nothing | On: 2 7, and with "Rare words count more" 7 2 |
 | Order: by number, by count, rare words count more | "the rain": by number 1 2 4 6, fourth try. By count 1 2 6 4, third try | Rare words count more: 6 4 2 1 |
@@ -177,21 +187,23 @@ Read on the page itself. The site of Elastic is blocked here, so its pages were 
 | BM25 is the normal score in Elasticsearch and Lucene. The formula of the rarity, k1 and b. | `docs/reference/elasticsearch/mapping-reference/similarity.md`, and `BM25Similarity.java` in `apache/lucene` |
 | Edit distance: change, remove or add a letter, or let two neighbours change places. `AUTO`: 0 steps up to 2 letters, 1 step for 3 to 5, 2 steps for more. | `query-dsl-fuzzy-query.md` and `common-options.md` in `docs/reference` |
 | `match` joins the words with OR when nothing is chosen. | `query-dsl-match-query.md` |
+| In a fuzzy search the near words share one rarity (`top_terms_blended_freqs`), so a rare near word does not win. | `query-dsl-match-query.md`, and `FuzzyQuery.java` in `apache/lucene` |
+| Reading never waits for writing, and writing never waits for reading. A search during a save sees the old state. | https://www.postgresql.org/docs/current/mvcc-intro.html |
 | A phrase search needs the place of each word. Words in the other order need a slop of 2, and 0 is the default. | `query-dsl-match-query-phrase.md` and `index-options.md` |
 | Rules for endings do not work well with special words such as mouse and mice. A dictionary can help. | `manage-data/data-store/text-analysis/stemming.md` in `docs-content` |
 | Synonyms: a search for one word also finds documents with the other one. | `solutions/search/full-text/search-with-synonyms.md`, and https://learn.microsoft.com/en-us/azure/search/search-synonyms |
 | New documents can be found within one second (near real-time). | `manage-data/data-store/near-real-time-search.md` |
 | Trigrams: three letters that follow each other. They help with the middle of a word and with wrong spelling. A pattern without a trigram must look through the whole index. | https://www.postgresql.org/docs/current/pgtrgm.html |
 | SQL Server also calls its full-text index an inverted index, and leaves out words such as "and". | https://learn.microsoft.com/en-us/sql/relational-databases/search/full-text-search |
-| Not looked up, general knowledge: OpenSearch and Solr are built on Lucene, many search boxes look for a phrase when it stands in quotes. | |
+| Not looked up, general knowledge: OpenSearch is built on Lucene. The Story checker found Solr in its README, and quotes for a phrase in `websearch_to_tsquery` of PostgreSQL. | |
 
 Simpler than in real life, on purpose:
 - The songs are very short, so that the whole list fits on a phone. `the` stays in the book. Many tools leave such words out.
 - PostgreSQL puts spaces around a word before it cuts trigrams, so there "mango" gives more pieces. The words say three pieces, as an n-gram of three without spaces does.
 - `pieces` bad: PostgreSQL would look through the whole index and not always the table. The learner sees the same thing: the list does not help.
-- `close` bad: Elasticsearch blends the rarity of near words, so there Song 7 can stand lower. The mistake itself, a train for "rain", is the same.
 - `inside` bad: a real database does many things at once. The Computer text says "In our picture".
 - `inside` good: not every database adds the words in the same moment. PostgreSQL does, and the Computer text names it.
+- `pieces` bad: the next request waits. The Computer text says "In our picture". In step 8 and `inside` good nobody waits, because there a real system goes on answering.
 
 For the checks: in `viewWords` use whole words. Radio only: Anjali, Vimal, radio, listener, message, sheet, book, shelf, desk, ad. Computer only: program, document, index, user, request, database, app, result, engine. "Song", "line", "word", "list", "rule" and "number" are normal words in both views.
 Words for people who get nothing are in steps 1, 4, 7 and 8 and in the bad days of `all`, `phrase`, `stem`, `inside` and `own`. In all other scenes everybody gets the song.

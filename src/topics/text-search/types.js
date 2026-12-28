@@ -156,7 +156,7 @@ export const typeGroups = [
         },
         gain: {
           shop: words('Half a word is enough, and the lines are found quickly.', 'Paadhi vaarthai podhum, line-um seekiram kidaikum.'),
-          computer: words('It works with the normal index, and it can answer while the user still types.', 'Normal index-e podhum, user type pannum bodhe badhil tharalam.'),
+          computer: words('It works with the same inverted index, and it can answer while the user still types.', 'Adhe inverted index podhum, user type pannum bodhe badhil tharalam.'),
         },
         cost: {
           shop: words('You must know how the word begins. And one or two letters bring too many songs.', 'Vaarthai eppadi aarambikudhu nu theriyanum. Onnu rendu ezhuthu na paattu romba adhigama varum.'),
@@ -185,12 +185,12 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'This listener writes “rain”, and that is spelled right. But “train” is only one letter more, so Anjali takes this line too. Song 7 has a train and no rain at all, and still it stands before the right song. The listener has to try four.',
-            'Ivanga “rain” nu anuppuranga, spelling correct thaan. Aana “train”-ku ore oru ezhuthu thaan adhigam, so Anjali andha line-aiyum edukuranga. Song 7 la train mattum thaan iruku, rain illave illa. Aanalum adhu correct-ana paattu-ku munnadi nikkudhu. Avanga naalu paatta try panna vendi iruku.',
+            'This listener writes “rain”, and that is spelled right. But “train” is only one letter more, so Anjali takes this line too. So Song 7 is in the answer, and it has no rain at all. And Song 2 gets points for both words and jumps to the top. The right song, Song 6, is only second.',
+            'Ivanga “rain” nu anuppuranga, spelling correct thaan. Aana “train”-ku ore oru ezhuthu thaan adhigam, so Anjali andha line-aiyum edukuranga. So badhil la Song 7-um varudhu, aana adhula rain-e illa. Song 2-ku rendu vaarthai-kum point kidaikudhu, so adhu mela poidudhu. Correct-ana paattu Song 6, adhu rendavadhu thaan.',
           ),
           computer: words(
-            'This user types “rain”, and that is spelled right. But “train” is only one letter more, so the program takes this line too. Song 7 has a train and no rain at all, and still it stands before the right document. The user has to try four.',
-            'Indha user “rain” nu type pannuranga, spelling correct thaan. Aana “train”-ku ore oru ezhuthu thaan adhigam, so program andha line-aiyum edukudhu. Song 7 la train mattum thaan iruku, rain illave illa. Aanalum adhu correct-ana document-ku munnadi nikkudhu. User naala try panna vendi iruku.',
+            'This user types “rain”, and that is spelled right. But “train” is only one letter more, so the program takes this line too. So Song 7 is in the results, and it has no rain at all. And Song 2 gets points for both words and jumps to the top. The right document, Song 6, is only second.',
+            'Indha user “rain” nu type pannuranga, spelling correct thaan. Aana “train”-ku ore oru ezhuthu thaan adhigam, so program andha line-aiyum edukudhu. So result la Song 7-um varudhu, aana adhula rain-e illa. Song 2-ku rendu vaarthai-kum point kidaikudhu, so adhu mela poidudhu. Correct-ana document Song 6, adhu rendavadhu thaan.',
           ),
         },
         gain: {
@@ -259,7 +259,7 @@ export const typeGroups = [
         good: {
           shop: words(
             'A listener knows only the end of the word: “…ango”. For this Anjali has another book. In it every word is cut into pieces of three letters, so mango becomes man, ang and ngo. She looks at ang and ngo. Both lead to Song 8. She opens only this one sheet to be sure.',
-            'Oruthar-ku vaarthai oda kadaisi mattum thaan theriyum: “…ango”. Idhukku Anjali kitta innoru book iruku. Adhula ovvoru vaarthai-um moonu moonu ezhuthaa vetti iruku, so mango-ku man, ang, ngo. Ang, ngo rendaiyum paakuranga. Rendume Song 8-ku kootitu pogudhu. Correct thaana nu paaka andha oru sheet-a mattum thirakuranga.',
+            'Oruthar-ku vaarthai oda kadaisi mattum thaan theriyum: “…ango”. Idhuku Anjali kitta innoru book iruku. Adhula ovvoru vaarthai-um moonu moonu ezhuthaa vetti iruku, so mango-ku man, ang, ngo. Ang, ngo rendaiyum paakuranga. Rendume Song 8-ku kootitu pogudhu. Correct thaana nu paaka andha oru sheet-a mattum thirakuranga.',
           ),
           computer: words(
             'A user knows only the end of the word: “ango”. This index is made of pieces. Every word is cut into pieces of three letters, so mango becomes man, ang and ngo. Such a piece is called a trigram. The program looks at ang and ngo. Both lead to Song 8. It reads only this one document to be sure.',
@@ -272,8 +272,8 @@ export const typeGroups = [
             'Ivanga rendu ezhuthu mattum anuppuranga: “go”. Aana book la ella thundu-um moonu ezhuthu, so adhu udhavala. Anjali ettu sheet-aiyum padikuranga, adutha message wait pannudhu. Book evlo niranju iruku nu paaru: 14 vaarthai, 34 thundaa aayiduchu.',
           ),
           computer: words(
-            'This user types only two letters: “go”. But every piece in the index has three, so it does not help. The program reads all eight documents, and the next request waits. And look how full the index is: 14 words have become 34 pieces.',
-            'Indha user rendu ezhuthu mattum type pannuranga: “go”. Aana index la ella thundu-um moonu ezhuthu, so adhu udhavala. Program ettu document-aiyum padikudhu, adutha request wait pannudhu. Index evlo niranju iruku nu paaru: 14 vaarthai, 34 thundaa aayiduchu.',
+            'This user types only two letters: “go”. But every piece in the index has three, so it does not help. The program reads all eight documents, and in our picture the next request waits. And look how full the index is: 14 words have become 34 pieces.',
+            'Indha user rendu ezhuthu mattum type pannuranga: “go”. Aana index la ella thundu-um moonu ezhuthu, so adhu udhavala. Program ettu document-aiyum padikudhu, namma picture la adutha request wait pannudhu. Index evlo niranju iruku nu paaru: 14 vaarthai, 34 thundaa aayiduchu.',
           ),
         },
         gain: {
@@ -307,12 +307,12 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Today the card says: kite = bird, because there is also a bird called kite. But this listener means the paper kite. Song 8 has only birds in it, and still it comes first, because “bird” stands there twice. The right song, Song 5, is only second.',
-            'Innaiku card la: kite = bird, yaen na kite nu oru paravaiyum iruku. Aana ivanga solradhu kaathaadi. Song 8 la bird mattum thaan iruku, aanalum adhu mudhalla varudhu, yaen na adhula “bird” rendu thadava iruku. Correct-ana paattu Song 5, adhu rendavadhu thaan.',
+            'Today the card says: kite = bird, because there is also a bird called kite. But this listener means the paper kite. Song 8 has a bird but no kite, and still it comes first, because “bird” stands there twice. The right song, Song 5, is only second.',
+            'Innaiku card la: kite = bird, yaen na kite nu oru paravaiyum iruku. Aana ivanga solradhu kaathaadi. Song 8 la bird iruku, aana kite illa. Aanalum adhu mudhalla varudhu, yaen na adhula “bird” rendu thadava iruku. Correct-ana paattu Song 5, adhu rendavadhu thaan.',
           ),
           computer: words(
-            'Today the list says: kite = bird, because there is also a bird called kite. But this user means the paper kite. Song 8 has only birds in it, and still it comes first, because “bird” is there twice. The right document, Song 5, is only second.',
-            'Innaiku list la: kite = bird, yaen na kite nu oru paravaiyum iruku. Aana indha user solradhu kaathaadi. Song 8 la bird mattum thaan iruku, aanalum adhu mudhalla varudhu, yaen na adhula “bird” rendu thadava iruku. Correct-ana document Song 5, adhu rendavadhu thaan.',
+            'Today the list says: kite = bird, because there is also a bird called kite. But this user means the paper kite. Song 8 has a bird but no kite, and still it comes first, because “bird” is there twice. The right document, Song 5, is only second.',
+            'Innaiku list la: kite = bird, yaen na kite nu oru paravaiyum iruku. Aana indha user solradhu kaathaadi. Song 8 la bird iruku, aana kite illa. Aanalum adhu mudhalla varudhu, yaen na adhula “bird” rendu thadava iruku. Correct-ana document Song 5, adhu rendavadhu thaan.',
           ),
         },
         gain: {
@@ -341,22 +341,22 @@ export const typeGroups = [
         id: 'inside', name: 'One desk for everything', tech: 'Full-text search in the database',
         good: {
           shop: words(
-            'Anjali keeps the sheets and the book of words herself. A new song comes. She puts its words into the book first, and only then its sheet goes on the shelf. The next message is “drum”. It waits for a moment, and then it finds Song 9 at once. On this shelf there is never a song that the book does not know.',
-            'Sheet-um vaarthai book-um rendaiyum Anjali-ye paathukuranga. Oru pudhu paattu varudhu. Mudhalla adhoda vaarthai-a book la ezhudhuranga, apram thaan sheet shelf-ku pogudhu. Adutha message “drum”. Adhu konja neram wait pannudhu, apram odane Song 9 kidaikudhu. Book-ku theriyaadha paattu indha shelf la irukave irukaadhu.',
+            'Anjali keeps the sheets and the book of words herself. A new song comes. She puts its words into the book first, and only then its sheet goes on the shelf. Right after that comes the message “drum”, and it finds Song 9 at once. On this shelf there is never a song that the book does not know.',
+            'Sheet-um vaarthai book-um rendaiyum Anjali-ye paathukuranga. Oru pudhu paattu varudhu. Mudhalla adhoda vaarthai-a book la ezhudhuranga, apram thaan sheet shelf-ku pogudhu. Udane “drum” nu message varudhu, Song 9 appove kidaikudhu. Book-ku theriyaadha paattu indha shelf la irukave irukaadhu.',
           ),
           computer: words(
-            'The database keeps the documents and the list of words together. A new document comes. The database saves the document and its words in one go, so both are there at the same moment. The next search is “drum”. It waits for a moment, and then it finds Song 9 at once. You need no second system. PostgreSQL works like this.',
-            'Document-um vaarthai list-um rendume database la onna iruku. Oru pudhu document varudhu. Database document-aiyum adhoda vaarthai-aiyum ore go la save pannudhu, so rendum ore nerathula irukum. Adutha search “drum”. Adhu konja neram wait pannudhu, apram odane Song 9 kidaikudhu. Rendavadhu system vendam. PostgreSQL ippadi thaan velai seiyudhu.',
+            'The database keeps the documents and the list of words together. A new document comes. The database saves the document and its words in one go, so both can be seen from the same moment on. PostgreSQL works like this. Right after that comes the search “drum”, and it finds Song 9 at once. You need no second system.',
+            'Document-um vaarthai list-um rendume database la onna iruku. Oru pudhu document varudhu. Database document-aiyum adhoda vaarthai-aiyum ore go la save pannudhu, so rendum ore nerathula theriya aarambikum. PostgreSQL ippadi thaan velai seiyudhu. Udane “drum” nu oru search varudhu, Song 9 appove kidaikudhu. Rendavadhu system vendam.',
           ),
         },
         bad: {
           shop: words(
-            'Anjali has other work too. She writes down the ads that shop owners want to hear on the radio. Today many messages come, and in between she must write down ads. One person does all of it, one thing after the other. Soon four of them wait at the same time, and some listeners give up.',
-            'Anjali-ku vera velai-um iruku. Kadai vechurukavanga radio la poda solra ad-aiyum avanga thaan ezhudhikanum. Innaiku neraya message varudhu, naduvula ad-um ezhudhanum. Ellathaiyum ore aal, onnu pinnadi onna. Seekirame naalu per onna wait pannuranga, sila per kaduppu aagi kelambidranga.',
+            'Anjali has other work too. She writes down the ads that shop owners want to hear on the radio. Today many messages come, and in between she must write down ads. One person does all of it, one thing after the other. So messages and ads wait for each other, and some listeners give up.',
+            'Anjali-ku vera velai-um iruku. Kadai vechurukavanga radio la poda solra ad-aiyum avanga thaan ezhudhikanum. Innaiku neraya message varudhu, naduvula ad-um ezhudhanum. Ellathaiyum ore aal, onnu pinnadi onna. So message-um ad-um onnukaaga onnu wait pannudhu. Sila peruku innum wait panna mudiyala, radio-va off pannidranga.',
           ),
           computer: words(
-            'The database has other work too. It also saves the payments of the users. Today many searches come, and in between it must save payments. One database does all of it. In our picture it does one thing after the other. Soon four requests wait at the same time, and some searches fail.',
-            'Database-ku vera velai-um iruku. User pannura payment-aiyum adhu thaan save pannanum. Innaiku neraya search varudhu, naduvula payment-um save pannanum. Ellathaiyum ore database. Namma picture la adhu onnu pinnadi onna pannudhu. Seekirame naalu request onna wait pannudhu, sila search fail aagudhu.',
+            'The database has other work too. It also saves the payments of the users. Today many searches come, and in between it must save payments. One database does all of it. In our picture it does one thing after the other. So searches and payments wait for each other, and some searches fail.',
+            'Database-ku vera velai-um iruku. User pannura payment-aiyum adhu thaan save pannanum. Innaiku neraya search varudhu, naduvula payment-um save pannanum. Ellathaiyum ore database. Namma picture la adhu onnu pinnadi onna pannudhu. So search-um payment-um onnukaaga onnu wait pannudhu, sila search fail aagudhu.',
           ),
         },
         gain: {
@@ -381,7 +381,7 @@ export const typeGroups = [
         good: {
           shop: words(
             'As many messages come as at the one desk, and as many ads. But now there is a second desk. Vimal sits there with his own copy of the book of words, and he does nothing but search. Anjali writes down the ads. Nobody has to wait, and nobody gives up.',
-            'Ore desk irundhappo vandha adhe alavu message, adhe alavu ad. Aana ippo rendavadhu desk iruku. Anga Vimal, vaarthai book oda oru copy vechukitu ukkaandhurukanga, thedura velai mattum thaan avangaluku. Anjali ad ezhudhuranga. Yaarum wait panna vendam, yaarum kelambala.',
+            'Ore desk irundhappo vandha adhe alavu message, adhe alavu ad. Aana ippo rendavadhu desk iruku. Anga Vimal, vaarthai book oda oru copy vechukitu ukkaandhurukanga, thedura velai mattum thaan avangaluku. Anjali ad ezhudhuranga. Yaarum wait panna vendam, yaarum radio-va off pannala.',
           ),
           computer: words(
             'As many searches come as at the one database, and as many payments. But now there is a second system. The search engine has its own copy of the list of words, and it does nothing but search. The database saves the payments. No request has to wait, and none fails.',
