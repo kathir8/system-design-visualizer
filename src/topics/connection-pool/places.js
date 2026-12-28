@@ -23,7 +23,7 @@ export function layout(tall, sim) {
     ? {
         W: 380, H: 440, tall, k: many ? 0.68 : 0.8, beam: { x: many ? 8 : 34, y: 3, w: many ? 270 : 248, h: 19 }, hook: 27, window: 96, sill: 110, rail: 186, way: 222, spot: 266, lanes: [324, 312, 300],
         line: 366, row: 40, gap: many ? 20 : 26, most: many ? 8 : 12, rowOf: many ? 4 : 99, hookX: many ? 32 : 52, pitch: many ? 44 : 42,
-        shop: 127, first: 63, foot: 1, slots: 26, head: many ? -50 : 24, strip: [36, 45, 54], up: 28, boss: P(many ? 334 : 328, 192), panel: { x: 288, y: 124, w: 90, h: 38 }, bars: { x: 118, y: 386, w: 256, h: 50 }, clock: { x: 22, y: 150, r: 14 },
+        shop: 127, first: 63, foot: 1, slots: 26, head: many ? -50 : 24, strip: [36, 45, 54], up: 28, boss: P(many ? 334 : 328, 192), panel: { x: 288, y: 124, w: 90, h: 38 }, bars: { x: 118, y: 386, w: 256, h: 50 }, clock: { x: 17, y: 150, r: 14 },
         van: { x: 288, y: 390, w: 86, h: 44 }, door: P(280, 416), slow: 330, aside: [272, 306, 340],
         seat: { rows: [298, 376], mid: 338, top: 261, cols: -32, pitch: 24, in: -56, out: 55 }, bench: { x: 54, pitch: 68, rows: [274, 380], move: 34 },
       }
@@ -92,7 +92,9 @@ export function placesOf(sim, tall) {
       at = walkOff([from, P(from.x, L.lanes[2]), P(L.aside[p.place], L.lanes[2]), P(L.aside[p.place], L.spot)], p.t) ?? P(L.aside[p.place], L.spot)
     } else if (p.phase === 'lost' && p.from !== undefined) {
       const slot = slotAt(L, p.shop, Math.min(p.from, L.most - 1))
-      at = walkOff(L.many && p.from < L.rowOf ? [slot, P(slot.x, L.line - L.up), P(L.centre(p.shop) + L.strip[0] - (tall ? 3 : 4), L.line - L.up), P(L.centre(p.shop) + L.strip[0] - (tall ? 3 : 4), under)] : [slot, P(slot.x - L.gap * 1.4, under)], p.t, 0.6)
+      // Who came by bus goes back to the bus.
+      if (p.group && sim.cfg.happens?.some((e) => e[1] === 'horn')) at = walkOff([slot, P(slot.x, L.door.y), L.door], p.t, 0.75)
+      else at = walkOff(L.many && p.from < L.rowOf ? [slot, P(slot.x, L.line - L.up), P(L.centre(p.shop) + L.strip[0] - (tall ? 3 : 4), L.line - L.up), P(L.centre(p.shop) + L.strip[0] - (tall ? 3 : 4), under)] : [slot, P(slot.x - L.gap * 1.4, under)], p.t, 0.6)
     } else at = walkOff(out(spot(p), lane(p), p.shop), p.t)
     if (at) people.push({ p, ...at, k: L.k, sad: sim.sad(p) })
   }

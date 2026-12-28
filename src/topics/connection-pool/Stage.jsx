@@ -111,7 +111,7 @@ function Rope({ q, L, machine, sim }) {
   const start = r.loose ? { x: top.x, y: L.sill } : top
   const d = `M${start.x} ${start.y}${(r.loose ? shown.slice(1) : shown).map((p) => `L${p.x} ${p.y}`).join('')}`
   const w = tall ? 3 : 4.200
-  const no = L.many ? { x: top.x, y: tall ? 46 : 54 } : { x: sill.x + (tall ? 15 : 24), y: L.sill + (tall ? 25 : 27) }
+  const no = L.many ? { x: top.x, y: tall ? 44 : 51 } : { x: sill.x + (tall ? 15 : 24), y: L.sill + (tall ? 25 : 27) }
   if (part <= 0) return null
   return (
     <g transform={`translate(0 ${fall * fall * (tall ? 190 : 210)})`} opacity={fall > 0.75 ? (1 - fall) * 4 : 1}>
@@ -119,7 +119,7 @@ function Rope({ q, L, machine, sim }) {
       <path d={d} fill="none" stroke={pole ? RED : lent ? YELLOW : '#b9bfd2'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={machine ? undefined : '7 1.500'} />
       {r.loose && <g><path d={`M${start.x} ${start.y}q-3-7-9-5`} fill="none" stroke={INK} strokeWidth={w + 2} strokeLinecap="round" /><path d={`M${start.x} ${start.y}q-3-7-9-5`} fill="none" stroke="#b9bfd2" strokeWidth={w} strokeLinecap="round" /><circle cx={start.x - 10} cy={start.y - 6} r={tall ? 4 : 5.500} fill={RED} stroke={INK} strokeWidth="1.200" /></g>}
       {part === 1 && !fall && r.stage !== 'fall' && <g transform={`translate(${no.x} ${no.y})`}><circle r={tall ? 8 : 10.500} fill="#fff" stroke={INK} strokeWidth="1.400" /><Txt y={tall ? 4 : 5.500} s={tall ? 12 : 16}>{r.no}</Txt></g>}
-      {r.tag && <g transform={`translate(${top.x} ${(tall ? 44 : 58)})`}><rect x={machine ? (tall ? -23 : -31) : tall ? -13 : -17} y={tall ? -9 : -12} width={machine ? (tall ? 46 : 62) : tall ? 26 : 34} height={tall ? 17 : 23} rx="2" fill={YELLOW} stroke={INK} strokeWidth="1.300" /><Txt y={tall ? 4 : 5.500} s={tall ? 12 : 16}>{words[machine ? 'computer' : 'shop'].sizes[1]}</Txt></g>}
+      {r.tag && <g transform={`translate(${top.x} ${(tall ? 43 : 50)})`}><rect x={machine ? (tall ? -23 : -31) : tall ? -13 : -17} y={tall ? -9 : -12} width={machine ? (tall ? 46 : 62) : tall ? 26 : 34} height={tall ? 17 : 23} rx="2" fill={YELLOW} stroke={INK} strokeWidth="1.300" /><Txt y={tall ? 4 : 5.500} s={tall ? 12 : 16}>{words[machine ? 'computer' : 'shop'].sizes[1]}</Txt></g>}
       {pole && <Pole x={x} L={L} say={words[machine ? 'computer' : 'shop']} machine={machine} />}
     </g>
   )
@@ -147,7 +147,7 @@ function Opening({ q, L, machine, sim }) {
   const part = r.t / 0.8
   if (r.t >= OPEN - DROP) return null
   if (sim.cfg.list && part >= 1) return null // step 1 shows this in big
-  const y = tall ? 58 : 74
+  const y = L.sill + (tall ? 23 : 26) // below the window, where no face and no core is
   if (part < 1) {
     const by = L.rail + (tall ? 2 : 4)
     return machine
@@ -157,6 +157,7 @@ function Opening({ q, L, machine, sim }) {
   const w = tall ? 38 : 58
   return (
     <g>
+      <path d={`M${top.x - 6 * u} ${y - 9 * u}L${top.x} ${L.sill + 2}L${top.x + 6 * u} ${y - 9 * u}z`} fill="#fff" stroke={INK} strokeWidth="1.400" />
       <rect x={top.x - w / 2} y={y - (tall ? 11 : 15)} width={w} height={tall ? 20 : 28} rx="6" fill="#fff" stroke={INK} strokeWidth="1.400" />
       {part < 2 ? <Txt x={top.x} y={y + (tall ? 4 : 6)} s={tall ? 12 : 17}>{say.who}</Txt> : <path transform={`translate(${top.x} ${y}) scale(${u})`} d="M-6-1l4 5 8-9" stroke={GREEN} strokeWidth="3.500" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
     </g>
@@ -171,22 +172,10 @@ function Upstairs({ L, sim, machine }) {
   const four = hands.length === 4
   const say = words[machine ? 'computer' : 'shop']
   const u = tall ? 1 : 1.35
-  const xOf = (at) => L.hooks[0].x + at * L.pitch
-  const y = tall ? 74 : 92
   return (
     <g>
       <rect x={beam.x} y={beam.y} width={beam.w} height={L.sill - beam.y} fill={machine ? '#e4eaff' : '#ffe9b8'} stroke={INK} strokeWidth="2" />
       {!machine && [0, 1].map((k) => <g key={k}>{[0, 1, 2].map((i) => <Bangle key={i} x={beam.x + (k ? beam.w - 10 : 10)} y={L.hook + (tall ? 18 : 26) + i * (tall ? 14 : 20)} big c={BANGLES[i + k]} />)}</g>)}
-      {(four ? [[0, 1], [2, 3]] : [[0, 1]]).map((pair, i) => {
-        const x = Math.max(xOf(0), Math.min(xOf(5), pair.reduce((s, h) => s + xOf(hands[h].at), 0) / 2))
-        if (machine) return null
-        return (
-          <g key={i}>
-            {pair.map((h, side) => <path key={h} d={`M${x + (side ? 9 : -9) * u} ${y + 4}Q${(x + xOf(hands[h].at)) / 2} ${y + 14 * u} ${xOf(hands[h].at)} ${L.window - 4}`} fill="none" stroke={i ? '#8a4bd0' : '#0f8a67'} strokeWidth={6 * u} strokeLinecap="round" />)}
-            <g transform={`translate(${x} ${y}) scale(${u})`}><Person shirt={i ? '#8a4bd0' : '#0f8a67'} />{sim.running && <path d="M13-20q4 2 3 6M-13-20q-4 2-3 6" stroke={BLUE} strokeWidth="2" fill="none" strokeLinecap="round" />}</g>
-          </g>
-        )
-      })}
       <rect x={beam.x} y={beam.y} width={beam.w} height={beam.h} fill={machine ? BLUE : '#7a4a21'} stroke={INK} strokeWidth="2" />
       <Txt x={beam.x + beam.w / 2} y={beam.y + beam.h / 2 + (tall ? 4.500 : 6)} s={tall ? 12.5 : 17} fill="#fff">{say.boss[four ? 1 : 0]}</Txt>
       {L.hooks.map((h, i) => {
@@ -195,6 +184,27 @@ function Upstairs({ L, sim, machine }) {
         return machine
           ? <rect key={i} x={h.x - 6 * u} y={h.y - 5 * u} width={12 * u} height={10 * u} rx="2" fill={taken ? INK : '#fff'} stroke={INK} strokeWidth="1.800" strokeDasharray={taken ? undefined : '3 2'} />
           : <path key={i} d={`M${h.x} ${h.y - 5 * u}v${5 * u}a${4 * u} ${4 * u} 0 1 0 ${4 * u} ${4 * u}`} fill="none" stroke={taken ? INK : GREY} strokeWidth={taken ? 3.600 * u : 2.600 * u} strokeLinecap="round" />
+      })}
+    </g>
+  )
+}
+// Raju stands in front of the ropes, so no rope hangs across his face.
+function Raju({ L, sim }) {
+  const { tall } = L
+  const { hands } = sim
+  const u = tall ? 1 : 1.35
+  const xOf = (at) => L.hooks[0].x + at * L.pitch
+  const y = tall ? 74 : 92
+  return (
+    <g>
+      {(hands.length === 4 ? [[0, 1], [2, 3]] : [[0, 1]]).map((pair, i) => {
+        const x = Math.max(xOf(0), Math.min(xOf(5), pair.reduce((s, h) => s + xOf(hands[h].at), 0) / 2))
+        return (
+          <g key={i}>
+            {pair.map((h, side) => <path key={h} d={`M${x + (side ? 9 : -9) * u} ${y + 4}Q${(x + xOf(hands[h].at)) / 2} ${y + 14 * u} ${xOf(hands[h].at)} ${L.window - 4}`} fill="none" stroke={i ? '#8a4bd0' : '#0f8a67'} strokeWidth={6 * u} strokeLinecap="round" />)}
+            <g transform={`translate(${x} ${y}) scale(${u})`}><Person shirt={i ? '#8a4bd0' : '#0f8a67'} />{sim.running && <path d="M13-20q4 2 3 6M-13-20q-4 2-3 6" stroke={BLUE} strokeWidth="2" fill="none" strokeLinecap="round" />}</g>
+          </g>
+        )
       })}
     </g>
   )
@@ -409,6 +419,7 @@ export function Stage({ sim, skin, tall, step, change }) {
       {L.many && cfg.seats && sim.lines.map((_, i) => <Sign key={i} x={L.centre(i) + L.sign.x} y={L.sign.y} tall={tall} machine={machine}>{`${say.shop} ${i + 1}`}</Sign>)}
       {cfg.show === 'clock' && <Clock {...{ L, sim }} />}
       {ropes.map((q) => <Rope key={q.r.hook} {...{ q, L, machine, sim }} />)}
+      {!machine && <Raju {...{ L, sim }} />}
       {ropes.map((q) => q.basket && <g key={q.r.hook} transform={`translate(${q.basket.x} ${q.basket.y})`}><Load r={q.r} machine={machine} k={k} /></g>)}
       <Hands {...{ L, sim, machine }} />
       {ropes.map((q) => q.r.state === 'opening' && <Opening key={q.r.hook} {...{ q, L, machine, sim }} />)}

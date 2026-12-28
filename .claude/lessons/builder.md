@@ -15,3 +15,4 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - A message that promises something ("it gets shorter") must be calculated from those who wait now, and tested until they are served.
 - If the words say "grows", the proof must show that it grows from the start to the end of that part, not only that it is long.
 - A list in the picture must always show the line that somebody looks for, and say how many more there are. Test each live message against the picture for its whole time, also after changes in the middle.
+- Test every box against faces and drawings, not only against words, and test that a live message never comes back without a click.

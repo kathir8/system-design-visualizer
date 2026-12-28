@@ -96,8 +96,9 @@ export const claims = {
     session: {
       good: [
         { says: 'each customer holds the rope until the end', test: (s) => s.ropes.every((r) => !r?.user || r.user.phase === 'use') && at(s, 'take').length === new Set(at(s, 'take').map((t) => t.id)).size },
-        { says: 'Raju ties a note to the rope', test: (s) => s.ropes.every((r) => !r?.tag || r.user?.wish) && (s.clock < 4 || at(s, 'tag').length > 0) },
+        { says: 'Raju ties a note to the rope', test: (s) => s.ropes.every((r) => !r?.tag || r.user?.wish || r.state === 'clear') && (s.clock < 4 || at(s, 'tag').length > 0) },
         { says: 'slip after slip goes up without a break, and all bangles come in the right size', test: (s) => s.people.every((p) => sized(s, p)) && s.ropes.every((r) => r?.stage !== 'think') },
+        { says: 'When the customer leaves, Shanthi at the stand calls up, “Take the note off!”', test: (s) => s.ropes.every((r) => r?.state !== 'clear' || (!r.user && r.tag && s.said?.what === 'clear' && s.people.some((p) => p.phase === 'go' && p.rope === r.hook))) && at(s, 'clear').every((c) => at(s, 'back').some((b) => b.hook === c.hook && Math.abs(c.at - b.at - 1.1) < 0.05)) },
         { says: 'and then the next one gets the rope', test: (s) => happy(s) && at(s, 'clear').length >= at(s, 'tag').length - s.ropes.filter((r) => r?.tag).length },
       ],
       bad: [

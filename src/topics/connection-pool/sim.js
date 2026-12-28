@@ -14,6 +14,8 @@ export const RUN = 0.9
 export const COME = 0.8
 export const FLY = 0.3 // from a shop to the stand
 export const FALL = 0.9
+export const READ = 3 // a live message stays at least so long
+const AHEAD = 60 // seconds
 export const CUT = 0.7 // the end of a loop, when the picture fades
 
 const last = (points, t) => points.findLast(([at]) => t >= at) ?? points[0]
@@ -67,7 +69,7 @@ export class Sim {
     this.startAt = this.lines.map(() => -9)
     this.leftAt = Array(HOOKS).fill(-9)
     this.ropes = Array(HOOKS).fill(null)
-    this.hands = Array.from({ length: cfg.hands ?? 2 }, (_, i) => ({ i, rope: null, run: 0, work: 0, at: this.restAt(i) }))
+    this.hands = Array.from({ length: cfg.hands ?? 2 }, (_, i) => ({ i, turn: i, rope: null, run: 0, work: 0, at: this.restAt(i) }))
     for (const [hook, shop = 0, slot = 0] of cfg.ropes ?? []) {
       this.ropes[hook] = this.newRope(hook, shop, slot)
       Object.assign(this.ropes[hook], cfg.down ? { t: OPEN - DROP } : { state: 'free', t: 0 })
@@ -77,8 +79,7 @@ export class Sim {
     ;[cfg.crowd ?? 0].flat().forEach((n, i) => { for (let k = 0; k < n; k++) this.come(Array.isArray(cfg.crowd) ? i : this.lines.length - 1, true) })
     this.mood = cfg.trying ? 'new' : null
     this.moodAt = this.clock
-    this.lostAt = -99
-    this.longAt = -99 // when somebody waited long
+    this.ahead = null
     this.cameAt = this.lines.map(() => -9)
     this.closedAt = -9
     this.wants = 0
@@ -142,7 +143,7 @@ export class Sim {
       if (Math.abs(this.clock - meet) < 0.08) p.t = this.clock - meet - 0.08
       this.leftAt[r.hook] = this.clock
     }
-    if (phase === 'lost') { this.lost++; this.lostAt = this.clock; this.note('lost', { shop: p.shop, id: p.id }) } else { this.done++; this.note('done', { shop: p.shop, id: p.id }) }
+    if (phase === 'lost') { this.lost++; this.note('lost', { shop: p.shop, id: p.id }) } else { this.done++; this.note('done', { shop: p.shop, id: p.id }) }
   }
   get waiting() { return this.people.filter((p) => this.waits(p)).length }
   waits(p) { return p.phase === 'wait' || p.phase === 'aside' || (p.phase === 'sit' && ['queue', 'ask', 'fly'].includes(p.state)) }
@@ -217,8 +218,12 @@ export class Sim {
     if (p.sent === 1 || !this.cfg.seats) p.got.push(r.tag ? 'big' : 'small')
     if (p.sent < p.slips) return p.think ? this.stage(r, 'think', p.think) : this.stage(r, 'up', UP)
     if (this.cfg.keepsNote && (p.wish ? 'big' : 'small') !== p.got.at(-1)) { this.wrong++; p.wrongAt = this.clock; this.note('wrong', { hook: r.hook, tag: r.tag, wish: Boolean(p.wish) }) } else if (this.cfg.keepsNote) { this.right++; p.wrongAt = -9 }
-    if (r.tag && !this.cfg.keepsNote) { this.say('clear'); return this.stage(r, 'clear', 1.1) }
-    this.finish(r)
+    if (!r.tag || this.cfg.keepsNote) return this.finish(r)
+    // The customer leaves first. Then the note goes away, and only after that the rope is free for the next one.
+    this.leave(p, 'go')
+    this.note('back', { hook: r.hook, id: p.id })
+    this.say('clear')
+    Object.assign(r, { user: null, state: 'clear', stage: 'clear', left: 1.1 })
   }
   finish(r) {
     const p = r.user
@@ -279,6 +284,11 @@ export class Sim {
         }
         return
       }
+      if (r.state === 'clear') {
+        r.left -= dt
+        if (r.left <= 0) { Object.assign(r, { tag: null, state: 'free', stage: null, since: this.clock }); this.note('clear', { hook }) }
+        return
+      }
       if (r.state !== 'used') return
       if (this.busy(r)) this.workTime += dt
       if (r.stage === 'window' || r.stage === 'work') return // the hands do this
@@ -290,7 +300,6 @@ export class Sim {
       if (r.stage === 'call') { r.tag = p.wish; p.told = true; this.note('tag', { hook }); return this.stage(r, 'up', UP) }
       if (r.stage === 'think') return this.stage(r, 'up', UP)
       if (r.stage === 'up') { r.stage = 'window'; r.since = this.clock; return }
-      if (r.stage === 'clear') { r.tag = null; this.note('clear', { hook }); return this.finish(r) }
       if (r.stage === 'fall') {
         const waits = this.testing
         this.ropes[hook] = this.newRope(hook, r.shop, r.slot)
@@ -313,7 +322,8 @@ export class Sim {
     const mine = (h, r) => this.hands.length < 4 || h.i >> 1 === (r.hook < 3 ? 0 : 1)
     const juggle = () => free().length > this.hands.length / 2
     for (const h of this.hands) this.moveHand(h, dt)
-    for (const h of this.hands) {
+    this.keepApart()
+    for (const h of [...this.hands].sort((a, b) => a.turn - b.turn)) {
       if (h.rope) {
         const r = h.rope
         if (h.run > 0) { h.run -= dt; if (h.run > 0) continue; r.stage = 'work' }
@@ -329,14 +339,44 @@ export class Sim {
       const next = free().find((x) => mine(h, x))
       if (next) { Object.assign(h, { rope: next, run: 0, work: 0 }); next.stage = 'work' }
     }
+    this.keepSides()
     this.running = juggle()
+  }
+
+  // The left hand always takes the left basket, so that the two never cross.
+  keepSides() {
+    for (let i = 0; i < this.hands.length; i += 2) {
+      const [a, b] = [this.hands[i], this.hands[i + 1]]
+      const middle = (this.restAt(i) + this.restAt(i + 1)) / 2
+      const wrong = a.rope && b.rope ? a.rope.hook > b.rope.hook : a.rope ? a.rope.hook > middle : b.rope && b.rope.hook < middle
+      if (!wrong) continue
+      const { rope, run, work, turn } = a
+      Object.assign(a, { rope: b.rope, run: b.run, work: b.work, turn: b.turn })
+      Object.assign(b, { rope, run, work, turn })
+    }
+  }
+  // Two hands on the move never lie on each other.
+  keepApart() {
+    for (let i = 0; i < this.hands.length; i += 2) {
+      const [a, b] = [this.hands[i], this.hands[i + 1]]
+      const more = 0.62 - (b.at - a.at)
+      if (more <= 0) continue
+      const still = (h) => h.rope && Math.abs(h.at - h.rope.hook) < 0.1
+      if (still(b)) a.at -= more
+      else if (still(a)) b.at += more
+      else { a.at -= more / 2; b.at += more / 2 }
+    }
   }
 
   // Where a hand is, counted in hooks. Idle hands rest in the middle of the window.
   restAt(i) { return (this.cfg.hands === 4 ? [0.6, 1.6, 3.4, 4.4] : [1.9, 3.1])[i] }
   moveHand(h, dt) {
     const reach = this.reach && this.clock - this.reach.at < 0.7 && h.i === (this.reach.hook < 3 ? 0 : 1) ? this.reach.hook : null
-    const goal = h.rope ? h.rope.hook : reach ?? this.restAt(h.i)
+    let goal = h.rope ? h.rope.hook : reach ?? this.restAt(h.i)
+    // A hand that rests makes place for the other one, so that both can always be seen.
+    const o = this.hands[h.i ^ 1]
+    const there = o.rope ? o.rope.hook : o.at
+    if (!h.rope && reach === null && Math.abs(goal - there) < 0.7) goal = there + (h.i % 2 ? 0.7 : -0.7)
     const far = goal - h.at
     h.at += h.run > 0 ? far * Math.min(1, dt / h.run) : Math.max(-13 * dt, Math.min(13 * dt, far))
   }
@@ -507,7 +547,6 @@ export class Sim {
   // The next helper who has the bangles runs off. If nobody is there, somebody ties a free rope to the pole.
   forgetOne() {
     this.willForget = true
-    this.touched = true
   }
   forgetSoon() {
     if (!this.willForget) return
@@ -519,27 +558,52 @@ export class Sim {
   }
   tap(r) { this.untie(r); this.touched = true }
 
-  // How many people in a second the ropes can serve.
-  get can() { return [0, 0.45, 0.9, 1.4, 1.9, 0.7, 0.7][this.size] }
+  // Does somebody wait long just now, or was somebody sent away?
+  get trouble() { return this.people.some((p) => this.sad(p) || (this.pool && this.waits(p) && p.waited >= 3.5)) }
+  // After each click a copy of this shop runs ahead. It shows if the crowd of now brings trouble again and again,
+  // or if there is only trouble from before, and when that is over. So the message never has to change its mind.
+  lookAhead() {
+    const copy = Object.assign(Object.create(Sim.prototype), structuredClone({ ...this, cfg: null, log: [], ahead: null }), { cfg: this.cfg, isCopy: true, willForget: false })
+    for (const r of copy.ropes) if (r) r.forget = false
+    let first = Infinity
+    let end = -1
+    let calm = false // nobody was left, so all trouble after that comes from the crowd of now
+    let again = false
+    for (let t = 0; t < AHEAD && !again; t += 1 / 60) {
+      if (copy.trouble) { first = Math.min(first, t); end = t; again = calm || t > 45 } else if (!copy.here) calm = true
+      copy.step(1 / 60)
+    }
+    this.ahead = { at: this.clock, first: first < READ + 0.05 ? 0 : first, end, again }
+  }
   look() {
     const n = this.size
-    const wait = Math.max(0, ...this.people.filter((p) => this.waits(p)).map((p) => p.waited))
     if (this.pool && this.lostRopes) return this.goodRopes().length ? 'forgot' : 'allForgot'
-    if (!this.rate && !this.here) return this.pool ? 'ready' : 'nobody'
-    if (!this.pool) return this.clock - this.lostAt < 12 || this.people.some((p) => this.sad(p)) ? 'full' : 'new'
-    if (n > 4) return 'many'
-    if (wait >= 3.5) this.longAt = this.clock
-    // These two stay between two families, or they would change all the time.
-    if (this.clock - this.longAt < 11 && (this.rate > this.can || (n < 3 && this.rate))) return n < 4 ? 'few' : 'crowd'
-    if (wait < 3.5 && this.clock - this.lostAt > 1.8) return 'good'
-    return 'clearing'
+    if (!this.rate && !this.here && !this.trouble) return this.pool ? 'ready' : 'nobody'
+    if (this.pool && n > 4) return 'many'
+    const fine = this.pool ? 'good' : 'new'
+    const now = () => {
+      const { at, first, end, again } = this.ahead
+      const t = this.clock - at
+      if (again) return t < first ? fine : !this.pool ? 'full' : n < 4 ? 'few' : 'crowd'
+      return t > end || (!this.pool && t < first) ? fine : this.pool ? 'clearing' : 'full'
+    }
+    if (!this.ahead || this.touched) this.lookAhead()
+    else if (this.trouble && now() === fine) {
+      // Somebody is about to forget a rope: the message about that comes in a moment.
+      if (this.mood !== fine && (this.willForget || this.ropes.some((r) => r?.forget))) return this.mood
+      if (this.clock - this.ahead.at > 1) this.lookAhead()
+    }
+    return now()
   }
+  // A new message comes at once after a click, or when there is something to tap. All others stay long enough to be read.
   think() {
     this.forgetSoon()
     if (this.pool && this.up.length < this.size) this.setSize(this.size) // a hook that was not free a moment ago
+    if (this.isCopy) return
     const now = this.look()
-    const long = { good: 0, ready: 0, nobody: 0, new: 0, forgot: 0, allForgot: 0, clearing: 2.4, full: 2.4 }[this.mood] ?? 3.2 // a message about trouble stays, so that it can be read
-    if (now !== this.mood && (this.touched || this.clock - this.moodAt >= long)) { this.mood = now; this.moodAt = this.clock }
+    const atOnce = this.touched || [now, this.mood].some((m) => ['forgot', 'allForgot'].includes(m))
+    if (now !== this.mood && (atOnce || this.clock - this.moodAt >= READ)) { this.mood = now; this.moodAt = this.clock }
+    if (this.touched) this.moodAt = this.clock
     this.touched = false
   }
   get curtain() {

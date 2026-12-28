@@ -2,7 +2,7 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 import { Sim } from './sim.js'
-import { cordAt, placesOf, seatAt } from './places.js'
+import { cordAt, placesOf, seatAt, vanAt } from './places.js'
 import { steps, tryIt } from './content.js'
 import { allTypes } from './types.js'
 
@@ -51,6 +51,8 @@ function drawn(sim, skin, tall, change) {
   const movers = []
   const boxes = []
   const taps = []
+  const faces = []
+  const cores = []
   let order = 0
   const walk = (el, at) => {
     if (Array.isArray(el)) return el.forEach((e) => walk(e, at))
@@ -68,6 +70,10 @@ function drawn(sim, skin, tall, change) {
       if (p['data-tap'] !== undefined) taps.push({ ...box, tap: p.onClick })
       else boxes.push(box)
     }
+    if (type === 'circle' && p.r === '8.500' && p.cy === '-11') { const y = now.y - 11 * now.k; const r = 8.5 * now.k; faces.push({ l: now.x - r, r: now.x + r, t: y - r, b: y + r, who: now.who, order: order++ }) }
+    if (type === 'rect' && ['#55e0b0', '#c9cede'].includes(p.fill)) cores.push(boxes.at(-1))
+    // Circles with a number, and lines and signs that are drawn as a path, can hide something too.
+    if (type === 'circle' && p.fill && p.fill !== 'none' && p.r > 7 && p.r !== '8.500') boxes.push({ l: now.x - p.r * now.k, r: now.x + p.r * now.k, t: now.y - p.r * now.k, b: now.y + p.r * now.k, fill: p.fill, who: now.who, order: order++ })
     if (type === 'text') {
       const text = [p.children].flat().join('')
       const size = Number(p.fontSize ?? p.style?.fontSize ?? 12) * now.k
@@ -81,7 +87,7 @@ function drawn(sim, skin, tall, change) {
     walk(p.children, now)
   }
   walk(Stage({ sim, skin, tall, step: { title: '' }, change }), { x: 0, y: 0, k: 1 })
-  return { texts, movers, boxes, taps }
+  return { texts, movers, boxes, taps, faces, cores }
 }
 const over = (a, b) => Math.min(Math.min(a.r, b.r) - Math.max(a.l, b.l), Math.min(a.b, b.b) - Math.max(a.t, b.t))
 const isNo = (t) => /^\d+$/.test(t) // the small number on a rope: a basket may pass over it
@@ -141,6 +147,42 @@ test('no box, bubble, basket or cord covers a word', () => {
     }
   }, 30)
   assert.deepEqual([...found], [])
+})
+test('no box, sign, bubble or number ever covers a face or a core of the database, not for one moment', () => {
+  const found = new Map()
+  let [faces, cores] = [0, 0]
+  for (const scene of scenes) watch(scene, (s) => {
+    if (s.curtain > 0) return
+    for (const [skin, tall] of VIEWS) {
+      const d = draw(scene, s, skin, tall)
+      const things = [...d.boxes.filter((b) => b.fill !== 'none' && b.fill !== 'transparent' && !b.who), ...d.texts.map((t) => ({ ...t, fill: `“${t.text}”` }))]
+      for (const f of [...d.faces, ...d.cores]) for (const b of things) if (b.order > f.order && !d.cores.includes(b) && over(f, b) > 0.8) found.set(`${scene[0]}, ${skin}, tall ${tall}: ${b.fill} on ${f.fill ? 'a core' : `the face of ${f.who ?? 'Raju or the keeper'}`}`, `${s.clock.toFixed(1)}, ${over(f, b).toFixed(1)}`)
+      if (d.cores.length) { cores++; d.cores.forEach((a, i) => d.cores.slice(i + 1).forEach((b) => { if (over(a, b) > 1) found.set(`${scene[0]}, tall ${tall}: a core on a core`, s.clock.toFixed(1)) })) }
+      faces += d.faces.length
+    }
+  })
+  assert.ok(faces > 10000 && cores > 1000)
+  assert.deepEqual([...found], [])
+})
+test('step 9: no rope hangs in front of the face of Raju or his brother', () => {
+  const s = new Sim(steps[8].sim)
+  const { type } = Stage({ sim: s, skin: 'shop', tall: true }).props.children.flat().filter((e) => typeof e?.type === 'function').find((e) => e.type.name === 'Raju')
+  const names = Stage({ sim: s, skin: 'shop', tall: true }).props.children.flat().map((e) => e?.type?.name)
+  assert.ok(type && names.lastIndexOf('Raju') > names.lastIndexOf('Rope'))
+})
+test('grow, bad day: who gives up goes back to the bus, and the bus is still there', () => {
+  let seen = 0
+  const { sim } = allTypes.find((t) => t.id === 'grow').bad
+  for (const tall of [false, true]) {
+    const last = new Map()
+    watch(['', sim], (s) => {
+      const { L, people } = placesOf(s, tall)
+      const here = new Set(people.map((q) => q.p))
+      for (const q of people) if (q.p.phase === 'lost') { assert.equal(vanAt(L, s)?.dx, 0); last.set(q.p, q) }
+      for (const [p, q] of last) if (!here.has(p)) { seen++; last.delete(p); assert.ok(Math.hypot(q.x - L.door.x, q.y - L.door.y) < 14, `tall ${tall}: ${q.x}, ${q.y}`) }
+    }, 1)
+  }
+  assert.ok(seen > 6)
 })
 test('a cord from the shared stand never crosses a name, a sign, or somebody else in a seat', () => {
   const found = new Set()
