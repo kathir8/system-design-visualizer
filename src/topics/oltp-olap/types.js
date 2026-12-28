@@ -150,11 +150,11 @@ export const typeGroups = [
         bad: {
           shop: {
             en: 'From today, Sudha also writes who took a helmet. But the big book has no strip for helmets. So that part of the sheet stays outside, and only the rest goes in. Later Gopi asks how many took a helmet, and he gets no answer.',
-            ta: 'Inaiku irundhu yaar helmet eduthanga nu-um Sudha ezhudhuranga. Aana big book la helmet-ku strip illa. So sheet la andha part veliyave nikkudhu, mathadhu mattum ulla pogudhu. Apram ethana per helmet eduthanga nu Gopi kekuranga, badhil kidaikala.',
+            ta: 'Inaiku irundhu yaar helmet eduthanga nu kooda Sudha ezhudhuranga. Aana big book la helmet-ku strip illa. So sheet la andha part veliyave nikkudhu, mathadhu mattum ulla pogudhu. Apram ethana per helmet eduthanga nu Gopi kekuranga, badhil kidaikala.',
           },
           computer: {
             en: 'From today, the app also saves who took a helmet. But the warehouse has no column for helmets. So that part stays outside, and only the rest is loaded. Later a report asks how many took a helmet, and it gets no answer.',
-            ta: 'Inaiku irundhu yaar helmet eduthanga nu-um app save pannudhu. Aana warehouse la helmet-ku column illa. So andha part veliyave nikkudhu, mathadhu mattum ulla pogudhu. Apram ethana per helmet eduthanga nu report kekudhu, badhil kidaikala.',
+            ta: 'Inaiku irundhu yaar helmet eduthanga nu kooda app save pannudhu. Aana warehouse la helmet-ku column illa. So andha part veliyave nikkudhu, mathadhu mattum ulla pogudhu. Apram ethana per helmet eduthanga nu report kekudhu, badhil kidaikala.',
           },
         },
         gain: {
@@ -218,10 +218,10 @@ export const typeGroups = [
         good: {
           shop: {
             en: 'All kinds of things go into the box: photos, bills, drawings. Nobody plans anything first. One day Gopi asks something new: what breaks most often? Each thing has its day on it, and he can see which ones are bills. He opens only these. Two are for a chain, and one is for a brake.',
-            ta: 'Photo, bill, drawing nu ellame box la pogudhu. Munnadiye edhuvum plan pannala. Oru naal Gopi pudhusa oru kelvi kekuranga: edhu adikadi odanjudhu? Ovvonnu melayum naal ezhudhi iruku, edhu bill nu-um paatha theriyudhu. Adha mattum open pannuranga. Rendu chain-ku, onnu brake-ku.',
+            ta: 'Photo, bill, drawing nu ellame box la pogudhu. Munnadiye edhuvum plan pannala. Oru naal Gopi pudhusa oru kelvi kekuranga: edhu adikadi odanjudhu? Ovvonnu melayum naal ezhudhi iruku, edhu bill nu kooda paatha theriyudhu. Adha mattum open pannuranga. Rendu chain-ku, onnu brake-ku.',
           },
           computer: {
-            en: 'All kinds of files go into the data lake: photos, bills, drawings. Nobody plans columns first. One day a report asks something new: what breaks most often? Each file has its day and its kind on it, so only the bills are opened. Two are for a chain, and one is for a brake.',
+            en: 'All kinds of files go into the data lake: photos, bills, drawings. Nobody plans columns first. One day a report asks something new: what breaks most often? Each file has its day and its kind on it, such as photo or bill, so only the bills are opened. Two are for a chain, and one is for a brake.',
             ta: 'Photo, bill, drawing nu ella file-um data lake la pogudhu. Munnadiye column edhuvum plan pannala. Oru naal oru report pudhusa kekudhu: edhu adikadi odanjudhu? Ovvoru file melayum endha naal, enna file nu iruku, so bill mattum open aagudhu. Rendu chain-ku, onnu brake-ku.',
           },
         },
@@ -260,23 +260,23 @@ export const typeGroups = [
             ta: 'Indha box-ku oru list iruku, ulla irukuradhu ellam adhula iruku. Ride ezhudhina sheet-um box laye iruku. Endha colour romba neram veliya pogudhu nu Gopi kekuranga. List andha naalu sheet-a kaatudhu. Apram Day 2 yen kammi nu kekuranga, adhe list photo-va kaatudhu. Rendukum ore edam podhum.',
           },
           computer: {
-            en: 'This lake has a list that names every file in it. The files with the rides are in there too. A report asks which colour is out the most. The list leads to the four files. Then it asks why Day 2 was quiet, and the same list leads to the photo. A lake with such a list, used like a warehouse, is called a lakehouse.',
-            ta: 'Indha lake-ku oru list iruku, ella file-um adhula iruku. Ride oda file-um inga thaan iruku. Endha colour romba neram veliya pogudhu nu oru report kekudhu. List andha naalu file-a kaatudhu. Apram Day 2 yen kammi nu kekudhu, adhe list photo-va kaatudhu. Ippadi list oda, warehouse maari use aagura lake-ku peru lakehouse.',
+            en: 'This lake has a catalog, a list of all that is in it. Four of the files are the rides. The list keeps them together as one table, so a report can ask which colour is out the most. Then it asks why Day 2 was quiet, and the catalog also knows where the photos are. A lake that can be used like a warehouse is called a lakehouse.',
+            ta: 'Indha lake-ku oru catalog iruku, adhavadhu ulla irukura ellathukum oru list. Naalu file la ride iruku. List adha ore table-a serthu vechiruku, so endha colour romba neram veliya pogudhu nu report kekalam. Apram Day 2 yen kammi nu kekudhu, photo enga iruku nu kooda catalog-ku theriyum. Warehouse maari use panna mudiyura lake-ku peru lakehouse.',
           },
         },
         bad: {
           shop: {
-            en: 'Here every single ride came on its own small sheet. The list is long, and Gopi must open twelve sheets for one question. That takes long. Then he copies them together, so that there is one sheet for each day. The same question needs only three sheets now.',
-            ta: 'Inga ovvoru ride-um oru thani chinna sheet la vandhiruku. List neelama iruku, oru kelviku Gopi pannendu sheet open pannanum. Adhuku romba neram aagudhu. Apram avanga adha onna serthu, oru naalaiku oru sheet nu ezhudhuranga. Ippo adhe kelviku moonu sheet podhum.',
+            en: 'Here every single ride came on its own small sheet. The list is long, and Gopi must open eleven sheets for one question. That takes long. Then he copies them together, so that there is one sheet for each day. The same question needs only three sheets now.',
+            ta: 'Inga ovvoru ride-um oru thani chinna sheet la vandhiruku. List neelama iruku, oru kelviku Gopi padhinonnu sheet open pannanum. Adhuku romba neram aagudhu. Apram avanga adha onna serthu, oru naalaiku oru sheet nu ezhudhuranga. Ippo adhe kelviku moonu sheet podhum.',
           },
           computer: {
-            en: 'Here every single ride came as its own small file. The list is long, and one question must open twelve files. That takes long. Then the files are joined, so that there is one file for each day. This is called compaction. The same question needs only three files now.',
-            ta: 'Inga ovvoru ride-um oru thani chinna file-a vandhiruku. List neelama iruku, oru kelviku pannendu file open aaganum. Adhuku romba neram aagudhu. Apram file ellam onna serndhu, oru naalaiku oru file aagudhu. Idhuku peru compaction. Ippo adhe kelviku moonu file podhum.',
+            en: 'Here every single ride came as its own small file. The list is long, and one question must open eleven files. That takes long. Then the files are joined, so that there is one file for each day. This is called compaction. The same question needs only three files now.',
+            ta: 'Inga ovvoru ride-um oru thani chinna file-a vandhiruku. List neelama iruku, oru kelviku padhinonnu file open aaganum. Adhuku romba neram aagudhu. Apram file ellam onna serndhu, oru naalaiku oru file aagudhu. Idhuku peru compaction. Ippo adhe kelviku moonu file podhum.',
           },
         },
         gain: {
           shop: { en: 'One place for neat sheets and for all the other things. Nothing has to be copied from the box into a book.', ta: 'Neat-ana sheet-kum matha porulukum ore edam. Box la irundhu book-ku copy panna vendam.' },
-          computer: { en: 'Reports and photos live in one place, on low-cost storage. The list also makes sure that a change is there completely or not at all.', ta: 'Report-ku venungura data-um photo-um ore edathula, kammi selavu storage la. Oru maatram muzhusa nadakum, illana nadakave nadakadhu, adhaiyum list paathukum.' },
+          computer: { en: 'Tables for reports and loose files such as photos live in one place, on low-cost storage. A change in a table is there completely or not at all, as in a database.', ta: 'Report-ku venungura table-um, photo maari file-um ore edathula, kammi selavu storage la. Table la oru maatram database maari thaan: muzhusa nadakum, illana nadakave nadakadhu.' },
         },
         cost: {
           shop: { en: 'Somebody must keep the list right, and copy small sheets together now and then.', ta: 'List-a eppovum correct-a vechukanum, appo appo chinna sheet-a onna serkanum.' },
@@ -288,7 +288,7 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'A library with books, maps and old newspapers. One list at the door tells you where each thing is.', ta: 'Book, map, pazhaya newspaper ellam irukura library. Edhu enga iruku nu vaasal la irukura ore list sollum.' },
-          computer: { en: 'A cricket app keeps the videos and the scores of all matches in one place. Delta Lake and Apache Iceberg are popular for such lists.', ta: 'Cricket app ella match oda video-um score-um ore edathula vechukum. Indha maari list-ku Delta Lake, Apache Iceberg rendum famous.' },
+          computer: { en: 'A cricket app keeps the videos of all matches as files, and the scores as a table beside them. Delta Lake and Apache Iceberg are popular for making such tables out of files.', ta: 'Cricket app ella match oda video-vaiyum file-a vechukum, score-a pakkathulaye oru table-a vechukum. File la irundhu ippadi table seiya Delta Lake, Apache Iceberg rendum famous.' },
         },
       },
     ],
@@ -359,7 +359,7 @@ export const typeGroups = [
         },
         gain: {
           shop: { en: 'The first sheets are still there. For a new question, you can go back to them.', ta: 'Vandha sheet ellam appadiye iruku. Pudhu kelvi vandha, thirumba adha paakalam.' },
-          computer: { en: 'The raw data stays, so you can clean it again in another way. No extra program is needed for the cleaning.', ta: 'Raw data appadiye irukum, so vera maari marubadi clean pannalam. Clean panna innoru program vendam.' },
+          computer: { en: 'The raw data stays, so you can clean it again in another way. No other machine is needed for the cleaning, because the warehouse does that work itself.', ta: 'Raw data appadiye irukum, so vera maari marubadi clean pannalam. Clean panna innoru machine vendam, andha velaiya warehouse-e seiyum.' },
         },
         cost: {
           shop: { en: 'The box needs space, and the cleaning takes time at home, where the questions are answered.', ta: 'Box-ku edam venum. Kelviku badhil solra adhe edathula thaan clean pannanum, adhuku neram aagum.' },
@@ -371,7 +371,46 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'You bring all the shopping home first, and sort it on the kitchen floor when you have time.', ta: 'Mudhal-la vaangina porul ellam veetuku kondu vandhu, neram kidaikum bodhu pirichu vekkura maari.' },
-          computer: { en: 'A shopping app loads all clicks as they are. Each team then makes its own clean tables. Many people do this step with a tool called dbt.', ta: 'Shopping app ella click-aiyum appadiye load pannum. Apram ovvoru team-um avangaluku venungura clean table seivanga. Idhuku niraya per dbt nu oru tool use pannuvanga.' },
+          computer: { en: 'A shopping app loads all clicks as they are. Each team then makes its own clean tables. Many people write these cleaning steps with a tool called dbt, and the warehouse runs them.', ta: 'Shopping app ella click-aiyum appadiye load pannum. Apram ovvoru team-um avangaluku venungura clean table seivanga. Indha clean pannura step-a niraya per dbt nu oru tool la ezhudhuvanga, warehouse adha run pannum.' },
+        },
+      },
+      {
+        id: 'batch', name: 'One sheet in the evening', tech: 'Batch loading',
+        good: {
+          shop: {
+            en: 'All day Gopi can read his big book, and nothing disturbs him. In the evening one sheet comes with all the lines of the day. He writes all the days into their strip, then all the names, then all the colours. So each strip is needed only one time, not one time for every ride.',
+            ta: 'Naal muzhukka Gopi big book-a thondharavu illama padikalam. Saayandhiram inaiku line ellam ore sheet la varudhu. Mudhal-la ella naalaiyum adhoda strip la ezhudhuranga, apram ella peru, apram ella colour. So ovvoru strip-kum oru thadava pona podhum, ovvoru ride-kum poga vendam.',
+          },
+          computer: {
+            en: 'All day the warehouse can work on reports, and nothing disturbs it. In the evening one file comes with all the rows of the day. This is a batch. The warehouse saves all the days into their column, then all the names, then all the colours. So each column is needed only one time, not one time for every ride.',
+            ta: 'Naal muzhukka warehouse thondharavu illama report velaiya paakalam. Saayandhiram inaiku row ellam ore file la varudhu. Idhu thaan batch. Mudhal-la ella naalaiyum adhoda column la save pannudhu, apram ella peru, apram ella colour. So ovvoru column-kum oru thadava pona podhum, ovvoru ride-kum poga vendam.',
+          },
+        },
+        bad: {
+          shop: {
+            en: 'In the afternoon Gopi wants to know how today is going. He looks through the strip of days, but today is not there. He gets no answer and must wait. In the evening the sheet comes, and only then he can see it. For a decision in the afternoon, that is too late.',
+            ta: 'Inaiku epdi pogudhu nu madhiyam Gopi-ku theriyanum. Naal strip-a paakuranga, aana inaiku adhula illa. Badhil kidaikala, wait pannanum. Saayandhiram sheet varudhu, appo thaan paaka mudiyudhu. Madhiyame edhavadhu mudivu pannanum na, adhu late.',
+          },
+          computer: {
+            en: 'In the afternoon the owner wants a report on how today is going. The warehouse looks through the column of days, but today is not there. The report gets no answer and must wait. In the evening the batch comes, and only then it works. For a decision in the afternoon, that is too late.',
+            ta: 'Inaiku epdi pogudhu nu madhiyam owner-ku oru report venum. Warehouse naal column-a paakudhu, aana inaiku adhula illa. Report-ku badhil kidaikala, wait pannanum. Saayandhiram batch varudhu, appo thaan report varudhu. Madhiyame edhavadhu mudivu pannanum na, adhu late.',
+          },
+        },
+        gain: {
+          shop: { en: 'One trip instead of many, and the work is done when nobody asks anything.', ta: 'Pala thadava poradhuku badhila ore thadava. Adhuvum yaarum kelvi kekaadha nerathula mudinjudum.' },
+          computer: { en: 'Simple and cheap. Many rows together are saved quickly, at a time when few people need reports.', ta: 'Simple, selavum kammi. Niraya row onna vandha seekiram save aagum, adhuvum konjam per mattum report paakura nerathula.' },
+        },
+        cost: {
+          shop: { en: 'Until the sheet comes, the big book does not know about today.', ta: 'Sheet vara varaikum, inaiku nadandhadhu big book-ku theriyadhu.' },
+          computer: { en: 'Reports are always some hours old. If the job fails one evening, the rows of a whole day are missing until it runs again.', ta: 'Report eppovum sila mani neram pazhasa thaan irukum. Oru naal saayandhiram adhu fail aana, marubadi odura varaikum andha naal muzhukka vandha row irukadhu.' },
+        },
+        when: {
+          shop: { en: 'It is enough to know tomorrow how today was.', ta: 'Inaiku epdi ponuchu nu naalaiku therinja podhum na.' },
+          computer: { en: 'The reports are for weeks and months, and yesterday is new enough.', ta: 'Report vaaram, maasam pathi thaan, nethu varaikum irundha podhum na.' },
+        },
+        real: {
+          shop: { en: 'The post box in your street. The letters lie there all day, and one person takes them all together.', ta: 'Un theruvula irukura post box. Naal muzhukka letter adhula irukum, oruthar vandhu ellathaiyum onna eduthutu povanga.' },
+          computer: { en: 'A company with many branches loads the sales of all its branches in the night. In the morning the numbers of yesterday are ready.', ta: 'Niraya branch irukura oru company, ella branch sales-aiyum raathiri load pannum. Kaalaila nethu number ellam ready.' },
         },
       },
       {
@@ -397,7 +436,7 @@ export const typeGroups = [
           },
         },
         gain: {
-          shop: { en: 'The big book knows about today, only a little later than the shop.', ta: 'Inaiku nadandhadhu big book la-um iruku, shop-a vida konjam late, avlo thaan.' },
+          shop: { en: 'The big book knows about today, only a little later than the shop.', ta: 'Inaiku nadandhadhu big book layum iruku, shop-a vida konjam late, avlo thaan.' },
           computer: { en: 'Reports are only some seconds or minutes old.', ta: 'Report sila second, illana sila nimisham thaan pazhasa irukum.' },
         },
         cost: {

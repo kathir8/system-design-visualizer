@@ -50,8 +50,8 @@ export const steps = [
   {
     title: 'Today is not in the big book yet',
     shop: {
-      en: 'Today the pink cycles were out for many hours. In the afternoon Gopi asks again, but today’s lines are only in Sudha’s book. The big book ends with yesterday, so his answer is still blue. In the evening the sheet goes up, and he writes in the new lines. Then he asks once more, and now the answer is pink.',
-      ta: 'Inaiku pink cycle ellam romba neram veliya ponuchu. Madhiyam Gopi marubadi kekuranga. Aana inaiku ezhudhina line ellam Sudha book la mattum thaan iruku. Big book la nethu varaikum thaan iruku, so avanga badhil innum blue. Saayandhiram sheet mela pogudhu, pudhu line-a ezhudhuranga. Apram innoru thadava kekuranga, ippo badhil pink.',
+      en: 'Today the pink cycles were out for many hours. In the afternoon Gopi asks again, but today’s lines are only in Sudha’s book. The big book ends with yesterday, so his answer is still blue. In the evening the sheet goes up, and he writes in all the new lines together, one strip after the other. Then he asks once more, and now the answer is pink.',
+      ta: 'Inaiku pink cycle ellam romba neram veliya ponuchu. Madhiyam Gopi marubadi kekuranga. Aana inaiku ezhudhina line ellam Sudha book la mattum thaan iruku. Big book la nethu varaikum thaan iruku, so avanga badhil innum blue. Saayandhiram sheet mela pogudhu, pudhu line ellathaiyum onna, strip strip-a ezhudhuranga. Apram innoru thadava kekuranga, ippo badhil pink.',
     },
     computer: {
       en: 'Today the pink cycles were out for many hours. In the afternoon the report runs again, but today’s rows are only in the database of the app. The warehouse ends with yesterday, so the answer is still blue. In the evening all the new rows come in one go. This is called a batch. Then the report runs once more, and now the answer is pink. So a report can be some hours old.',
@@ -61,12 +61,12 @@ export const steps = [
   {
     title: 'Hours or minutes?',
     shop: {
-      en: 'Now there is a second shop, and Vasu works there. In the evening both shops send their sheet. But Sudha writes hours, and Vasu writes minutes. Gopi writes it all in as it is, and reads 60 minutes as 60 hours. So green wins, and that is wrong. He crosses out these lines. Then he puts a small desk in between. There Vasu changes each 60 to 1, and only then the sheet goes up. Now the answer is pink.',
-      ta: 'Ippo rendavadha oru shop, anga Vasu vela seiyuranga. Saayandhiram rendu shop-um sheet anuppudhu. Aana Sudha hours nu ezhudhuranga, Vasu minutes nu ezhudhuranga. Gopi appadiye ezhudhidranga, 60 minutes-a 60 hours nu padikuranga. So green jeyikudhu, adhu thappu. Andha line-a adichuduranga. Apram naduvula oru chinna desk podranga. Anga Vasu ovvoru 60-aiyum 1 nu maathuvanga, apram thaan sheet mela pogum. Ippo badhil pink.',
+      en: 'Now there is a second shop near the school, and Vasu works there. In the evening both shops send their sheet. But Sudha writes hours, and Vasu writes minutes. Gopi writes it all in as it is, and reads 60 minutes as 60 hours. So green wins, and that is wrong. He crosses out these lines. Then he puts a small desk in between. There Vasu changes each 60 to 1, and only then the sheet goes up. Now the answer is pink.',
+      ta: 'Ippo school pakkathula rendavadha oru shop, anga Vasu vela seiyuranga. Saayandhiram rendu shop-um sheet anuppudhu. Aana Sudha hours nu ezhudhuranga, Vasu minutes nu ezhudhuranga. Gopi appadiye ezhudhidranga, 60 minutes-a 60 hours nu padikuranga. So green jeyikudhu, adhu thappu. Andha line-a adichuduranga. Apram naduvula oru chinna desk podranga. Anga Vasu ovvoru 60-aiyum 1 nu maathuvanga, apram thaan sheet mela pogum. Ippo badhil pink.',
     },
     computer: {
-      en: 'Now there are two apps, and in the evening both send their rows. But one saves hours, and the other saves minutes. The warehouse takes the rows as they are, and the report reads 60 minutes as 60 hours. So green wins, and that is wrong. These rows are deleted. Now a small program sits in between. It takes the rows out, makes them all alike, and only then loads them into the warehouse. Extract, transform, load: this is called ETL.',
-      ta: 'Ippo rendu app iruku, saayandhiram rendum row anuppudhu. Aana onnu hours nu save pannudhu, innonnu minutes nu save pannudhu. Warehouse appadiye vaangikudhu, report 60 minutes-a 60 hours nu padikudhu. So green jeyikudhu, adhu thappu. Andha row ellam delete aagudhu. Ippo naduvula oru chinna program. Adhu row-a eduthu, ellathaiyum ore maari maathi, apram thaan warehouse la podum. Extract, transform, load: idhuku peru ETL.',
+      en: 'Now there is a second app, made for schools, and in the evening both send their rows. But one saves hours, and the other saves minutes. The warehouse takes the rows as they are, and the report reads 60 minutes as 60 hours. So green wins, and that is wrong. These rows are deleted. Now a small program sits in between. It takes the rows out, makes them all alike, and only then loads them into the warehouse. Extract, transform, load: this is called ETL.',
+      ta: 'Ippo school-kaaga rendavadha oru app iruku, saayandhiram rendum row anuppudhu. Aana onnu hours nu save pannudhu, innonnu minutes nu save pannudhu. Warehouse appadiye vaangikudhu, report 60 minutes-a 60 hours nu padikudhu. So green jeyikudhu, adhu thappu. Andha row ellam delete aagudhu. Ippo naduvula oru chinna program. Adhu row-a eduthu, ellathaiyum ore maari maathi, apram thaan warehouse la podum. Extract, transform, load: idhuku peru ETL.',
     },
   },
   {
@@ -76,19 +76,19 @@ export const steps = [
       ta: 'Photo-va big book la vekka mudiyadhu, adhuku strip illa. So photo, bill, drawing ellam appadiye oru periya box la pogudhu. Endha naal nu mattum mela ezhudhi irukum. Ippo Gopi paakuranga, Day 2 la romba kammi per thaan vandhirukanga. Yen? Big book la adhu illa. So box la Day 2 oda porul ellam paakuranga. Oru photo la periya mazhai theriyudhu.',
     },
     computer: {
-      en: 'A photo cannot go into the warehouse, because there is no column for it. So photos, bills and drawings are all saved as files in one big place, just as they are. Only the day is written on them. This is called a data lake. The report shows that Day 2 was very quiet. Why? The warehouse does not say. But one of the files from Day 2 is a photo, and it shows heavy rain.',
-      ta: 'Photo-va warehouse la vekka mudiyadhu, adhuku column illa. So photo, bill, drawing ellam file-a, appadiye oru periya edathula save aagudhu. Endha naal nu mattum mela irukum. Idhuku peru data lake. Day 2 la romba kammi per nu report kaatudhu. Yen? Warehouse la adhu illa. Aana Day 2 oda file la oru photo iruku, adhula periya mazhai theriyudhu.',
+      en: 'A photo cannot go into the warehouse, because there is no column for it. So photos, bills and drawings are all saved as files in one big place, just as they are. Only the day and the kind, such as photo or bill, are written on them. This is called a data lake. The report shows that Day 2 was very quiet. Why? The warehouse does not say. But one of the files from Day 2 is a photo, and it shows heavy rain.',
+      ta: 'Photo-va warehouse la vekka mudiyadhu, adhuku column illa. So photo, bill, drawing ellam file-a, appadiye oru periya edathula save aagudhu. Endha naal, photo-va bill-a nu mattum mela irukum. Idhuku peru data lake. Day 2 la romba kammi per nu report kaatudhu. Yen? Warehouse la adhu illa. Aana Day 2 oda file la oru photo iruku, adhula periya mazhai theriyudhu.',
     },
   },
   {
     title: 'You use this every day',
     shop: {
-      en: 'The holidays begin, and children come one after the other. Sudha writes line after line. At the same time, Gopi asks his big questions in the room above. The two do not disturb each other, and nobody gives up. In the evening the new lines go up, and the big book is ready for tomorrow.',
-      ta: 'School leave aarambichachu, pasanga oruthar pinnadi oruthar varanga. Sudha line mela line ezhudhuranga. Adhe nerathula mela Gopi avanga periya kelvi ellam kekuranga. Rendu perukum oruthar-aala innoruthar-ku thondharavu illa, yaarum kaduppu aagi pogala. Saayandhiram pudhu line ellam mela pogum, big book naalaikku ready.',
+      en: 'Some weeks later the holidays begin. Vasu’s shop near the school is closed, so all the children come to Sudha, and she writes line after line. At the same time, Gopi asks his big questions in the room above. The two do not disturb each other, and nobody gives up. In the evening her sheet goes straight up. It has hours already, so nothing must be changed.',
+      ta: 'Konja vaaram kazhichu school leave aarambikudhu. School pakkathula irukura Vasu shop close, so pasanga ellarum Sudha kitta varanga, avanga line mela line ezhudhuranga. Adhe nerathula mela Gopi avanga periya kelvi ellam kekuranga. Rendu perukum oruthar-aala innoruthar-ku thondharavu illa, yaarum kaduppu aagi pogala. Saayandhiram avanga sheet neraa mela pogum. Adhula munnadiye hours thaan iruku, so edhuvum maatha vendam.',
     },
     computer: {
-      en: 'Think of a payment app. You pay for a cup of tea, and that is one small job. “On which day did people pay the most this year?” is a big question. Many companies keep the two apart, as in our picture: small requests go to one database, and reports go to the warehouse. In the evening the new rows go there, and it is ready for tomorrow.',
-      ta: 'Oru payment app-a nenachu paaru. Nee tea-ku pay pannuna, adhu oru chinna vela. “Indha varusham endha naal romba adhigama pay panninanga?” idhu periya kelvi. Niraya company namma picture maari thaan rendaiyum thani thaniya vechirukum: chinna request oru database-ku, report warehouse-ku. Saayandhiram pudhu row ellam anga pogum, naalaikku ready.',
+      en: 'Think of a payment app. You pay for a cup of tea, and that is one small job. “On which day did people pay the most this year?” is a big question. Many companies keep the two apart: small requests go to the database of the app, and reports go to a warehouse. You see it here too. Some weeks later there are holidays, so the school app is off. The rows of the first app have hours already, and go straight in.',
+      ta: 'Oru payment app-a nenachu paaru. Nee tea-ku pay pannuna, adhu oru chinna vela. “Indha varusham endha naal romba adhigama pay panninanga?” idhu periya kelvi. Niraya company rendaiyum thani thaniya vechirukum: chinna request app oda database-ku, report warehouse-ku. Inga kooda adhe thaan. Konja vaaram kazhichu leave vandhuduchu, so school app off. Mudhal app oda row la munnadiye hours thaan iruku, so neraa ulla pogudhu.',
     },
   },
 ]
@@ -121,8 +121,8 @@ export const recap = {
     {
       head: 'You may not need it when',
       body: {
-        en: 'The app is small, and a report is ready in a moment. If reports are only a little too slow, a read replica from the Replication topic can be enough.',
-        ta: 'App chinnadhu, report oru nodi la vandhududhu na. Report konjam thaan slow na, Replication topic la paatha read replica-ve podhalam.',
+        en: 'The app is small, and a report is ready in a moment. If a report takes long, but nobody minds, and it only disturbs the app, a read replica from the Replication topic can be enough.',
+        ta: 'App chinnadhu, report oru nodi la vandhududhu na. Report-ku neram aana paravala, aana app-ku thondharavaa iruku na, Replication topic la paatha read replica-ve podhalam.',
       },
     },
     {
@@ -142,8 +142,8 @@ export const recap = {
     {
       head: 'Tools people use',
       body: {
-        en: 'For the daily work: PostgreSQL, MySQL and SQL Server. As a data warehouse: Snowflake, Google BigQuery, Amazon Redshift and ClickHouse. For a data lake: file storage such as Amazon S3, with Apache Spark to read it.',
-        ta: 'Dhinasari velaiku: PostgreSQL, MySQL, SQL Server. Data warehouse-ku: Snowflake, Google BigQuery, Amazon Redshift, ClickHouse. Data lake-ku: Amazon S3 maari file storage, adha padikka Apache Spark.',
+        en: 'For the daily work: PostgreSQL, MySQL and SQL Server. As a data warehouse: Snowflake, Google BigQuery, Amazon Redshift and ClickHouse. For a data lake: object storage such as Amazon S3, with Apache Spark to read it.',
+        ta: 'Dhinasari velaiku: PostgreSQL, MySQL, SQL Server. Data warehouse-ku: Snowflake, Google BigQuery, Amazon Redshift, ClickHouse. Data lake-ku: Amazon S3 maari object storage, adha padikka Apache Spark.',
       },
     },
   ],

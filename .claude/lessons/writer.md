@@ -31,3 +31,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - A real database or search engine goes on answering while it saves. If something waits for that in the picture, say "in our picture" or let nobody wait.
 - Tanglish: who cannot do something takes "-aala" ("sila peraala wait panna mudiyala"), not "-ku".
 - "Sorted by time" is only true between different moments, so say what decides inside the same minute or millisecond.
+- If a loop has settings, calculate every combination, and end the loop some seconds after the last answer, not at a fixed time.
