@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # When the cache fails
@@ -274,3 +274,25 @@ The other numbers agree within about 0.5 s or one person: steps 1, 4, 5, 6, 7, 8
 - **The 10 types:** all are commonly used, and none is the same idea twice. `few` (refuse some, and important ones first) comes close to the planned topic "Load shedding and backpressure" in `IDEAS.md`. The plan's list of topics that are only touched does not name it.
 - **`IDEAS.md`:** stampede, avalanche, penetration and hot key are all taught.
 - **Cache:** I found no contradiction with the live topic.
+
+## Problems of the Story checker, round 2
+
+19 of the 20 old problems are fixed in both languages and both views. The change for old problem 8 left one wrong Tanglish sentence (number 2 here). The other two come from the changes.
+
+1. Type `few`, good day, Shop. Lessons "What was introduced in one step … stays in the later steps, or the words say why not". "The board is broken today, so everybody would have to walk." ("Innaiku board udanji pochu, so ellarume nadakanum.")
+   - This no longer follows. In step 3 the waiting people now listen, and Kannan calls out the new time. So also without a board one person for each bus could walk, the others could wait, and Kannan could call. No words say why he does not do this today.
+   - The plan's reason, "no waiting below the board, because an answer cannot be written down", is no longer true either, because nobody who waits reads.
+   - The Computer text has no such problem.
+
+2. Type `jitter`, gain, Shop, Tanglish. "Does it say the same as the English?" "Kannan-ku idhu extra velaiye illa, vera neram ezhudhanum avlo thaan."
+   - It says that he only has to **write** a different time. What he writes on the board is the time of the bus, so this teaches that he writes a wrong bus time.
+   - The English was changed to "he only sets the clock differently", but the Tanglish was not. The other Tanglish sentences say "neram kudukuranga" and are fine.
+
+3. Step 6, Computer, Tanglish. "People get the respectful form … Machines do not". "Nijamana Bus 2 copy delete aana, adhoda request ivanga pinnadi wait pannanum."
+   - "ivanga" means people, but here it means the requests with old numbers. No people are named before it in this text.
+
+I calculated these again with the new times, and they agree with the plan within about 0.5 s or one person:
+- **Steps:** 1 to 9. In steps 2, 3, 4 and 6 I also moved the wipe by 0.25 s in both directions, and the counts stayed the same.
+- **Types:** `lock` good, `warm` bad, `none` good and bad, `list` good, `copies` bad, `pocket` good and bad.
+- **By hand:** `early`, `warm` good, the driver in `few`, and the new phone rows.
+- **Not calculated:** the numbers of "Try it yourself", `list` bad and `lock` bad.
