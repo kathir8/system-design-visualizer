@@ -44,8 +44,8 @@ export const steps = [
       ta: 'Ovvoru page-kum Kayal kitta oru copy iruku. Oru rocket vandhu serndha, Dev oru chinna vella rocket thirumba veesuranga. Adutha endha page venum nu adhula irukum. Adhe page-a thirumba thirumba kekuranga na? Appo andha rocket miss aachu nu artham, Kayal copy-a veesuranga. Kaali idam nerambidudhu, Dev meedhiyaiyum pirichu paakuranga.',
     },
     computer: {
-      en: 'The phone keeps a copy of every packet. For each packet that arrives, the server sends back a small answer. It says which packet the server needs next. This answer is called an ACK, which means “got it”. Does it ask for the same packet again and again? Then that packet is lost, and the phone sends the copy. Now the server can use the rest.',
-      ta: 'Phone ovvoru packet-kum oru copy vechurukum. Oru packet vandhu serndha, server oru chinna badhil anuppum. Adutha endha packet venum nu adhula irukum. Indha badhiluku peru ACK, “vandhuduchu” nu artham. Adhe packet-a thirumba thirumba kekudha? Appo adhu miss aachu nu artham, phone copy-a anuppudhu. Ippo server meedhiyaiyum use pannikalam.',
+      en: 'The phone keeps a copy of every packet. In our picture the server sends back a small answer for each packet that arrives. It says which packet the server needs next. This answer is called an ACK, which means “got it”. Does it ask for the same packet again and again? Then that packet is lost, and the phone sends the copy. Now the server can use the rest.',
+      ta: 'Phone ovvoru packet-kum oru copy vechurukum. Namma picture la, vandhu serura ovvoru packet-kum server oru chinna badhil anuppudhu. Adutha endha packet venum nu adhula irukum. Indha badhiluku peru ACK, “vandhuduchu” nu artham. Adhe packet-a thirumba thirumba kekudha? Appo adhu miss aachu nu artham, phone copy-a anuppudhu. Ippo server meedhiyaiyum use pannikalam.',
     },
   },
   {
@@ -84,8 +84,8 @@ export const steps = [
   {
     title: 'Which window?',
     shop: {
-      en: 'Now Dev’s sister Priya and his grandmother want planes too. Kayal writes only the house number on them. They all land at the front door, and nobody knows who they are for. Then she adds the number of the window: 1 for Dev, 2 for Priya, 3 for the grandmother. Now every plane flies to the right window.',
-      ta: 'Ippo Dev oda sister Priya-kum, paati-kum kooda rocket venuma! Kayal veetu number mattum ezhudhuranga. Ellam vaasal la vandhu vizhudhu, yaarudhu nu yaarukum theriyala. Apram jannal number-aiyum serthu ezhudhuranga: 1 Dev, 2 Priya, 3 paati. Ippo ovvoru rocket-um correct-ana jannal-ku pogudhu.',
+      en: 'Now Dev is back in his room. His sister Priya and his grandmother want planes too. But all the curtains are closed, and Kayal cannot see who is behind which window. So she writes only the house number, and throws to the front door. Nobody knows who the planes are for. Then Dev calls out: “I am at window 1, Priya at 2, Grandma at 3!” Now Kayal writes the window number too, and every plane goes to the right window.',
+      ta: 'Ippo Dev avanga room-ku thirumba poitanga. Avanga sister Priya-kum, paati-kum kooda rocket venuma! Aana ella jannal layum screen moodi iruku, yaar endha jannal pinnadi nu Kayal-ku theriyala. So veetu number mattum ezhudhi vaasal-ku veesuranga. Adhu yaaruku nu yaarukum theriyala. Appo Dev sathama solluranga: “Naan jannal 1, Priya 2, paati 3!” Ippo Kayal jannal number-aiyum ezhudhuranga, ovvoru rocket-um correct-ana jannal-ku pogudhu.',
     },
     computer: {
       en: 'Many programs run on one server. The IP address brings a packet only to the right computer. With that alone, nobody knows which program it is for. So each packet also has a number for the program. It is called a port. Websites usually use port 443, mail uses 25 and DNS uses 53. TCP and UDP both have ports.',
@@ -127,7 +127,7 @@ export const recap = {
       head: 'Use it when',
       body: {
         en: 'Take TCP when every part matters: a website, a payment, a message, a file. Take UDP when only “now” counts, as in games and calls, or when it is just one small question.',
-        ta: 'Ovvoru thundum mukkiyam na TCP: website, payment, message, file. “Ippo” mattum thaan mukkiyam na UDP: game, call madhiri. Oru chinna kelvi mattum na-vum UDP podhum.',
+        ta: 'Ovvoru thundum mukkiyam na TCP: website, payment, message, file. “Ippo” mattum thaan mukkiyam na UDP: game, call madhiri. Oru chinna kelvi mattumnaalum UDP podhum.',
       },
     },
     {

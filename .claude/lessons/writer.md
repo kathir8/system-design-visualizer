@@ -25,3 +25,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - Give the Builder the numbers (how many come, how fast, who waits at the start) and calculate that the line really grows or shrinks.
 - Count the biggest picture of every step. If a later step names a limit (rows, places), no earlier step may go over it without saying why.
 - When something moves on (a check, a line, a wait), say where it goes next, and calculate that place too.
+- If the plan says that something is simpler than in real life, the sentence itself must say "in our picture", or the learner takes it as a fact.

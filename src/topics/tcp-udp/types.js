@@ -32,8 +32,8 @@ export const typeGroups = [
             ta: 'Kayal-ku moonu friends kitta oru chinna kelvi: “Vilaiyada varriya?” Gavanamana vazhi la, ovvoru friend-kum mudhalla hello, thirumba oru hello, apram “Kekkudhu!”. Adhuku apram thaan kelviye pogum. Oru friend-ku aaru rocket parakudhu, adhula rendu thaan kelviyum badhilum.',
           },
           computer: {
-            en: 'Your phone has one small question for each of three servers: “What time is it?” TCP needs a hello, a hello back and a “Yes!” for each server. Only then may the question go out. Six packets travel for each server, and only two of them are the question and its answer.',
-            ta: 'Un phone-ku moonu server kitta oru chinna kelvi: “Mani enna?” TCP la, ovvoru server-kum mudhalla hello, thirumba oru hello, apram “Kekkudhu!”. Adhuku apram thaan kelviye pogum. Oru server-ku aaru packet pogudhu varudhu, adhula rendu thaan kelviyum badhilum.',
+            en: 'Your phone has one small question for each of three servers: “What time is it?” TCP needs a hello, a hello back and a “Yes!” for each server. Only then may the question go out. In our picture six packets travel for each server, and only two of them are the question and its answer.',
+            ta: 'Un phone-ku moonu server kitta oru chinna kelvi: “Mani enna?” TCP la, ovvoru server-kum mudhalla hello, thirumba oru hello, apram “Kekkudhu!”. Adhuku apram thaan kelviye pogum. Namma picture la oru server-ku aaru packet pogudhu varudhu, adhula rendu thaan kelviyum badhilum.',
           },
         },
         gain: {
@@ -49,7 +49,7 @@ export const typeGroups = [
           computer: { en: 'You send files, payments, messages or websites, and no part may be missing.', ta: 'File, payment, message, website madhiri edhavadhu anuppura, oru thundu kooda miss aaga koodadhu na.' },
         },
         real: {
-          shop: { en: 'A registered letter from the post office. The other person signs for it, so you know that it has arrived.', ta: 'Post office la registered letter. Vaanguravanga sign poduvanga, so adhu poi serndhudhu nu unaku theriyum.' },
+          shop: { en: 'A Speed Post letter. The other person signs for it, so you know that it has arrived.', ta: 'Speed Post la oru letter. Vaanguravanga sign poduvanga, so adhu poi serndhudhu nu unaku theriyum.' },
           computer: { en: 'Booking a train ticket. Your name, the date and the payment must all arrive, with nothing missing.', ta: 'Train ticket booking. Un peru, date, payment ellam onnu vidama poi seranum.' },
         },
       },
@@ -72,7 +72,7 @@ export const typeGroups = [
           },
           computer: {
             en: 'The longer film again, and the slow server. This time the phone uses UDP and sends one packet right after the other. The server cannot take them that fast, and its small space is soon full. The next packets are thrown away, so they are lost. Nobody tells the phone, and the film jumps.',
-            ta: 'Marubadiyum adhe periya film, adhe slow server. Indha thadava phone UDP la onnu pinnadi onna anuppitte iruku. Server-ala avlo fast-a eduka mudiyala, konja nerathula idam full. Adhuku apram vara packet veliya poyi miss aagudhu. Phone kitta yaarum sollala. Film nadu nadula jump aagudhu.',
+            ta: 'Marubadiyum adhe periya film, adhe slow server. Indha thadava phone UDP la onnu pinnadi onna anuppitte iruku. Server-ala avlo fast-a eduka mudiyala, konja nerathula idam full. Adhuku apram vara packet veliya poi miss aagudhu. Phone kitta yaarum sollala. Film nadu nadula jump aagudhu.',
           },
         },
         gain: {
@@ -97,11 +97,11 @@ export const typeGroups = [
         good: {
           shop: {
             en: 'Kayal has two stories, a yellow one and a blue one, and a new kind of plane with stripes. After one hello they all fly, with a number for each colour. One blue plane is lost, so the blue ones after it have to wait. But the yellow story does not wait. Dev opens each yellow page at once.',
-            ta: 'Kayal kitta rendu kadhai iruku, onnu yellow, onnu blue. Kodu potta pudhu vagai rocket-um iruku. Oru hello, apram ellam parakudhu, ovvoru colour-kum thani number. Oru blue rocket miss aagudhu, so adhuku apram vara blue wait pannanum. Aana yellow kadhai wait pannadhu. Yellow page vandha udane Dev pirikuranga.',
+            ta: 'Kayal kitta rendu kadhai iruku, onnu yellow, onnu blue. Kodu potta pudhu vagai rocket-um iruku. Oru hello, apram ellam parakudhu, ovvoru colour-kum thani number. Oru blue rocket miss aagudhu, so adhuku apram vara blue wait pannanum. Aana yellow kadhai wait pannaadhu. Yellow page vandha udane Dev pirikuranga.',
           },
           computer: {
             en: 'Your phone sends two films at once, a yellow one and a blue one. QUIC has its own line for each film, called a stream. One blue packet is lost, so the blue ones after it have to wait. But the yellow film does not wait. QUIC is built on UDP, and brings its own numbers, answers and second try.',
-            ta: 'Un phone ore nerathula rendu film anuppudhu, onnu yellow, onnu blue. QUIC la ovvoru film-kum thani line iruku, adhuku peru stream. Oru blue packet miss aagudhu, so adhuku apram vara blue wait pannanum. Aana yellow film wait pannadhu. QUIC UDP mela thaan odudhu. Number, badhil, thirumba anuppuradhu ellam adhuve paathukum.',
+            ta: 'Un phone ore nerathula rendu film anuppudhu, onnu yellow, onnu blue. QUIC la ovvoru film-kum thani line iruku, adhuku peru stream. Oru blue packet miss aagudhu, so adhuku apram vara blue wait pannanum. Aana yellow film wait pannaadhu. QUIC UDP mela thaan odudhu. Number, badhil, thirumba anuppuradhu ellam adhuve paathukum.',
           },
         },
         bad: {
@@ -110,17 +110,17 @@ export const typeGroups = [
             ta: 'Dev veetu munnadi oru watchman nikkuranga. Avangaluku saadharana rocket theriyum, kodu potta pudhu rocket theriyadhu. So adha valai pottu pudichuduranga, rendu hello-vum miss aagudhu. Badhil varala. Kadaisila Kayal pazhaya gavanamana vazhikey, saadharana rocket-ku maariduranga. Kadhai vandhu serudhu, aana late-a thaan start aagudhu.',
           },
           computer: {
-            en: 'Some office networks let no UDP through. QUIC is built on UDP, so both of its hellos are lost there. No answer comes. In the end the app goes back to TCP, and the network lets that through. The film arrives, but it starts late.',
-            ta: 'Sila office network UDP-a ulla vidaadhu. QUIC UDP mela odura vishayam, so adhoda rendu hello-vum anga miss aagudhu. Badhil varala. Kadaisila app TCP-ku maaridudhu, adha network ulla vidudhu. Film vandhu serudhu, aana late-a thaan start aagudhu.',
+            en: 'Some office networks let no UDP through. QUIC is built on UDP, so both of its hellos are lost there. No answer comes. This app tries one way after the other, so only now it goes back to TCP. The network lets that through. The film arrives, but it starts late.',
+            ta: 'Sila office network UDP-a ulla vidaadhu. QUIC UDP mela odura vishayam, so adhoda rendu hello-vum anga miss aagudhu. Badhil varala. Indha app onnu mudinja apram thaan innonna try pannum, so ippo thaan TCP-ku maarudhu. Adha network ulla vidudhu. Film vandhu serudhu, aana late-a thaan start aagudhu.',
           },
         },
         gain: {
           shop: { en: 'Nothing is missing, and a lost plane stops only its own story.', ta: 'Edhuvum miss aagadhu. Oru rocket miss aana, adhoda kadhai mattum thaan nikkum.' },
-          computer: { en: 'Nothing is missing, and a lost packet stops only its own stream. Everything is locked on the way too, so others cannot read it.', ta: 'Edhuvum miss aagadhu. Oru packet miss aana, adhoda stream mattum thaan nikkum. Vazhila ellam lock panni pogum, so mathavanga padika mudiyadhu.' },
+          computer: { en: 'Nothing is missing, and a lost packet stops only its own stream. What you send is locked on the way too, so others cannot read what is inside.', ta: 'Edhuvum miss aagadhu. Oru packet miss aana, adhoda stream mattum thaan nikkum. Nee anuppuradhu vazhila lock panni pogum, so ulla enna iruku nu mathavanga padika mudiyadhu.' },
         },
         cost: {
           shop: { en: 'Not everyone lets the new planes through. So you must still know the old way.', ta: 'Pudhu rocket-a ellarum ulla vida maatanga. So pazhaya vazhiyum therinjirukanum.' },
-          computer: { en: 'Some networks block it, so TCP must stay ready as a second way. It is also newer, so not every tool knows it yet.', ta: 'Sila network idha block pannum, so TCP-um ready-a irukanum. Idhu pudhusu, so innum ella tool-kum idhu theriyadhu.' },
+          computer: { en: 'Some networks block it, so TCP must stay ready as a second way. Good browsers and apps try both at nearly the same time, so people hardly notice it. It is also newer, so not every tool knows it yet.', ta: 'Sila network idha block pannum, so TCP-um ready-a irukanum. Nalla browser-um app-um rendaiyum kitta thatta ore nerathula try pannum, so adhu perusa theriyadhu. Idhu pudhusu, so innum ella tool-kum idhu theriyadhu.' },
         },
         when: {
           shop: { en: 'Many things go to the same house at once, nothing may be missing, and the wind is strong.', ta: 'Ore veetuku neraya vishayam onna pogudhu, edhuvum miss aaga koodadhu, kaathum adhigam na.' },
