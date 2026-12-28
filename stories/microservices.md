@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Monolith and microservices
@@ -297,3 +297,24 @@ Teaches or shows something wrong**
 11. Step 7, Computer. English: "How long to wait, and when to stop asking, comes later". Tanglish: "Evlo neram wait pannanum nu “Timeouts and retries”, “Circuit breaker” topic la paapom." "When to stop asking" is missing, and that is exactly the part that explains the Circuit breaker.
 
 12. `modular`, "What you gain", Shop. English: "Each friend can keep order on their own side." Tanglish: "Ovvoruthar-um avanga pakkatha avanga ishtam pola vechukalam", which means "as they like", not "in order". The idea of this type is order inside.
+
+## Problems of the Story checker, round 2
+
+All 12 problems of round 1 are fixed, in both languages and both views. My own script in steps of 0.01 s agrees with these:
+- every "Waiting, at most" and "Served" number that changed
+- 240 / 9 in `shared` good, and 410 / 16 in `own` bad, for their whole time
+- the seats and tickets of step 8
+- the new ways, sign and entrance of `fig`, phone and wide: nobody stands or walks on another person
+
+Two problems are left. Both are in the live messages of "Try it yourself", which changed in this round.
+
+1. **Message 14.** Rule: 'A live message that says "All good" while the picture still shows red faces from before.'
+   - The plan says: "one of the red ones ends, and a line has five or more. Until every line has two or less". This leaves out three cases where a green "it works" message comes while people still have red faces:
+   - **a) After message 11.** That message is green, so 14 never comes. Three small carts, no crowd, juice or tea dark for 30 s or more: after the repair the line has 6 people, 5 of them with red faces. At once message 21 says "Green: it works. But there are three carts to look after, for only a few people". Red faces stay for 8 to 9.6 s more. With two dosa carts it is the same with 16, 17 or 18.
+   - **b) After a shorter dark time, when the lines have only 3 or 4.** One big cart, no crowd, dark for 12 to 15 s: lines 3/3/3 or 4/3/4, "Waiting" 6 or 8 (red), 3 or 4 red faces. At once message 20 says "Green: few people, one cart, one book. This is enough". Red faces stay for 3.2 to 4.8 s more. In round 1 the limit was three people, now it is five.
+   - **c) At the end of 14, small carts with sets, no crowd, one dosa cart.** After a dark dosa cart of 30 s, message 14 ends after 71 s, when the line has two people. Then message 17 says "Green: it works", but red faces still come until 95 s, because each set needs 4.4 s.
+
+2. **Message 2.** Rules: a live message must be true, and the picture must match its words all the time.
+   - The message is "Green: a new juicer closes only the juice cart, and only for a moment. The others go on", for 7 s. The plan adds "None is held longer than it is true".
+   - The plan also says a tap works at once, and message 2 stands above 6 to 11. If the learner presses "New juicer" and then taps the dosa cart or the tea cart, that cart is dark, but the green "The others go on" stays for up to 7 s and hides the red message 7 or 6.
+   - No rule in the plan ends message 2 when something gets dark.
