@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 1
 
 # File and object storage
@@ -143,3 +143,36 @@ Things that are simpler than in real life, on purpose:
 
 The Story checker said PASS in round 2 (11 problems in round 1, one wrong phrase in round 2, all fixed).
 - Not confirmed on an official page, because the price pages are blocked here: a shared drive usually costs more per photo than object storage, when exactly cool storage becomes dearer than hot, and the extra fee for looking at the last use.
+
+## Problems of the Final checker, round 1
+
+: object-storage, round 1, version 75cb8ce535.
+The review is in `/home/user/system-design-visualizer/reviews/object-storage.md`. Its WRONG rows are step 2, 3, 5, 6, 7, file bad and try it.
+
+**Must fix**
+1. **The register loses lines** (`Register` in `/home/user/system-design-visualizer/src/topics/object-storage/Stage.jsx`, `sim.lines.slice(-rows * cols)`). A phone draws only the last 4 lines and a laptop the last 8, with no sign that more exist. The words say there is a line for each painting. Seen at 320 and 360, in both views:
+   - Step 2: "Ravi: kite" disappears when the fifth painting comes, but the kite is still in the cupboard.
+   - Step 3: kite and fish have no line. 2 of 7 look-ups find no line to turn yellow.
+   - Step 5: somebody gets boat-17 at about 19 s, but boat-17 is no longer in the register.
+   - Step 7: 1 of 4 look-ups has no line.
+   - File bad: elephant and kite are always missing. 4 of 12 look-ups have no line.
+   - Steps 4, 8 and 9 also drop lines, but no look-up fails there. A laptop drops lines in steps 4, 5 and 9. The storehouse list drops its oldest names late in the loop. Fix all of these together.
+2. **Step 6, Shop view, 320 and 360:** the name "Mala" is fully behind her wish bubble the whole time she waits (13 of 44 s). `Name` moves up only for kind `copy`, but Mala is kind `edit`.
+3. **Try it, One cabinet, 1 person, mice:** for about 20 of the next 60 s the message says "it lies in the cupboard of the other room. Try one cabinet for both." This is false: the cabinet is already chosen and the mice ate the painting. The two cupboards also show it after the mice. `sim.js` returns `other` without checking the place or whether the painting is gone.
+4. **Try it, Cupboard in each room, 1 to 3 people, 0 new paintings:** a green "So far everybody was sent to the right room" stands above "Went home with nothing 1". The number reaches 8 in a longer run.
+5. **Try it, cabinet full, then new paintings set to 0:** a green message says "bring more paintings" while Free places is 0 and the "Full" sign is still in the picture.
+
+**Small, fix with the others**
+- Step 6, Computer view: the frame of the old picture cuts the bottom of the label "version 1".
+
+**Judged fine**
+- The flying copy passes over other paintings for less than a second and hides nothing the learner needs.
+- All other steps and type days match their words. I found no mistake in the English, Tanglish, facts or code.
+
+**How I looked:** all 26 check pictures were opened. The live page was scanned by script at 320, 360 and 1366 in both views, 44 s for each step and type day. I viewed samples of those screenshots, not every one. Try it was simulated with 144 settings, and problems 3, 4 and 5 were then seen on the live page at 1366 in Shop view.
+
+**Last line of `npm run check -- object-storage`:** "NOT DONE. Fix everything above and run this again." Only the review row is NOT OK.
+
+**Samples not run:** Angular, C#, Terraform and Kubernetes. They were read line by line against the official documentation. Node.js and JavaScript ran together as localhost copies and behaved as the notes say.
+
+No server of mine is still running, and I changed no other project file.
