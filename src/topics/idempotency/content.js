@@ -50,19 +50,19 @@ export const steps = [
   {
     title: 'A number for each wish',
     shop: {
-      en: 'For a new can, Ramya must say “One more”. So Murali gives her a pad of coupons. Each has its own number, and is good for one can. She calls: “Coupon 12.” He writes the number, the can and his answer in one line. The call is cut, so she calls again with the same 12. He finds it in the book, writes nothing, and only gives the same answer again. Now she tears the coupon off. One can comes.',
-      ta: 'Pudhu can venum na, Ramya “Innum onnu” nu thaan sollanum. So Murali avanga kitta oru coupon pad kudukuranga. Ovvonnukum thani number, oru coupon-ku oru can. Avanga call panni “Coupon 12” nu solluranga. Murali number, can, avanga badhil, moonaiyum ore line la ezhudhuranga. Call cut, so avanga adhe 12-a solli marubadi call pannuranga. Murali adha book la paathutu, edhuvum ezhudhaama, adhe badhila marubadi solluranga. Ippo thaan avanga coupon-a kizhikuranga. Oru can varudhu.',
+      en: 'For a new can, Ramya must say “One more”. So she writes numbers on the slips of a small pad, one slip for each order. She calls: “Number 12, one can for Door 5.” Murali writes the number, the order and his answer in one line. Door 8 has a 12 too, but he looks at number and door together. The call is cut, so she says the same 12 again. He finds it, writes nothing, and gives the same answer again. Now she tears the slip off. One can comes.',
+      ta: 'Pudhu can venum na, Ramya “Innum onnu” nu thaan sollanum. So oru chinna pad la avangale number ezhudhuranga, oru order-ku oru slip. Avanga call panni “Number 12, Door 5-ku oru can” nu solluranga. Murali number, order, avanga badhil, moonaiyum ore line la ezhudhuranga. Door 8 kittayum oru 12 iruku, aana Murali number-aiyum door-aiyum serthu thaan paapanga. Call cut, so avanga adhe 12-a marubadi solluranga. Murali adha kandupidichu, edhuvum ezhudhaama, adhe badhila marubadi solluranga. Ippo thaan avanga slip-a kizhikuranga. Oru can varudhu.',
     },
     computer: {
-      en: 'For a new order, the app needs POST. So the app makes a number for each order, and sends it along. It is called an idempotency key. In our picture it is 12. In real life it is long and made by chance, so no two are the same. The server saves the key, the order and the answer together. No answer comes, so the app tries again with the same key. The server finds 12, saves nothing, and sends the same answer again. One can comes.',
-      ta: 'Pudhu order-ku app POST thaan anuppanum. So app ovvoru order-kum oru number uruvaaki, adhaiyum serthu anuppudhu. Idhuku peru idempotency key. Namma padathula adhu 12. Nijathula adhu romba neelama, random-a irukum, so rendu key onna irukadhu. Server key, order, badhil, moonaiyum onna save pannudhu. Badhil varala, so app adhe key-oda marubadi anuppudhu. Server 12-a kandupidichu, pudhusa edhuvum save pannaama, adhe badhila marubadi anuppudhu. Oru can varudhu.',
+      en: 'For a new order, the app needs POST. So the app makes a number for each order, and sends it along. It is called an idempotency key. In our picture it is 12. In real life it is long and made by chance, so that another order does not get the same one. The server saves the key, the order and the answer together. No answer comes, so the app tries again with the same key. The server finds 12, saves nothing, and sends the same answer again. One can comes.',
+      ta: 'Pudhu order-ku app POST thaan anuppanum. So app ovvoru order-kum oru number uruvaaki, adhaiyum serthu anuppudhu. Idhuku peru idempotency key. Namma padathula adhu 12. Nijathula adhu romba neelama, random-a irukum, so innoru order-ku adhe key varadhu. Server key, order, badhil, moonaiyum onna save pannudhu. Badhil varala, so app adhe key-oda marubadi anuppudhu. Server 12-a kandupidichu, pudhusa edhuvum save pannaama, adhe badhila marubadi anuppudhu. Oru can varudhu.',
     },
   },
   {
     title: 'Same wish, same number',
     shop: {
-      en: 'On Monday, Ramya is in a hurry, and tears off coupon 13 while she still talks. The call is cut. She calls again, and now 14 is on top. For Murali, a new number is a new wish. So two cans come. On Tuesday, she keeps coupon 15 until she hears “OK”. The call is cut again, she says 15 again, and only one can comes.',
-      ta: 'Monday, Ramya avasarathula, pesitu irukum bodhe coupon 13-a kizhichuduranga. Call cut. Marubadi call pannum bodhu, ippo mela irukuradhu 14. Murali-ku pudhu number na pudhu order. So rendu can varudhu. Tuesday, “OK” kekkura varaikum avanga coupon 15-a kizhikala. Marubadiyum call cut, avanga marubadiyum 15 nu thaan solluranga, oru can mattum thaan varudhu.',
+      en: 'On Monday, Ramya is in a hurry, and tears off slip 13 while she still talks. The call is cut. She calls again, and now 14 is on top. For Murali, a new number is a new wish. So two cans come. On Tuesday, she keeps slip 15 until she hears “OK”. The call is cut again, she says 15 again, and only one can comes.',
+      ta: 'Monday, Ramya avasarathula, pesitu irukum bodhe slip 13-a kizhichuduranga. Call cut. Marubadi call pannum bodhu, ippo mela irukuradhu 14. Murali-ku pudhu number na pudhu order. So rendu can varudhu. Tuesday, “OK” kekkura varaikum avanga slip 15-a kizhikala. Marubadiyum call cut, avanga marubadiyum 15 nu thaan solluranga, oru can mattum thaan varudhu.',
     },
     computer: {
       en: 'On Monday, the app makes a new key each time it sends. No answer comes for key 13, so it tries again, now with 14. For the server, a new key is a new order. So two cans come. On Tuesday, the app keeps key 15 until it gets the answer. Again no answer comes, it sends 15 again, and only one can comes.',
@@ -72,8 +72,8 @@ export const steps = [
   {
     title: 'Two at the same moment',
     shop: {
-      en: 'Now Yamuna has a second phone. On Monday, Ramya and her son Arul both call with coupon 16, at the same moment. Murali and Yamuna both look in the book. There is no 16 yet, so both write it, and two cans come. From Tuesday on, they write the number first, and each number may stand there only once. Murali writes 17. A moment later, Yamuna sees it and says, “Somebody is on it.” One can comes.',
-      ta: 'Ippo Yamuna kitta rendavadhu phone iruku. Monday, Ramya-vum avanga paiyan Arul-um ore nerathula coupon 16 nu solli call pannuranga. Murali-yum Yamuna-vum book-a paakuranga. Innum 16 illa, so rendu perum adha ezhudhuranga, rendu can varudhu. Tuesday-la irundhu mudhal-la number-a ezhudhuvanga, oru number oru thadava thaan irukalam. Murali 17 nu ezhudhuranga. Konja nerathulaye Yamuna adha paathutu, “Idha oruthar paathutu irukanga” nu solluranga. Oru can varudhu.',
+      en: 'Now Yamuna has a second phone. On Monday, Ramya and her son Arul both call with number 16, at the same moment. Murali and Yamuna both look in the book. There is no 16 yet, so both write it, and two cans come. From Tuesday on, they write the number first, and each number of a door may stand there only once. Murali writes 17. A moment later, Yamuna sees it and says, “Somebody is on it.” One can comes.',
+      ta: 'Ippo Yamuna kitta rendavadhu phone iruku. Monday, Ramya-vum avanga paiyan Arul-um ore nerathula number 16 nu solli call pannuranga. Murali-yum Yamuna-vum book-a paakuranga. Innum 16 illa, so rendu perum adha ezhudhuranga, rendu can varudhu. Tuesday-la irundhu mudhal-la number-a ezhudhuvanga, oru door oda oru number oru thadava thaan irukalam. Murali 17 nu ezhudhuranga. Konja nerathulaye Yamuna adha paathutu, “Idha oruthar paathutu irukanga” nu solluranga. Oru can varudhu.',
     },
     computer: {
       en: 'Now there are two servers. On Monday, Ramya taps “Order” twice, very quickly. Both requests have key 16, and each goes to another server. Both look in the database. There is no 16 yet, so both save it, and two cans come. From Tuesday on, a server saves the key first, and the database takes each key only once. This rule is called unique. Server 1 saves 17. A moment later, Server 2 cannot save it, and answers 409: somebody is on it. One can comes.',
@@ -83,8 +83,8 @@ export const steps = [
   {
     title: 'How long does a number stay?',
     shop: {
-      en: 'On Monday, Ramya orders a can for Sunday with coupon 18. The call is cut, and she must run to her train. On Tuesday night, Murali rubs out all numbers older than a day, so that the list stays short. The order itself stays. On Wednesday, Ramya is back and calls again with 18. He does not find it, and writes a second line. On Sunday, two cans come. So a number must stay longer than anybody still tries again.',
-      ta: 'Monday, Ramya Sunday-ku oru can venum nu coupon 18-oda order pannuranga. Call cut, avanga train pidika odanum. List chinnadha irukanum nu, Tuesday night Murali oru naal-ku mela pazhaya number ellam azhikuranga. Order appadiye irukum. Wednesday Ramya thirumbi vandhu, 18 nu solli marubadi call pannuranga. Murali-ku adhu kidaikala, rendavadhu line ezhudhuranga. Sunday rendu can varudhu. So yaaravadhu marubadi try panna vaaippu irukura varaikum, number irukanum.',
+      en: 'On Monday, Ramya orders a can for Sunday with number 18. The call is cut, and she must run to her train. On Tuesday night, Murali rubs out all numbers older than a day, so that the list stays short. The order itself stays. On Wednesday, Ramya is back and calls again with 18. He does not find it, and writes a second line. On Sunday, two cans come. So a number must stay longer than anybody still tries again.',
+      ta: 'Monday, Ramya Sunday-ku oru can venum nu number 18-oda order pannuranga. Call cut, avanga train pidika odanum. List chinnadha irukanum nu, Tuesday night Murali oru naal-ku mela pazhaya number ellam azhikuranga. Order appadiye irukum. Wednesday Ramya thirumbi vandhu, 18 nu solli marubadi call pannuranga. Murali-ku adhu kidaikala, rendavadhu line ezhudhuranga. Sunday rendu can varudhu. So yaaravadhu marubadi try panna vaaippu irukura varaikum, number irukanum.',
     },
     computer: {
       en: 'On Monday, Ramya orders a can for Sunday, with key 18. No answer comes, and then her phone has no network for two days. On Tuesday night, the server deletes all keys older than a day, so that the list stays short. The order itself stays. On Wednesday, the app tries again with 18. The server does not find it, and saves a second row. On Sunday, two cans come. So a key must stay longer than any app still tries again.',
@@ -107,8 +107,8 @@ export const steps = [
 export const tryIt = {
   title: 'Now it is your turn',
   shop: {
-    en: 'Now the phones are yours. Today Ramya wants two cans, one after the other, and she has no coupons yet. Cut a call, or let Arul call at the same moment, and count the cans at five. Then give her coupons. Can you still get a can too many? And what happens if each door gets only one can a day?',
-    ta: 'Ippo phone ellam unnodadhu. Innaiku Ramya-ku rendu can venum, onnu pinnadi onna. Avanga kitta innum coupon illa. Oru call-a cut pannu, illana Arul-a adhe nerathula call panna vei, anju manikku can-a ennu. Apram avangaluku coupon kudu. Innum oru can adhigama vara vekka mudiyuma? Oru door-ku oru naal-ku oru can thaan na, enna aagum?',
+    en: 'Now the phones are yours. Today Ramya wants two cans, one after the other, and her orders have no numbers yet. Cut a call, or let Arul call at the same moment, and count the cans at five. Then let her use her own numbers. Can you still get a can too many? And what happens if each door gets only one can a day?',
+    ta: 'Ippo phone ellam unnodadhu. Innaiku Ramya-ku rendu can venum, onnu pinnadi onna. Avanga order-ku innum number illa. Oru call-a cut pannu, illana Arul-a adhe nerathula call panna vei, anju manikku can-a ennu. Apram avangala number solla vei. Innum oru can adhigama vara vekka mudiyuma? Oru door-ku oru naal-ku oru can thaan na, enna aagum?',
   },
   computer: {
     en: 'Now the network is yours. Today Ramya wants two cans, one after the other, and the app sends no key yet. Lose an answer, or let her tap twice, and count the cans at five. Then let the app send a key. Can you still get a can too many? And what happens if the database takes only one row for each door and day?',
@@ -126,14 +126,14 @@ export const recap = {
       head: 'Use it when',
       body: {
         en: 'Something must not happen twice: an order, a payment, a ticket, a message to a customer. An answer can always get lost, so each of these can be sent again.',
-        ta: 'Edhavadhu rendu thadava nadakka koodadhu na: order, payment, ticket, customer-ku pogura message. Badhil eppo venalum tholaiyalam, so idhu ellame marubadi anuppa padalam.',
+        ta: 'Edhavadhu rendu thadava nadakka koodadhu na: order, payment, ticket, customer-ku pogura message. Badhil eppo venalum tholaiyalam, so idhu ellame marubadi vara vaaipu iruku.',
       },
     },
     {
       head: 'You may not need it when',
       body: {
-        en: 'The request only reads, sets a value, or deletes. Then it is already safe to repeat. Or a second time does no harm, such as one more view of a video.',
-        ta: 'Request padikudhu, oru value-a vekkudhu, illana delete pannudhu, avlo thaan na. Appo adhu munnadiye safe. Illana rendavadhu thadava nadandhaalum paravala na, oru video-ku innoru view maari.',
+        en: 'The request only reads. Or it sets a value or deletes something, and nobody else changes that in between. Then it is already safe to repeat. Or a second time does no harm, such as one more view of a video.',
+        ta: 'Request padikudhu, avlo thaan na. Illana oru value-a vekkudhu, illa edhaiyo delete pannudhu, naduvula vera yaarum adha maatha maatanga na. Appo adhu munnadiye safe. Illana rendavadhu thadava nadandhaalum paravala na, oru video-ku innoru view maari.',
       },
     },
     {
