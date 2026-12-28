@@ -121,7 +121,7 @@ export const typeGroups = [
         },
         gain: {
           shop: { en: 'After the first time, only small notes travel, so changes come quickly.', ta: 'Mudhal thadavaiku apram, chinna note mattum thaan varum. So maatram ellam fast-a therium.' },
-          computer: { en: 'After the first time, only small details travel. The page changes without opening again.', ta: 'Mudhal thadavaiku apram, chinna details mattum thaan varum. Page marubadiyum open aagama maarum.' },
+          computer: { en: 'After the first time, only small details travel. The new part changes, and the rest of the page stays.', ta: 'Mudhal thadavaiku apram, chinna details mattum thaan varum. Pudhu vishayam mattum maarum, page la matha ellam appadiye irukum.' },
         },
         cost: {
           shop: { en: 'The first time is slow, and you do some of the work at home.', ta: 'Mudhal thadava slow. Konjam vela nee veetla seiyanum.' },
@@ -133,7 +133,7 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'A cricket scoreboard. The board stays, and only the numbers are changed.', ta: 'Cricket scoreboard. Board appadiye irukum, number mattum maathuvanga.' },
-          computer: { en: 'Email in the browser, online maps and chat pages. You move around, but the page does not open again.', ta: 'Browser la email, online map, chat page. Ulla enga ponalum page marubadiyum open aagadhu.' },
+          computer: { en: 'Email in the browser, online maps and chat pages. You choose another email, and only the message changes. The rest of the page stays.', ta: 'Browser la email, online map, chat page. Vera email-a select panna, andha message mattum thaan maarum. Page la matha ellam appadiye irukum.' },
         },
       },
     ],

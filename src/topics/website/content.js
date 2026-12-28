@@ -38,7 +38,7 @@ export const steps = [
     },
     computer: {
       en: 'You put the page on a computer that is always on. That computer is called a server. A page, or a set of pages, that anyone can open from there is called a website.',
-      ta: 'Page-a eppovum on-la irukura oru computer la vekkura. Andha computer peru server. Anga irundhu yaar venalum open panna mudiyura pages-ku peru thaan website.',
+      ta: 'Page-a eppovum on-la irukura oru computer la vekkura. Andha computer peru server. Anga irundhu yaar venalum open panna mudiyura oru page, illana pala pages, adhuku peru thaan website.',
     },
   },
   {
@@ -49,8 +49,8 @@ export const steps = [
       ta: 'Nee kadai-ku poga vendam. Un helper kitta kadai per-a mattum sollu. Helper anga poi, page-a kettu, oru copy veetuku eduthutu varuvanga.',
     },
     computer: {
-      en: 'Now you are the one who asks. The helper is your browser, such as Chrome or Safari. The name you type is the website address. The browser asks the server, the server sends the page, and the browser shows it.',
-      ta: 'Ippo kekkuradhu nee. Andha helper thaan un browser: Chrome, Safari madhiri. Nee type pannura per thaan website address. Browser server kitta kekkum, server page anuppum, browser adha unaku kaatum.',
+      en: 'Now you are the one who asks. The helper is your browser, such as Chrome or Safari. You type the address of the website. If you type only the shop’s name, you may see a search list first. The browser asks the server, the server sends the page, and the browser shows it.',
+      ta: 'Ippo kekkuradhu nee. Andha helper thaan un browser: Chrome, Safari madhiri. Nee website address-a type pannuva. Kadai per-a mattum type panna, mudhalla search list varalam. Browser server kitta kekkum, server page anuppum, browser adha unaku kaatum.',
     },
   },
   {
@@ -61,8 +61,8 @@ export const steps = [
       ta: 'Mudhalla words irukura paper varum. Adhula “Indha page-ku colour, vela seiyura button, picture ellam venum” nu irukum. So helpers marubadiyum poi ovvonna eduthutu varuvanga. Un kannu munnadiye page full aagum.',
     },
     computer: {
-      en: 'The words are HTML. The colours and shapes are CSS. What happens when you tap is JavaScript. Pictures are separate files. The browser reads the HTML first, and then asks for the rest.',
-      ta: 'Words thaan HTML. Colour, shape ellam CSS. Tap panna enna nadakanum nu solradhu JavaScript. Pictures thani file. Browser mudhalla HTML-a padikum, apram matha ellathaiyum kekkum.',
+      en: 'HTML gives the words and the button. CSS gives the colours and shapes. JavaScript decides what happens here when you tap Buy. Pictures are separate files. The browser reads the HTML first, and then asks for the rest.',
+      ta: 'Words-um button-um HTML la irukum. Colour, shape ellam CSS kudukum. Inga Buy-a tap panna enna nadakanum nu solradhu JavaScript. Pictures thani file. Browser mudhalla HTML-a padikum, apram matha ellathaiyum kekkum.',
     },
   },
   {
@@ -107,12 +107,12 @@ export const tryIt = {
   sim: { visitors: 3, every: 6, parts: PARTS },
   title: 'Now it is your turn',
   shop: {
-    en: 'Change the price, take away a part of the page, or close the shop desk. Tap any home in the picture to ask again.',
-    ta: 'Vilai-a maathu, page la oru part-a eduthudu, illana kadai desk-a close pannu. Picture la endha veeta tap pannalum, andha veetla irundhu marubadiyum kekkuvanga.',
+    en: 'Change the price, take away one of the “Parts of the page”, or turn off “Shop desk is open”. When nobody from a home is on the road any more, ask again from that home in the picture. What does it get now?',
+    ta: 'Vilai-a maathu, “Parts of the page” la onna eduthudu, illana “Shop desk is open”-a off pannu. Oru veetla irundhu ponavanga ellam thirumba vandhadhum, picture la andha veetla irundhu marubadiyum kelu. Ippo enna kidaikudhu?',
   },
   computer: {
-    en: 'Change the price, take away a part of the page, or turn the server off. Tap any phone in the picture to open the page again.',
-    ta: 'Vilai-a maathu, page la oru part-a eduthudu, illana server-a off pannu. Picture la endha phone-a tap pannalum page marubadiyum open aagum.',
+    en: 'Change the price, take away one of the “Parts of the page”, or turn off “Server is on”. When a phone has finished loading, refresh it in the picture. What does it show now?',
+    ta: 'Vilai-a maathu, “Parts of the page” la onna eduthudu, illana “Server is on”-a off pannu. Oru phone la loading mudinjadhum, picture la adha refresh pannu. Ippo enna theriyudhu?',
   },
 }
 
@@ -167,8 +167,8 @@ export const moods = {
 
 export const recap = {
   line: {
-    en: 'A website is a set of pages on a computer that is always on. Your browser asks for a page, gets it and shows it to you.',
-    ta: 'Website na, eppovum on-la irukura computer la irukura pages. Un browser page-a kettu vaangi unaku kaatum.',
+    en: 'A website is one page or many pages on a server. When the server is off, nobody can open them. Your browser asks for a page, gets it and shows it to you.',
+    ta: 'Website na, server la irukura oru page, illana pala pages. Server off na, yaaralaiyum adha open panna mudiyadhu. Un browser page-a kettu vaangi unaku kaatum.',
   },
   points: [
     {
@@ -226,7 +226,7 @@ export const quiz = [
     q: 'The words are there, but the page has no colours. Which part did not come?',
     options: ['HTML', 'CSS'],
     right: 1,
-    why: { en: 'HTML is the words. CSS is the looks.', ta: 'HTML na words. CSS na looks.' },
+    why: { en: 'The words came with the HTML, so you can read them. The colours are in the CSS, and it did not come.', ta: 'Words HTML oda vandhuduchu, so padika mudiyudhu. Colour CSS la iruku, adhu varala.' },
   },
   {
     q: 'You want each person to see their own order. Which type cannot do this by itself?',

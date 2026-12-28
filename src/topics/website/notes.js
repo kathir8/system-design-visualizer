@@ -18,7 +18,7 @@ export const areas = [
             id: 'ready', name: 'One paper for everyone', file: 'index.html',
             notes: [
               { line: 'h1 { color: blue; }', en: 'CSS gives the looks. A small page like this keeps it in the same file. Big pages keep it in its own file, as in step 5.', ta: 'CSS thaan looks kudukum. Chinna page na ore file la vechukalam. Periya page na, step 5 madhiri thani file.' },
-              { line: '<h1>Sweet shop</h1>', en: 'HTML holds the words. h1 means “the biggest heading”.', ta: 'HTML la words irukum. h1 na “romba periya heading” nu artham.' },
+              { line: '<h1>Sweet shop</h1>', en: 'HTML holds the words and the button. h1 marks the main heading of the page. How big it looks can be changed with CSS.', ta: 'HTML la words-um button-um irukum. h1 na, page oda mukkiyamana heading. Adhu evlo perusa theriyanum nu CSS la maathalam.' },
               { line: "button.addEventListener('click'", en: 'JavaScript waits for a tap on the button, and then changes its words.', ta: 'Button-a tap pannura varaikum JavaScript wait pannum. Tap panna, adhoda words-a maathum.' },
             ],
           },
@@ -153,7 +153,7 @@ export const areas = [
         name: 'NGINX', file: 'devops.nginx.conf', comment: '#',
         notes: [
           { line: 'root /usr/share/nginx/html', en: 'This is the shelf where the pages are kept.', ta: 'Pages ellam irukura shelf idhu thaan.' },
-          { line: 'index index.html', en: 'If someone types only the website name, send this page.', ta: 'Website per-a mattum type panna, indha page-a anuppu.' },
+          { line: 'index index.html', en: 'If someone types only the website address, with no page name, send this page.', ta: 'Page per illama website address-a mattum type panna, indha page-a anuppu.' },
           { line: '=404', en: 'If the page is not on the shelf, say 404. You saw this in “Try it yourself”.', ta: 'Shelf la page illana, 404 nu sollu. “Try it yourself” la paatha la, adhe thaan.' },
         ],
       },
