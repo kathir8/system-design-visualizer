@@ -1,0 +1,131 @@
+State: written
+Round: 1
+
+# Event streaming
+
+Folder: `src/topics/event-streaming/`. Words: `content.js` and `types.js`. The Builder adds every `sim:`, `labels` and `moods`.
+
+## The story
+
+A tea shop stands behind the wall of a cricket ground, so Divya looks over the wall and calls each ball, while Arun adds up the runs and Banu counts the outs.
+First each ball is only called once, and Arun, who also serves the tea, misses a six, so his board is wrong from then on.
+Then Divya writes every ball on a long paper on the wall, and everybody reads it at an own clip: later, again, or from the very start.
+
+Why it differs from the nearest topics: in "Message queue" a slip goes to one worker and is then gone. Here nothing is taken away. In "Publish and subscribe" a shop sends copies to each home, and a new home never gets old pages.
+Here nobody sends copies: there is **one** paper, and the readers come to it. New for the learner: the order with numbers, the own place of each reader, and reading again from the start. No other topic has a cricket ground or a scorer.
+
+## People and places
+
+| In the shop | In the computer | Notes |
+|---|---|---|
+| Divya on a stool, looks over the wall | the phone at the ground, the producer | In steps 6 and 7 two friends too (three phones) |
+| A ball: a small box with its number and `4`, `6`, `1`, `0` or `OUT` | an event | The **same box in both views**. Six in one colour, out in another, not red |
+| The long paper on the wall | the log | Rows of six boxes (one over is six balls), new row below. This fits a tall phone picture too. Free room at the end is easy to see |
+| A clip with the first letter of the reader | the offset, a small marker with the name | It sits **on the next ball to read**. When all is read, it sits on the empty place behind the last ball |
+| Arun, board "Runs" | service Runs | He is also the tea master. Away = he stands at the tea table with his back to the paper. In Computer view the service is grey, "stopped" |
+| Banu, board "Outs" | service Outs | Never away in the steps |
+| Chitra, board "Sixes" | service Sixes | From step 4 on, only where the table says so |
+| Deepak | another copy of the same service | Only in the types `first`, `after`, `once`. In `key` and `turn` the helpers can have no names |
+| Grandfather | service Story | Only in step 9 and `all` bad |
+| Customers on a bench who look at the boards | people with the app | They only sit there. Nobody leaves in this topic, so nothing is "lost" in the sense of the shared checks |
+
+A small tag beside each board can say "Right" or "4 too low" (both views). Never say "wrong" while a reader is only a little behind: compare the board with the balls **up to the clip**, and show "not read yet" as an own number.
+
+List of balls, so that all the words come true: `1 4 0 6 1 OUT | 2 4 1 6 0 4 | 1 6 OUT 2 4 1 | 6 1 0 4 2 6 | 1 4 OUT 2 6 1 | 0 4 1 2 6 4`. Repeat it when more are needed.
+
+Speed (calculated with a small script): a new ball every 2.4 s, a reader needs 0.6 s for one ball. After a break of 14 s a reader is at the end again about 5 s later. Writing takes hardly any time, except in step 6 and group 1.
+
+## Steps
+
+| Step | The one new idea | In the shop, what moves | In the computer | True all the time |
+|---|---|---|---|---|
+| 1 | Said once is gone | Divya calls. The ball is a speech bubble that flies to both readers and fades. Arun is at the tea table from 8 to 11 s (ball 4, a six at 9.6 s, passes him) and from 27 to 30 s (ball 12, a four). Loop 45 s | The phone sends two cards, the one to a stopped Runs falls down | No paper, no clips, nothing is kept. Banu's board is always right. After the six Arun's board is always too low until the loop ends (at the end 33, and 43 is right) |
+| 2 | A list where new things only go to the end, and reading takes nothing away | Divya writes. The paper gets longer. Arun and Banu look at the new ball, and it stays. No clips in this step, both are quick | Phone, log, two services | The number of balls on the paper never gets smaller. Each ball goes to the end, numbers without a gap. Both boards are right (at most about 1 s late) |
+| 3 | Each reader has an own place | Now the clips are there. Arun is away from 8 to 22 s, his clip stands still, about six balls come behind it, Banu's clip goes on. Then his clip jumps from ball to ball and is at the end at about 27 s. Loop 45 s | Offsets | While Arun is away his clip does not move, Banu is never more than one or two balls behind, and Divya never stops. After 27 s Arun's board is right |
+| 4 | A new reader can start with the old ones | Start with 4 balls. At 14 s a customer asks "How many sixes?" (bubble). Chitra comes, clip on ball 1, reads, and is at the end at about 21 s. Loop 45 s | Service Sixes starts | Divya writes at the same speed before and after. Chitra's clip starts at 1. Arun and Banu do not wait. After 22 s "Sixes" is right |
+| 5 | Read again after a mistake | Start with 8 balls, Arun's board counts 4 for each six (16, and 18 is right). At about 8 s the customer's bubble "A six is six runs!", at 10 s he wipes the board (0) and puts the clip on ball 1. At the end again at about 19 s, now with the right sum. Loop 36 s. The loop starts again with the mistake | Code corrected, offset back to 1, replay | Banu's clip never goes back. No ball is written again. The paper does not change because of the replay. After 20 s the board is right |
+| 6 | Several papers, one for each match | Loop 36 s. Part 1, 12 s: one paper, three writers in a line at its end. Writing takes 1.4 s, each match has a ball every 2.4 s. So about 7 slips are in their hands at the end of part 1. The boxes have three colours (matches), mixed. Part 2, 24 s: three empty papers, each writer at an own one. The slips in the hands are gone after about 7 s | Three phones, one log, then three partitions. Key = match 1, 2, 3 | In part 1 never more than one writes, and after 5 s somebody always waits. In part 2 a ball is only on the paper of its match, and on each paper the balls are in order. No readers in this picture |
+| 7 | Share the papers in a group | Loop 36 s. Three papers, start with 3 balls that are not read. Part 1, 16 s: Arun alone, 1.2 s for each ball (0.6 to count, 0.6 to run), so "not read yet" grows to about 10. Then two helpers come, each stays at one paper. "Not read yet" is down to 0 to 2 after 3 to 4 s. One board for each paper | One copy of Runs, then three: a consumer group. Number "Lag" | One clip for each paper, not for each person. Each paper has exactly one reader. In part 1 the number grows (look at it over some seconds), after about 20 s it stays small |
+| 8 | Old ones go after a time, read or not | Room for three rows (18 balls). Start with 14 balls. At 12 s ball 19 starts a new row and row 1 is cut off, at 26.4 s row 2, at 40.8 s row 3. Arun is away from 14 to 24 s. His next ball (20) is still there. Loop 48 s | Retention deletes a whole block of old events | Never more than three rows. Numbers stay (a cut paper starts with ball 7, not 1). Boards stay right after a cut. Arun and Banu never miss a ball |
+| 9 | Where you meet it | Evening, lamps, many customers. No cutting. Balls every 2 s, start with 2. Arun, Banu, Chitra at the end of the paper. Grandfather comes at 16 s, starts at 1 and is at the end at about 24 s. Loop 44 s | Runs, Outs, Sixes and Story, and phones with the score | Four own clips. Each ball is written once. Divya and the three others do not wait for Grandfather |
+
+Steps 1 to 5 build on each other. Step 6 and 7 are about many events, step 8 is about the old ones and says why "start at ball 1" is not always possible any more. Step 9 says why nothing is cut there.
+In all steps a reader reads, works and then moves the clip (type `after`), and nobody goes away in the middle of a ball.
+
+## Types
+
+Group 1 "Where does a new one go?", group 2 "What happens to the old ones?", group 3 "What if a reader stops in the middle?". One type of each group is always chosen in a real log.
+Left out on purpose: windows (sums for each minute), because this is stream processing and not a way to keep events, and share groups of Kafka, where many consumers share one partition like in a queue.
+
+In group 1 a helper needs 2.2 s for one ball (0.45 a second), and writing takes 0.5 s.
+
+| Type and day | The one idea | What moves (in the computer: the same with events) | True all the time |
+|---|---|---|---|
+| `key` good | One match stays together | Three matches, each a ball every 3 s, three papers, three helpers | A paper has only balls of its match, in order. Never more than 2 not read on any paper |
+| `key` bad | One paper can get too much | Match 1 has a ball every 1.5 s, matches 2 and 3 every 6 s. Start with 4 not read on paper 1. The number grows by about 1 in 5 s, so about 12 after 40 s | Paper 1 always has more unread balls than the other two together. Helpers 2 and 3 are idle for more than half of the time, and never go to paper 1. Two thirds of all balls are on paper 1 |
+| `turn` good | Even work, order not needed | Votes, a red or a blue slip, one each 1 s, to papers 1, 2, 3, 1 ... Two counters on the board: red and blue | The papers never differ by more than one slip. At most about 2 unread on each paper. The board is the sum of all three |
+| `turn` bad | Order gets lost | Slips with the score so far: 10, 16, 20, 21, 25, 27 ..., one each 2 s, in turn. Helpers 1 and 3 need 0.6 s, helper 2 needs 3.4 s. All write on one board | On each paper the slips are in order. The board shows the slip that was finished last. Once in 6 s it goes back to an older score, and about 1 s later it is right again. Mark each step back in red. Show the real newest score beside it. The very first slow slip must be 16, after 20 is on the board, so that the example in the words is seen |
+| `time` good | The paper stays short | Like step 8, room for three rows, but nobody is away for long, and Chitra is there too | Never more than three rows. Before a cut all three clips are far behind it. All boards are right |
+| `time` bad | Too late | Room for two rows (12 balls), start with 10, a ball each 2 s. Arun is away from 5 to 35 s. When he is back, balls 13 to 18 are gone (14 runs). His clip jumps to ball 19 with a short mark "6 balls missing". Loop 54 s | Never more than two rows. A cut does not wait for the clip. After he is back the board stays 14 too low until the loop ends |
+| `last` good | Only the newest slip of a name counts | Slips: Kumar 4, Ravi 1, Vijay 6, Kumar 5, Ravi 3, Kumar 11, Vijay 10, Ravi 4, Kumar 12. Every 10 s or so Divya takes out each slip that has a newer one of the same name, and holes close. After that a new reader comes and reads what is left | The newest slip of each name is always there. Order and numbers of the slips stay (7, 8, 9 are left). The list of the new reader is right: Kumar 12, Ravi 4, Vijay 10 |
+| `last` bad | It is wrong for slips that only add | The same times: Kumar +4, Ravi +1, Vijay +6, Kumar +1, Ravi +2, Kumar +6, Vijay +4, Ravi +1, Kumar +1. The new reader gets Kumar 1, Ravi 1, Vijay 4 | The new reader is too low for every name (12, 4 and 10 are right). Show the right number beside it |
+| `all` good | A late question gets a full answer | Start with 12 balls. At about 10 s "How many fours?". Chitra (service Fours) starts at 1 and is at the end some seconds later | Nothing is ever cut. After that her number is right |
+| `all` bad | It needs room and time | Start with 120 balls, drawn very small. The paper covers wall, tables and benches, customers stand. Grandfather starts at 1. After 45 s he is at about 70 of 142 | He is never nearer than 50 balls to the end. No free bench. In Computer view full disks. Nothing is cut |
+| `first` good | One missing is fine here | Chitra: clip, then bell. At one six she is called away between the two. Deepak comes 1.5 s later and goes on at the clip | No six ever has two bells. One six in each loop has none (small tag "No bell", not red). All others have one |
+| `first` bad | One missing is bad here | Arun: clip, then add. Away at a four | From then on the board is exactly 4 too low until the loop ends. Never too high |
+| `after` good | Twice changes nothing here | Banu: line through the name, then clip. Away in between. Deepak draws a second line on the same name | The list always has the right names. No name is missing |
+| `after` bad | Twice is bad here | Arun: add, then clip. Away in between. Deepak adds the same four again | From then on exactly 4 too high. Never too low |
+| `once` good | Both in one moment | Cards that hang over each other. Away with the card in his hand, the card falls to the floor. Deepak reads the old card and writes it again | No clip. Sum and ball number on the board always fit together. Board never too high, never too low |
+| `once` bad | Things outside do not belong to it | Chitra: bell, then card. Away in between. Deepak rings again | The card is always right. One six in each loop has two bells (red mark "Two times") |
+
+In group 3 somebody goes away **once** in each loop, and Deepak stays until the end. Start with 8 balls, all read (29 runs after ball 12). Then ball 12, a four, comes at 9.6 s: Arun goes away there. The six for Chitra is ball 14 at 14.4 s, and the out for Banu is ball 15 at 16.8 s. Make the moment slow enough: 1 s between the two parts of the work, so that the eye sees which one came first. Loop about 36 s.
+
+## Try it yourself
+
+Scene: one match, Arun and Banu, with the paper, room for three rows, Chitra not there yet.
+
+| The learner can | What breaks | How to fix it |
+|---|---|---|
+| Tap Arun (Runs): he goes away, tap again: he is back | With the paper nothing, he only gets behind. Without the paper, or away too long, runs are missing | Bring him back in time |
+| Switch: the paper (the log). A change starts a new match | Without the paper each ball that comes while he is away is gone for ever | Turn the paper on |
+| Choice: how much stays: 1 row, 2 rows, 3 rows, everything (6, 12, 18 events, everything) | 1 row and a long break: the next ball is cut off. More rows later do not bring it back | Keep more, then "New match" |
+| Button "Count again from the start" (Replay), only with the paper | When old rows are cut off, he starts at the oldest ball that is left, so the board gets even lower | "New match" with "everything". When ball 1 is still there, this button also repairs the board |
+| Button "How many sixes?" (Start the service Sixes), only with the paper | After a cut she misses the old sixes | The same |
+| Slider: how quick the balls come. Highest: more than 1.7 a second | Arun and Banu get behind for ever | Slower balls. No message may ask for more helpers, because there is no such button here |
+| Button "New match" | | Starts again, all boards 0 |
+
+Live messages that are needed: all good; Arun is away and the paper waits for him; Arun is away and there is no paper; he catches up now; balls are missing (no paper); balls are missing (cut off); counted again and now it is right; counted again, but the first balls are gone;
+the balls come too quickly. "Runs are missing" must stay until a new match or a full replay. The kinds used here are the types `after`, `time` and `all`.
+
+## Ideas for the code (the Builder decides)
+
+- Backend ("Mainly used here"): a small log without packages. `POST /balls` adds one line with a number to the end, `GET /balls?from=12` gives everything from there on, and a reader that saves its offset. For the types: `key` a hash of the match number, `turn` a counter, `time` deletes old ones, `last` keeps the newest of each key,
+  `first`, `after`, `once` differ only in the order of the lines "work" and "save the offset", and `once` writes both in one file in one step.
+- Frontend ("Small part"): `EventSource` fits very well. The server sends the number as `id:`, and when the line breaks, the browser asks again with the header `Last-Event-ID`. This is the offset of the browser.
+- DevOps ("Important part"): Apache Kafka (create a topic with partitions, `retention.ms`, `cleanup.policy`, reset the offsets of a group) and Redis Streams (`XADD`, `XREADGROUP`, `XACK`, `MAXLEN`). "Which type?" fits for Kafka.
+
+## Facts
+
+Read on the official page itself, except where it says otherwise.
+
+| Fact | Page |
+|---|---|
+| Event streaming means: collect events, store them for later, work on them now or later. An event says that something happened. It has a key, a value and a time. Producers never wait for consumers. | https://kafka.apache.org/41/getting-started/introduction/ |
+| Events are not deleted when they are read. You set how long they stay. Topics are cut into partitions. Events with the same key go to the same partition, and are read in the order in which they were written. | same page |
+| The position of a consumer is one number for each partition, the offset of the **next** message to read. A consumer can go back and read again, for example after a mistake in its code. | https://kafka.apache.org/41/design/design/ (Consumer Position) |
+| Each partition is read by exactly one consumer of a consumer group at a time. | same page |
+| At most once: save the position, then work. At least once: work, then save. Exactly once: the position is stored in the same place as the result, or in one transaction. Things in other systems need the help of that system. Kafka gives at least once by default. | same page (Message Delivery Semantics) |
+| Compaction keeps at least the last value of each key. The order and the offsets do not change. It runs in the background from time to time, so the newest part can still have several of one key. | same page (Log Compaction), read also in the repository apache/kafka, `docs/design/design.md` |
+| `cleanup.policy` is `delete` by default, `compact` is the other one. `retention.ms` is 7 days by default, `-1` means no limit. `retention.bytes` is a limit by size, with none by default. Old events go in whole segments (so a whole row in the picture). | https://kafka.apache.org/41/configuration/topic-configs/ |
+| When the saved offset does not exist any more, `auto.offset.reset` decides: the oldest that is left, the newest, or an error. The default is `latest`. The words use the oldest. | https://kafka.apache.org/41/configuration/consumer-configs/ |
+| The number of partitions cannot be made smaller. The offsets of a group can be set back with `--reset-offsets` while its consumers are stopped. | https://kafka.apache.org/41/operations/basic-kafka-operations/ |
+| Azure Event Hubs: offset, consumer groups, replay, retention by time, compaction. Without a partition key the events are spread in turn. More partitions later change which key goes where. | https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features |
+| Amazon Kinesis Data Streams: shards, partition key, sequence number, retention. | https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html |
+
+Simpler than in real life, on purpose:
+- In the picture each match has its own paper. In a real log one partition often holds many keys, and the same key always goes to the same one. The Computer words say only "here".
+- "In turn" for events without a key: Kafka itself fills one partition with a small batch and then takes another one. The result is also even. The technical name is "No key (spread evenly)".
+- One row on the wall is cut when a new one starts. Real tools delete by time or size, some time after the limit is reached.
+- `all`: some tools have a longest time, for example Kinesis with 365 days.
+
+For the checks: in `viewWords` use whole words. "ball", "match", "runs", "outs" and "sixes" are used in both views (Runs, Outs and Sixes with a big letter are the services). "phone" is only in Computer view. "row" is only in Shop view. "Paper", "clip", "board", "card", "slip" and "wall" are only in Shop view.
