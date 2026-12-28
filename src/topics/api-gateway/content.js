@@ -98,8 +98,8 @@ export const steps = [
       ta: 'School varushathoda kadaisi naal, ella parents-um varanga. Inaiku rendu window open, ovvoru room layum moonu teachers. Geetha tea kudika poranga, Salma rendavadhu window la velaiya thodaruranga, so yaaraiyum thiruppi anuppala. Card check aagudhu, slip enni vekkuranga, helpers oduranga. Ovvoru parent-um ore sheet-oda veetuku poranga.',
     },
     computer: {
-      en: 'On the last day everybody opens the school app. So the team runs two gateways, and three copies of each service. One gateway stops for a moment, the other goes on, and every phone gets its full screen. A food app can work like this too: your orders and the offers come from different services, and a gateway joins them.',
-      ta: 'Kadaisi naal la ellarum school app-a open pannuranga. So team rendu gateway oda viduranga, ovvoru service-kum moonu copy. Oru gateway konja neram nikkudhu, innonnu velaiya thodarudhu, ella phone-kum muzhu screen varudhu. Food app kooda ippadi velai seiyalam: un order-um offer-um vera vera service la irundhu varum, gateway adha onna serkum.',
+      en: 'It is the last day of the school year, and everybody opens the school app. So the team runs two gateways, and three copies of each service. One gateway stops for a moment, the other goes on, and every phone gets its full screen. A food app can work like this too: your orders and the offers come from different services, and a gateway joins them.',
+      ta: 'Inaiku school varushathoda kadaisi naal, ellarum school app-a open pannuranga. So team rendu gateway oda viduranga, ovvoru service-kum moonu copy. Oru gateway konja neram nikkudhu, innonnu velaiya thodarudhu, ella phone-kum muzhu screen varudhu. Food app kooda ippadi velai seiyalam: un order-um offer-um vera vera service la irundhu varum, gateway adha onna serkum.',
     },
   },
 ]

@@ -61,11 +61,11 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'The father of Varun has a real card, so Geetha lets his slip in. But he asks for the marks of Nila! The Marks room thinks that the window has checked everything, and gives them to him. Geetha checks who somebody is. Whose marks he may see, only the room can know.',
-            'Varun appa kitta unmaiyana card iruku, so Geetha avar slip-a ulla anuppuranga. Aana avar Nila oda marks-a kekuranga! Window la ellam check panniyachu nu Marks room nenachu, adha kuduthuduranga. Yaar vandhurukanga nu Geetha paapanga. Yaar marks-a avar paakalam nu room-ku mattum thaan theriyum.'),
+            'The father of Varun has a real card, so Geetha writes “Varun’s father” on his slip and lets it in. But he asks for the marks of Nila! The Marks room thinks that the window has checked everything, and gives them to him. Geetha checks who somebody is. Whose marks he may see, only the room can know.',
+            'Varun appa kitta unmaiyana card iruku, so Geetha slip la “Varun’s father” nu ezhudhi, adha ulla anuppuranga. Aana avar Nila oda marks-a kekuranga! Window la ellam check panniyachu nu Marks room nenachu, adha kuduthuduranga. Yaar vandhurukanga nu Geetha paapanga. Yaar marks-a avar paakalam nu room-ku mattum thaan theriyum.'),
           computer: words(
-            'The father of Varun has a good token, so the gateway lets his request in. But it asks for the marks of Nila! The Marks service thinks that everything is checked, and sends them. The gateway checks who the user is. Whose marks he may see, the service must check itself.',
-            'Varun appa kitta nalla token iruku, so gateway avar request-a ulla vidudhu. Aana adhu Nila oda marks-a kekudhu! Ellam check aayiduchu nu Marks service nenachu, adha anuppidudhu. User yaaru nu gateway check pannum. Yaar marks-a avar paakalam nu andha service thaan check pannanum.'),
+            'The father of Varun has a good token, so the gateway adds “Varun’s father” to his request and lets it in. But it asks for the marks of Nila! The Marks service thinks that everything is checked, and sends them. The gateway checks who the user is. Whose marks he may see, the service must check itself.',
+            'Varun appa kitta nalla token iruku, so gateway avar request la “Varun’s father” nu serthu, adha ulla vidudhu. Aana adhu Nila oda marks-a kekudhu! Ellam check aayiduchu nu Marks service nenachu, adha anuppidudhu. User yaaru nu gateway check pannum. Yaar marks-a avar paakalam nu andha service thaan check pannanum.'),
         },
         gain: {
           shop: words('A rule is made once, and it is the same for every room. Teachers have time for the answers.', 'Rule-a oru thadava potta podhum, ella room-kum adhe thaan. Teachers-ku badhil solla neram kidaikum.'),
