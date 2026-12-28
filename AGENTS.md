@@ -393,7 +393,6 @@ check is done by a new, separate Claude agent, never the maker and never the mai
   ChatGPT clearly not to test this topic. Then start a Claude checker. Claude finishes this topic, with all its rounds. Ask ChatGPT again for the next one.
 - The Claude checker is a new, separate agent, never the maker and never the main chat. It follows its file in `.chatgpt/` as Claude, and needs
   no `RESULT` line. The Final checker writes `reviews/<topic>.md` itself.
-- **First test: Connection pool.** Until the owner has seen its result, do not merge its pull request and push nothing to `main`.
 
 The owner decided on 28 December 2026: the Writer and the Story checker are **paused**, because many stories are ready. The Builder and the
 Final checker go on without a stop. When only 3 stories with `State: passed` are left for the Builder, the Writer and the Story checker start again
