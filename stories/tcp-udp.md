@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # TCP and UDP
@@ -130,3 +130,57 @@ Simpler than in real life, on purpose:
 - Real losses are mostly far fewer than one of six.
 
 For the checks: in `viewWords` use whole words. The Tanglish "ther" (temple car) and "theriyum" (knows) begin the same way. "Send" and "anuppu" are normal words in both views in "Try it yourself".
+
+## Problems of the Story checker, round 1
+
+1. **content.js, step 8, shop** (Is the story good: "does each step follow from the one before"; lesson "If something was possible before, say why it is not possible now"). "Kayal writes only the house number on them. They all land at the front door, and nobody knows who they are for."
+   - In steps 1 to 7 her planes reached Dev on his balcony with nothing about the house or the person on them. Now a plane with more written on it only gets to the front door.
+   - She can see the house and aims by hand, so a child will ask why she does not throw at Priya's window. The words must say why it is different now, for example that somebody else carries the planes, or that she cannot see the windows.
+
+2. **content.js, step 4, computer, en and ta** (Rule 7, Facts). "For each packet that arrives, the server sends back a small answer."
+   - Real TCP often answers two packets with one ACK (RFC 5681, 4.2, delayed ACK).
+   - The plan says about exactly this: "No sentence speaks about it". This sentence does. "For each" must go, or be limited to this picture. The ta line "Oru packet vandhu serndha, server oru chinna badhil anuppum" has the same problem.
+
+3. **types.js, `tcp` bad, computer, en and ta** (Rule 7, Facts). "Six packets travel for each server, and only two of them are the question and its answer."
+   - It is said as a general fact, but a real connection also has the goodbye packets.
+   - The plan claims "The words say only that six planes fly in this picture". The words do not say "in this picture".
+
+4. **types.js, `quic` bad, computer, en and ta** (Rule 7; lesson about what a bad day must not teach). "No answer comes. In the end the app goes back to TCP ... The film arrives, but it starts late."
+   - Falling back is correct (RFC 9308, 2), and an app that tries one after the other does start late.
+   - The plan itself says that browsers often try both nearly at once, so that a user hardly notices. The learner is never told this, and will think that every QUIC website starts late in such an office. One short sentence is missing, here or in "What it costs".
+
+5. **types.js, `quic` gain, computer, en and ta** (Rule 7; lesson "Do not say that a tool protects more than it does"). "Everything is locked on the way too, so others cannot read it."
+   - Not everything is locked. The addresses, the ports and a part of the QUIC header stay readable (RFC 9001, 5.4). Only the content is locked. The ta "ellam lock panni pogum" is the same.
+
+6. **types.js, `quic` good, ta, shop and computer** (Rule 3, Tanglish). "Aana yellow kadhai wait pannadhu." / "Aana yellow film wait pannadhu."
+   - It should mean "does not wait", but "pannadhu" also reads as "did", and it is one letter away from "wait pannudhu" (waits), used in step 3. This is the main sentence of the scene. The file writes "sollaadhu", "vidaadhu" and "kandukaadhu" with "aa", so here it must be "pannaadhu".
+
+7. **content.js, recap "Use it when", ta** (Rule 3, Tanglish). "Oru chinna kelvi mattum na-vum UDP podhum."
+   - "na-vum" is not something a friend says. The natural form is "mattumnaalum".
+
+8. **types.js, `udp` bad, computer, ta** (Rule 3, spelling). "packet veliya poyi miss aagudhu"
+   - "poyi" is written "poi" everywhere else.
+
+9. **stories/tcp-udp.md, step 6** (lesson "Give the Builder the numbers"). "The toy car stands at 4 from 8.7 to 15.7 and at 14 from 18.7 to 25.7", and at the end of the row "throw it 0.5 s later".
+   - The two do not fit together. With the delay, the copies fly at 14.7 and 24.7 and land at 16.2 and 26.2, so the car stands until 16.2 and 26.2.
+   - "about 41% of the time" is true only with the delay. Without it, it is 37%. Both shares count only up to the last landing at 30.2. Over the whole 32 s loop it is about 36% with the delay.
+
+10. **stories/tcp-udp.md, "Try it yourself"** (same lesson; the picture must match its words). "Story + just throw + wind: one page of six is missing in each round."
+    - With a strong wind every 3rd plane is lost, so **two** of six are missing. The live message "a page is missing" is then wrong too.
+    - With a light wind "every 6th" in rounds of six always takes the same page. If the count starts at 1, that is page 6. Then five pages hang in the right order with no gap, and "the first round already has a hole" cannot be seen. The plan must say which plane is lost first.
+
+11. **stories/tcp-udp.md, sizes, step 8 and answers** (Rule 6, phone). "six planes ... with “House 12” on them", on a plane "40 wide ... number 16".
+    - At size 16 "House 12" needs about 60, so it does not fit on 40. An IP address in Computer view needs about 90 or more, and "ACK 3" about 45. No other place or size is given for these words.
+
+12. **stories/tcp-udp.md, copies beside Kayal** (Rule 6, "Nothing may run off the side"). "Next to her a row with the copies of the pages (from step 4 on)" and "six of 28 x 20, gap 5".
+    - `tcp` good has twelve pages. Twelve copies in one row are 12 x 28 + 11 x 5 = 391, wider than the box of 380. No layout is given.
+    - "From step 4 on" is also wrong for step 7, and for `udp`, where there are no copies.
+
+**Your questions, no problem found**
+- **Other numbers:** I calculated steps 2, 3, 4, 5, 7, 8, 9, `tcp` good, `tcp` bad, `udp` good, `udp` bad (7 read, 5 lost), `quic` good and `quic` bad. They are right, within 0.1 s.
+- **"Try it yourself" times:** 12 s without wind and 63% for car + careful + light wind are right. For the strong wind, 85% fits. The 22 s, the 94 s and the "up to 10 planes" depend on which answers are lost, and the plan does not give that. My own versions gave 25 to 34 s, 79 to 119 s and 10 to 16 planes. The Builder must measure them again.
+- **"Many big websites use QUIC today":** true. Google and Facebook use it (public study "Measuring HTTP/3 Adoption and Performance", and the Chromium blog). The Facts table has no source for it. W3Techs was blocked here, so I have no newer percentage.
+- **Three types:** complete. Leaving out SCTP and sending to many is fine.
+- **`stories/IDEAS.md`:** sure and in order, fast with some loss, and ports are all taught.
+- **Level 1:** easy enough.
+- **"A registered letter" (`tcp`, In real life, shop):** India Post joined Registered Post into Speed Post on 1 September 2025. I could not confirm in an official source whether a signed "registered" letter can still be sent. The Writer should check it, or say "Speed Post".
