@@ -45,7 +45,7 @@ export const typeGroups = [
           computer: words('You have several services, and old and new apps are used at the same time.', 'Pala service iruku, pazhaya app-um pudhu app-um ore nerathula use pannuranga na.'),
         },
         real: {
-          shop: words('The first desk in a bank. It looks at your form and tells you which counter does it.', 'Bank la mudhal desk. Un form-a paathu, endha counter nu solluvanga.'),
+          shop: words('A waiter in a small hotel. He takes the tea order to one cook and the dosa order to another, and brings you both. You never go to the kitchen.', 'Chinna hotel la waiter. Tea order oru master kitta, dosa order innoru master kitta. Rendaiyum avare kondu varuvaar, nee kitchen-ku poga vendam.'),
           computer: words('A ticket app that you did not update for a year, and it still works next to the new one.', 'Oru varushama update pannadha ticket app. Pudhu app pakkathula adhuvum innum velai seiyum.'),
         },
       },
@@ -53,11 +53,11 @@ export const typeGroups = [
         id: 'check', name: 'Does the common work for all', tech: 'Gateway offloading',
         good: {
           shop: words(
-            'Geetha checks each card and counts the slips, for all rooms. Then a new Food room opens. Geetha adds it to her list, and it is guarded at once, without one more rule. Strangers without a card are sent away at the window, also when they ask for Food.',
-            'Geetha ella room-kaagavum card-a check panni, slip-a ennuranga. Apram pudhusa oru Food room open aagudhu. Geetha adha list la serkuranga, udane adhukum kaaval vandhuduchu, pudhu rule edhuvum vendam. Card illadhavanga window laye verum kaiyoda thirumbi poranga, Food ketta kooda.'),
+            'Geetha checks the card for every slip, no matter which room it is for. Then a new Food room opens. Geetha adds it to her list, and it is guarded at once, without one more rule. Strangers without a card are sent away at the window, also when they ask for Food.',
+            'Endha room-ku slip vandhaalum, Geetha mudhalla card-a check pannuranga. Apram pudhusa oru Food room open aagudhu. Geetha adha list la serkuranga, udane adhukum kaaval vandhuduchu, pudhu rule edhuvum vendam. Card illadhavanga window laye verum kaiyoda thirumbi poranga, Food ketta kooda.'),
           computer: words(
-            'The gateway checks each token and counts the requests, for all services. Then a new Food service starts. The team adds one route, and the same checks work for it at once. Requests without a token fail at the gateway, also when they ask for Food.',
-            'Gateway ella service-kaagavum token-a check panni, request-a ennum. Apram pudhusa oru Food service start aagudhu. Team oru route serkuranga, adhe check udane adhukum velai seiyudhu. Token illadha request gateway laye fail aagum, Food ketta kooda.'),
+            'Here the token check is set for the whole gateway, and not for each route. A route says which address goes to which service. Then a new Food service starts. The team adds one route, and the same check works for it at once. Requests without a token fail at the gateway, also when they ask for Food.',
+            'Inga token check muzhu gateway-kum serthu set panni iruku, ovvoru route-kum thaniya illa. Endha address endha service-ku pogum nu solradhu thaan route. Apram pudhusa oru Food service start aagudhu. Team oru route serkuranga, adhe check udane adhukum velai seiyudhu. Token illadha request gateway laye fail aagum, Food ketta kooda.'),
         },
         bad: {
           shop: words(
@@ -76,7 +76,7 @@ export const typeGroups = [
           computer: words('Services can trust the gateway too much. And if a service is open to the internet, the checks are useless there.', 'Service ellam gateway-a romba nambidum. Oru service internet-ku open-a irundha, anga indha check udhavadhu.'),
         },
         when: {
-          shop: words('Every room needs the same check, the same counting or the same notes.', 'Ella room-kum adhe check, adhe kanakku, adhe kurippu venum na.'),
+          shop: words('Every room needs the same check, the same counting or the same notes.', 'Ella room-kum adhe card check, adhe slip limit, adhe kurippu venum na.'),
           computer: words('Every service needs the same login check, limits or logs.', 'Ella service-kum adhe login check, limit, illana log venum na.'),
         },
         real: {
@@ -96,11 +96,11 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Today the Bus room needs a long time. Marks and fees are on the sheet quickly, but the bus time is still missing. So the sheet lies on the table, and each parent waits for the slowest room. Even a parent who only wants the marks waits as long, if he asks for the full sheet.',
-            'Inaiku Bus room-ku romba neram aagudhu. Marks-um fees-um sheet la seekirama vandhuduchu, aana bus time innum varala. So sheet table laye kedakudhu, ovvoru parent-um romba slow-ana room-kaaga wait pannuranga. Marks mattum venum na kooda, muzhu sheet ketta avlo neram wait pannanum.'),
+            'Today the Bus room is slow, but not shut. Marks and fees are on the sheet quickly. The bus time comes much later, just before Geetha would stop waiting. So the sheet lies on the table, and each parent waits for the slowest room. Even a parent who only wants the marks waits as long, if he asks for the full sheet.',
+            'Inaiku Bus room romba slow, aana moodala. Marks-um fees-um sheet la seekirama vandhudum. Bus time romba late-a, Geetha “podhum” nu niruthuradhuku konjam munnadi thaan varudhu. So sheet table laye kedakudhu, ovvoru parent-um romba slow-ana room-kaaga wait pannuranga. Marks mattum venum na kooda, muzhu sheet ketta avlo neram wait pannanum.'),
           computer: words(
-            'Today the Bus service needs a long time. Marks and fees are at the gateway quickly, but the bus time is still missing. So the answer is not sent yet, and each phone waits for the slowest service. If a screen shows only the marks, it waits as long for nothing.',
-            'Inaiku Bus service-ku romba neram aagudhu. Marks-um fees-um gateway-ku seekirama vandhuduchu, aana bus time innum varala. So badhil innum pogala, ovvoru phone-um romba slow-ana service-kaaga wait pannudhu. Marks mattum kaatura screen kooda summa avlo neram wait pannudhu.'),
+            'Today the Bus service is slow, but not down. Marks and fees are at the gateway quickly. The bus time comes much later, just before the timeout. So the gateway sends nothing until then, and each phone waits for the slowest service. If a screen shows only the marks, it waits as long for nothing.',
+            'Inaiku Bus service romba slow, aana down illa. Marks-um fees-um gateway-ku seekirama vandhudum. Bus time romba late-a, timeout-ku konjam munnadi thaan varudhu. So adhu varaikum gateway edhuvum anuppadhu, ovvoru phone-um romba slow-ana service-kaaga wait pannudhu. Marks mattum kaatura screen kooda summa avlo neram wait pannudhu.'),
         },
         gain: {
           shop: words('One trip over the long road brings everything.', 'Neela road la oru thadava vandha podhum, ellam kidaikum.'),

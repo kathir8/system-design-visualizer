@@ -28,12 +28,12 @@ export const steps = [
   {
     title: 'One window at the gate',
     shop: {
-      en: 'Now the rooms close their doors to the road. There is only one window at the gate, and Geetha sits there. You write on a slip what you want. She reads it, and a helper runs with it to the right room. The answer comes back to the window. No parent has to know where a room is.',
-      ta: 'Ippo road pakkam irundha room kadhavu ellam mooditanga. Gate la ore oru window, anga Geetha irukanga. Unaku enna venum nu oru slip la ezhudhu. Avanga adha padipanga, oru helper adha sariyana room-ku eduthutu oduvanga. Badhil window-ke thirumbi varum. Endha room enga iruku nu parents-ku theriya vendam.',
+      en: 'Now the rooms close their doors to the road. There is only one window at the gate, and Geetha sits there. You write on a slip what you want. She reads it, and a helper runs with your slip and card to the right room. The teacher there still checks the card, now in the Marks room too. The answer comes back to the window. No parent has to know where a room is.',
+      ta: 'Ippo road pakkam irundha room kadhavu ellam mooditanga. Gate la ore oru window, anga Geetha irukanga. Unaku enna venum nu oru slip la ezhudhu. Avanga adha padipanga, oru helper un slip-aiyum card-aiyum sariyana room-ku eduthutu oduvanga. Anga teacher innum card-a check pannuranga, ippo Marks room layum. Badhil window-ke thirumbi varum. Endha room enga iruku nu parents-ku theriya vendam.',
     },
     computer: {
-      en: 'Now the internet cannot reach the services directly. All apps know only one address. The program there reads what each request wants, sends it to the right service, and passes the answer back. This is an API gateway. It is a reverse proxy that also does common work for many services. You see this work in the next steps.',
-      ta: 'Ippo internet la irundhu service-a neraa thoda mudiyadhu. Ella app-kum ore oru address thaan theriyum. Anga irukura program, ovvoru request-kum enna venum nu padichu, sariyana service-ku anuppi, badhil-a thirumba kudukum. Idhu thaan API gateway. Idhu oru reverse proxy, aana neraya service-ku podhuvana velaiyaiyum serthu seiyum. Andha velai enna nu adutha step la paaka pora.',
+      en: 'Now the internet cannot reach the services directly. All apps know only one address. The program there reads what each request wants, sends it to the right service, and passes the answer back. This is an API gateway. Each service still checks the token itself, now Marks too. An API gateway is a reverse proxy that can also do common work for many services. You see this work in the next steps.',
+      ta: 'Ippo internet la irundhu service-a neraa thoda mudiyadhu. Ella app-kum ore oru address thaan theriyum. Anga irukura program, ovvoru request-kum enna venum nu padichu, sariyana service-ku anuppi, badhil-a thirumba kudukum. Idhu thaan API gateway. Ovvoru service-um innum thaane token-a check pannudhu, ippo Marks-um. API gateway oru reverse proxy, aana neraya service-ku podhuvana velaiyaiyum adhaala seiya mudiyum. Andha velai enna nu adutha step la paaka pora.',
     },
   },
   {
@@ -51,11 +51,11 @@ export const steps = [
     title: 'One father asks again and again',
     shop: {
       en: 'The marks come today, and the father of Varun cannot wait. He puts in slip after slip. The tray of the Marks room fills up, and the others wait behind his slips. So Geetha makes a rule: three slips for each card, until the clock has gone round once. More slips are sent away. Soon the tray is nearly empty.',
-      ta: 'Inaiku marks varudhu, Varun appa-vaala porukka mudiyala. Slip mela slip-a pottutte irukanga. Marks room tray nerambi vazhiyudhu, avar slip-ku pinnadi mathavanga wait pannuranga. So Geetha oru rule podranga: clock oru suthu mudiyura varaikum, oru card-ku moonu slip thaan. Adhuku mela vandha, verum kaiyoda thiruppi anuppiduvanga. Konja nerathula tray kitta thatta kaali.',
+      ta: 'Inaiku marks varudhu, Varun appa-vaala porukka mudiyala. Slip mela slip-a pottutte irukanga. Marks room tray nerambitte varudhu, avar slip-ku pinnadi mathavanga wait pannuranga. So Geetha oru rule podranga: clock oru suthu mudiyura varaikum, oru card-ku moonu slip thaan. Adhuku mela vandha, verum kaiyoda thiruppi anuppiduvanga. Konja nerathula tray kitta thatta kaali.',
     },
     computer: {
       en: 'The marks come today, and one phone asks again and again. The requests pile up at Marks, and all the others wait behind them. So the gateway counts: three requests for each user in a set time. More than that fail with 429, too many requests. This is called rate limiting. Soon almost nothing waits.',
-      ta: 'Inaiku marks varudhu, oru phone thirumba thirumba kettutte iruku. Marks kitta request serndhutte pogudhu, matha ellam adhuku pinnadi wait pannudhu. So gateway enna aarambikudhu: kurippitta nerathula oru user-ku moonu request thaan. Adhuku mela vandha 429, too many requests, nu fail aagum. Idhuku peru rate limiting. Konja nerathula kitta thatta edhuvum wait pannala.',
+      ta: 'Inaiku marks varudhu, oru phone thirumba thirumba kettutte iruku. Marks kitta request serndhutte pogudhu, matha ellam adhuku pinnadi wait pannudhu. So gateway ennika aarambikudhu: kurippitta nerathula oru user-ku moonu request thaan. Adhuku mela vandha 429, too many requests, nu fail aagum. Idhuku peru rate limiting. Konja nerathula kitta thatta edhuvum wait pannala.',
     },
   },
   {
@@ -73,7 +73,7 @@ export const steps = [
     title: 'One room does not answer',
     shop: {
       en: 'Today the door of the Fees room stays shut, and the helper there gets no answer. If Geetha waited for ever, no parent would get a sheet. So she waits only a short time. Then she gives the sheet with the marks and the bus time. Beside Fees she writes “Ask later”.',
-      ta: 'Inaiku Fees room kadhavu mooditte iruku, anga pona helper-ku badhil kidaikala. Geetha wait pannitte irundha, endha parent-kum sheet kidaikadhu. So avanga konja neram thaan wait pannuranga. Apram marks-um bus time-um irukura sheet-a kuduthuduranga. Fees pakkathula “Ask later” nu ezhudhuranga.',
+      ta: 'Inaiku Fees room kadhavu moodiye iruku, anga pona helper-ku badhil kidaikala. Geetha wait pannitte irundha, endha parent-kum sheet kidaikadhu. So avanga konja neram thaan wait pannuranga. Apram marks-um bus time-um irukura sheet-a kuduthuduranga. Fees pakkathula “Ask later” nu ezhudhuranga.',
     },
     computer: {
       en: 'Today the Fees service is down, and sends no answer. If the gateway waited for ever, no phone would get its screen. So it waits only a short time. This is called a timeout. Then it sends the marks and the bus time, and a small note: no fees right now.',
@@ -84,7 +84,7 @@ export const steps = [
     title: 'The window does too much',
     shop: {
       en: 'Geetha also starts to work out the fees herself. For each family she looks in thick books and adds up numbers. Everybody behind waits, even those who only want the bus time, and the line grows. So she gives this work back to the Fees room, which knows it best. She only checks, counts and sends. Soon the line is gone.',
-      ta: 'Geetha fees kanakkaiyum thaane poda aarambikuranga. Ovvoru family-kum periya book-a paathu, number ellam kooturanga. Pinnadi irukura ellarum wait pannuranga, bus time mattum venum nu vandhavanga kooda. Line perusa aagudhu. So andha velaiya Fees room-ke thiruppi kuduthuduranga, avangaluku thaan adhu nalla theriyum. Geetha check panni, enni, anuppuradhu mattum thaan. Konja nerathula line kaali.',
+      ta: 'Geetha fees kanakkaiyum avangale poda aarambikuranga. Ovvoru family-kum periya book-a paathu, number ellam kooturanga. Pinnadi irukura ellarum wait pannuranga, bus time mattum venum nu vandhavanga kooda. Line perusa aagudhu. So andha velaiya Fees room-ke thiruppi kuduthuduranga, avangaluku thaan adhu nalla theriyum. Geetha check panni, enni, anuppuradhu mattum thaan. Konja nerathula line kaali.',
     },
     computer: {
       en: 'The team also puts the fee sums into the gateway. Now all requests wait behind these sums, even those that only want the bus time. More and more of them wait. So the sums go back into the Fees service. A gateway should do only the common work. What belongs to one service stays there. Soon nothing waits.',
@@ -94,12 +94,12 @@ export const steps = [
   {
     title: 'You use this every day',
     shop: {
-      en: 'It is the last day of the school year, and all parents come. Two windows are open today. Geetha goes for tea, and Salma goes on at the second window, so nobody is turned away. Cards are checked, slips are counted, helpers run, and each parent goes home with one sheet.',
-      ta: 'School varushathoda kadaisi naal, ella parents-um varanga. Inaiku rendu window open. Geetha tea kudika poranga, Salma rendavadhu window la velaiya thodaruranga, so yaaraiyum thiruppi anuppala. Card check aagudhu, slip enni vekkuranga, helpers oduranga. Ovvoru parent-um ore sheet-oda veetuku poranga.',
+      en: 'It is the last day of the school year, and all parents come. Two windows are open today, and each room has three teachers. Geetha goes for tea, and Salma goes on at the second window, so nobody is turned away. Cards are checked, slips are counted, helpers run, and each parent goes home with one sheet.',
+      ta: 'School varushathoda kadaisi naal, ella parents-um varanga. Inaiku rendu window open, ovvoru room layum moonu teachers. Geetha tea kudika poranga, Salma rendavadhu window la velaiya thodaruranga, so yaaraiyum thiruppi anuppala. Card check aagudhu, slip enni vekkuranga, helpers oduranga. Ovvoru parent-um ore sheet-oda veetuku poranga.',
     },
     computer: {
-      en: 'You open a food app. You see your name, your last orders and today’s offers on one screen. In many apps, different services know these things, and a gateway stands in front. Big apps run more than one gateway. Here one stops for a moment, the other goes on, and every request gets its answer.',
-      ta: 'Nee oru food app open pannura. Un peru, pona order, inaiku offer, ellam ore screen la theriyudhu. Neraya app la idhu ovvonnum vera vera service-ku thaan theriyum, munnadi oru gateway nikkum. Periya app la onnuku mela gateway irukum. Inga onnu konja neram nikkudhu, innonnu velaiya thodarudhu, ella request-kum badhil varudhu.',
+      en: 'On the last day everybody opens the school app. So the team runs two gateways, and three copies of each service. One gateway stops for a moment, the other goes on, and every phone gets its full screen. A food app can work like this too: your orders and the offers come from different services, and a gateway joins them.',
+      ta: 'Kadaisi naal la ellarum school app-a open pannuranga. So team rendu gateway oda viduranga, ovvoru service-kum moonu copy. Oru gateway konja neram nikkudhu, innonnu velaiya thodarudhu, ella phone-kum muzhu screen varudhu. Food app kooda ippadi velai seiyalam: un order-um offer-um vera vera service la irundhu varum, gateway adha onna serkum.',
     },
   },
 ]
@@ -139,8 +139,8 @@ export const recap = {
     {
       head: 'What you gain', tone: 'gain',
       body: {
-        en: 'Apps know only one address. The common work is written once, and no service can forget it. You can move or split a service, and the apps do not change. One request can bring a whole screen.',
-        ta: 'App-ku ore oru address theriyanum, avlo thaan. Podhuvana velaiya oru thadava ezhudhuna podhum, endha service-um adha marakka mudiyadhu. Service-a maathalam, pirikalam, app maara vendam. Ore request la muzhu screen-um varum.',
+        en: 'Apps know only one address. The common work is written once, and not again in every service. You can move or split a service, and the apps do not change. One request can bring a whole screen.',
+        ta: 'App-ku ore oru address theriyanum, avlo thaan. Podhuvana velaiya oru thadava ezhudhuna podhum, ovvoru service layum marubadi ezhudha vendam. Service-a maathalam, pirikalam, app maara vendam. Ore request la muzhu screen-um varum.',
       },
     },
     {
@@ -165,7 +165,7 @@ export const quiz = [
     q: 'Ten services need the same token check. Where do you write it?',
     options: ['Once, in the gateway', 'Ten times, once in each service', 'In the app on the phone'],
     right: 0,
-    why: { en: 'In step 2 one room forgot the check, and that was enough. At the gate nobody can forget it.', ta: 'Step 2 la oru room check-a marandhadhe ellathaiyum keduthuduchu. Gate laye check panna, yaarum marakka mudiyadhu.' },
+    why: { en: 'In step 2 one room forgot the check, and that was enough. In the gateway you write it once. Just make sure that it is on for every service.', ta: 'Step 2 la oru room check-a marandhadhe ellathaiyum keduthuduchu. Gateway la oru thadava ezhudhuna podhum. Aana adhu ella service-kum on-a iruka nu paathuko.' },
   },
   {
     q: 'A home screen needs answers from four services, and the mobile network is slow. What helps most?',
