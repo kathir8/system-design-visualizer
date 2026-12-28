@@ -55,8 +55,9 @@ function one(sorted, id, last, now) {
     const results = new Set(said.map((m) => m[2]))
     if (results.size) return { state: results.size === 1 ? [...results][0] : 'UNCLEAR', text: body }
   }
-  // What ChatGPT wrote after the question, without a result for any question.
-  const other = replies.filter((c) => c.i > last && !/RESULT \S+: /.test(c.body)).at(-1)?.body
+  // What ChatGPT wrote without a result. It comes within seconds, so it belongs to the newest question before it.
+  const next = sorted.findIndex((c, i) => i > last && c.login === OWNER && c.body.startsWith('@codex'))
+  const other = replies.filter((c) => c.i > last && (next < 0 || c.i < next) && !/RESULT \S+: /.test(c.body)).at(-1)?.body
   if (other && /usage limit|rate limit|out of credits/i.test(other)) return { state: 'LIMIT', text: other }
   if (other && /currently unavailable/i.test(other)) return { state: 'UNAVAILABLE', text: other }
   if (other && /create an environment|connect (your|a) .*account|not connected/i.test(other)) return { state: 'SETUP', text: other }

@@ -60,6 +60,14 @@ test('a refusal is seen at once, not after 90 minutes', () => {
   assert.ok(REASONS.UNAVAILABLE)
 })
 
+test('a refusal belongs only to the question before it', () => {
+  // Codex found this mistake itself: the running check was cancelled too.
+  const story = { login: 'kathir8', at: at(10), body: question('story', 'cdn', 1, 'abcdef1234') }
+  const no = says('Starting coding tasks from PR comments is currently unavailable.', 11)
+  const states = answers([{ ...asked, started: true }, story, no], now(12)).map((a) => a.state)
+  assert.deepEqual(states, ['STARTED', 'UNAVAILABLE'])
+})
+
 test('when Claude takes over, ChatGPT is told, and its late answer does not count', () => {
   const stop = { login: 'kathir8', at: at(20), body: cancellation(id, REASONS.LIMIT) }
   assert.doesNotMatch(stop.body, /@codex/) // a mention would start a new task
