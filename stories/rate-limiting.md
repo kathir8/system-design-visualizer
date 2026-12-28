@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 3
 
 # Rate limiting
@@ -300,3 +300,15 @@ Only two are left. All 20 old problems are fixed in both views and both language
    - **By this rule:** a tin also leaves at 9.2 s, after the coin of 9 s. It is sent home at 10.39 s, because the tin at 9.21 s already took that coin. That makes 4 slips, not the 3 of the table and the list of moments.
    - **Cause:** the Writer's script has one more condition, which the plan does not say: after a slip Vicky sends a tin only when no other child of his is on the way.
    - **Fix:** add this condition to the row.
+
+## Problems of the Story checker, round 3
+
+Only one is left, the Writer's open question.
+
+1. **Live message `watch` with no limit set**, both views, en and ta. Rules: the picture must match its words all the time, and "a thing in the picture that the story never explains". The sentences are "Watch the line and the gate for a moment." / "Konja neram line-aiyum gate-aiyum paaru." and "Watch the line and the limiter for a moment." / "Konja neram line-aiyum limiter-aiyum paaru."
+   - **By the plan:** "Try it yourself" says "Scene: as step 1", and step 1 has "No limit, no gate, no Pushpa". So without a limit there is no gate and no limiter to look at.
+   - **When:** the simplest way brings it. Start, then set Vicky to "now and then" at 25 s. `watch` comes at 48.5 s, still without a limit. In 600 random games it was shown for 11 s in all without a limit.
+   - **Fix for the words:** without a limit, or always, say only "Watch the line for a moment." / "Konja neram line-a paaru." This is true in both views.
+   - **Fix for the plan:** add one sentence to "Try it yourself" about who stands at the gate. Pushpa / "Limiter" and the boards are there only while a limit is set. Also say how a tin with the red slip "Full" turns back when no limit is set and nobody stands there.
+
+Both problems of round 2 are fixed: "Something has changed" is gone, and the new condition of step 6 gives the 3 slips and the live numbers of the plan. The new rules and exact times agree with my script for steps 6 and 9, and for `bell` bad, `times` good and `guess` good. In step 3 my script sends one tin more, at 11.1 s, because it reads the slip rule a little differently. The Writer's list fits his own rule and his live numbers.
