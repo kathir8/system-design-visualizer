@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Outbox and CDC
@@ -268,3 +268,18 @@ Points you asked about that are no problem:
 - Step 8 is one idea. With 77 and 83 words it is not longer than steps of other topics (up to 93).
 - I found no contradiction with the live topics, `event-streaming` or `oltp-olap`.
 - The queue of `trigger` bad is right: exactly Uma and Hari leave, the line has at most 6, and with a normal stamp at most 3.
+
+## Problems of the Story checker, round 2
+
+1. `content.js` step 9 Shop, en and ta. Rule: the picture must match its words all the time. "so Deepa brings one line twice" ("Deepa oru line-a rendu thadava kondu poranga"). In the plan for step 9, Anand brings line 3 at 12.5 and Deepa brings it only once, at 18.4. The line comes twice, but Deepa does not carry it twice. She "brings the same line once more". Steps 6 and 7 and the Computer view of step 9 say it correctly. This sentence is old: I missed it in round 1. I report it now because it says something false about who does what in the scene that was changed.
+
+That is the only problem. All 14 problems of round 1 are fixed, in both languages and both views.
+
+What I checked again:
+- **Groups, intro and blue copy (log):** no contradiction left, in step 8, `tail`, `log` or the two group titles.
+- **Step 9:** I get the same stamps, and the longest wait is 3.8 s.
+- **Other changed times:** steps 1 and 2 and `poll` bad are right.
+- **"Try it yourself":** all switches start off, which fits the text. The lunch numbers of the 26 combinations are right, N is right for each case, and the longest wait is 3.3 s.
+- **Lorry path:** the served customer is out 0.15 s before the lorry is seen, on phone and wide.
+- **Labels:** by the plan's own sizes, no label in the table overlaps another one.
+- **Step 8:** still one idea and easy to read. It has 89 words in Shop view and 87 in Computer view, and the longest steps of other topics have 93.
