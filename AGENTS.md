@@ -383,6 +383,9 @@ For each part:
 
 ### How ChatGPT is asked
 
+**Paused since 28 December 2026.** ChatGPT is not asked at all for now: no `npm run chatgpt -- ask`, and no comment to it. Claude does both checks. Each
+check is done by a new, separate Claude agent, never the maker and never the main chat. The plan below holds again only when the owner says so.
+
 **The plan of the owner, 28 December 2026: ChatGPT checks first, and Claude is the backup.**
 
 - Ask ChatGPT for each check. While it is asked or has started, no Claude agent tests the same thing.
