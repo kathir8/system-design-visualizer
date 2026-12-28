@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 2
 
 # File and object storage
@@ -176,3 +176,31 @@ The review is in `/home/user/system-design-visualizer/reviews/object-storage.md`
 **Samples not run:** Angular, C#, Terraform and Kubernetes. They were read line by line against the official documentation. Node.js and JavaScript ran together as localhost copies and behaved as the notes say.
 
 No server of mine is still running, and I changed no other project file.
+
+## Problems of the Final checker, round 2
+
+: object-storage, round 2, version 771b74f2f1.
+All 6 problems of round 1 are fixed. Two smaller ones remain, both in "Try it yourself". They were probably there in round 1 and I missed them. All other rows of `/home/user/system-design-visualizer/reviews/object-storage.md` are OK.
+
+**Must fix**
+1. **Try it, One cabinet, full, at 320 and 360, both views:** the sign "Full" lies on the folder name "Devi" (`devi/`). Only "vi" can be read, for as long as the cabinet is full. At 1366 the name is free. The place is `Cabinet` in `/home/user/system-design-visualizer/src/topics/object-storage/Stage.jsx`, the line `{full && <Say ... y={title}`. `npm run check` does not look at this state. In step 4 the sign stands above the cabinet and hides nothing.
+2. **Try it, Storehouse with slips, after "Let the mice in", Shop view:** the message `miceStore` says "The mice are in Building 2", but the mice leave the picture after 5 s and the paintings come back. The message stays 1.6 to 11 s longer, more with more paintings. I saw it live at 360 and 1366. Either change the words (for example "The mice ate everything in Building 2, but nothing is lost") or end the message when the mice leave. The Computer words "broke" stay true.
+
+**Small, not a reason to fail**
+- When the cabinet gets its last painting, "The cabinet is full" stands beside "Free places 1" for a moment, while the helper still carries that painting.
+
+**Round 1 fixes, checked at 320, 360 and 1366 in both views**
+- **Register and list:** steps 2, 3, 5, 6, 7, 8 and file bad show every line. Steps 4 and 9 say "+ N more", and so does the storehouse list when it is full. It is readable, and nothing lies on the words. By the code, a line that is looked up is always kept in view, and I saw such lines turn yellow.
+- **Step 6:** "Mala" and "Grandma" stand above the bubble. "old" and "version 1" are free.
+- **Messages:** `other` comes only with the two cupboards. "So far everybody was sent to the right room" never stands after somebody left with nothing. "Bring more paintings" never comes while the cabinet is full. The words of `other`, `fullRoom`, `gone`, `good`, `left` and `again` are right in both languages and views.
+
+**How I looked**
+- I opened all check pictures again except the two whole-page ones.
+- A script scanned every step and type day live, 44 s each, at all three sizes in both views. I viewed samples of those screenshots.
+- "Try it yourself" ran in 700 simulated runs with changes in the middle, and live at all three sizes in both views, with no browser errors.
+
+**Last line of `npm run check -- object-storage`:** "NOT DONE. Fix everything above and run this again." Only the review row "try it" is NOT OK.
+
+**Samples not run:** Angular, C#, Terraform and Kubernetes. They were only compared with the documentation. The samples and notes did not change since round 1, when Node.js and JavaScript ran on localhost, so I did not run those again.
+
+I changed only the review file, and no server of mine is running.
