@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 1
 
 # Connection pool
@@ -138,3 +138,31 @@ PASS in round 2 (10 problems in round 1, all fixed). Its own simulation says:
 - "Try it yourself": six ropes get slow only if a line already stands there. If the learner goes directly to six with 1.4 a second or less, nothing got slow. Let a few people wait when the number changes to six, or set the crowd so that it always shows.
 - Step 8 has the longest text (up to 518 characters). Check on a small phone that the picture and the words start on the same screen.
 - PgBouncer, node-postgres, SQLAlchemy and HikariCP facts were not confirmed on their official websites, which are blocked here.
+
+## Problems of the Final checker, round 1
+
+(topic `connection-pool`, round 1, version 2d6e991536)
+
+1. **Step 2, phone (320 and 360 px), Shop view:** the "Who?" and tick boxes lie on Raju's face about 20% of the time, up to 2 s without a break. With ropes at hooks 1 and 2, the boxes at hooks 3 and 4 hide his whole face. In Computer view the "Login" and tick boxes hide the two cores, also at 1366 px. Cause: `Opening` in `/home/user/system-design-visualizer/src/topics/connection-pool/Stage.jsx`.
+2. **Try it yourself, phone:** the same boxes hide Raju's face while the pool is off.
+3. **Try it yourself, message flickers (both views, 320, 360 and 1366 px):** set 14 people in 10 seconds, wait 20 s, then turn the pool on with its 3 ropes.
+   - The message then switches without end between the red "The ropes are enough... Only the line from before must still be served" (2.4 s) and the green "All good" (0.4 s). I counted 29 changes in 40 s.
+   - "All good" cannot be read, and the red text is false, because no line from before is left.
+   - After a lost rope at 12 people it does the same for a while.
+   - Cause: `look()` and `think()` in `/home/user/system-design-visualizer/src/topics/connection-pool/sim.js`. `good` has no shortest time, and one wait of 3.5 s is enough for `clearing`.
+4. **Try it yourself, message false for too long:** pool off, 24 people, then only 2. "New ropes take too long for this crowd... the next customer is sent away" stays 14 to 15 s. The last customer is sent away after 2 s, so it is false for about 12 s. Cause: the `lostAt < 12` rule in `look()`, which ignores the smaller crowd.
+5. **Session, good day, both views:** the words say Shanthi calls "Take the note off!" when the customer leaves, and the pool clears the setting when the app logs out (Tanglish: right after the logout). In the picture she calls while the customer still holds the rope, and the note is gone before the customer goes. The customer leaves 1.1 s after the call starts. Cause: `back()` in `sim.js`. Change the order or the words.
+
+Small, not counted as WRONG:
+- **Step 7, phone:** the "Who?" box touches the side of Raju's face. The fix for problem 1 should cover it.
+- **Grow, bad day:** the two who give up walk to the left, away from their bus.
+- **Shared, good day, Computer view:** a flying card passes behind the name "Shared pool", which stays readable.
+- **Step 9:** thin ropes hang in front of the faces, but both people can be recognised.
+
+I looked at every step and type day live at 320, 360 and 1366 px in both views. All other rows are OK, and there were no browser errors.
+
+Last line of `npm run check -- connection-pool`: "NOT DONE. Fix everything above and run this again." Only the review row is NOT OK.
+
+Samples not run: C#, Angular, all PgBouncer files and Kubernetes. I read them against the documentation and found no mistake. Node.js and JavaScript ran as copies on localhost and worked.
+
+The review is in `/home/user/system-design-visualizer/reviews/connection-pool.md`. No other project file was changed, and my server and browser are stopped.
