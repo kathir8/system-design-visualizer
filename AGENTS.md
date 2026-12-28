@@ -25,75 +25,85 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 70 | 25 | 45 |
+| 83 | 25 | 58 |
 
-**Next topic: Auto scaling** (level 2, Handle more people)
+**Next topic: TCP and UDP** (level 1, Start from zero)
 
-### Level 1: Start from zero (7 of 7)
+### Level 1: Start from zero (7 of 8)
 
 - [x] What is a website
 - [x] Client and server
 - [x] IP address and DNS
+- [ ] TCP and UDP (next)
 - [x] Request and response (HTTP)
 - [x] What is an API
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (7 of 8)
+### Level 2: Handle more people (7 of 9)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
 - [x] Load balancer
 - [x] Stateless servers and sessions
 - [x] Cache
+- [ ] When the cache fails
 - [x] CDN
 - [x] Proxy and reverse proxy
-- [ ] Auto scaling (next)
+- [ ] Auto scaling
 
-### Level 3: Store data well (6 of 8)
+### Level 3: Store data well (6 of 11)
 
 - [x] SQL and NoSQL
 - [x] Index
+- [ ] Text search
 - [x] Transactions (ACID)
 - [x] Replication
 - [x] Sharding
+- [ ] Unique IDs
 - [x] Consistent hashing
 - [ ] File and object storage
 - [ ] Connection pool
+- [ ] Daily work and big reports
 
-### Level 4: Make systems talk (5 of 10)
+### Level 4: Make systems talk (5 of 12)
 
 - [x] REST, GraphQL and gRPC
+- [ ] Pages of a long list
 - [x] Polling and WebSockets
 - [x] Webhooks
 - [x] Message queue
 - [x] Publish and subscribe
 - [ ] Event streaming
+- [ ] Outbox and CDC
 - [ ] API gateway
 - [ ] Idempotency
 - [ ] Monolith and microservices
 - [ ] Service discovery
 
-### Level 5: Stay open when things break (0 of 8)
+### Level 5: Stay open when things break (0 of 10)
 
 - [ ] Rate limiting
+- [ ] Load shedding and backpressure
 - [ ] Timeouts and retries
 - [ ] Circuit breaker
 - [ ] Heartbeat
+- [ ] Containers and Kubernetes
 - [ ] Failover
 - [ ] Logs, metrics and tracing
 - [ ] Safe releases
 - [ ] Backup and disaster recovery
 
-### Level 6: Keep it safe (0 of 5)
+### Level 6: Keep it safe (0 of 6)
 
 - [ ] Login and permission
 - [ ] Sessions, tokens and OAuth
 - [ ] HTTPS and encryption
 - [ ] Storing passwords
+- [ ] Common web attacks
 - [ ] DDoS protection
 
-### Level 7: Advanced ideas (0 of 13)
+### Level 7: Advanced ideas (0 of 14)
 
 - [ ] Capacity estimation
 - [ ] CAP theorem
@@ -106,11 +116,13 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Event sourcing and CQRS
 - [ ] Logical clocks
 - [ ] Bloom filter
+- [ ] Search by meaning
 - [ ] Gossip protocol
 - [ ] Many regions
 
-### Level 8: Design real apps (0 of 11)
+### Level 8: Design real apps (0 of 13)
 
+- [ ] How to start a design
 - [ ] URL shortener
 - [ ] Chat app
 - [ ] Photo feed
@@ -122,6 +134,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Cloud file storage
 - [ ] Search suggestions
 - [ ] Notifications
+- [ ] AI assistant
 <!-- status:end -->
 
 One chat in Claude cloud builds the topics in the order shown. Claude writes and builds, ChatGPT checks. See "How the work is done".

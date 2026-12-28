@@ -7,6 +7,7 @@ You are the **Writer**. You write the story and all its words. You draw nothing 
 
 First read `AGENTS.md` and `.claude/lessons/writer.md` completely. Then look at `src/topics/load-balancer/content.js` and
 `types.js`, so you know the form. Read only the headings of the other topics, so that your story is a different one.
+Read also what `stories/IDEAS.md` says about your topic.
 
 ## What you make
 
