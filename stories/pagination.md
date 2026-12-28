@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Pages of a long list
@@ -177,3 +177,50 @@ Things that are simpler than in real life, on purpose:
 - In step 1 the posts come one after another. In real life they often come as one big answer, and the user waits for it. That is also bad, and both show that most of it is for nothing.
 - In `held` good a new card is seen on the string. A PostgreSQL cursor would also still give out a post that is deleted later. The scene shows no deletion, so that it stays true.
 - With keyset pagination one can also turn the order around and read the last page first. `keyset` bad asks for a page in the middle, where this does not help.
+
+## Problems of the Story checker, round 1
+
+Words (`content.js`, `types.js`)**
+
+1. `types.js`, `offset` gain. Rule 7 Facts. Home: "the cards can hang in any order." Computer: "it works with any way of sorting." / "eppadi sort pannaalum idhu vela seiyum." This is false. Offset also needs a fixed order with no two things the same. The EF Core page that the plan cites says: "Regardless of the pagination method used, always make sure that your ordering is fully unique." The PostgreSQL LIMIT page says the same. `content.js`, recap cost, makes the mistake stronger, because it names this need only for the cursor: "A cursor cannot jump to page 40, and it needs a fixed order with no two things the same."
+
+2. `types.js`, `typesIntro`, the group "What brings the next part?" and both of its types. Rule 2 (why more than one type exists). "So there are different ways to find the place, and different ways to bring the next part." No sentence says that the second group is only about the screen, or that "Load more" and infinite scroll still need a way from the first group (offset, cursor or token) behind them. The learner sees seven alternatives. Quiz question 4 makes it worse: it offers "A cursor", "An offset with page numbers" and "Infinite scroll" as if they were the same kind of choice.
+
+3. `content.js` step 6 and `tryIt`, against `types.js` `held`. Rules 1 and 2 (say what the word means; every type offered in "Try it yourself" is explained in the types). Step 6 says "This mark is called a cursor", and "Try it yourself" offers "Cursor". In the types section, the only type whose technical name is simply a cursor is "Database cursor". That is another thing: an open place in the database, which "does not fit thousands of phones". The way from step 6 is called "Keyset pagination, also called seek" there. Nothing says that the word has two meanings, or that `keyset` (and `token`) is the cursor of step 6 and of "Try it yourself".
+
+4. `types.js`, `keyset` bad, Home. "Does the comparison stay true?" and the lesson "if people can do something in one step but not in another, the words must say why". "But nobody knows which card comes before round 4. So the children read round 1, round 2 and round 3 first." One type earlier the same children counted eight cards to get to round 3. Here they could count twelve, but they read all twelve aloud, and no word says why they do not count.
+
+5. `types.js`, `more` bad, Home, English and Tanglish. Rule 1 (the picture matches its words). "She rings, hears four cards, and it is not there. She rings again, and again." / "Bell adikuranga, naalu card kekkuranga, adhu illa." In the plan the first four cards come without a ring ("A ring before the rounds 2, 3 and 4"). The words begin with a ring and never mention the first four. The Computer text has the right order.
+
+6. `types.js`, `held` bad, Home. Rule "a thing in the picture that the story never explains". "Surya, Diya and Kavin each read four cards to one guest". Nobody says who Kavin is. Surya (grandson) and Diya (cousin) were both introduced.
+
+7. `content.js` step 3, Tanglish. The lesson "who cannot do something takes -aala". Home: "Surya naal mulukka angaye nikka mudiyadhu." Computer: "Ovvoru phone-kum server wait panna mudiyadhu." It must be "Surya-aala" and "server-aala". The topic already does this right with "database-aala" and "Cursor-aala".
+
+8. `content.js` step 1, Tanglish, Home. Rule 3 (sounds natural). "Oru neela kayithula irubadhu card thonguthu" reads as "on a blue string". The word for long is "neelamana", which the Computer text of the same step uses.
+
+9. `types.js`, `day` gain, Tanglish, Home. "Venum-na naalukku nera pogalam." "Venum-na" means "if you want". "The day that you want" is "venungura naaluku". The spelling "naalukku" also differs from "naaluku" in the rest of the topic.
+
+10. `types.js`, `held` cost, Tanglish, Home. Spelling: "Ovvoru kekuravangalukum" should be "kekkuravangalukum", like "kekkuranga" everywhere else.
+
+**Plan (`stories/pagination.md`)**
+
+11. "Try it yourself". Rule 1 (real simulation) and "say where it goes next". Two sentences contradict each other. First: "After the last card: 'That was all', 3 s, the rows and marks get empty, and it starts from the door again, with the string as it is now." Second: "A new card after the last round makes one more round with one card, which comes twice." So what does a press after the last round do? If it makes one more round, "That was all" was false. Also, "A run has at most 6 rounds" is then wrong, because every new press adds another round. My script reached 8 rounds with 12 cards.
+
+12. "Try it yourself", counting, a round with nothing to read. The lesson "calculate every combination". The plan says "All were calculated", but this case is missing. Example with 12 cards: rounds 1 and 2 are quiet, one new card comes after round 2, and round 3 reads 5 4 3 2. The look finds card 1 and says "There is more". Then one card is taken away. The reader counts 12 on a string of 12 and finds nothing, and card 1 is missed. The message is "chosen at the moment when the reading of a round begins", but no reading begins, so message 2 ("one was missed") never comes. The plan does not say what the picture and the line show then. It also happens with two taken away.
+
+13. "Try it yourself", message 6: "counting, eight or more to count (green: nothing has changed, but there is more to count each time)". Rule "a live message that is not true". After one new and one away in the same rest (message 4), the next quiet round falls through to message 6 and says "nothing has changed", although the string did change. Example with 12 cards: quiet, new + away, quiet.
+
+14. "Try it yourself", messages 1 and 2: "in this round one came twice", "in this round one was missed". Two changes can happen in one rest, and then two come twice or two are missed. The word "one" is wrong then.
+
+15. Sizes, "Slip in her hand", wide: x 222 to 250, y 120 to 140. The words say "gives it to Teacher" and "with it in her hand", and `token` good says "a small closed slip is in Teacher's hand". Teacher stands at x 30 to 90, so the slip floats about 130 units away from her. On the phone it lies at y 100 to 120, under her name (y 78 to 94), so it is not in her hand there either (she ends at y 76).
+
+16. `held` bad, "Each copy pops up for a moment above the guest". The lesson "calculate that place too". There is no place for it.
+   - Phone, Home: the guests begin at y 8 and a copy is 30 high, so it is cut at the top or lies over the guest's face.
+   - Wide: the guests begin at y 170 and a copy is 34 high, so it needs y 136 to 170. Above guest 1 (middle x 48) that lies over the name "Teacher" (x 24 to 96, y 124 to 142).
+   - "Sizes" gives no place for these copies, although it says that nothing overlaps.
+
+**Checked, not problems**
+- **Scene times:** the times of `day`, `token`, `held` and `endless`, the guest places in `held` bad (12, 8, 4), and the other scene times and card numbers are right. In "Try it yourself", never one twice or missed after the last card, and never both in one round, are also right.
+- **"Read one row more":** the Relay specification supports it. `HasNextPage` is true if there are more than `first` edges after the cursor.
+- **Link under an endless list:** WordPress' accessibility handbook has a page on infinite scroll, and a W3C WCAG discussion (w3c/wcag 3837) covers the same trouble. I saw both only as search results and did not open them.
+- **`viewWords`:** "page" and "token" in Home texts are only a school book, a bedtime story and a temple token. No Home text uses a computer word for a computer thing.
