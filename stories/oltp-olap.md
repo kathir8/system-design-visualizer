@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Daily work and big reports
@@ -296,3 +296,27 @@ For the checks: in `viewWords`, "line" is used in both views ("Line by line" is 
 - **Types**: all 10 are commonly used and really different. Leaving out the star schema and HTAP is right. Only batch is missing (problem 5).
 - **Numbers**: I calculated the sums and the lines of children with my own script. The sums, who leaves, the longest waits and the end times are right, except for problems 6, 7, 9 and 10.
 - **Paths and sizes**: I checked these by hand from the plan's numbers, wide and phone. I found nothing over a name or a person, and nothing under the buttons. I did not measure the word widths in a browser again.
+
+## Problems of the Story checker, round 2
+
+All 14 problems of round 1 are fixed in the words, in both languages and both views. One place in the plan still carries the old mistake of problem 3 (see 1 below). These 4 are left:
+
+1. Plan, "Sizes", row "Big book: title (... **"Table format" 79**)". Rule 7 Facts, and what is left of round 1, problem 3. This is the title of the list in `lakehouse`, Computer view.
+   - The words now rightly call this list a **catalog**, and it also holds the photos and bills, under "Files".
+   - A table format (Iceberg, Delta Lake) lists only the data files of a table. With "Table format" above a list that has photos in it, the picture teaches again what the words no longer say. It also shows a name that the text never explains.
+
+2. `types.js` `batch`, computer, cost (en, ta). Rule 7 Facts, and the lesson "'All', 'always' and 'everyone' must be true". "Reports are **always** some hours old" / "Report **eppovum** sila mani neram pazhasa thaan irukum."
+   - Right after the batch the report is up to date. Step 5 shows this (Pink 14 at 37.6), and so does the bad day of `batch` itself.
+   - Step 5 says it correctly: "So a report **can be** some hours old."
+
+3. Plan, "Try it yourself", live messages with Sudha as the reader. Rule 1: the picture must match its words all the time. The only message planned for her is "Sudha reads the whole book, and **children wait or leave** (red)".
+   - Her second question runs from 25.6 to 38.6, and by then no child is there. The last one is served at 20.1 (few children) or 19.2 (many).
+   - So for these 13 s, and until the loop ends at 45.2, the message would say something that the learner does not see. A message is missing for this part, for example that nobody is there now, but the answer still takes long.
+
+4. Plan, "Try it yourself": "In strips the last one is written at **22.6** or 24". With few children the line of 18 is written until 21, and only then the one of 19.6, until 24. So it is 24 in both cases, as the plan itself says for `stream` good ("the last one until 24"). The Builder would test against a wrong number.
+
+**What I calculated with my own script**
+- The sums of all days, steps 1 to 8 and all 11 types are right: who leaves, the longest waits and the end times.
+- All 10 combinations of "Try it yourself" match your table, both the answers and the loops.
+- The days, the reason why Vasu's shop is closed, the 4.0 s and 3.0 s for writing into strips, and leaving after 6 s fit together in every scene.
+- I checked the changed places in the box and the new board with five bars by hand, for phone and wide. I found nothing over a name or a person. I did not measure the word widths in a browser.
