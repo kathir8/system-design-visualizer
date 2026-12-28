@@ -38,7 +38,7 @@ export const levels = [
   {
     name: 'Design real apps',
     about: 'Join all the ideas together.',
-    topics: ['How to start a design', 'URL shortener', 'Chat app', 'Photo feed', 'Video streaming', 'Cab booking', 'Food delivery', 'Ticket booking', 'Payments', 'Cloud file storage', 'Search suggestions', 'Notifications', 'AI assistant'],
+    topics: ['How to start a design', 'URL shortener', 'Chat app', 'Photo feed', 'Video streaming', 'Video call', 'Cab booking', 'Maps and directions', 'Food delivery', 'Ticket booking', 'Online shopping sale', 'Payments', 'Cloud file storage', 'Search suggestions', 'Web search', 'Notifications', 'Live leaderboard', 'Task scheduler', 'Stock exchange', 'AI assistant'],
   },
 ]
 

@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 83 | 25 | 58 |
+| 90 | 25 | 65 |
 
 **Next topic: TCP and UDP** (level 1, Start from zero)
 
@@ -120,20 +120,27 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] Gossip protocol
 - [ ] Many regions
 
-### Level 8: Design real apps (0 of 13)
+### Level 8: Design real apps (0 of 20)
 
 - [ ] How to start a design
 - [ ] URL shortener
 - [ ] Chat app
 - [ ] Photo feed
 - [ ] Video streaming
+- [ ] Video call
 - [ ] Cab booking
+- [ ] Maps and directions
 - [ ] Food delivery
 - [ ] Ticket booking
+- [ ] Online shopping sale
 - [ ] Payments
 - [ ] Cloud file storage
 - [ ] Search suggestions
+- [ ] Web search
 - [ ] Notifications
+- [ ] Live leaderboard
+- [ ] Task scheduler
+- [ ] Stock exchange
 - [ ] AI assistant
 <!-- status:end -->
 
