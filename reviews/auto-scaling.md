@@ -1,6 +1,6 @@
 # Review of auto-scaling
 
-Version: 1b83ae722f
+Version: 20606b4af9
 
 | What | Result | What I saw |
 |---|---|---|
@@ -10,7 +10,7 @@ Version: 1b83ae722f
 | step 4 | OK | The crowd comes out of the cinema at once, scooters are on the road while one table is open, some leave, then the line is short. The crowd is close together only for half a second at the door |
 | step 5 | OK | The last table says "Closed" or "Draining", the hand is finished first, then the scooter leaves, one after another down to one table |
 | step 6 | OK | First "No timer", with artists going home and coming back, then "With timer", with three tables staying open. "From the start" stands between two rounds, so nobody loses the timer |
-| step 7 | WRONG | The text says "All five tables are full, and the line still grows", also in Tanglish. The line grows only while artists are still on the way. From the moment five tables are open (second 21) until the end (second 48) it stays at 11 to 13 people. On the phone the number goes +1, +3, +1, +2. The proof in claims.js only checks that 7 or more wait. The crossing of round 1 is fixed: one row, and no face stays covered |
+| step 7 | OK | One artist in the morning, and she takes the first person at once. In the evening four more come. From the fifth table (second 20) to the end (second 47) the line really grows, from 8 to about 25, and "+N" grows with it, on the phone to +15. Six people give up between second 34 and 45, with a red face first, and "Gave up" goes up. Nobody in the line is covered. In Computer view a failed request is seen only for 0.2 to 0.6 seconds, but the number "Failed" turns red and stays |
 | step 8 | OK | Five tables, at least three without a cone, the grandmother never rests, the line stays long and people leave. In Computer view the lines to the database show who waits |
 | step 9 | OK | Morning with one table, evening with four, night with one again. Nobody turns red |
 | target good | OK | Tables come one by one up to four and go one by one. The line stays short |
