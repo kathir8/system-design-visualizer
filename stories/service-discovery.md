@@ -1,5 +1,5 @@
-State: problems
-Round: 1
+State: written
+Round: 2
 
 # Service discovery
 
@@ -47,6 +47,7 @@ All scenes are fixed, without chance, and were calculated with a script in steps
 - A walk with a paper or a slip: straight to the pole 1.4, then the same. Together 4.0 s.
 - Nobody there: 1.0 s, then 0.8 s to the next pole of the list in his hand. When all are tried, he goes back with nothing (1.4 s, nothing to hand over). One empty pole makes a walk 1.8 s longer.
 - With an empty board he goes back at once, 0.6 s.
+- A cart never rolls away while somebody buys there. The script stops at each such moment, and there is none.
 - Which pole: the next number after the one where he last **got** ice, then round to the first. So an old number comes first each time when there are two numbers, and this is why "first, every time" is true.
 - Rekha: Anto walks 1.0 to the counter, says it 0.4, she reads 0.8, walks 1.6, buys 0.8, walks back 1.4, hands over 0.4, Anto walks 1.0, hands over 0.4. Together 7.8 s.
 - `mate`: the seller says "Ice!" 0.4, then straight to the pole. Together 4.4 s. A change of the board reaches all tiles 0.6 s later.
@@ -63,52 +64,54 @@ Walks: "0.6, each 8, last 32.6". "R3" means Raja at Pole 3. The first ice comes 
 | 1 | Who needs somebody needs an address | Loop 24 s. Paper 1 and 3, R1, S3. Walks 0.6, each 6, last 18.6 | "Settings" | Every walk brings ice. No cart moves |
 | 2 | A fixed list gets old | Loop 32 s. Paper 1 and 3, R1, S3. Walks 0.6, each 8, last 24.6. At 5.2 R leaves. At 5.4 S goes to 5 (there at 9.4). Pandi comes to 2 (8.4 to 12.4). Walk 1 brings ice. Walks 2, 3 and 4 try Pole 3 and Pole 1 and bring nothing | two copies fade out, two new ones come | The paper never changes. From 5.4 on nobody stands at 1 or 3. From 12.4 on two carts stand and nobody comes to them. The face is red from 14.2 on |
 | 3 | One list for all, asked by name | Loop 34 s. P2 and S5 stand there. The board is empty, P calls at 1, S at 2.6. Walks 5, each 8, last 21, ice from 2, 5, 2 | the registry fills | From 2.6 on the board is the same as the poles. He never goes to a pole without the board first |
-| 4 | Sign in, sign off | Loop 40 s. P2, S5. R comes to 3 (2 to 6). P says bye at 15.5, gone at 16.7. S says bye at 23, off at 24.2, calls at 1 at 28.2. Walks 0.6, each 8, last 32.6, ice from 2, 3, 5, 3, 1 | "Sign in", "Sign off" | The board is always the same as the poles. "Walks for nothing" is always 0 |
+| 4 | Sign in, sign off | Loop 40 s. P2, S5. R comes to 3 (2 to 6). P says bye at 15.5, gone at 16.7. S says bye at 23, off at 24.2, calls at 1 at 28.2. Walks 0.6, each 8, last 32.6, ice from 2, 3, 5, 3, 1 | "Sign in", "Sign off" | The board is always the same as the poles. "Stops for nothing" is always 0 |
 | 5 | Who crashes cannot sign off | Loop 36 s. S1, R3. Walks 0.6, each 8, last 24.6. Before the scene the last ice came from 3, so walk 1 goes to 1. At 7 the wheel breaks: R leaves, the cart leans, no bubble. Walks 2, 3 and 4 go to 3 first ("Nobody"), then to 1 | the copy turns grey with a crack, then fades | From 7 on Pole 3 is on the board and empty. Each walk after that is 7.4 s and not 5.6 s. He always gets ice at last, so the face stays normal |
 | 6 | Heartbeat and time limit | Loop 42 s, bells. S1, R3, the same start as step 5. R breaks at 7, his last ring was at 6.8, Pole 3 is wiped at 12.8. Walk 2 still reads the old board and goes to 3 for nothing at 11.6. Walk 3 is right. R comes to 4 (21 to 25). Walks 0.6, each 8, last 32.6 | the waves stop, the bar runs empty | After 12.8 no walk is for nothing. Only the bar of a cart that is gone runs empty. All the others never go below 2 thirds |
 | 7 | The registry is down or a little old: a saved list | Loop 50 s, bells. S1, R4. Walks 0.6, each 8, last 40.6. The slip is written at each reading. At 7 Das covers the board ("Closed, rain"). Walk 2 (8.6) with the slip: ice, 4.0 s. S goes from 1 to 5 (15 to 19), without a bubble, because nobody is at the board. Walks 3 and 4 go to 1 first, then to 4. At 30 the cover goes away, all carts call at the same moment, the board shows 4 and 5. Walks 5 and 6 are right. The slip gets the new numbers at 34 | grey cover, "Registry down". All sign in at 30 | From 7 to 30 nobody goes to the board. Each walk brings ice |
 | 8 | Somebody else looks: server-side | Loop 46 s, bells. R4, S5. Anto 0.6, each 9, last 36.6. P comes to 2 (9 to 13). R says bye at 19.4, gone 20.6. Ice from 4, 5, 2, 5, 2 | the envelope goes to "Load balancer" and on from there | Anto walks only between the stall and the counter. Only Rekha goes to the poles. Each time takes 7.8 s, more than the 5.6 s before |
-| 9 | Every day | Loop 48 s, bells. R3. P comes to 2 (2 to 6), S to 5 (9 to 13). S says bye at 31.5, gone 32.7. P says bye at 34.5, gone 35.7. Stella's walks 0.6, each 8, last 40.6. Meena's 3.8, each 8, last 35.8. Zeenat's 5.9, each 8, last 37.9 | Orders, Booking, Refunds | No walk is for nothing. The number of carts goes 1, 2, 3, 2, 1 |
+| 9 | Every day | Loop 48 s, bells. R3. P comes to 2 (2 to 6), S to 5 (9 to 13). S says bye at 31.5, gone 32.7. P says bye at 37, gone 38.2. Stella's walks 0.6, each 8, last 40.6 (ice from 3, 2, 3, 5, 2, 3). Meena's 3.8, each 8, last 27.8 (3, 5, 2, 3). Zeenat's 5.9, each 8, last 37.9 (2, 3, 5, 2, 3) | Orders, Booking, Refunds | No walk is for nothing. The number of carts goes 1, 2, 3, 2, 1 |
 
 Each step uses the one before. The bells stay from step 6 on, except in `boss` and `visit`, where the words say who looks instead.
 Step 8 is "another way" and not better or worse, so step 9 goes back to helpers who read the board themselves, and the words say so.
 Step 7 does not say that a covered board does no harm. The slip gets old, and that is seen.
 
-**Live numbers.** The same four in every scene: "Ice brought" ("Answers") counts when it is handed over. "Walks for nothing" ("Failed tries") counts each arrival where nobody is or nobody can sell. "On the board" ("In the registry") counts the lines, in steps 1 and 2 "On the paper" ("In the settings"). "Carts here" ("Copies running") counts the carts that stand at a pole. None of them is ever red, because the red face and "Nobody" show the trouble.
-In step 8, `counter`, `slip` good and `mate`, "Last walk took" ("Last answer took") stands in the place of "Carts here", "-" until the first one is back. In step 5 it stands in the place of "Ice brought".
+**Live numbers.** The same four in every scene: "Ice brought" ("Answers") counts when it is handed over. "Stops for nothing" ("Failed tries") counts each **stop at a pole** where nobody is or nobody can sell, so one walk can have two. "On the board" ("In the registry") counts the lines, in steps 1 and 2 "On the paper" ("In the settings"). "Carts here" ("Copies running") counts the carts that stand at a pole. None of them is ever red, because the red face and "Nobody" show the trouble.
+In step 8, `counter` good, `slip` good and `mate` good, "Last walk took" ("Last answer took") stands in the place of "Carts here", "-" until the first one is back. In step 5 it stands in the place of "Ice brought".
+In `counter` bad, `mate` bad and `bell` bad nobody stops at an empty pole, but somebody still ends with nothing. There "Got nothing" ("Failed requests") stands in the place of "Stops for nothing".
+The table was printed by the script that plays the scenes.
 
-| Scene | Loop | Ice brought, at the end | Walks for nothing | On the board | Carts here |
+| Scene | Loop | Ice brought ("Answers") | Stops for nothing ("Failed tries") | On the board ("In the registry") | Fourth number |
 |---|---|---|---|---|---|
-| 1 | 24 | 4 | 0 | 2 on the paper | 2 |
-| 2 | 32 | 1 | 1 at 10, 2 at 11.8, 3 at 18, 4 at 19.8, 5 at 26, 6 at 27.8 | 2 on the paper | 2, 1 at 5.2, 0 at 5.4, 1 at 9.4, 2 at 12.4 |
-| 3 | 34 | 3 | 0 | 0, 1 at 1, 2 at 2.6 | 2 |
-| 4 | 40 | 5 | 0 | 2, 3 at 6, 2 at 16.7, 1 at 24.2, 2 at 28.2 | the same |
-| 5 | 36 | 4. Last walk took: 5.6 at 6.2, then 7.4 from 16 on | 1 at 11.6, 2 at 19.6, 3 at 27.6 | 2 | 2, 1 at 7 |
-| 6 | 42 | 5 | 1 at 11.6 | 2, 1 at 12.8, 2 at 25 | 2, 1 at 7, 2 at 25 |
-| 7 | 50 | 6 | 1 at 18, 2 at 26 | 2 always. Under the cover the number is "-" from 7 to 30 | 2, 1 at 15, 2 at 19 |
-| 8 | 46 | 5, each 7.8 | 0 | 2, 3 at 13, 2 at 20.6 | not shown |
-| 9 | 48 | 15 | 0 | 1, 2 at 6, 3 at 13, 2 at 32.7, 1 at 35.7 | the same |
-| `self` good | 34 | 7 | 0 | 3, 2 at 14.7 | the same |
-| `self` bad | 34 | 6 | 1 at 12, 2 at 15.2 | 3, 2 at 14.8 | 3, 2 at 9.6 |
-| `counter` good | 38 | 4, each 7.8 | 0 | 2, 3 at 12, 2 at 17.2 | not shown |
-| `counter` bad | 46 | 3 | 0. Here the number is "Came back with nothing" ("Failed requests"): 1 at 12.6, 2 at 21.6 | 3 | 3 |
-| `slip` good | 36 | 5. Last walk took: 5.6, then 4.0 three times, then 5.6 | 0 | 2 | not shown |
-| `slip` bad | 40 | 4 | 1 at 14, 2 at 15.8, 3 at 20, 4 at 21.8 | 2, 1 at 8.8, 0 at 9.4, 1 at 12.8, 2 at 13.4 | the same |
-| `mate` good | 36 | 12, each 4.4 | 0 | 3, 2 at 15.8 | not shown |
-| `mate` bad | 36 | 10, each 4.4 | 0 | 3 | 3, instead of "Last walk took" |
-| `tell` good | 34 | 4 | 0 | 1, 2 at 7, 1 at 16.8 | the same |
-| `tell` bad | 34 | 4 | 0 | 2 | 2, 3 at 5 |
-| `boss` good | 40 | 5 | 0 | 2, 3 at 12.5, 2 at 23.8 | 2, 3 at 10.4, 2 at 20.8 |
-| `boss` bad | 50 | 6 | 1 at 12, 2 at 20.4, 3 at 28.8, 4 at 37.2 | 2, 1 at 36.3, 2 at 37.5 | 2, 1 at 7.5, 2 at 15 |
-| `bell` good | 34 | 4 | 0 | 2, 1 at 12.4 | 2, 1 at 7 |
-| `bell` bad | 42 | 3 | 0. Here "Came back with nothing" ("Failed requests"): 1 at 18.6, 2 at 26.6 | 3, 2 at 11.2, 1 at 12, 0 at 12.4, 1 at 32, 2 at 32.4, 3 at 33.2 | 3 |
-| `visit` good | 42 | 5 | 0 | 3, 2 at 9, 3 at 27 | 3 |
-| `visit` bad | 34 | 4 | 1 at 11.6, 2 at 19.6, 3 at 27.6 | 2 | 2 |
+| 1 | 24 | 0, 1 at 4.6, 2 at 10.6, 3 at 16.6, 4 at 22.6 | 0 | On the paper: 2 | Carts here: 2 |
+| 2 | 32 | 0, 1 at 4.6 | 0, 1 at 10, 2 at 11.8, 3 at 18, 4 at 19.8, 5 at 26, 6 at 27.8 | On the paper: 2 | Carts here: 2, 1 at 5.2, 0 at 5.4, 1 at 9.4, 2 at 12.4 |
+| 3 | 34 | 0, 1 at 10.6, 2 at 18.6, 3 at 26.6 | 0 | 0, 1 at 1, 2 at 2.6 | Carts here: 2 |
+| 4 | 40 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2, 5 at 38.2 | 0 | 2, 3 at 6, 2 at 16.7, 1 at 24.2, 2 at 28.2 | Carts here: 2, 3 at 6, 2 at 16.7, 1 at 24.2, 2 at 28.2 |
+| 5 | 36 | Last walk took: "-", 5.6 at 6.2, 7.4 at 16 | 0, 1 at 11.6, 2 at 19.6, 3 at 27.6 | 2 | Carts here: 2, 1 at 7 |
+| 6 | 42 | 0, 1 at 6.2, 2 at 16, 3 at 22.2, 4 at 30.2, 5 at 38.2 | 0, 1 at 11.6 | 2, 1 at 12.8, 2 at 25 | Carts here: 2, 1 at 7, 2 at 25 |
+| 7 | 50 | 0, 1 at 6.2, 2 at 12.6, 3 at 22.4, 4 at 30.4, 5 at 38.2, 6 at 46.2 | 0, 1 at 18, 2 at 26 | 2, "-" at 7, 2 at 30 | Carts here: 2, 1 at 15, 2 at 19 |
+| 8 | 46 | 0, 1 at 8.4, 2 at 17.4, 3 at 26.4, 4 at 35.4, 5 at 44.4 | 0 | 2, 3 at 13, 2 at 20.6 | Last walk took: "-", 7.8 at 8.4 |
+| 9 | 48 | 0, 1 at 6.2, 2 at 9.4, 3 at 11.5, 4 at 14.2, 5 at 17.4, 6 at 19.5, 7 at 22.2, 8 at 25.4, 9 at 27.5, 10 at 30.2, 11 at 33.4, 12 at 35.5, 13 at 38.2, 14 at 43.5, 15 at 46.2 | 0 | 1, 2 at 6, 3 at 13, 2 at 32.7, 1 at 38.2 | Carts here: 1, 2 at 6, 3 at 13, 2 at 32.7, 1 at 38.2 |
+| `self` good | 34 | 0, 1 at 6.2, 2 at 10.2, 3 at 14.2, 4 at 18.2, 5 at 22.2, 6 at 26.2, 7 at 30.2 | 0 | 3, 2 at 14.7 | Carts here: 3, 2 at 14.7 |
+| `self` bad | 34 | 0, 1 at 6.2, 2 at 9.4, 3 at 16.4, 4 at 23, 5 at 26.2, 6 at 31.4 | 0, 1 at 12, 2 at 15.2 | 3, 2 at 14.8 | Carts here: 3, 2 at 9.6 |
+| `counter` good | 38 | 0, 1 at 8.4, 2 at 17.4, 3 at 26.4, 4 at 35.4 | 0 | 2, 3 at 12, 2 at 17.2 | Last walk took: "-", 7.8 at 8.4 |
+| `counter` bad | 46 | 0, 1 at 8.4, 2 at 35.4, 3 at 44.4 | Got nothing: 0, 1 at 12.6, 2 at 21.6 | 3 | Carts here: 3 |
+| `slip` good | 32 | 0, 1 at 6.2, 2 at 10.6, 3 at 15.4, 4 at 20.8, 5 at 27.8 | 0 | 2 | Last walk took: "-", 5.6 at 6.2, 4.0 at 10.6, 5.6 at 27.8 |
+| `slip` bad | 40 | 0, 1 at 6.2, 2 at 10.6, 3 at 30.2, 4 at 34.6 | 0, 1 at 14, 2 at 15.8, 3 at 20, 4 at 21.8 | 2, 1 at 8.8, 0 at 9.4, 1 at 12.8, 2 at 13.4 | Carts here: 2, 1 at 8.8, 0 at 9.4, 1 at 12.8, 2 at 13.4 |
+| `mate` good | 36 | 0, 1 at 5, 2 at 8.2, 3 at 10.3, 4 at 13, 5 at 16.2, 6 at 18.3, 7 at 21, 8 at 24.2, 9 at 26.3, 10 at 29, 11 at 32.2, 12 at 34.3 | 0 | 3, 2 at 17.2 | Last walk took: "-", 4.4 at 5 |
+| `mate` bad | 36 | 0, 1 at 5, 2 at 8.2, 3 at 10.3, 4 at 13, 5 at 18.3, 6 at 21, 7 at 26.3, 8 at 29, 9 at 32.2, 10 at 34.3 | Got nothing: 0, 1 at 11.8, 2 at 19.8 | 3 | Carts here: 3 |
+| `tell` good | 34 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2 | 0 | 1, 2 at 7, 1 at 16.8 | Carts here: 1, 2 at 7, 1 at 16.8 |
+| `tell` bad | 34 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2 | 0 | 2 | Carts here: 2, 3 at 5 |
+| `boss` good | 40 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2, 5 at 38.2 | 0 | 2, 3 at 12.5, 2 at 23.8 | Carts here: 2, 3 at 10.4, 2 at 20.8 |
+| `boss` bad | 50 | 0, 1 at 6.2, 2 at 16.4, 3 at 24.8, 4 at 33.2, 5 at 41.6, 6 at 48.2 | 0, 1 at 12, 2 at 20.4, 3 at 28.8, 4 at 37.2 | 2, 1 at 36.3, 2 at 37.5 | Carts here: 2, 1 at 7.5, 2 at 15 |
+| `bell` good | 34 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2 | 0 | 2, 1 at 12.4 | Carts here: 2, 1 at 7 |
+| `bell` bad | 42 | 0, 1 at 6.2, 2 at 14.2, 3 at 38.2 | Got nothing: 0, 1 at 18.6, 2 at 26.6 | 3, 2 at 11.2, 1 at 12, 0 at 12.4, 1 at 32, 2 at 32.4, 3 at 33.2 | Carts here: 3 |
+| `visit` good | 42 | 0, 1 at 6.2, 2 at 14.2, 3 at 22.2, 4 at 30.2, 5 at 38.2 | 0 | 3, 2 at 9, 3 at 27 | Carts here: 3 |
+| `visit` bad | 34 | 0, 1 at 6.2, 2 at 16, 3 at 24, 4 at 32 | 0, 1 at 11.6, 2 at 19.6, 3 at 27.6 | 2 | Carts here: 2 |
 
 ## Types
 
-Three questions, and the intro says so: who finds (`self`, `counter`, `slip`, `mate`), who writes (`tell`, `boss`), how it notices (`bell`, `visit`). One of each group is used together.
-`mate` is a kind of client-side discovery that is taken out of the program. It is an own type, because the cost and the gain are different.
+Three questions: who finds (`self`, `counter`, `slip`, `mate`), who writes (`tell`, `boss`), how it notices (`bell`, `visit`). The intro names two real sets: Eureka is `self` + `tell` + `bell`, Kubernetes is `counter` + `boss` + `visit`. It also says that with `boss` a cart that is gone is already noticed, and the question of `visit` is then only who can really work.
+`slip` and `mate` are kinds of client-side discovery, because the side that asks picks the copy, and the intro says so. They are own types, because their gain and cost are different.
 Left out: a fixed list in the settings (steps 1 and 2 and the recap), and names in environment variables (an old way in Kubernetes that no beginner needs).
 
 | Type and day | The one idea | What moves (in the computer the same with requests) | True all the time |
@@ -117,17 +120,17 @@ Left out: a fixed list in the settings (steps 1 and 2 and the recap), and names 
 | `self` bad | Everybody must know what to do | Loop 34 s, bells, P1, R3, S5. Stella 0.6, each 8.4, last 25.8. Meena 3.8, each 8.4, last 20.6. R breaks at 9.6, wiped at 14.8. Anto finds nobody at 12, runs on, ice at 16.4. Meena's helper finds nobody at 15.2, goes back, home at 17.6 with nothing | Meena's helper never goes to a second pole. Her face is red from 17.6 to 26.2, Stella's never |
 | `counter` good | One place that never changes | Loop 38 s, bells. P2, R4. Anto 0.6, each 9, last 27.6. S comes to 5 (8 to 12). P says bye at 16, gone 17.2. Ice from 2, 4, 5, 4 | Anto never leaves the way between stall and counter |
 | `counter` bad | If the counter is empty, all of it stands | Loop 46 s, bells. P2, R4, S5. Anto 0.6, each 9, last 36.6. Rekha is away from 9.2 to 27, the counter says "Away" ("Down"). Anto comes at 10.6 and 19.6, waits 1 s, is home with nothing at 12.6 and 21.6 | All three carts stand there all the time, with ice. The face is red from 12.6 to 35.4 |
-| `slip` good | Ask once, use it for a while | Loop 36 s, bells. P1, R3. Walks 0.6, each 5.4, last 27.6 (no walk after 22.2). The slip is good for 16 s, from 2.0 to 18, and from 23.6. Walks 1 and 5 go to the board, 2, 3 and 4 do not. The fourth one starts at 16.8, before the end. From 18 to 23.6 the bar is empty and the slip is grey | On each slip both numbers are right |
+| `slip` good | Ask once, use it for a while | Loop 32 s, bells. P1, R3. Walks 0.6, each 5.4, but never less than 0.4 after he is back: 0.6, 6.6, 11.4, 16.8, 22.2, and none after that. The slip is good for 16 s, from 2.0 to 18, and from 23.6. Walks 1 and 5 go to the board, 2, 3 and 4 do not. The fourth one starts at 16.8, before the end. From 18 to 23.6 the bar is empty and the slip is grey | On each slip both numbers are right |
 | `slip` bad | Old answers | Loop 40 s, bells. P1, R3, slip 20 s, from 2.0 to 22. P says bye at 7.6, off at 8.8, at 2 from 12.8. R says bye at 8.2, off at 9.4, at 5 from 13.4. Walks 0.6, each 6, last 30.6. Walk 2 still gets ice at 3 (8.0 to 8.8). Walks 3 and 4 find nobody at both poles. Walk 5 (24.6) reads the board: ice from 5, then 2 | From 13.4 on the board is right. Between 14 and 22 the slip is wrong. The face is red from 18.2 to 30.2 |
-| `mate` good | The helper is given to you, and one word reaches all | Loop 36 s, bells, three stalls. P1, R3, S5. Stella 0.6, Meena 3.8, Zeenat 5.9, each 8, last about 30. R says bye at 14.6, gone 15.8. All three tiles lose the third square at 16.4 | Nobody walks to the board. The three tiles are always the same as each other |
-| `mate` bad | One helper more for each, and it is your only way | The same carts and times, nobody moves. Meena's helper sleeps from 9 to 25: he is grey, and the second line of her stall says "Asleep" ("Down") in the place of the tile | She gets nothing from 11.8 to 29.7, red face. The other two go on. All carts have ice |
+| `mate` good | The helper is given to you, and one word reaches all | Loop 36 s, bells, three stalls. P1, R3, S5. Stella 0.6 to 24.6, Meena 3.8 to 27.8, Zeenat 5.9 to 29.9, each 8. Each of them gets ice from 1, 3, 5, 1. R says bye at 16, gone 17.2. All three tiles lose the third square at 17.8 | Nobody walks to the board. The three tiles are always the same as each other |
+| `mate` bad | One helper more for each, and it is your only way | The same carts and walks, but no cart leaves. Meena's helper sleeps from 9 to 25: he is grey, and the second line of her stall says "Asleep" ("Down") in the place of the tile. She calls at 11.8 and at 19.8. Nobody goes, so each call fails at once, she does not wait, and "Got nothing" goes up. Her call at 27.8 works again, ice at 32.2 | She gets nothing from 11.8 to 32.2, red face. The other two go on. All carts have ice |
 | `tell` good | They say it themselves | Loop 34 s, bells. R4. P comes to 1 (3 to 7). R says bye at 15.6, gone 16.8. Walks 0.6, each 8, last 24.6, ice from 4, 1, 1, 1 | The board is always the same as the poles |
 | `tell` bad | Who does not know the rule is not found | Loop 34 s, bells. P1, R4. S comes to 3 (1 to 5), no bubble, no waves. Walks 0.6, each 8, last 24.6, ice from 1, 4, 1, 4 | Pole 3 is never on the board, and nobody goes there |
 | `boss` good | Somebody else keeps it right | Loop 40 s, **no bells, no bubbles, no bars**. Nancy walks from Pole 1 to Pole 5 in 5 s and back in 5 s, without a stop. When she passes a pole, its line is made right. P1, R4. S comes to 3 (6.4 to 10.4), written at 12.5. R leaves at 20.8, wiped at 23.8. Walks 0.6, each 8, last 32.6 | The board changes only in the moment when Nancy passes that pole |
 | `boss` bad | She must be there | Loop 50 s. P1, R4, last ice from 4. At 5 she is at Pole 5 and goes out to the right. R leaves at 7.5. S comes to 3 (11 to 15). At 35 she comes back in from the right, wipes 4 at 36.3, writes 3 at 37.5. Walks 0.6, each 8.4, last 42.6: 1, then four times 4 first and then 1, at the end 3 | From 5 to 35 the board does not change. Nobody goes to 3 before 37.5 |
 | `bell` good | Silence is a message | Loop 34 s, bells. P2, R4, last ice from 2. R breaks at 7, wiped at 12.4. Walks 0.6, each 8, last 24.6, ice from 4, 2, 2, 2 | Das never leaves his place. Every walk finds ice at the first pole |
 | `bell` bad | Silence does not always mean gone | Loop 42 s, bells. P2, R4, S5. Horn from 7 to 31.5. The waves go on at the carts, the bars do not fill. Wiped at 11.2 (2), 12 (5), 12.4 (4). With the first ring after the horn each is back: 32, 32.4, 33.2. Walks 0.6, each 8, last 32.6. Walk 2 still finds ice, walks 3 and 4 see an empty board | All three carts stand there with ice. From 12.4 to 32 the board is empty. Red face from 18.6 to 38.2 |
-| `visit` good | Ask what matters | Loop 42 s, **no bells, no bars**. P1, R3, S5. From 0.3 on Das asks the next cart every 2 s, so each one every 6 s. Bubble below the cart for 1.4 s: "Ice? Yes" or "Ice? No" ("OK? Yes", "OK? No"). 0.7 s after a "No" the line is wiped, 0.7 s after a "Yes" it is written again. R has no ice from 7 to 21 ("No ice", "Error" on the cart), says no at 8.3 and 14.3 and 20.3, yes at 26.3. Walks 0.6, each 8, last 32.6: 1, 5, 1, 5, 1 | R stands at 3 all the time. Nobody comes to him while he has no ice |
+| `visit` good | Ask what matters | Loop 42 s, **no bells, no bars**. P1, R3, S5, last ice from 3. From 0.3 on Das asks the next cart every 2 s, so each one every 6 s. Bubble below the cart for 1.4 s: "Ice? Yes" or "Ice? No" ("OK? Yes", "OK? No"). 0.7 s after a "No" the line is wiped, 0.7 s after a "Yes" it is written again. R has no ice from 7 to 21 ("No ice", "Error" on the cart), says no at 8.3 and 14.3 and 20.3, yes at 26.3. Walks 0.6, each 8, last 32.6: 5, 1, 5, 1, and at the end 3, so Raja (Copy 1) really gets a customer again | R stands at 3 all the time. Nobody comes to him while he has no ice |
 | `visit` bad | A weak question | Loop 34 s. P1, R3, last ice from 3. "There? Yes" ("Up? Yes") all the time. From 6.5 on the cart has "Lid stuck" ("Error"). Walks 0.6, each 8, last 24.6: 1, then each time 3 first (1 s for nothing), then 1 | Pole 3 is always on the board. From 6.5 on nobody gets ice there |
 
 ## Try it yourself
@@ -143,7 +146,8 @@ At the start: one stall, the paper with 1 and 3, R1, S3. The next walk begins 1 
 | Switch "Cover the board" ("Stop the registry"), only with "Board" | the slip gets old when carts change | open it again: all carts call at once, and the board is right |
 
 - There are five carts: Raja, Siva, Pandi, Mano, Selva ("Copy 1" to "Copy 5"). The one that waits longest comes next.
-- Only one cart moves at a time. While one rolls, all poles, buttons and switches rest (they look lighter). A pole also rests while Anto buys there, and while its bubble stands there.
+- Only one cart moves at a time. While one rolls, all poles, buttons and switches rest (they look lighter). The text of "Try it yourself" says this all the time, and each message that asks for something says "When no cart rolls" first.
+- If the learner taps a cart where Anto is just buying, it rolls away when he has his ice (after 0.8 s at most). From the tap on everything rests. If a bubble stands at a tapped cart, it goes away at once.
 - "Paper" and "Board" start Anto again at home, with a normal face. The carts stay. With "Board" all carts that stand there are on the board at once, and the slip has the same numbers. The cover is off.
 - When the bells are turned on, the bar of a number without a cart starts at two thirds, so it is wiped after 4 s. All other bars start full.
 - When the board is covered while Anto reads, he goes on with his slip.
@@ -151,28 +155,28 @@ At the start: one stall, the paper with 1 and 3, R1, S3. The next walk begins 1 
 
 Live messages. The list in use is the paper, or the board, or the slip while the board is covered. A number is old when no cart stands there. The first line that fits is shown.
 
-| Nr | When | Message |
+| Nr | When | Colour and message, word for word (Harbour. Computer view the same with address, copy, registry, saved list, heartbeats, Orders) |
 |---|---|---|
-| 1 | no cart stands at any pole | Red: no ice cart stands at a pole, so no list can help. Tap an empty pole, and a cart comes |
-| 2 | board, old number, bells off | Red: a number on the board is old. The cart left, and nobody told Das. Turn on the bells |
-| 3 | board, old number, bells on | Red: a cart left without a word. Das does not hear its bell, so he wipes its number soon |
-| 4 | paper, both numbers old | Red: nobody stands at the two poles on the paper. Ice is somewhere else. Let Anto read the board |
-| 5 | paper, one number old | Red: one pole on the paper is empty. Anto still tries it first, because the paper does not change. Let him read the board |
-| 6 | covered, all numbers of the slip old (or no number on it) | Red: ice is here, but at no pole on the old slip. Open the board again |
-| 7 | covered, some numbers old | Red: the slip is old, one of its poles is empty now. Open the board again |
-| 8 | after any red one: the list is right, but no walk that began after that is finished | Red: the list is right again. Now Anto needs one good walk |
-| 9 | paper right, another cart stands or comes | Green: it works. But there is a cart that the paper does not know |
-| 10 | paper right | Green: the paper is right, because no cart has moved yet or the carts are back. Say it as "both carts stand where the paper says" |
-| 11 | covered, slip right, another cart stands or comes | Green: the slip still works. But there is a cart that it does not know |
-| 12 | covered, slip right | Green: the board is covered, and the slip still works |
-| 13 | board right, bells on | Green: all good. If a cart leaves without a word, Das will notice |
-| 14 | board right, bells off | Green: the board is right now. But what if a cart leaves without a word? Tap one |
+| 1 | no cart stands at any pole | Red: "No ice cart stands at a pole, so no list can help. When no cart rolls, tap an empty pole. Then wait until a cart stands there." |
+| 2 | board, old number, bells off | Red: "A number on the board is old. That cart left, and nobody told Das. When no cart rolls, turn on the bells." |
+| 3 | board, old number, bells on | Red: "A cart left without a word. Das does not hear its bell, so he will wipe its number soon." |
+| 4 | paper, both numbers old | Red: "Nobody stands at the two poles on the paper. The ice is somewhere else. When no cart rolls, choose Board." |
+| 5 | paper, one number old | Red: "One pole on the paper is empty, but Anto still runs there, because the paper does not change. When no cart rolls, choose Board." |
+| 6 | covered, all numbers of the slip old (or no number on it) | Red: "There is ice, but at no pole on the slip. When no cart rolls, open the board again." |
+| 7 | covered, some numbers old | Red: "The slip is old. At least one of its poles is empty now. When no cart rolls, open the board again." |
+| 8 | after any red one: the list is right, but no walk that began after that is finished | Red: "The list is right again. Now Anto needs one good walk." |
+| 9 | paper right, another cart stands or comes | Green: "It works. But there is a cart that the paper does not know." |
+| 10 | paper right | Green: "Both carts stand where the paper says, so it works." |
+| 11 | covered, slip right, another cart stands or comes | Green: "The slip still works. But there is a cart that it does not know." |
+| 12 | covered, slip right | Green: "The board is covered, but the slip still works." |
+| 13 | board right, bells on | Green: "All good. If a cart leaves without a word, Das will notice." |
+| 14 | board right, bells off | Green: "The board is right. But what if a cart leaves without a word? When no cart rolls, tap one." |
 
-In 7 more than one pole can be empty, so write "at least one". In 5 it is exactly one. "Tries it first" is true as soon as he got ice once at the other pole. Before that write only "still runs there", which is always true. In Computer view the same with "address", "copy", "registry", "saved list", "heartbeats".
-While a cart rolls nothing can be tapped, so 1, 2, 5 and 14 say what can be done after that, and never "now".
+Each message has only this one wording, and it never changes while it stands. "When no cart rolls" is true at each moment, also when nothing rolls, so no message asks for something that is not possible then.
+"Still runs there" in 5 does not say that he goes there first, because that depends on where he got his last ice.
 
 All settings were calculated for 160 s each (32 sets of poles, paper or board, bells, cover before or after the change): ice is missing for ever only under 1, 4 and 6. Under 5 and 7 half of the poles that he reaches are empty, or a part of them. Under 9 to 14 there is never an empty walk.
-A script played 10,000 random games of 110 s with up to 14 changes at any moment, and looked at each 0.02 s: no green message stands beside a red face, "Nobody", empty hands, or a walk to an empty pole. When the learner does nothing, each message stays at least 4 s.
+A script played 10,000 random games of 110 s with up to 14 changes at any moment, and looked at each 0.02 s: no green message stands beside a red face, "Nobody", empty hands, or a walk to an empty pole. He never buys from a cart that rolls. When the learner does nothing, each message, with its one wording, stays at least 4 s.
 
 ## Sizes
 
@@ -196,7 +200,7 @@ Checked with a script, both boxes and both views, each 0.02 s of all 25 scenes a
 | Cart | 66 wide, y 321 to 355. Word on it at most "Lid stuck" 55 | 100 wide, y 342 to 380 |
 | "Nobody" 48, "No answer" 65 | in the place of the cart. Not drawn while a cart rolls in or out at this pole | the same |
 | Name of the cart, at most 42 | y 357 to 373 | y 382 to 398 |
-| Bubble, words at most "There? Yes" 63, and 12 | y 376 to 398, at most 75 wide. Only one stands at a time, except in step 7 at 30 with "Ice at 5!" (60) | y 401 to 423 |
+| Bubble, words at most "There? Yes" 63, and 12 | y 376 to 398, at most 75 wide. Several can stand at the same time, at different poles, so draw a list of them: two in step 7 (30 to 31.2) and in `slip` bad (8.2 to 8.8 and 13.4 to 14.0), and up to five in "Try it yourself" when the cover goes away. Each is narrower than its pole place (75 against 73 only for "There? Yes", and there only one stands at a time) | y 401 to 423 |
 | Road, top of a rolling cart. Its name rolls below it | y 404 | y 424 |
 | Nancy 22 x 28 and her name, at most "Registrar" 56, on the side with more room | y 374 to 399 | y 398 to 423 |
 | Anto at the counter | x 229, y 160 | x 555, y 168 |

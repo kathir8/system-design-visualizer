@@ -107,12 +107,12 @@ export const steps = [
 export const tryIt = {
   title: 'Now it is your turn',
   shop: {
-    en: 'Tap a cart, and it goes away without a word. Tap an empty pole, and a cart comes. First Anto has only the paper. Then let him read the board. Turn the bells on, and send a cart away again. At last, cover the board and move the carts around.',
-    ta: 'Oru vandiya tap pannu, adhu edhuvum sollama poidum. Kaali pole-a tap pannu, oru vandi varum. Mudhalla Anto kitta paper mattum thaan iruku. Apram avangala board-a padika vei. Mani-ya on panni, marubadi oru vandiya anuppu. Kadaisila board-a moodi, vandi ellam maathi paaru.',
+    en: 'Tap a cart, and it goes away without a word. Tap an empty pole, and a cart comes. First Anto has only the paper. Then let him read the board. Turn the bells on, and send a cart away again. At last, cover the board and move the carts around. Only one cart rolls at a time, and until it is done, the poles and buttons wait.',
+    ta: 'Oru vandiya tap pannu, adhu edhuvum sollama poidum. Kaali pole-a tap pannu, oru vandi varum. Mudhalla Anto kitta paper mattum thaan iruku. Apram avangala board-a padika vei. Mani-ya on panni, marubadi oru vandiya anuppu. Kadaisila board-a moodi, vandi ellam maathi paaru. Oru nerathula oru vandi thaan urulum, adhu mudiyura varaikum pole-um button-um wait pannum.',
   },
   computer: {
-    en: 'Tap a copy, and it crashes. Tap an empty address, and a new copy starts. First Orders has only its settings. Then let it ask the registry. Turn the heartbeats on, and crash a copy again. At last, stop the registry and change the copies.',
-    ta: 'Oru copy-a tap pannu, adhu crash aagidum. Kaali address-a tap pannu, oru pudhu copy start aagum. Mudhalla Orders kitta settings mattum thaan iruku. Apram adha registry kitta keka vei. Heartbeat-a on panni, marubadi oru copy-a crash pannu. Kadaisila registry-a niruthi, copy ellam maathi paaru.',
+    en: 'Tap a copy, and it crashes. Tap an empty address, and a new copy starts. First Orders has only its settings. Then let it ask the registry. Turn the heartbeats on, and crash a copy again. At last, stop the registry and change the copies. Only one copy starts or stops at a time, and until it is done, the addresses and buttons wait.',
+    ta: 'Oru copy-a tap pannu, adhu crash aagidum. Kaali address-a tap pannu, oru pudhu copy start aagum. Mudhalla Orders kitta settings mattum thaan iruku. Apram adha registry kitta keka vei. Heartbeat-a on panni, marubadi oru copy-a crash pannu. Kadaisila registry-a niruthi, copy ellam maathi paaru. Oru nerathula oru copy thaan start aagum illana nikkum, adhu mudiyura varaikum address-um button-um wait pannum.',
   },
 }
 
@@ -177,7 +177,7 @@ export const quiz = [
       'It hears no heartbeat for a set time',
     ],
     right: 1,
-    why: { en: 'In step 6 the bell was silent, the bar ran empty, and only then the pole was wiped.', ta: 'Step 6 la mani satham nindhuchu, bar kaali aachu, apram thaan pole-a azhichanga.' },
+    why: { en: 'In step 6 the bell was silent, the bar ran empty, and only then the pole was wiped.', ta: 'Step 6 la mani satham ninnuduchu, bar kaali aachu, apram thaan pole-a azhichanga.' },
   },
   {
     q: 'The registry is down for a minute. What can a service do?',

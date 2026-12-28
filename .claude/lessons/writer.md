@@ -36,3 +36,4 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - If a thing records everything (a log, a copy), it must hold everything in every scene. The reader may skip lines, but the lines are there.
 - If two types differ in who does something (who makes the number), the story step must have the same person do it in Shop and in Computer view.
 - A sum, tag or message must stay true as long as it is shown. Stop what changes it, or end it earlier, and calculate in steps of 0.05 s or finer.
+- Let the script print the live numbers and the walk times into the plan, and let it report anyone who uses something that is just leaving.

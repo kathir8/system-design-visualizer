@@ -3,10 +3,10 @@
 // `computer` version, each in `en` and `ta`, and the page shows the one that matches the picture.
 
 export const typesIntro = {
-  title: 'Three questions, and one answer from each',
+  title: 'Three questions, and answers that fit together',
   text: {
-    en: 'Every harbour must answer three questions. Who finds the ice cart? Who writes on the board? And how does the board notice that a cart is gone? You choose one answer from each group, and they work together. Which one is right depends on how many ask, how often things change, and how much you want to look after yourself.',
-    ta: 'Ovvoru harbour-um moonu kelvi-ku badhil sollanum. Ice vandiya yaar kandupidikuranga? Board la yaar ezhudhuranga? Oru vandi poiduchu nu board-ku eppadi theriyum? Ovvoru group la irundhu onna select pannuva, moonum serndhu velai seiyum. Evlo per kekuranga, evlo adikadi maarudhu, neeye evlo paathuka ready, idha poruthu thaan edhu sari nu irukum.',
+    en: 'Every harbour must answer three questions. Who finds the ice cart? Who writes on the board? And how does the board notice that a cart is gone? The answers work together as a set. The tool Eureka is one set: look for yourself, each cart tells it, listen for the bell. Kubernetes is another: one counter looks for all, somebody walks and looks, ask each cart. A slip and a helper beside each seller are special kinds of looking for yourself. And somebody who walks and looks also sees that a cart is gone, so then you only ask who can really sell.',
+    ta: 'Ovvoru harbour-um moonu kelvi-ku badhil sollanum. Ice vandiya yaar kandupidikuranga? Board la yaar ezhudhuranga? Oru vandi poiduchu nu board-ku eppadi theriyum? Badhil ellam oru set-a serndhu velai seiyum. Eureka ngura tool oru set: neeye thedu, ovvoru vandi-um sollum, mani satham kelu. Kubernetes innoru set: ellarukum oru counter thedum, oruthar nadandhu paapanga, ovvoru vandi kittaiyum kelu. Slip-um, ovvoru seller pakkathula irukura helper-um, neeye thedura vazhi oda special type thaan. Nadandhu paakuravanga oru vandi poiduchu nu-m paathuduvanga, so appo yaaraala unmaiya vikka mudiyum nu mattum ketta podhum.',
   },
 }
 
@@ -84,7 +84,7 @@ export const typeGroups = [
           computer: { en: 'One more stop for each request, and one more part that must never fail. So you need at least two of them.', ta: 'Ovvoru request-kum innoru stop. Fail aaga koodadha innoru part. So kammiyadhu rendu venum.' },
         },
         when: {
-          shop: { en: 'Many different people need ice, and you cannot teach all of them how to read the board.', ta: 'Vera vera aalunga niraya perukku ice venum, ellarukum board padika solli tharadhu mudiyadhu na.' },
+          shop: { en: 'Many different people need ice, and you cannot teach all of them how to read the board.', ta: 'Vera vera aalunga niraya perukku ice venum, ellarukum board padika solli thara mudiyadhu na.' },
           computer: { en: 'Your services are written in different languages, or your platform already gives you this for free.', ta: 'Un service ellam vera vera language la iruku na, illana un platform la idhu munnadiye iruku na.' },
         },
         real: {
@@ -100,8 +100,8 @@ export const typeGroups = [
             ta: 'Das pole number-a oru slip la ezhudhi, adhu evlo neram sellum nu solluranga. Slip la irukura bar meedhi neratha kaatum. Anto oru thadava board-a paathutu, andha slip-a vechu naalu thadava oduranga. Board-ku pogama odura bodhu seekiram mudiyudhu. Neram mudinjadhum pudhu slip kekuranga.',
           },
           computer: {
-            en: 'Here the registry answers as DNS. Orders asks for a name and gets the addresses, and also how long they are good. This time is called the TTL. Orders asks once and sends four requests with this answer. That is quicker. When the time is over, it asks again.',
-            ta: 'Inga registry DNS maari badhil solludhu. Orders oru per kekudhu, address ellam kidaikudhu, adhu evlo neram sellum nu-m kidaikudhu. Indha neratuku peru TTL. Orders oru thadava kettutu, andha badhil-a vechu naalu request anuppudhu. Adhu fast. Neram mudinjadhum marubadi kekudhu.',
+            en: 'Here the registry answers as DNS. Orders sends the name, Payments, and gets the addresses, and also how long they are good. This time is called the TTL. Orders asks once and sends four requests with this answer. That is quicker. When the time is over, it asks again.',
+            ta: 'Inga registry DNS maari badhil solludhu. Orders Payments ngura per-a anuppudhu, address ellam kidaikudhu, adhu evlo neram sellum nu-m theriyudhu. Indha neratuku peru TTL. Orders oru thadava kettutu, andha badhil-a vechu naalu request anuppudhu. Adhu fast. Neram mudinjadhum marubadi kekudhu.',
           },
         },
         bad: {
@@ -146,7 +146,7 @@ export const typeGroups = [
         bad: {
           shop: {
             en: 'The helper of Meena falls asleep. Meena may not send anybody else, so she gets nothing, and the carts are full of ice. The other two sellers go on as before. And the harbour must pay a helper for every seller and every cart, all day long.',
-            ta: 'Meena oda helper thoongitanga. Meena vera yaaraiyum anuppa mudiyadhu, so avangaluku onnum kidaikadhu, aana vandi ellam full-a ice iruku. Matha rendu seller-um eppovum pola vaanguranga. Ovvoru seller-kum, ovvoru vandi-kum oru helper na, naal full-a harbour kaasu kudukanum.',
+            ta: 'Meena oda helper thoongitanga. Meena vera yaaraiyum anuppa koodadhu, so avangaluku onnum kidaikadhu, aana vandi ellam full-a ice iruku. Matha rendu seller-um eppovum pola vaanguranga. Ovvoru seller-kum, ovvoru vandi-kum oru helper na, naal full-a harbour kaasu kudukanum.',
           },
           computer: {
             en: 'The sidecar of Booking is down. All requests of Booking must go through it, so they fail, and the copies of Payments are fine. Orders and Refunds go on. Each sidecar also needs memory and power, one for every single copy of every service.',
@@ -166,7 +166,7 @@ export const typeGroups = [
           computer: { en: 'You have very many services in different languages, and all of them need the same rules for safety and for second tries.', ta: 'Vera vera language la romba niraya service iruku, ellathukum safety-kum marubadi try pannavum ore rule venum na.' },
         },
         real: {
-          shop: { en: 'A big wedding hall that gives every family its own guide. The guests just say what they need.', ta: 'Periya kalyana mandapam la ovvoru family-kum oru guide kuduppanga. Enna venum nu sonna podhum.' },
+          shop: { en: 'A school trip. Each class has its own teacher, and all teachers get the news in one phone group. The children just ask their teacher.', ta: 'School tour. Ovvoru class-kum oru teacher, ella teacher-kum ore phone group la news varum. Pasanga avanga teacher kitta ketta podhum.' },
           computer: { en: 'Istio puts an Envoy proxy beside each copy of a service in Kubernetes. It also has a mode without sidecars, called ambient.', ta: 'Istio, Kubernetes la oru service oda ovvoru copy pakkathulayum oru Envoy proxy-a vekum. Sidecar illadha oru mode-um iruku, adhuku peru ambient.' },
         },
       },
@@ -294,7 +294,7 @@ export const typeGroups = [
         },
         real: {
           shop: { en: 'A night watchman who blows his whistle every hour. As long as you hear it, you know that he is there.', ta: 'Night watchman ovvoru mani neramum whistle adipanga. Adhu ketkura varaikum, avanga irukanga nu theriyum.' },
-          computer: { en: 'Eureka expects a message every 30 seconds, and normally removes a copy after 90 silent seconds. In etcd an address can have a lease that ends if nobody renews it.', ta: 'Eureka 30 second-ku oru message edhirpaakum, 90 second amaidhi-ya irundha normal-a andha copy-a eduthudum. etcd la oru address-ku lease kudukalam, yaarum adha renew pannalana adhu mudinjudum.' },
+          computer: { en: 'Eureka expects a message every 30 seconds, and normally removes a copy after 90 silent seconds. In etcd an address can be kept for a set time only. It is deleted when no new message comes from the copy in that time.', ta: 'Eureka 30 second-ku oru message edhirpaakum, 90 second amaidhi-ya irundha normal-a andha copy-a eduthudum. etcd la oru address-a kurippitta neram mattum vechukalam. Andha nerathula copy kitta irundhu pudhu message varala na, adhu azhinjudum.' },
         },
       },
       {
