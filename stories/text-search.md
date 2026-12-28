@@ -1,5 +1,5 @@
-State: problems
-Round: 2
+State: written
+Round: 3
 
 # Text search
 
@@ -74,7 +74,7 @@ In the column "What moves" each entry is: time, message, answer (the song that t
 | 4 | The same cleaning for the text and for the message | Loop 30 s. 0.5 "Boats" nothing. 4.5 "Kite?" nothing. 9 to 11 the rule: the lines `boat` and `Boats!` slide into one, `boat 3 7`. 12 "Boats", under it "boat", 3 7 (7). 17 "Kite?", under it "kite", 5. 22 "MOON", "moon", 3 4 (4) | Same | Before 9 s both get nothing. After 11 s all get their song. No line has a big letter or a mark after 11 s |
 | 5 | Ranking: how often | Loop 30 s. Board "By number": 0.5 "rain" 1 2 4 6 (6, fourth try). At 9.5 the board changes to "By count": 11 "rain" 6 1 2 4, with 3× 1× 1× 1×, first try. 16 "river" 1 3 7 (1, it has 2×). 21 "rain" again | "By count", "score 3" | Before 9.5 the numbers go up. After it a song with a bigger count is never below one with a smaller count. After it always the first try |
 | 6 | Rare words count more | Loop 30 s. "By count": 0.5 "the rain" 1 2 6 4 with 5× 4× 4× 3× (6, third try). At 9.5 "Rare words count more": each word on the slip gets a weight, a big one for rain and a tiny one for the. 11 "the rain" 6 4 2 1. 17 "the river" 1 3 7 (1). 22.5 "the rain" again | "BM25 score" | The line `the` is full, all eight numbers. Before 9.5 Song 1 is first, after it Song 6 for "the rain" |
-| 7 | A word that is nearly the same | Loop 30 s. 0.5 "trian" nothing. At 8 the rule. 9.5 "trian": "train" appears under it, the two letters that changed places are marked, 7 2 (7). 16 "scool", "school", the missing letter is marked, 8 2 (8). 21.5 "kite" 5 without comparing | "1 step" beside the word | Before 8 nothing is found. A word that is in the book is never compared |
+| 7 | A word that is nearly the same | Loop 30 s. 0.5 "trian" nothing. At 8 the rule. 9.5 "trian": "train" appears under it, the two letters that changed places are marked, 7 2 (7). 16 "scool", "school", the missing letter is marked, 8 2 (8). 21.5 "kite" 5 without comparing | "1 step" below the corrected word, on its own line of the slip | Before 8 nothing is found. A word that is in the book is never compared |
 | 8 | A new text must first go into the list | Loop 30 s. 0.5 "kite" 5. At 3 Sheet 9 comes in from above, over the top edge, to its place on the shelf. It has a red dashed edge as long as it is not in the book. 4.5 "drum" nothing. 12 to 14.5 she takes it into the book: four lines light up, `drum` is a new one between `dance` and `kite`, and then the edge is normal. 15.5 "drum" 9. 20 "moon" 4 3 (4). 24.5 "bird" 8 | The same. The dashed edge has no label in both views, the words say what is missing | Between 3 and 14 Sheet 9 is on the shelf and in no line. She has time between 8 and 12 and does nothing: the words say "a little later". Nobody waits while the song is taken in, because a real search engine goes on answering |
 | 9 | Where you meet it | Loop 36 s, nine songs, all rules are on. Every 4 s one: "kite" 5, "rain moon" 4, "Boats" 3 7 (3), "trian" 7 2 (7), "the rain" 6 4 2 1 (6), "drum" 9, "school night" 2, "bird" 8 | Rename nothing. Mail and shopping are only in the words | Always the first try. Nobody waits. No sheet is opened. More messages in the same time than in step 1 |
 
@@ -111,7 +111,7 @@ In all types the words are cleaned and the order is the BM25 score, except where
 
 ## Sizes
 
-Phone box 380 x 460. The corner x 290 to 380, y 0 to 125 stays empty, because Pause and Restart lie there. From top to bottom: shelf, desk, lane, listeners, and the book at the bottom. In the wide picture (860 x 480) the book is at the left of the desk and the listeners are at the bottom.
+Phone box 380 x 460. The corner from x 282.7 to 380, y 0 to 121 stays empty, because Pause and Restart lie there (measured in Chrome at 320 x 640). From top to bottom: shelf, desk, lane, listeners, and the book at the bottom. In the wide picture (860 x 480) the book is at the left of the desk and the listeners are at the bottom.
 Checked with a script for both boxes and for all four desks: no two things overlap, nothing lies under the buttons, no envelope and no sheet touches another thing or a name on its way, and every word below fits. The widths were measured in the site's font, weight 600, size 14. All words have size 14, the numbers on the sheets 16.
 
 | Thing | Phone | Wide |
@@ -120,10 +120,11 @@ Checked with a script for both boxes and for all four desks: no two things overl
 | The one who searches: Anjali, in `own` Vimal | figure x 18 to 46, y 44 to 90 | figure x 456 to 496, y 70 to 150 |
 | The name below: "Anjali" 35, "Vimal" 35, "Search" 41, "Database" 57. "Search engine" would be 86, so it stands on two lines, "Search" and "engine" | x 2 to 60, y 92 to 124 | x 446 to 506, y 154 to 186 |
 | The slip: up to two words, and under each its cleaned or corrected form. Two-word titles on two lines | x 64 to 122, y 44 to 124 | x 512 to 602, y 70 to 190 |
-| The desk board: a heading of 16 and four lines of 16 ("Rare words count more" is 142 wide). Or the open sheet: "Song 5" and the text on two lines (the longest is "the mango, the school," with 138) | x 126 to 286, y 44 to 124 | x 612 to 840, y 70 to 210 |
+| In Computer view of step 7, `close` and "Try it yourself": "1 step" (35), below the wrong word and the corrected word, only for messages of one word | middle at x 93, y 88 to 104. The wrong word y 48 to 64, the corrected one y 66 to 82 | middle at x 557, y 122 to 138. The words y 76 to 92 and y 98 to 114 |
+| The desk board: a heading of 16 and four lines of 16 ("Rare words count more" is 142 wide). Or the open sheet: "Song 5" and the text on two lines (the longest is "the mango, the school," with 138) | x 126 to 282, y 44 to 124 | x 612 to 840, y 70 to 210 |
 | Board with a short width, no heading, only numbers with a bar or the word "gone" (never more than two numbers): `inside` bad and `own` | x 126 to 186 | x 612 to 686 |
-| `same`: board without a heading (two numbers), and the card with the heading "Pairs" ("Synonyms") and up to two lines ("ship = boat" is 68) | board x 126 to 200, card x 206 to 286 | board x 612 to 740, card x 750 to 840 |
-| `inside` bad and `own`: the book with tally marks, heading "Ads". In Computer view "Paid" on the phone and "Payments" in the wide picture (59) | x 252 to 286, y 44 to 124 | x 760 to 840, y 70 to 210 |
+| `same`: board without a heading (two numbers), and the card with the heading "Pairs" ("Synonyms") and up to two lines ("ship = boat" is 68) | board x 126 to 200, card x 206 to 282 | board x 612 to 740, card x 750 to 840 |
+| `inside` bad and `own`: the book with tally marks, heading "Ads". In Computer view "Paid" on the phone and "Payments" in the wide picture (59) | x 252 to 282, y 44 to 124 | x 760 to 840, y 70 to 210 |
 | `own`: Anjali (or the database) at her own place | figure x 205 to 233, y 44 to 90. Name x 190 to 248, y 92 to 108 | figure x 702 to 742, y 70 to 150. Name x 692 to 752, y 154 to 170 |
 | The lane of the envelopes (22 x 12), with nothing in it | middle at y 138 (132 to 144) | middle at y 268 (262 to 274) |
 | Six places for listeners | 58 wide, x 7, then every 61 | 137 apart, from x 20 on. Bubble and answer 110 wide, x 30, then every 137 |
@@ -156,12 +157,12 @@ Scene: eight songs, listeners send the chosen message again and again, one every
 | Switch: forgive one letter (fuzzy), only when the word is missing | Off: "trian" gets nothing | On: 2 7, and with "Rare words count more" 7 2 |
 | Order: by number, by count, rare words count more | "the rain": by number 1 2 4 6, fourth try. By count 1 2 6 4, third try | Rare words count more: 6 4 2 1 |
 | Words: every word must be there, or one is enough | "mango rain" with "every word": nothing. "One is enough" with "by number" 1 2 4 6 8, the last try. "the rain" with "one is enough" brings all eight | "One is enough" and "Rare words count more": 8 6 4 2 1 |
-| Button: a new song comes. Only once, then it says "Song 9 is here" | "drum" before it: nothing. In the first 4 s after it: still nothing | She takes it into the book after 4 s, as soon as she is free: 2.5 s |
+| Button: a new song comes. Only once, then it says "Song 9 is here" | "drum" before it: nothing. In the first 4 s after it: still nothing | She takes it into the book after 4 s, as soon as she is free: 2.5 s, and messages wait. The live message in Computer view says "In our picture the searches wait while Song 9 goes into the index. A real search engine goes on answering" |
 
 With the book, clean words, forgive one letter, one is enough, rare words count more, and Song 9, every message has the right song first. This is the answer to the question in the words. A changed switch starts no new round.
 
 Live messages that are needed: she reads every sheet and listeners give up (red, write the book); the book is being written (green); the right song is first (green); the right song is there, but only at the nth try (red, change the order); nothing, because this form of the word is not in the book (red, clean the words); nothing, because of a wrong letter (red, forgive one letter);
-nothing, because no song has both words (red, one is enough); nothing, because no song has a drum (red, send the new song); Song 9 is here, but not in the book yet (red, wait a moment); all eight songs come, but the right one is first (green). Each stays for at least 3 s. No message may speak of Vimal, ads, pieces or a card.
+nothing, because no song has both words (red, one is enough); nothing, because no song has a drum (red, send the new song); Song 9 is here, but not in the book yet (red, wait a moment); Song 9 is being taken into the book (green, in Computer view with "In our picture", as above); all eight songs come, but the right one is first (green). Each stays for at least 3 s. No message may speak of Vimal, ads, pieces or a card.
 All that can be chosen here is explained in the types `all`, `any`, `close` and `stem`, and in steps 5, 6 and 8.
 
 ## Ideas for the code (the Builder decides)

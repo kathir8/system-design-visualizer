@@ -352,7 +352,7 @@ export const typeGroups = [
         bad: {
           shop: words(
             'Anjali has other work too. She writes down the ads that shop owners want to hear on the radio. Today many messages come, and in between she must write down ads. One person does all of it, one thing after the other. So messages and ads wait for each other, and some listeners give up.',
-            'Anjali-ku vera velai-um iruku. Kadai vechurukavanga radio la poda solra ad-aiyum avanga thaan ezhudhikanum. Innaiku neraya message varudhu, naduvula ad-um ezhudhanum. Ellathaiyum ore aal, onnu pinnadi onna. So message-um ad-um onnukaaga onnu wait pannudhu. Sila peruku innum wait panna mudiyala, radio-va off pannidranga.',
+            'Anjali-ku vera velai-um iruku. Kadai vechurukavanga radio la poda solra ad-aiyum avanga thaan ezhudhikanum. Innaiku neraya message varudhu, naduvula ad-um ezhudhanum. Ellathaiyum ore aal, onnu pinnadi onna. So message-um ad-um onnukaaga onnu wait pannudhu. Sila peraala innum wait panna mudiyala, radio-va off pannidranga.',
           ),
           computer: words(
             'The database has other work too. It also saves the payments of the users. Today many searches come, and in between it must save payments. One database does all of it. In our picture it does one thing after the other. So searches and payments wait for each other, and some searches fail.',
