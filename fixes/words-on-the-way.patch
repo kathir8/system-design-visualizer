@@ -1,0 +1,926 @@
+diff --git a/src/topics/api-styles/notes.js b/src/topics/api-styles/notes.js
+index bcb9293..c213a67 100644
+--- a/src/topics/api-styles/notes.js
++++ b/src/topics/api-styles/notes.js
+@@ -11,7 +11,7 @@ const noClass = ['REST uses the normal status numbers of the web. 404 means that
+ const onlyNames = ['Name, price and pages came, but this page needs only the names. This is the over-fetching of step 3.', 'Name, price, pages ellam vandhuduchu, aana indha page-ku name mattum thaan venum. Idhu thaan step 3 la paatha over-fetching.']
+ const list = ['This is the list of step 5. It asks only for the names, so price and pages do not come.', 'Step 5 la paatha list idhu thaan. Name mattum kekkudhu, so price-um pages-um varadhu.']
+ const oneAddress = ['There is only one address for everything. What you want is in the list, not in the address.', 'Ellathukum ore address thaan. Enna venum nu list la iruku, address la illa.']
+-const errors = ['Look inside the answer too. In GraphQL a mistake can come back with the status 200, which usually means “all good”.', 'Badhil ullayum paaru. GraphQL la thappu kooda status 200 oda varalam, adhuku “ellam nallaruku” nu thaan artham.']
++const errors = ['Look inside the answer too. In GraphQL a mistake can come back even with the status 200. So the code checks errors first.', 'Badhil ullayum paaru. GraphQL la status 200 vandhaalum ulla thappu irukalam. So code mudhalla errors iruka nu paakum.']
+ const noGrpc = ['This page does not speak gRPC. On the bad day of gRPC you saw why: a browser cannot do it directly.', 'Indha page gRPC pesala. Yen nu gRPC oda bad day la paatha: browser-ala nera pesa mudiyadhu.']
+ const samePage = ['The page needs no code book. It gets normal JSON, as in the REST sample.', 'Page-ku code book thevai illa. REST sample maari saadhaarana JSON thaan varudhu.']
+ const form = ['A long form for one small number. This is what the bad day of SOAP shows. Pages rarely do this by themselves, because servers mostly do it.', 'Oru chinna number-ku evlo periya form paaru. SOAP oda bad day la paathadhu idhu thaan. Page idha nera panradhu romba kammi, mukkalvaasi server thaan pannum.']
+diff --git a/src/topics/api-styles/types.js b/src/topics/api-styles/types.js
+index 994cda4..b7a0e8f 100644
+--- a/src/topics/api-styles/types.js
++++ b/src/topics/api-styles/types.js
+@@ -86,7 +86,7 @@ export const typeGroups = [
+           sim: { style: 'codes', homes: [{ book: false, name: 'page' }, { book: false, name: 'page' }, { name: 'shop' }] },
+           ...both(
+             ['Two homes go to the store room by themselves. They have no code book, and nobody there understands them. So they go home with nothing. Only the shop gets its set.', 'Rendu veetla irundhu nera store room-ku poranga. Avanga kitta code book illa, anga yaarukum avanga pesuradhu puriyala. So verum kaiyoda thirumbi poranga. Kadai-ku mattum set kidaikudhu.'],
+-            ['Two web pages call the gRPC server by themselves. A browser cannot speak gRPC directly, so their calls fail. Only the other server gets its answer. The pages need a translator in between.', 'Rendu web page nera gRPC server-a call pannudhu. Browser-ala nera gRPC pesa mudiyadhu, so adhoda call fail aagudhu. Matha server-ku mattum badhil kidaikudhu. Page-ku naduvula oru translator venum.']),
++            ['Two web pages call the gRPC server by themselves. A browser cannot speak gRPC directly, so their calls fail. Only the other server gets its answer. The pages need a translator in between.', 'Rendu web page nera gRPC server-a call pannudhu. Browser-ala nera gRPC pesa mudiyadhu, so adhoda call fail aagudhu. Matha server-ku mattum badhil kidaikudhu. Browser-kum gRPC server-kum naduvula oru translator venum.']),
+         },
+         gain: both(
+           ['Notes are short and quick to read. The code book also shows a wrong code at once.', 'Note chinnadhu, seekiram padichidalam. Thappana code irundha code book-a paatha udane therinjudum.'],
+diff --git a/src/topics/api/content.js b/src/topics/api/content.js
+index 7648e2f..ed457bd 100644
+--- a/src/topics/api/content.js
++++ b/src/topics/api/content.js
+@@ -39,8 +39,8 @@ export const steps = [
+       ta: 'Board la ovvoru line laiyum moonu part iruku: enna kekkalam, nee enna kudukanum, unaku enna kidaikum. Parcel enga nu theriyanum na, adhoda number-a kudu, edam theriyum. Adhuku mela unaku edhuvum theriya vendam.',
+     },
+     computer: {
+-      en: 'Each line of an API is called an endpoint. It says what an app can ask, what it sends, and what comes back. API is short for Application Programming Interface. It is the place where two programs meet.',
+-      ta: 'API oda ovvoru line-kum endpoint nu peru. App enna kekkalam, enna anuppanum, enna thirumbi varum nu adhu sollum. API na Application Programming Interface. Rendu program sandhikura edam nu vechukalam.',
++      en: 'Each thing that you can ask an API for is called an endpoint, such as GET /parcels/{no}. The app sends the number of the parcel, and gets the place. API is short for Application Programming Interface. It is the place where two programs meet.',
++      ta: 'API kitta kekka mudinja ovvonnukum endpoint nu peru, GET /parcels/{no} maari. App parcel oda number-a anuppum, edam thirumbi varum. API na Application Programming Interface. Rendu program sandhikura edam nu vechukalam.',
+     },
+   },
+   {
+@@ -135,8 +135,8 @@ export const moods = {
+     ['Now a machine does the work. The board is the same, so the homes notice nothing.', 'Ippo machine velai seiyudhu. Board maarala, so veetla irukuravangaluku edhuvum theriyala.'],
+     ['Now a new program does the work. The API is the same, so the apps notice nothing.', 'Ippo pudhu program velai seiyudhu. API maarala, so endha app-kum edhuvum theriyala.'], true),
+   broken: say(
+-    ['The board asks for a PIN code, but no home knows that. Everyone is sent away.', 'Board PIN code kekkudhu, aana adhu endha veetukum theriyadhu. Ellaraiyum thiruppi anuppuranga.'],
+-    ['The API needs a PIN code, but no app knows that. Everyone gets the error 400.', 'API-ku PIN code venum, aana adhu endha app-kum theriyadhu. Ellathukum 400 nu error varudhu.']),
++    ['The board asks for a PIN code, but no home gives one. So everyone is sent away.', 'Board PIN code kekkudhu, aana yaarum adha kudukala. So ellaraiyum thiruppi anuppuranga.'],
++    ['The API needs a PIN code, but no app sends one. So every app gets the error 400.', 'API-ku PIN code venum, aana endha app-um adha anuppala. So ella app-kum 400 nu error varudhu.']),
+   some: say(
+     ['Homes that know the new way get a number. The others are still sent away.', 'Pudhu vazhi therinjavangaluku number kidaikudhu. Mathavangala innum thiruppi anuppuranga.'],
+     ['Apps that know the new way get a number. The others still get the error 400.', 'Pudhu vazhi therinja app-ku number kidaikudhu. Matha app-ku innum 400 error thaan.']),
+diff --git a/src/topics/auto-scaling/content.js b/src/topics/auto-scaling/content.js
+index 6726368..6ee9144 100644
+--- a/src/topics/auto-scaling/content.js
++++ b/src/topics/auto-scaling/content.js
+@@ -59,8 +59,8 @@ export const steps = [
+       ta: 'Neram aagiduchu, ippo konjam per thaan varanga. Yaarum wait pannala na, Rani oru artist-a veetuku anuppuvanga, apram adutha artist-a. Artist mudhalla than table la irukura kaiya mudipanga, pudhusa yaarum anga ukkara maatanga. So yaarum paadhi design-oda poga maatanga, Rani-kum selavu kammi.',
+     },
+     computer: {
+-      en: 'It is late, and only a few requests still come. When nothing waits, one server is stopped, then the next. In a good system a server first finishes the work it has begun, and it gets no new requests. This is called draining. So no answer is cut off, and the team pays less.',
+-      ta: 'Neram aagiduchu, ippo konjam request thaan varudhu. Edhuvum wait pannala na, oru server nikkum, apram adutha server. Nalla system la server mudhalla aarambicha velaiya mudikum, pudhu request edhuvum adhuku varadhu. Idhuku peru draining. So endha badhilum paadhi la nikkadhu, team-kum selavu kammi.',
++      en: 'It is late, and only a few requests still come. When nothing waits, one server is stopped, then the next. In a good system this server gets no new requests. It finishes the work it has begun, and only then it stops. This is called draining. So no answer is cut off, and the team pays less.',
++      ta: 'Neram aagiduchu, ippo konjam request thaan varudhu. Edhuvum wait pannala na, oru server nikkum, apram adutha server. Nalla system la andha server-ku pudhu request edhuvum varadhu. Aarambicha velaiya mudichitu, apram thaan adhu nikkum. Idhuku peru draining. So endha badhilum paadhi la nikkadhu, team-kum selavu kammi.',
+     },
+   },
+   {
+@@ -71,8 +71,8 @@ export const steps = [
+       ta: 'Ippo ellarum bus la varanga, ovvoru bus-ku apramum oru chinna gap. Mudhalla Rani andha gap la artists-a veetuku anuppuranga. Udane adutha bus varudhu, avangala marubadiyum koopida vendi iruku. So Rani oru sand timer vaanguranga, yaarum wait pannala na adha thiruppi vekkuranga. Ippo manal theeruradhuku munnadiye adutha bus vandhududhu, adhe artists innum inga thaan irukanga.',
+     },
+     computer: {
+-      en: 'Now requests come in waves, with short breaks between them. First, servers stop in the break and must start again for the next wave. This is called flapping. So the team changes the rule: wait a little before a server is stopped. This is often called a cooldown. Now the next wave comes before it is over, and the same servers are still running.',
+-      ta: 'Ippo request alai alaiya varudhu, naduvula chinna gap. Mudhalla andha gap la server ellam nikkudhu. Udane adutha alai varudhu, adhu ellam marubadiyum start aaganum. Idhuku peru flapping. So team rule-a maathuranga: server-a niruthuradhuku munnadi konja neram wait pannum, adhuku peru cooldown. Ippo wait mudiyuradhuku munnadiye adutha alai vandhududhu, adhe server ellam innum odudhu.',
++      en: 'Now requests come in waves, with short breaks between them. First, two of the three servers stop in the break and must start again for the next wave. This is called flapping. So the team changes the rule: wait a little before a server is stopped. This is often called a cooldown. Now the next wave comes before it is over, and the same servers are still running.',
++      ta: 'Ippo request alai alaiya varudhu, naduvula chinna gap. Mudhalla andha gap la moonu server la rendu nikkudhu. Udane adutha alai varudhu, adhu rendum marubadiyum start aaganum. Idhuku peru flapping. So team rule-a maathuranga: server-a niruthuradhuku munnadi konja neram wait pannum, adhuku peru cooldown. Ippo wait mudiyuradhuku munnadiye adutha alai vandhududhu, adhe server ellam innum odudhu.',
+     },
+   },
+   {
+diff --git a/src/topics/cache/content.js b/src/topics/cache/content.js
+index ec0b758..5d96385 100644
+--- a/src/topics/cache/content.js
++++ b/src/topics/cache/content.js
+@@ -59,11 +59,11 @@ export const steps = [
+     sim: { every: 1.4, tray: 3, ttl: 10, wants: usual, changes: { paper: T, first: 7, every: 12, fresh: 2 }, show: 'old' },
+     title: 'Every copy has a clock',
+     shop: words(
+-      'Now every copy on the tray has a small clock. When its time is over, the copy is thrown away, and a helper walks for a new one. After a change, some students still get an old paper, but only for a short time.',
+-      'Ippo tray la irukura ovvoru copy-kum oru chinna clock. Neram mudinja, andha copy-a thooki poduvanga, helper pudhusa oru copy-ku nadandhu povanga. Paper maarina apram kooda sila students-ku pazhaya paper kidaikum, aana konja neram mattum thaan.'),
++      'Now every copy on the tray has a small clock. When its time is over, the copy is thrown away. For the next student who wants it, a helper walks to get a new one. After a change, some students still get an old paper, but only for a short time.',
++      'Ippo tray la irukura ovvoru copy-kum oru chinna clock. Neram mudinja, andha copy-a thooki poduvanga. Aduththa student adha ketta, helper nadandhu poi pudhusa kondu varuvanga. Paper maarina apram kooda sila students-ku pazhaya paper kidaikum, aana konja neram mattum thaan.'),
+     computer: words(
+-      'Now every copy in the cache has a time limit. When its time is over, the copy is deleted, and the server asks the database again. This limit is called TTL, time to live. After a change, some answers are still old, but only for a short time.',
+-      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum, server marubadiyum database-a kekum. Indha limit-ku peru TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
++      'Now every copy in the cache has a time limit. When its time is over, the copy is deleted. At the next request for it, the server asks the database again. This limit is called TTL, time to live. After a change, some answers are still old, but only for a short time.',
++      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum. Aduththa thadava adhuku request vandha, server marubadiyum database-a kekum. Indha limit-ku peru TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
+   },
+   {
+     sim: { every: 1.3, tray: 3, call: true, wants: usual, changes: { paper: T, first: 8, every: 14 }, show: 'old' },
+@@ -128,8 +128,8 @@ export const moods = {
+     ['There is a newer Timetable in the office, but the tray has the old one. Nothing tells the shop. Give the copies a time limit, or let the office call.', 'Office la pudhu Timetable iruku, aana tray la pazhasu thaan iruku. Kadai-ku yaarum sollala. Copy-ku oru time limit kudu, illana office-a phone panna sollu.'],
+     ['There is a newer Timetable in the database, but the cache has the old one. Nothing tells the cache. Set a time to live, or delete the copy after a change.', 'Database la pudhu Timetable iruku, aana cache la pazhasu thaan iruku. Cache-ku yaarum sollala. Oru time to live vei, illana maarina udane copy-a delete pannu.']),
+   oldShort: say(
+-    ['The Timetable has changed, and the copy on the tray is old. When its time is over, a helper brings the new one.', 'Timetable maaridhu, tray la irukura copy pazhasu. Adhoda neram mudinja, helper pudhusa kondu varuvanga.'],
+-    ['The Timetable has changed, and the copy in the cache is old. When its time is over, the server gets the new one.', 'Timetable maaridhu, cache la irukura copy pazhasu. Adhoda neram mudinja, server pudhusa eduthukum.']),
++    ['The Timetable has changed, and the copy on the tray is old. When its time is over, the next student who asks gets the new one.', 'Timetable maaridhu, tray la irukura copy pazhasu. Adhoda neram mudinja, aduththu kekura student-ku pudhusu kidaikum.'],
++    ['The Timetable has changed, and the copy in the cache is old. When its time is over, the next request gets the new one.', 'Timetable maaridhu, cache la irukura copy pazhasu. Adhoda neram mudinja, aduththa request-ku pudhusu kidaikum.']),
+   line: say(
+     ['Some people have waited long, because a walk to the office takes time. When more papers are found on the tray, the line gets short.', 'Office ku nadandhu poitu vara neram aagum, so sila per romba neram wait pannitaanga. Tray la neraya paper kidaicha, line korayum.'],
+     ['Some requests have waited long, because the database takes time. When more answers are found in the cache, the line gets short.', 'Database-ku neram aagum, so sila request romba neram wait pannuchu. Cache la neraya badhil kidaicha, line korayum.']),
+@@ -205,6 +205,6 @@ export const quiz = [
+     q: 'An LRU cache is full and a new copy comes. Which copy goes?',
+     options: ['The one that was not used for the longest time', 'The biggest one', 'The newest one'],
+     right: 0,
+-    why: words('Step 4 shows it. The papers that are wanted again and again stay on the tray.', 'Step 4 la paathome. Thirumba thirumba kekura paper ellam tray laye irukum.'),
++    why: words('Step 4 shows it. Only the last use counts. A copy that was used often can go too, if nobody has asked for it for a long time.', 'Step 4 la paathome. Kadaisiya eppo use aachu nu mattum thaan kanakku. Munnadi adikkadi use aana copy kooda, romba nerama yaarum kekkala na poidum.'),
+   },
+ ]
+diff --git a/src/topics/cache/notes.js b/src/topics/cache/notes.js
+index 2af63a2..1149eaf 100644
+--- a/src/topics/cache/notes.js
++++ b/src/topics/cache/notes.js
+@@ -11,7 +11,7 @@ const about = {
+     ['After a change the copy is deleted. The next one who asks gets the new text.', 'Maatrathuku apram copy delete aagudhu. Aduththu kekuravangaluku pudhu text kidaikum.'],
+   ],
+   read: [
+-    ['The cache keeps the answer before it has come. So ten people who ask at the same moment wait for one trip to the database.', 'Badhil varradhuku munnadiye cache adha vechukudhu. So ore nerathula kekura pathu perum, database ku pora ore trip-kaaga wait pannuvanga.'],
++    ['The cache remembers that a trip to the database has started. So ten people who ask at the same moment wait for this one trip.', 'Database ku oru trip start aana udane, cache adha nyabagam vechukudhu. So ore nerathula kekura pathu perum, andha ore trip-kaaga wait pannuvanga.'],
+     ['The cache gets the way to the database only once, here. It does the rest by itself.', 'Database-a eppadi kekkanum nu cache-ku inga ore thadava solrom. Mathadha adhuve paathukum.'],
+     ['After a change the cache forgets its copy.', 'Maatrathuku apram cache andha copy-a marandhudum.'],
+   ],
+diff --git a/src/topics/cdn/content.js b/src/topics/cdn/content.js
+index 93ff4ec..3105f04 100644
+--- a/src/topics/cdn/content.js
++++ b/src/topics/cdn/content.js
+@@ -40,10 +40,10 @@ export const steps = [
+     title: 'The first one waits',
+     shop: words(
+       'A town shop is small. It has place for only three pages, the ones that its homes asked for last. When somebody wants a page that is not there, they must wait until the rider of the shop is back from the city. The next one who wants this page gets it at once.',
+-      'Oor kadai chinnadhu. Moonu page-ku thaan edam, kadaisiya ketta page thaan anga irukum. Illaadha page-a yaaravadhu ketta, kadai rider city la irundhu thirumbi vara varaikum wait pannanum. Adhe page-a kekura aduththa aalukku udane kidaikum.'),
++      'Oor kadai chinnadhu. Moonu page-ku thaan edam, kadaisiya ketta moonu page anga irukum. Illaadha page-a yaaravadhu ketta, kadai rider city la irundhu thirumbi vara varaikum wait pannanum. Adhe page-a kekura aduththa aalukku udane kidaikum.'),
+     computer: words(
+       'An edge server is small too. It has place for only a few files, the ones that its users asked for last. When a file is not there, this is a miss, and the user waits until the origin has answered. The next one who wants this file gets it at once. This is a hit.',
+-      'Edge server-um chinnadhu thaan. Konja file-ku thaan edam, users kadaisiya ketta file thaan anga irukum. File illana adhu miss, origin badhil thara varaikum user wait pannanum. Adhe file-a kekura aduththa user-ku udane kidaikum. Adhu hit.'),
++      'Edge server-um chinnadhu thaan. Sila file-ku thaan edam, users kadaisiya ketta sila file anga irukum. File illana adhu miss, origin badhil thara varaikum user wait pannanum. Adhe file-a kekura aduththa user-ku udane kidaikum. Adhu hit.'),
+   },
+   {
+     sim: { shops: all, wants: [N, N, L], show: 'city' },
+@@ -59,11 +59,11 @@ export const steps = [
+     sim: { shops: all, ttl: 12, changes: { page: N, first: 9, every: 18 }, show: 'old' },
+     title: 'Yesterday’s News',
+     shop: words(
+-      'In the city there is a newer News, and the number on it goes up. But the town shops do not know that. So some homes get the old one. That is why each page has a small clock. When its time is over, the shop throws the page away and gets a new one.',
+-      'City la pudhu News vandhuduchu, adhu mela irukura number yerudhu. Aana oor kadaigaluku adhu theriyaadhu. So sila veetuku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru page-kum oru chinna clock iruku. Neram mudinja, kadai andha page-a thooki potutu pudhusa kondu varum.'),
++      'In the city there is a newer News, and the number on it goes up. But the town shops do not know that. So some homes get the old one. That is why each page has a small clock. When its time is over, the shop throws the page away. For the next home that asks, it gets a new one.',
++      'City la pudhu News vandhuduchu, adhu mela irukura number yerudhu. Aana oor kadaigaluku adhu theriyaadhu. So sila veetuku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru page-kum oru chinna clock iruku. Neram mudinja, kadai andha page-a thooki podum. Aduththa veetla irundhu ketta, pudhusa kondu varum.'),
+     computer: words(
+-      'There is a newer News on the origin, and its number goes up. But the edge servers do not know that. So some users get the old one. That is why each copy has a time limit, the time to live. When it is over, the edge server asks the origin again.',
+-      'Origin la pudhu News vandhuduchu, adhoda number yerudhu. Aana edge server-ku adhu theriyaadhu. So sila users-ku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru copy-kum oru time limit iruku, peru time to live. Adhu mudinja, edge server marubadiyum origin-a kekum.'),
++      'There is a newer News on the origin, and its number goes up. But the edge servers do not know that. So some users get the old one. That is why each copy has a time limit, the time to live. When it is over, the copy is deleted. At the next request, the edge server asks the origin again.',
++      'Origin la pudhu News vandhuduchu, adhoda number yerudhu. Aana edge server-ku adhu theriyaadhu. So sila users-ku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru copy-kum oru time limit iruku, peru time to live. Adhu mudinja, copy delete aagum. Aduththa request vandha, edge server marubadiyum origin-a kekum.'),
+   },
+   {
+     sim: { shops: all, numbers: true, changes: { page: N, first: 9, every: 12 }, show: 'old' },
+@@ -148,8 +148,8 @@ export const moods = {
+     ['The city has a newer News, but a town shop still has the old one, and it does not know. Give each page a time limit, or let people ask for the number.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan, adhuku idhu theriyaadhu. Page-ku oru time limit kudu, illana number solli kekka sollu.'],
+     ['The origin has a newer News, but an edge server still has the old one, and it does not know. Set a time to live, or give every new file a new name.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan, adhuku idhu theriyaadhu. Oru time to live vei, illana ovvoru pudhu file-kum pudhu peru kudu.']),
+   oldShort: say(
+-    ['The city has a newer News, but a town shop still has the old one. When its time is over, a rider brings the new one.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan. Adhoda neram mudinja, rider pudhusa kondu varuvanga.'],
+-    ['The origin has a newer News, but an edge server still has the old one. When its time is over, it gets the new one.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan. Adhoda neram mudinja, adhu pudhusa eduthukum.']),
++    ['The city has a newer News, but a town shop still has the old one. When its time is over, the next home that asks gets the new one.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan. Adhoda neram mudinja, aduththu kekura veetuku pudhusu kidaikum.'],
++    ['The origin has a newer News, but an edge server still has the old one. When its time is over, the next user who asks gets the new one.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan. Adhoda neram mudinja, aduththu kekura user-ku pudhusu kidaikum.']),
+   good: say(
+     ['Every town has a shop, and nobody rides far. Now print a new News in the city.', 'Ella oor layum kadai iruku, yaarum dhooram pogala. Ippo city la pudhu News print pannu.'],
+     ['Every area has an edge server, and the answers come from close by. Now change the News on the origin.', 'Ella area layum edge server iruku, badhil pakkathula irundhe varudhu. Ippo origin la News-a maathu.'], true),
+diff --git a/src/topics/cdn/notes.js b/src/topics/cdn/notes.js
+index 60baa5d..84c6e65 100644
+--- a/src/topics/cdn/notes.js
++++ b/src/topics/cdn/notes.js
+@@ -83,7 +83,7 @@ export const areas = [
+             note('origin_shield_region', 'It should be near your origin, not near your users. Here it is Mumbai.', 'Idhu un origin pakkathula irukanum, users pakkathula illa. Inga Mumbai.'),
+           ]),
+           variant('book', 'The address book', [
+-            note('failure_threshold', 'After three failed checks, the edge server counts as stopped.', 'Moonu check fail aana, edge server ninnuduchu nu artham.'),
++            note('failure_threshold', 'After three failed checks in a row, the edge server counts as not healthy. The check does not say why.', 'Thodarndhu moonu check fail aana, edge server sariya illa nu eduthukum. Yen nu indha check sollaadhu.'),
+             note('ttl ', 'A phone may remember the address for 60 seconds. For that long it can still ask a stopped server.', 'Phone andha address-a 60 second nyabagam vechukalam. Avlo neram ninnupona server-a kooda kekalam.'),
+             note('latency_routing_policy', 'Each user gets the edge server with the fastest way for them.', 'Ovvoru user-kum avangaluku romba vegamaana edge server kidaikum.'),
+           ]),
+diff --git a/src/topics/client-server/content.js b/src/topics/client-server/content.js
+index c31da17..65d7f2b 100644
+--- a/src/topics/client-server/content.js
++++ b/src/topics/client-server/content.js
+@@ -24,7 +24,7 @@ export const steps = [
+     },
+     computer: {
+       en: 'Now the phone only asks, and one strong computer answers. The one who asks is called the client. The one who answers is called the server. Every phone shows the same score.',
+-      ta: 'Ippo phone kekka mattum seiyum, oru strong-ana computer badhil sollum. Kekkuradhuku peru client. Badhil solradhuku peru server. Ella phone laiyum ore score.',
++      ta: 'Ippo phone kekka mattum seiyum, oru strong-ana computer badhil sollum. Kekkura phone thaan client. Badhil solra computer thaan server. Ella phone laiyum ore score.',
+     },
+   },
+   {
+@@ -59,8 +59,8 @@ export const steps = [
+       ta: 'Table 2 la order slip la irukura vilaiya maathi ₹5 nu ezhudhitanga. Kitchen andha slip-a nambadhu. Adhoda price list-a paathu, mudiyadhu nu sollidum. Matha table-ku dosa varum.',
+     },
+     computer: {
+-      en: 'Phone 2 has a changed app. It tells the server, “The score is 500.” People can change anything on their own phone. So the server keeps the real score, checks every request and says no.',
+-      ta: 'Phone 2 la app-a maathitanga. Adhu server kitta “Score 500” nu solludhu. Avanga phone la avanga enna venalum maathalam. So server unmaiyana score-a adhu kittaye vechu, ella request-aiyum check panni, mudiyadhu nu sollum.',
++      en: 'Phone 2 has a changed app. It tells the server, “The score is 500.” People can change anything on their own phone. So the server keeps the real score and checks every request. It says no to Phone 2, and the other phones get the real score.',
++      ta: 'Phone 2 la app-a maathitanga. Adhu server kitta “Score 500” nu solludhu. Avanga phone la avanga enna venalum maathalam. So server unmaiyana score-a adhu kittaye vechu, ella request-aiyum check pannum. Phone 2-ku mattum mudiyadhu nu sollum, matha phone-ku unmaiyana score varum.',
+     },
+   },
+   {
+@@ -204,7 +204,7 @@ export const quiz = [
+     q: 'You open an app and it shows your bank balance. Who is the client?',
+     options: ['The bank’s computer', 'Your phone', 'The person at the bank'],
+     right: 1,
+-    why: { en: 'Your phone asks for the balance. The one who asks is the client.', ta: 'Un phone thaan balance-a kekkudhu. Kekkuradhu thaan client.' },
++    why: { en: 'Your phone asks for the balance. The one who asks is the client.', ta: 'Un phone thaan balance-a kekkudhu. So un phone thaan client.' },
+   },
+   {
+     q: 'Who starts the talk?',
+diff --git a/src/topics/consistent-hashing/content.js b/src/topics/consistent-hashing/content.js
+index f185e06..0bbaf8f 100644
+--- a/src/topics/consistent-hashing/content.js
++++ b/src/topics/consistent-hashing/content.js
+@@ -130,7 +130,7 @@ export const tryIt = {
+ // Beside the rule buttons, for the rule that is not a type.
+ export const countHint = {
+   shop: { en: 'The homes count the open booths: 1, 2, 3, 1, 2, 3. It is easy, until the number of booths changes.', ta: 'Thorandhiruka booth-a veedu ellam ennum: 1, 2, 3, 1, 2, 3. Booth ennikkai maarura varaikum idhu sulabam.' },
+-  computer: { en: 'The number of the key is divided by the number of servers, and the rest says which one. It is easy, until the number of servers changes.', ta: 'Key oda number-a server ennikkaiyala vagukanum, meedhi endha server nu sollum. Server ennikkai maarura varaikum idhu sulabam.' },
++  computer: { en: 'Take 1 away from the number of the key, and divide by the number of running servers. Rest 0 is the first running server, 1 is the second, and so on. It is easy, until the number of servers changes.', ta: 'Key oda number la 1-a kuraichu, odura server ennikkaiyala vagukanum. Meedhi 0 na odura mudhal server, 1 na rendavadhu, ippadiye pogum. Server ennikkai maarura varaikum idhu sulabam.' },
+ }
+ 
+ // Names of the numbers and controls. Always English. Some follow the Shop / Computer view.
+diff --git a/src/topics/database/content.js b/src/topics/database/content.js
+index a0853a4..3045807 100644
+--- a/src/topics/database/content.js
++++ b/src/topics/database/content.js
+@@ -75,8 +75,8 @@ export const steps = [
+       ta: 'Ippo ore register-a rendu tailor use pannuranga. Meena-vum Ravi-um ore kudumbam, ore nerathula varanga. Rendu perukum adhe order la innum onnu venum. Aana oru line-a ore nerathula oruthar thaan maatha mudiyum. Innoruthar wait panni, pudhu number-a paathu, adhoda onnu kootuvanga. So edhuvum tholaiyadhu.',
+     },
+     computer: {
+-      en: 'Now two programs share the database. Two requests come at the same moment. Both want one more in the same row. But the database lets only one of them change a row at a time. The other one waits, reads the new number, and adds to that. So nothing gets lost.',
+-      ta: 'Ippo ore database-a rendu program use pannudhu. Rendu request ore nerathula varudhu. Rendukum adhe row la innum onnu venum. Aana oru row-a ore nerathula onnu thaan maatha database vidum. Innonnu wait panni, pudhu number-a padichu, adhoda onnu kootum. So edhuvum tholaiyadhu.',
++      en: 'Now two programs share the database. Two requests come at the same moment. Both want to add one to Pieces in the same row. But the database lets only one of them change a row at a time. The other one waits, reads the new number, and adds to that. So nothing gets lost.',
++      ta: 'Ippo ore database-a rendu program use pannudhu. Rendu request ore nerathula varudhu. Rendum adhe row la Pieces-a onnu yetha paakudhu. Aana oru row-a ore nerathula onnu thaan maatha database vidum. Innonnu wait panni, pudhu number-a padichu, adhoda onnu kootum. So edhuvum tholaiyadhu.',
+     },
+   },
+   {
+@@ -187,8 +187,8 @@ export const recap = {
+     {
+       head: 'What you gain', tone: 'gain',
+       body: {
+-        en: 'With most databases, what is saved is still there after the power goes off. You find things fast. Wrong data is refused, and two changes at the same time do not spoil each other.',
+-        ta: 'Mukkalvaasi database la, save aanadhu power ponaalum apdiye irukum. Seekiram kandupidikalam. Thappana data ulla varaadhu, ore nerathula rendu per maathinaalum onnu innonna kedukadhu.',
++        en: 'With most databases, what is saved is still there after the power goes off. You find things fast. Data that breaks your rules is refused, and two changes at the same time do not spoil each other.',
++        ta: 'Mukkalvaasi database la, save aanadhu power ponaalum apdiye irukum. Seekiram kandupidikalam. Nee vecha rule-a meerura data ulla varaadhu, ore nerathula rendu per maathinaalum onnu innonna kedukadhu.',
+       },
+     },
+     {
+diff --git a/src/topics/frontend-backend/content.js b/src/topics/frontend-backend/content.js
+index 9b92203..0c08bac 100644
+--- a/src/topics/frontend-backend/content.js
++++ b/src/topics/frontend-backend/content.js
+@@ -138,8 +138,8 @@ export const moods = {
+     ['The front catches the missing size, and the back says no to the false “Paid”. Now switch off a check.', 'Vitu pona size-a front kandupidikudhu, poiyana “Paid”-ku back mudiyadhu nu solludhu. Ippo oru check-a off pannu.'],
+     ['The frontend catches the missing size, and the backend says no to the false “Paid”. Now switch off a check.', 'Vitu pona size-a frontend kandupidikudhu, poiyana “Paid”-ku backend mudiyadhu nu solludhu. Ippo oru check-a off pannu.'], true),
+   trips: say(
+-    ['Nothing goes wrong, but seat 2 needs two trips for one box. The back finds the mistake, only later.', 'Thappu edhuvum nadakala, aana seat 2-ku oru box-ku rendu trip aagudhu. Thappa back thaan kandupidikudhu, aana late-a.'],
+-    ['Nothing goes wrong, but phone 2 needs two requests for one order. The backend finds the mistake, only later.', 'Thappu edhuvum nadakala, aana phone 2-ku oru order-ku rendu request aagudhu. Thappa backend thaan kandupidikudhu, aana late-a.']),
++    ['The first slip of seat 2 has no size, and only the back finds that. So seat 2 needs two trips for one box.', 'Seat 2 oda mudhal slip la size illa, adha back thaan kandupidikudhu. So oru box-ku rendu trip aagudhu.'],
++    ['The first request of phone 2 has no size, and only the backend finds that. So phone 2 needs two requests for one order.', 'Phone 2 oda mudhal request la size illa, adha backend thaan kandupidikudhu. So oru order-ku rendu request aagudhu.']),
+   cheated: say(
+     ['Seat 3 gets shoes without paying, because the back room trusts every slip. The front cannot stop that.', 'Seat 3 kaasu kudukamale shoe vaangitu poranga, yen na back endha slip-aiyum nambidudhu. Adha front-ala thadukka mudiyadhu.'],
+     ['Phone 3 gets shoes without paying, because the backend trusts every request. The frontend cannot stop that.', 'Phone 3 kaasu kudukamale shoe vaangudhu, yen na backend endha request-aiyum nambidudhu. Adha frontend-ala thadukka mudiyadhu.']),
+diff --git a/src/topics/frontend-backend/notes.js b/src/topics/frontend-backend/notes.js
+index 3f295da..97ffa79 100644
+--- a/src/topics/frontend-backend/notes.js
++++ b/src/topics/frontend-backend/notes.js
+@@ -131,7 +131,7 @@ export const areas = [
+           together: { file: 'devops.nginx.together.conf', notes: [note('listen 80;', 'People knock here, and never at the program itself.', 'Makkal inga thaan thattuvanga, neradiya program kitta illa.'), note('location / {', 'One rule for everything, because one program answers everything.', 'Ellathukum ore rule, yen na ore program thaan ellathukum badhil solludhu.'), note('proxy_pass http://app:3000;', '`app` is the name of the service in the Docker Compose file.', '`app` na Docker Compose file la irukura service oda per.')] },
+           separate: { file: 'devops.nginx.separate.conf', notes: [note('root /usr/share/nginx/html;', 'The files of the frontend are here. NGINX sends them, even when the backend is off. This is step 7.', 'Frontend oda file ellam inga iruku. Backend off-a irundhaalum NGINX adha anuppum. Idhu thaan step 7.'), note('location /api/ {', 'Everything that starts with /api/ is for the backend.', '/api/ nu aarambikura ellame backend-ku thaan.'), note('proxy_pass http://backend:3000;', 'The browser sees only one address. It does not notice that there are two projects.', 'Browser-ku ore address thaan theriyum. Rendu project iruku nu adhuku theriyadhu.')] },
+           helper: { file: 'devops.nginx.helper.conf', notes: [note('location /phone/ {', 'Requests of the phone page go to the helper for phones.', 'Phone page oda request phone helper-ku pogum.'), note('location /laptop/ {', 'Requests of the laptop page go to the other helper.', 'Laptop page oda request innoru helper-ku pogum.'), note('# There is no way from outside', 'Only the helpers can reach the main backend.', 'Main backend kitta helper mattum thaan poga mudiyum.')] },
+-          rented: { file: 'devops.nginx.rented.conf', notes: [note('try_files $uri /index.html;', 'If the file is there, it is sent. If not, the page itself is sent.', 'File irundha adhu pogum. Illana page-e pogum.'), note('add_header Cache-Control no-cache;', 'After a change, people see the new page the next time they open it.', 'Oru maatham panna, adutha thadava open pannum podhu pudhu page theriyum.'), note('# No way to a backend is needed', 'There is only the frontend here. Somebody else looks after the rest.', 'Inga frontend mattum thaan iruku. Mathadha vera yaaro paathupanga.')] },
++          rented: { file: 'devops.nginx.rented.conf', notes: [note('try_files $uri /index.html;', 'If the file is there, it is sent. If not, the page itself is sent.', 'File irundha adhu pogum. Illana page-e pogum.'), note('add_header Cache-Control no-cache;', 'The browser first asks if the page has changed. So people see a new page the next time they open it.', 'Page maaridhucha nu browser mudhalla kekkum. So page maarina, adutha thadava open pannum podhu pudhusu theriyum.'), note('# No way to a backend is needed', 'There is only the frontend here. Somebody else looks after the rest.', 'Inga frontend mattum thaan iruku. Mathadha vera yaaro paathupanga.')] },
+         }),
+       },
+       {
+diff --git a/src/topics/http/content.js b/src/topics/http/content.js
+index e54bd48..4a66e7a 100644
+--- a/src/topics/http/content.js
++++ b/src/topics/http/content.js
+@@ -163,7 +163,7 @@ export const moods = {
+     ['200 OK. This order now says 5 kg. The other orders did not change.', '200 OK. Indha order la ippo 5 kg nu iruku. Matha order edhuvum maarala.'], true),
+   cancel: say(
+     ['Done. The order is out of the book. Send the same slip again and see what happens.', 'Mudinjudhu. Order book la irundhu poiduchu. Adhe slip-a marubadiyum anuppi, enna aagudhu nu paaru.'],
+-    ['204 No Content. The order is gone, so there is nothing to send back. Send the same request again and see what happens.', '204 No Content. Order poiduchu, so thiruppi anuppa onnum illa. Adhe request-a marubadiyum anuppi, enna aagudhu nu paaru.'], true),
++    ['204 No Content. The order is gone. The reply came, but it has no body. Send the same request again and see what happens.', '204 No Content. Order poiduchu. Response vandhuduchu, aana adhula body illa. Adhe request-a marubadiyum anuppi, enna aagudhu nu paaru.'], true),
+   missing: say(
+     ['This order number is not in the book. The mistake is on your slip.', 'Indha order number book la illa. Thappu un slip la thaan iruku.'],
+     ['404 Not Found. There is no order with this number. The mistake is in your request.', '404 Not Found. Indha number la order-e illa. Thappu un request la thaan iruku.']),
+diff --git a/src/topics/http/types.js b/src/topics/http/types.js
+index 82d7ab6..d7d6c06 100644
+--- a/src/topics/http/types.js
++++ b/src/topics/http/types.js
+@@ -125,7 +125,7 @@ export const typeGroups = [
+         },
+         gain: {
+           shop: { en: 'You can send the same slip two times, and the book looks the same as after one.', ta: 'Adhe slip-a rendu thadava anuppinalum, oru thadava anuppina madhiriye thaan book irukum.' },
+-          computer: { en: 'You can send it again without fear. The result is the same as after one time. This is called idempotent.', ta: 'Bayapadama marubadiyum anuppalam. Oru thadava anuppina adhe result thaan. Idhuku peru idempotent.' },
++          computer: { en: 'You can send it again without fear. The order looks the same as after one time. This is called idempotent.', ta: 'Bayapadama marubadiyum anuppalam. Oru thadava anuppina madhiriye thaan order irukum. Idhuku peru idempotent.' },
+         },
+         cost: {
+           shop: { en: 'You must write everything, even the lines that stay the same.', ta: 'Maaradha line kooda serthu, ellathaiyum ezhudhanum.' },
+@@ -207,7 +207,7 @@ export const typeGroups = [
+         },
+         gain: {
+           shop: { en: 'The book stays clean. A second slip for the same order does no more harm.', ta: 'Book clean-a irukum. Adhe order-ku rendavadhu slip vandhalum onnum aagadhu.' },
+-          computer: { en: 'Old things go away. Sending it again does no more harm: it is already gone.', ta: 'Pazhasu ellam poidum. Marubadiyum anuppinalum onnum aagadhu, adhu munnadiye poiduchu.' },
++          computer: { en: 'Only this one order goes away. Sending it again does no more harm: it is already gone, so the answer can be 404.', ta: 'Indha oru order mattum thaan poidum. Marubadiyum anuppinalum onnum aagadhu: adhu munnadiye poiduchu, so badhil 404 varalam.' },
+         },
+         cost: {
+           shop: { en: 'What is gone is gone. Check the number before you send the slip.', ta: 'Ponadhu ponadhu thaan. Slip anuppuradhuku munnadi number-a check pannu.' },
+diff --git a/src/topics/index/notes.js b/src/topics/index/notes.js
+index a1c5f2c..73f1bc0 100644
+--- a/src/topics/index/notes.js
++++ b/src/topics/index/notes.js
+@@ -12,7 +12,7 @@ const wanted = {
+   sorted: { line: '{ from: 40, to: 60 }', en: 'We want all books from ₹40 to ₹60.', ta: '₹40 la irundhu ₹60 varaikum irukura book ellam venum.' },
+   hash: { line: "{ title: 'Kite' }", en: 'We know the full title, so we want exactly this one.', ta: 'Mulu title theriyum, so correct-a adhu mattum venum.' },
+   words: { line: "{ word: 'rain' }", en: 'We know only one word from the story.', ta: 'Kadhai la irundhu oru vaarthai mattum thaan theriyum.' },
+-  clustered: { line: "{ first: 'F', before: 'K' }", en: 'We want all titles from F to J. That is everything before K.', ta: 'F la irundhu J varaikum irukura title venum. Adhavadhu K-ku munnadi irukura ellam.' },
++  clustered: { line: "{ first: 'F', before: 'K' }", en: 'We want the titles that start with F, G, H, I or J. The list starts at F and stops before K.', ta: 'F, G, H, I, J la aarambikura title venum. List F la aarambichu, K-ku munnadi ninnudum.' },
+   composite: { line: "{ writer: 'Meena', upto: 80 }", en: 'We ask for two things together: the writer, and the highest price.', ta: 'Rendu vishayam onna kekkarom: writer, apram evlo vilai varaikum nu.' },
+   covering: { line: "{ title: 'Kite' }", en: 'We show only the title and the price. So the index alone can answer this.', ta: 'Title-um price-um mattum thaan kaaturom. So index mattume badhil solla mudiyum.' },
+ }
+@@ -26,7 +26,7 @@ const fits = {
+   sorted: { line: 'WHERE price BETWEEN $1 AND $2', en: 'All prices between two values. The index has the prices in order, so it reads one short piece.', ta: 'Rendu value-ku naduvula irukura price ellam. Index la price order la iruku, so oru chinna part-a mattum padikum.' },
+   hash: { line: 'WHERE title = $1', en: 'Only “is equal to” can use a hash index. With “bigger than” it would not help.', ta: '“Is equal to” mattum thaan hash index-a use pannum. “Bigger than” na adhu udhavadhu.' },
+   words: { line: "to_tsvector('english', text) @@", en: 'This cuts the text into words and looks for ours. It must be written just like in the index.', ta: 'Idhu text-a vaarthai vaarthai-a pirichu, namma vaarthai-a thedum. Index la ezhudhuna maariye inga-yum ezhudhanum.' },
+-  clustered: { line: 'WHERE title >= $1 AND title < $2', en: 'From one letter up to another. These rows lie close together, so few pages are read.', ta: 'Oru letter la irundhu innoru letter varaikum. Indha row ellam pakkathula iruku, so konja page thaan padikum.' },
++  clustered: { line: 'WHERE title >= $1 AND title < $2', en: 'From one letter up to another. With < the second letter, K, stays out. These rows lie close together, so few pages are read.', ta: 'Oru letter la irundhu innoru letter varaikum. < potta, rendavadhu letter K seraadhu. Indha row ellam pakkathula iruku, so konja page thaan padikum.' },
+   composite: { line: 'WHERE writer = $1 AND price <= $2', en: 'The writer comes first, as in the index. Without the writer, the index would help little or not at all.', ta: 'Index la irukura maari writer thaan mudhalla. Writer illana, index romba kammiya thaan udhavum, illana udhavave udhavadhu.' },
+   covering: { line: 'SELECT title, price FROM books', en: 'Only two columns, and the index has both. If we wrote SELECT *, the database would read the table too.', ta: 'Rendu column thaan, rendume index la iruku. SELECT * nu ezhudhuna, database table-aiyum padikanum.' },
+ }
+@@ -106,7 +106,7 @@ export const areas = [
+       {
+         name: 'Docker Compose', file: 'devops.compose.yaml', comment: '#',
+         notes: [
+-          { line: '- log_min_duration_statement=500', en: 'Every query that takes longer than half a second is written down. This is how you find out where an index is missing.', ta: 'Arai second-ku mela aagura ella query-um ezhudhi vekkapadum. Enga index illa nu ippadi thaan kandupidikuradhu.' },
++          { line: '- log_min_duration_statement=500', en: 'Every query that takes half a second or longer is written down. Look at these first, and then check if an index would help.', ta: 'Arai second, illana adhuku mela aagura ella query-um ezhudhi vekkapadum. Mudhalla idha paaru, apram index udhavuma nu check pannu.' },
+           { line: '- auto_explain.log_min_duration=500', en: 'For these slow queries, the plan is written down too. There you see if the whole table was read.', ta: 'Indha slow query-ku plan-um ezhudhi vekkapadum. Mulu table-aiyum padichudha nu anga theriyum.' },
+           { line: 'POSTGRES_PASSWORD_FILE', en: 'The password is in its own file, and that file is never saved with the code.', ta: 'Password thaniya oru file la iruku. Andha file code kooda save aagadhu.' },
+         ],
+diff --git a/src/topics/ip-dns/content.js b/src/topics/ip-dns/content.js
+index b17849e..5c3ad82 100644
+--- a/src/topics/ip-dns/content.js
++++ b/src/topics/ip-dns/content.js
+@@ -74,8 +74,8 @@ export const steps = [
+       ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichitu marubadiyum kekkuranga, yaen na kadai edam maaralam.',
+     },
+     computer: {
+-      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. Then DNS asks again.',
+-      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram DNS marubadiyum kekkum.',
++      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. After that, DNS must ask again for the next phone.',
++      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram, adutha phone-kaaga DNS marubadiyum kekkum.',
+     },
+   },
+   {
+@@ -96,7 +96,7 @@ export const steps = [
+     title: 'You use this every day',
+     shop: {
+       en: 'It is Diwali, and people want cakes, books and flowers. Nobody knows a single door number. Each person says a name, the desk gives the number, and each one reaches the right shop.',
+-      ta: 'Diwali vandhachu. Cake, book, poo ellam venum. Yaarukum oru door number kooda theriyadhu. Avanga per-a mattum solluranga, desk la number solluranga, ellarum correct-ana kadai-ku poranga.',
++      ta: 'Diwali vandhachu. Cake, book, poo ellam venum. Yaarukum oru door number kooda theriyadhu. Avanga kadai per-a mattum solluranga, desk la number solluranga, ellarum correct-ana kadai-ku poranga.',
+     },
+     computer: {
+       en: 'You type or tap only a name, and DNS finds the number for you before the page opens. It is like the contact list in your phone. You tap “Amma”, and the phone knows which number to call.',
+@@ -109,12 +109,12 @@ export const tryIt = {
+   sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 20, board: 'note', every: 1.8 },
+   title: 'Now it is your turn',
+   shop: {
+-    en: 'Move the shop to the other door and watch the notebook. Close the desk. Then let the homes use the number they saved last week, Door 24, and try both again.',
+-    ta: 'Kadai-a innoru door-ku maathi, notebook-a gavani. Desk-a close pannu. Apram pona vaaram save panna number, Door 24, adha use panna sollu. Rendaiyum marubadiyum try pannu.',
++    en: 'Move the shop to the other door and watch the notebook. Close the desk. Then tap “A saved number”. Now the homes use Door 24, which they saved last week. Try both again.',
++    ta: 'Kadai-a innoru door-ku maathi, notebook-a gavani. Desk-a close pannu. Apram “A saved number” tap pannu. Ippo pona vaaram save panna Door 24-ku thaan ellarum povanga. Rendaiyum marubadiyum try pannu.',
+   },
+   computer: {
+-    en: 'Move the website to the other server and watch the cache. Turn DNS off. Then let the phones use the number they saved last week, 203.0.113.24, and try both again.',
+-    ta: 'Website-a innoru server-ku maathi, cache-a gavani. DNS-a off pannu. Apram pona vaaram save panna number, 203.0.113.24, adha phone-a use panna sollu. Rendaiyum marubadiyum try pannu.',
++    en: 'Move the website to the other server and watch the cache. Turn DNS off. Then tap “A saved number”. Now the phones use 203.0.113.24, which they saved last week. Try both again.',
++    ta: 'Website-a innoru server-ku maathi, cache-a gavani. DNS-a off pannu. Apram “A saved number” tap pannu. Ippo phone ellam pona vaaram save panna 203.0.113.24-a use pannum. Rendaiyum marubadiyum try pannu.',
+   },
+ }
+ 
+@@ -138,7 +138,7 @@ export const labels = {
+ const say = (shop, computer, ok) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
+ export const moods = {
+   good: say(
+-    ['The homes say the name, and the desk finds the right door.', 'Veetla irundhu per-a solluranga, desk la correct-ana door-a kandupidikuranga.'],
++    ['The homes say the name, and the desk finds the right door.', 'Veetla irundhu kadai per-a solluranga, desk la correct-ana door-a kandupidikuranga.'],
+     ['The phones send the name, and DNS finds the right number.', 'Phone per-a anuppudhu, DNS correct-ana number-a kandupidikudhu.'], true),
+   number: say(
+     ['The homes use the saved number, Door 24. It works as long as the shop stays there.', 'Save panna number, Door 24, adha use pannuranga. Kadai anga irukura varaikum idhu work aagum.'],
+diff --git a/src/topics/ip-dns/types.js b/src/topics/ip-dns/types.js
+index abe2a56..607a58e 100644
+--- a/src/topics/ip-dns/types.js
++++ b/src/topics/ip-dns/types.js
+@@ -222,7 +222,7 @@ export const typeGroups = [
+         },
+         cost: {
+           shop: { en: 'There are not enough numbers, so many people must share one door.', ta: 'Number pathadhu, so niraya per ore door-a share pannikanum.' },
+-          computer: { en: 'There are not enough numbers. So all the machines in a house often share one. This is called NAT.', ta: 'Number pathadhu. So oru veetla irukura ella machine-um perumbaalum onna share pannikum. Adhu peru NAT.' },
++          computer: { en: 'There are not enough numbers. Each machine in a house has its own private number. But on the internet, the router often uses one public number for all of them. This is called NAT.', ta: 'Number pathadhu. Veetla ovvoru machine-kum thani private number iruku. Aana internet-ku pogum bodhu, router perumbaalum ellathukum ore public number-a use pannum. Adhu peru NAT.' },
+         },
+         when: {
+           shop: { en: 'Everybody must be able to read it, also the old people.', ta: 'Ellaralaiyum padika mudiyanum, periyavangalum kooda na.' },
+diff --git a/src/topics/latency/content.js b/src/topics/latency/content.js
+index a08bc9a..46c30ae 100644
+--- a/src/topics/latency/content.js
++++ b/src/topics/latency/content.js
+@@ -75,8 +75,8 @@ export const steps = [
+       ta: 'Mukkavaasi sattai seekiram thirumbi varudhu. Aana Home 3 la irundhu pattu pudavai varudhu, onnu onna. Pattu na mella, jaakiradhaiya iron pannanum. Average time paatha nalla thaan iruku. Home 3 ovvoru thadavaiyum romba neram wait pannuradhu, slowest-a paatha thaan theriyum.',
+     },
+     computer: {
+-      en: 'Most requests are quick. But Phone 3 asks for a big report each time, and that is slow work. The average still looks good, but Phone 3 waits long every time. So teams also look at p95. It is a time that 95 of 100 requests do not go over. The last five can take longer.',
+-      ta: 'Mukkavaasi request seekiram mudiyudhu. Aana Phone 3 ovvoru thadavaiyum oru periya report kekkudhu, adhu mella thaan mudiyum. Average paatha nalla iruku, aana Phone 3 eppavum romba neram wait pannudhu. Adhanala team ellam p95-um paapanga. 100 request la 95 andha nerathuku ulla mudinjudum. Meedhi anju innum neram edukalam.',
++      en: 'Most requests are quick. But Phone 3 asks for a big report each time, and that is slow work. The average still looks good. But Slowest shows that Phone 3 waits long every time. Teams also look at p95. It is a time that 95 of 100 requests do not go over. The last five can take longer.',
++      ta: 'Mukkavaasi request seekiram mudiyudhu. Aana Phone 3 ovvoru thadavaiyum oru periya report kekkudhu, adhu mella thaan mudiyum. Average paatha nalla iruku. Aana Phone 3 eppavum romba neram wait pannudhu nu Slowest kaatudhu. Team ellam p95-um paapanga. Adhu oru neram: 100 request la 95 adhuku ulla mudinjudum. Meedhi anju innum neram edukalam.',
+     },
+   },
+   {
+diff --git a/src/topics/load-balancer/content.js b/src/topics/load-balancer/content.js
+index 0846d41..468850e 100644
+--- a/src/topics/load-balancer/content.js
++++ b/src/topics/load-balancer/content.js
+@@ -157,8 +157,8 @@ export const moods = {
+     ['All good. Everyone is served quickly.', 'Ellam super. Ellarum fast-a mudichutu poranga.'],
+     ['All good. Every request gets a quick answer.', 'Ellam super. Ella request-kum badhil fast-a varudhu.'], true),
+   handled: say(
+-    ['Not every counter is open, but the open ones are managing the work.', 'Ella counter-um open-a illa, aana open-a irukuradhu samaalikudhu.'],
+-    ['Not every server is running, but the running ones are managing the work.', 'Ella server-um odala, aana odura server samaalikudhu.'], true),
++    ['Not every counter is open, but the open ones are managing the work.', 'Oru counter-aavadhu close, aana open-a irukuradhu samaalikudhu.'],
++    ['Not every server is running, but the running ones are managing the work.', 'Oru server-aavadhu ninnuruku, aana odura server samaalikudhu.'], true),
+   catchingUp: say(
+     ['There is a line now, but the counters can manage it.', 'Ippo line iruku, aana counters adha samaalichidum.'],
+     ['Some requests are waiting now, but the servers can manage them.', 'Ippo sila request wait pannudhu, aana servers adha samaalichidum.'], true),
+diff --git a/src/topics/load-balancer/notes.js b/src/topics/load-balancer/notes.js
+index 6342af4..c81ec09 100644
+--- a/src/topics/load-balancer/notes.js
++++ b/src/topics/load-balancer/notes.js
+@@ -95,7 +95,7 @@ export const areas = [
+           {
+             id: 'same', name: 'Same person, same counter', file: 'devops.nginx.same.conf',
+             notes: [
+-              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and always picks the same server for it.', ta: 'User oda internet address-a paathu, NGINX eppovum adhe server-ku anuppum.' },
++              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and picks a server from it. The same address goes to the same server, as long as that server works.', ta: 'User oda internet address-a paathu, NGINX oru server-a select pannum. Andha server odura varaikum, adhe address adhe server-ku pogum.' },
+               { line: 'server 10.0.0.11:3000', en: 'If one of these stops, its users move to another server. What that server remembered does not move.', ta: 'Idhula onnu ninna, adhoda users vera server-ku poiduvanga. Aana adhu nyabagam vechadhu kooda varadhu.' },
+               { line: 'proxy_pass', en: 'This is the helper at the door. It passes each request to one server in the list.', ta: 'Idhu thaan vaasal la nikkura helper. Ovvoru request-aiyum list la irukura oru server-ku anuppum.' },
+             ],
+diff --git a/src/topics/message-queue/content.js b/src/topics/message-queue/content.js
+index 1a412d3..703b833 100644
+--- a/src/topics/message-queue/content.js
++++ b/src/topics/message-queue/content.js
+@@ -80,11 +80,11 @@ export const steps = [
+     title: 'The slip stays until the photo is ready',
+     shop: {
+       en: 'Now the slip stays in the tray, with a clip on it. The clip says, “Somebody works on this.” Only when the photo is ready, the slip goes away. If a worker goes home, the clip comes off after a short time, and the slip gets printed after all.',
+-      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, andha slip-um kandippa print aagidum.',
++      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, apram andha slip-um print aagidum.',
+     },
+     computer: {
+-      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and the message gets done after all.',
+-      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, andha message-um kandippa mudinjidum.',
++      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and a worker can try the message again.',
++      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, apram oru worker andha message-a marubadi try pannalam.',
+     },
+   },
+   {
+@@ -237,7 +237,7 @@ export const quiz = [
+     q: 'When should a message go away from the queue?',
+     options: ['When the work is done and the worker sends the ack', 'As soon as a worker takes it', 'After one minute'],
+     right: 0,
+-    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. With the ack, somebody else can do it.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack iruntha, innoruthar adha seiyalam.' },
++    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. If the queue waits for the ack, the message is still there, and another worker can try.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack varra varaikum queue adha vechirundha, innoru worker try pannalam.' },
+   },
+   {
+     q: 'What is a dead letter queue for?',
+diff --git a/src/topics/message-queue/notes.js b/src/topics/message-queue/notes.js
+index 1c26698..2e11e81 100644
+--- a/src/topics/message-queue/notes.js
++++ b/src/topics/message-queue/notes.js
+@@ -34,7 +34,7 @@ export const areas = [
+         notes: [
+           note("this.http.post('/orders'", 'Send the booking to our web server. With “response” we also see the status number.', 'Booking-a namma web server-ku anuppu. “response” potta status number-um theriyum.'),
+           note('answer.status === 202', 'The number 202 means “accepted”. The ticket is not ready yet, and the page says so.', '202 na “accepted”. Ticket innum ready aagala, page adha solludhu.'),
+-          note('error: ()', 'If even the web server gives no good answer, the booking is not in the queue. Then people must try again.', 'Web server-e nalla badhil kudukala na, booking queue la illa. Appo marubadi try pannanum.'),
++          note('error: ()', 'No good answer does not always mean no booking. Maybe it is in the queue, and only the answer got lost. So people should check for it before they book again.', 'Nalla badhil varala na, booking aagala nu uruthiya solla mudiyadhu. Adhu queue la irundhu, badhil mattum tholanjirukalam. So marubadi book pannura munnadi booking iruka nu paakanum.'),
+         ],
+       },
+     ],
+diff --git a/src/topics/object-storage/content.js b/src/topics/object-storage/content.js
+index a36e897..fbb81cf 100644
+--- a/src/topics/object-storage/content.js
++++ b/src/topics/object-storage/content.js
+@@ -207,7 +207,7 @@ export const recap = {
+       head: 'What it costs', tone: 'cost',
+       body: {
+         en: 'For a small change you send the whole thing again. You can find it only by its name, so the names must be kept somewhere. It is slower than a disk in your own server. You also pay for the data that goes out to the phones. And if you set the rights wrong, strangers can see your files.',
+-        ta: 'Chinna maatrathukum muzhusaiyum marubadi anuppanum. Peru vechu thaan kandupidika mudiyum, so andha pera engayavadhu vekkanum. Un server kulla irukura disk-a vida slow. Phone-ku veliya pora data-kum kaasu kattanum. Yaar paakalam nu thappa set panna, theriyaadhavanga kooda un file-a paakalam.',
++        ta: 'Chinna maatrathukum muzhusaiyum marubadi anuppanum. Peru vechu thaan kandupidika mudiyum, so andha pera engayavadhu vekkanum. Un server kulla irukura disk-a vida slow. Storage la irundhu phone-ku pora data-kum kaasu kattanum. Yaar paakalam nu thappa set panna, theriyaadhavanga kooda un file-a paakalam.',
+       },
+     },
+     {
+diff --git a/src/topics/object-storage/types.js b/src/topics/object-storage/types.js
+index 5b6080e..6d65d4e 100644
+--- a/src/topics/object-storage/types.js
++++ b/src/topics/object-storage/types.js
+@@ -255,19 +255,19 @@ export const typeGroups = [
+         bad: {
+           sim: { place: 'store', scene: 'hall', rule: true, still: true, first: 40, loop: 36, start: [...[0, 0].map((age, i) => ({ id: 39 - i, level: 0, age })), ...[2, 4, 6, 8, 10].map((age, i) => ({ id: 37 - i, level: 1, age })), ...Array.from({ length: 12 }, (_, i) => ({ id: 32 - i, level: 2, age: 24 + i }))], script: Array.from({ length: 28 }, (_, i) => [0.2 + i * 1.2, 2, 'copy', 0, i % 3 === 2 ? { id: 38 + (i % 2) } : { id: 32 - (i * 5) % 12, look: i % 2 ? 'grandma' : 'grandpa' }]) },
+           shop: words(
+-            'It is Grandparents’ Day, and many families want paintings that are two years old. But this rule looks only at the age. It has brought them all down to the cellar, and nobody can get one today. Those families go home with nothing. Only people who want a new painting get a copy.',
+-            'Inniku thatha paatti dhinam. Neraya family-ku rendu varusham pazhaya padam venum. Aana indha rule vayasa mattum thaan paakum. Adhu ellathaiyum cellar-ku kondu poiduchu, inniku adha yaaralaiyum edukka mudiyadhu. Andha family ellam verum kaiyoda poranga. Pudhu padam kekuravangaluku mattum copy kidaikudhu.'),
++            'It is Grandparents’ Day, and many families want paintings that are two years old. But this rule looks only at how old a painting is. It has brought them all down to the cellar, and nobody can get one today. Those families go home with nothing. Only people who want a new painting get a copy.',
++            'Inniku thatha paatti dhinam. Neraya family-ku rendu varusham pazhaya padam venum. Aana padam evlo pazhasu nu mattum thaan indha rule paakum. Adhu ellathaiyum cellar-ku kondu poiduchu, inniku adha yaaralaiyum edukka mudiyadhu. Andha family ellam verum kaiyoda poranga. Pudhu padam kekuravangaluku mattum copy kidaikudhu.'),
+           computer: words(
+-            'It is Grandparents’ Day, and many families open photos that are two years old. But this rule looks only at the age. It has moved them all to the archive, and nobody can get one today. Those requests fail. Only requests for new photos get an answer.',
+-            'Inniku thatha paatti dhinam. Neraya family rendu varusham pazhaya photo-va open pannuranga. Aana indha rule vayasa mattum thaan paakum. Adhu ellathaiyum archive-ku maathiduchu, inniku adha yaaralaiyum edukka mudiyadhu. Andha request ellam fail aagudhu. Pudhu photo-ku vara request-ku mattum badhil kidaikudhu.'),
++            'It is Grandparents’ Day, and many families open photos that are two years old. But this rule looks only at how long ago a photo was saved. It has moved them all to the archive, and nobody can get one today. Those requests fail. Only requests for new photos get an answer.',
++            'Inniku thatha paatti dhinam. Neraya family rendu varusham pazhaya photo-va open pannuranga. Aana photo save panni evlo naal aachu nu mattum thaan indha rule paakum. Adhu ellathaiyum archive-ku maathiduchu, inniku adha yaaralaiyum edukka mudiyadhu. Andha request ellam fail aagudhu. Pudhu photo-ku vara request-ku mattum badhil kidaikudhu.'),
+         },
+         gain: {
+           shop: words('You say the rule once. After that, old paintings cost less and less, and nobody has to think of them.', 'Rule-a oru thadava sonna podhum. Apram pazhaya padathuku selavu koranjutte varum, yaarum adha pathi yosika vendam.'),
+           computer: words('You set the rule once. After that, old files cost less and less. A rule can also delete files that nobody needs any more.', 'Rule-a oru thadava set panna podhum. Apram pazhaya file-ku selavu koranjutte varum. Yaarukum thevai illadha file-a delete pannavum rule podalam.'),
+         },
+         cost: {
+-          shop: words('A rule that looks only at the age does not know what people love.', 'Vayasa mattum paakura rule-ku, makkaluku edhu pidikum nu theriyadhu.'),
+-          computer: words('A rule that looks only at the age does not know what people still open. Some tools can look at the last use instead, often for a small extra fee.', 'Vayasa mattum paakura rule-ku, edha innum open pannuranga nu theriyadhu. Sila tool kadaisiya eppo use pannanga nu paakum, adhuku konjam extra selavu aagalam.'),
++          shop: words('A rule that looks only at the age does not know what people love.', 'Evlo pazhasu nu mattum paakura rule-ku, makkaluku edhu pidikum nu theriyadhu.'),
++          computer: words('A rule that looks only at the age does not know what people still open. Some tools can look at the last use instead, often for a small extra fee.', 'Evlo pazhasu nu mattum paakura rule-ku, edha innum open pannuranga nu theriyadhu. Sila tool kadaisiya eppo use pannanga nu paakum, adhuku konjam extra selavu aagalam.'),
+         },
+         when: {
+           shop: words('Things are wanted when they are new, and then less and less.', 'Pudhusa irukum bodhu kepanga, apram koranjutte varum na.'),
+diff --git a/src/topics/polling-websockets/content.js b/src/topics/polling-websockets/content.js
+index 20198d3..99b2e3c 100644
+--- a/src/topics/polling-websockets/content.js
++++ b/src/topics/polling-websockets/content.js
+@@ -245,6 +245,6 @@ export const quiz = [
+     q: 'An open connection breaks for a few seconds. What must a good chat app do?',
+     options: ['Nothing, messages can never be lost', 'Send each message ten times', 'Connect again and ask for what it missed'],
+     right: 2,
+-    why: { en: 'A message that is sent into a broken connection is lost. A browser does not open a WebSocket again by itself.', ta: 'Odanja connection la anuppuna message poiduchu. Browser adhuva WebSocket-a marubadi open pannadhu.' },
++    why: { en: 'A message that is sent into a broken connection is lost. A browser does not open a WebSocket again by itself.', ta: 'Odanja connection la anuppuna message tholanjudum, andha pakkam varadhu. Browser adhuva WebSocket-a marubadi open pannadhu.' },
+   },
+ ]
+diff --git a/src/topics/polling-websockets/notes.js b/src/topics/polling-websockets/notes.js
+index df6d7d3..aaa1c18 100644
+--- a/src/topics/polling-websockets/notes.js
++++ b/src/topics/polling-websockets/notes.js
+@@ -99,7 +99,7 @@ export const areas = [
+         variants: variants({
+           poll: ['devops.nginx.poll.conf', ['limit_req_zone', 'This stops the busy phone of step 3. One internet address can ask only 2 times in a second.', 'Step 3 la phone nikkaama adichadhu illa, adha idhu thadukum. Oru internet address oru second-ku 2 thadava thaan kekkalam.'], ['burst=10', 'If a few apps in one house ask at the same moment, that is fine. Only when far too many come, the rest are stopped.', 'Ore veetla konjam app ore nerathula ketta paravala. Alavuku meeri neraya vandha mattum thaan niruthum.'], ['limit_req_status 429', '429 is the normal number for “too many questions”. The page can then rest a little longer.', '“Romba neraya kelvi” nu solra number 429. Page appo konjam adhigama rest edukalam.']],
+           long: ['devops.nginx.long.conf', ['limit_conn_zone', 'Each waiting request takes a place, as in step 7. So we count the lines of each internet address.', 'Step 7 maari, wait pannura ovvoru request-um oru edatha pudikum. So ovvoru internet address oda line-aiyum ennurom.'], ['limit_conn lines 20', 'More than 20 at the same time are refused. So one visitor cannot take all the places.', 'Ore nerathula 20 ku mela na ulla vidadhu. So oruthare ella edathaiyum edukka mudiyadhu.'], ['proxy_read_timeout 40s', 'This must be longer than the 25 quiet seconds of the shop. If not, NGINX hangs up just before the answer.', 'Kadai amaidhiya irukura 25 second-a vida idhu adhigama irukanum. Illana badhil varradhuku munnadiye NGINX cut pannidum.']],
+-          sse: ['devops.nginx.sse.conf', ['proxy_buffering off', 'NGINX normally collects a part of the answer before it passes it on. Here, that would hold back the news.', 'NGINX saadhaarana-ma badhil-a konjam sethu vechu thaan anuppum. Inga adhu news-a niruthi vechidum.'], ['proxy_read_timeout 1h', 'Without this line, NGINX hangs up after 60 quiet seconds. The browser would connect again, but that is work for nothing.', 'Indha line illa na, 60 second amaidhiya irundha NGINX cut pannidum. Browser marubadi connect pannum, aana adhu veen velai.'], ['proxy_cache off', 'Off is the normal value. We still write it, so that a copy setting for the whole site can never catch these live lines.', 'Off thaan saadhaarana value. Aanalum ezhudhurom, yen na mulu site-ku copy setting pota kooda, indha live line-a adhu thoda koodadhu.']],
++          sse: ['devops.nginx.sse.conf', ['proxy_buffering off', 'NGINX normally collects a part of the answer before it passes it on. Here, that would make the news late, so we switch it off.', 'NGINX saadhaarana-ma badhil-a konjam sethu vechu thaan anuppum. Inga adhanaala news late aagum, so adha off pannurom.'], ['proxy_read_timeout 1h', 'Without this line, NGINX hangs up after 60 quiet seconds. The browser would connect again, but that is work for nothing.', 'Indha line illa na, 60 second amaidhiya irundha NGINX cut pannidum. Browser marubadi connect pannum, aana adhu veen velai.'], ['proxy_cache off', 'Off is the normal value. We still write it, so that a copy setting for the whole site can never catch these live lines.', 'Off thaan saadhaarana value. Aanalum ezhudhurom, yen na mulu site-ku copy setting pota kooda, indha live line-a adhu thoda koodadhu.']],
+           ws: ['devops.nginx.ws.conf', ['proxy_http_version 1.1', 'This way of opening a WebSocket belongs to HTTP/1.1. Older versions of NGINX speak 1.0 to the shop, so we say it clearly.', 'WebSocket-a ippadi open panradhu HTTP/1.1 la irukura vazhi. Pazhaya NGINX kadai kitta 1.0 la pesum, so thelivaa solrom.'], ['proxy_set_header Upgrade', 'The page asks to change the request into an open line. NGINX must pass this wish on to the shop.', 'Request-a open line-a maatha page kekkudhu. Adha NGINX kadai kitta sollanum.'], ['proxy_read_timeout 1h', 'A quiet chat is still a chat. Without this line, NGINX hangs up after 60 seconds without a word from the shop.', 'Chat amaidhiya irundhalum adhu chat thaan. Indha line illa na, kadai 60 second pesala na NGINX cut pannidum.']],
+         }),
+       },
+diff --git a/src/topics/polling-websockets/types.js b/src/topics/polling-websockets/types.js
+index 5fb8420..5160a83 100644
+--- a/src/topics/polling-websockets/types.js
++++ b/src/topics/polling-websockets/types.js
+@@ -112,8 +112,8 @@ export const typeGroups = [
+         bad: {
+           sim: { how: 'open', fix: 1.6, cut: 8, homes: [{}, {}] },
+           ...both(
+-            ['The line breaks now and then, and nobody notices it at first. What the mechanic says into a dead line is lost. After a while the home notices the silence, and must call again.', 'Line appappo cut aagudhu, mudhal-la yaarukum theriyala. Mechanic cut aana line la sollura news poiduchu, yaarukum kekkala. Konja neram kazhichu thaan veetla kavanichu, marubadi call pannuranga.'],
+-            ['The connection breaks now and then, and nobody notices it at first. What the server sends into a broken connection is lost. After a while the app notices the silence, and must connect again.', 'Connection appappo odayudhu, mudhal-la yaarukum theriyala. Odanja connection la server anuppura news poiduchu, varadhu. Konja neram kazhichu thaan app kavanichu, marubadi connect pannudhu.']),
++            ['The line breaks now and then, and nobody notices it at first. What the mechanic says into a dead line is lost. After a while the home notices the silence, and must call again.', 'Line appappo cut aagudhu, mudhal-la yaarukum theriyala. Mechanic cut aana line la sonna news tholanju poiduchu, yaarukum kekkala. Konja neram kazhichu thaan veetla kavanichu, marubadi call pannuranga.'],
++            ['The connection breaks now and then, and nobody notices it at first. What the server sends into a broken connection is lost. After a while the app notices the silence, and must connect again.', 'Connection appappo odayudhu, mudhal-la yaarukum theriyala. Odanja connection la server anuppuna news tholanju poiduchu, app-ku varala. Konja neram kazhichu thaan app kavanichu, marubadi connect pannudhu.']),
+         },
+         gain: both(
+           ['Both sides can speak at any moment, and no time goes into new calls.', 'Rendu pakkamum eppo venalum pesalam, pudhu call pannura neram michcham.'],
+diff --git a/src/topics/pub-sub/content.js b/src/topics/pub-sub/content.js
+index 8200c57..97ef02a 100644
+--- a/src/topics/pub-sub/content.js
++++ b/src/topics/pub-sub/content.js
+@@ -148,11 +148,11 @@ export const moods = {
+     ['Nobody is in home 2, and the shop does not keep copies. Each copy for home 2 is lost. Turn on the boxes.', 'Home 2 la yaarum illa, kadai copy-a eduthu vekala. Home 2-ku pogura ovvoru copy-um poidum. Box-a on pannu.'],
+     ['Stock is down, and the broker does not keep copies. Each copy for Stock is lost. Turn on the waiting lines.', 'Stock down, broker copy-a eduthu vekala. Stock-ku pogura ovvoru copy-um poidum. Waiting line-a on pannu.']),
+   kept: say(
+-    ['Nobody is in home 2. The shop puts each new copy into its box, and there it is safe. Wait a little, and then let the people come back.', 'Home 2 la yaarum illa. Ovvoru pudhu copy-aiyum kadai avanga box la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, avangala thirumba vara vei.'],
+-    ['Stock is down. The broker puts each new copy into its waiting line, and there it is safe. Wait a little, and then let Stock come up again.', 'Stock down. Ovvoru pudhu copy-aiyum broker adhoda waiting line la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, Stock-a marubadi up pannu.'], true),
++    ['Nobody is in home 2. The shop puts each new copy into its box, and there it is safe. Wait a little, and then turn off “Nobody is in home 2”.', 'Home 2 la yaarum illa. Ovvoru pudhu copy-aiyum kadai avanga box la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, “Nobody is in home 2” switch-a off pannu.'],
++    ['Stock is down. The broker puts each new copy into its waiting line, and there it is safe. Wait a little, and then turn off “Stock is down”.', 'Stock down. Ovvoru pudhu copy-aiyum broker adhoda waiting line la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, “Stock is down” switch-a off pannu.'], true),
+   full: say(
+-    ['The box of home 2 is full, it has room for only five copies. For each new copy, the oldest one is thrown out and lost. Let the people come back.', 'Home 2 oda box full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy-a thooki poduvanga, adhu poidum. Avangala thirumba vara vei.'],
+-    ['The waiting line of Stock is full, it has room for only five copies. For each new copy, the oldest one is deleted and lost. Let Stock come up again.', 'Stock oda waiting line full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy delete aagi poidum. Stock-a marubadi up pannu.']),
++    ['The box of home 2 is full, it has room for only five copies. For each new copy, the oldest one is thrown out and lost. Turn off “Nobody is in home 2”.', 'Home 2 oda box full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy-a thooki poduvanga, adhu poidum. “Nobody is in home 2” switch-a off pannu.'],
++    ['The waiting line of Stock is full, it has room for only five copies. For each new copy, the oldest one is deleted and lost. Turn off “Stock is down”.', 'Stock oda waiting line full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy delete aagi poidum. “Stock is down” switch-a off pannu.']),
+   comes: say(
+     ['The people of home 2 are back. Now the shop sends the copies from the box, the oldest one first.', 'Home 2 la irukuravanga thirumbi vandhutanga. Ippo kadai box la irukura copy-a anuppudhu, pazhayadhu mudhal-la.'],
+     ['Stock is up again. Now the broker sends the copies from the waiting line, the oldest one first.', 'Stock marubadi up aayiduchu. Ippo broker waiting line la irukura copy-a anuppudhu, pazhayadhu mudhal-la.'], true),
+diff --git a/src/topics/pub-sub/types.js b/src/topics/pub-sub/types.js
+index 301fda5..9b887aa 100644
+--- a/src/topics/pub-sub/types.js
++++ b/src/topics/pub-sub/types.js
+@@ -173,8 +173,8 @@ export const typeGroups = [
+             ['Stock is down for very long, and nobody notices. Its waiting line has room for only four copies, and soon it is full. For each new copy the oldest one is deleted, and is lost. When Stock is up again, a pile of old messages comes first.', 'Stock romba neram down, yaarum gavanikala. Adhoda waiting line la naalu copy-ku thaan idam, seekiram full aagidudhu. Ovvoru pudhu copy-kum romba pazhaya copy delete aagum, adhu poiduchu. Stock marubadi up aana, mudhal-la pazhaya message thaan kuviyala varudhu.']),
+         },
+         gain: both(
+-          ['You can be away for some time, and still get everything.', 'Konja neram nee illana kooda, ellame unaku kidaikum.'],
+-          ['A service can be down for some time, or start again, and still gets everything.', 'Oru service konja neram down aanaalum, restart aanaalum, ellame adhuku kidaikum.']),
++          ['You can be away for some time, and still get all copies that are in your box.', 'Konja neram nee illana kooda, un box la irukura ella copy-um unaku kidaikum.'],
++          ['A service can be down for some time, or start again, and still gets all copies that are in its waiting line.', 'Oru service konja neram down aanaalum, restart aanaalum, adhoda waiting line la irukura ella copy-um adhuku kidaikum.']),
+         cost: both(
+           ['The boxes need room. Somebody must also watch for boxes that nobody empties.', 'Box-ku idam venum. Yaarume edukadha box iruka nu oruthar paathukanum.'],
+           ['The broker needs memory or disk. Somebody must also watch for waiting lines that nobody reads.', 'Broker-ku memory illana disk venum. Yaarume padikadha waiting line iruka nu oruthar paathukanum.']),
+diff --git a/src/topics/replication/content.js b/src/topics/replication/content.js
+index 010d292..e6d6a8b 100644
+--- a/src/topics/replication/content.js
++++ b/src/topics/replication/content.js
+@@ -67,11 +67,11 @@ export const steps = [
+     title: 'Ask where it is new',
+     shop: {
+       en: 'Somebody has just taken a house, and wants to see their name in the book. In Shop 3 it may not be there yet. So they look in the main shop, where every change is written first. All the others still ask in Shop 2 and Shop 3.',
+-      ta: 'Oruthar ippo thaan oru veedu eduthaanga, book la avanga per-a paaka aasaipaduranga. Shop 3 la adhu innum vandhirukadhu. So main kadai laiye paakuranga, anga thaan ella maatramum mudhalla ezhudhuvanga. Mathavanga ellam eppavum pola Shop 2, Shop 3 la kekuranga.',
++      ta: 'Oruthar ippo thaan oru veedu eduthaanga, book la avanga per-a paaka aasaipaduranga. Shop 3 la adhu innum varaama irukalam. So main kadai laiye paakuranga, anga thaan ella maatramum mudhalla ezhudhuvanga. Mathavanga ellam eppavum pola Shop 2, Shop 3 la kekuranga.',
+     },
+     computer: {
+       en: 'Somebody has just saved a change, and wants to see it. Replica 3 may not have it yet. So the app sends this one question to the primary. All the other questions still go to the replicas. This is called reading your own writes.',
+-      ta: 'Oruthar ippo thaan oru change save pannanga, adha paaka aasaipaduranga. Replica 3 la adhu innum vandhirukadhu. So app indha oru kelviya mattum primary-ku anuppum. Matha kelvigal ellam replica-ku thaan pogum. Idhuku peru reading your own writes.',
++      ta: 'Oruthar ippo thaan oru change save pannanga, adha paaka aasaipaduranga. Replica 3 la adhu innum varaama irukalam. So app indha oru kelviya mattum primary-ku anuppum. Matha kelvigal ellam replica-ku thaan pogum. Idhuku peru reading your own writes.',
+     },
+   },
+   {
+@@ -117,7 +117,7 @@ export const tryIt = {
+   title: 'Now it is your turn',
+   shop: {
+     en: 'Now the three shops are yours. Press a shop to close it or to open it again. Close the main shop just after somebody hears “Done”. Is the change still there? Then choose when the main shop may say “Done”, and try again.',
+-    ta: 'Ippo moonu kadaiyum unnudhu. Oru kadaiya amukkuna adhu moodum, marubadi amukkuna thorakum. Yaaravadhu “Done” nu ketta udane main kadaiya moodu. Andha maatram innum iruka nu paaru. Apram main kadai eppo “Done” sollalam nu maathi, marubadi try pannu.',
++    ta: 'Ippo moonu kadaiyum unnudhu. Oru kadaiya amukkuna adhu moodum, marubadi amukkuna thorakum. Main kadai yaar kittayaavadhu “Done” nu sonna udane, adha moodu. Andha maatram innum iruka nu paaru. Apram main kadai eppo “Done” sollalam nu maathi, marubadi try pannu.',
+   },
+   computer: {
+     en: 'Now the three databases are yours. Press one to stop it or to start it again. Stop the primary just after somebody gets “Done”. Is the change still there? Then choose when the primary may say “Done”, and try again.',
+diff --git a/src/topics/replication/types.js b/src/topics/replication/types.js
+index 201cbb2..51d2121 100644
+--- a/src/topics/replication/types.js
++++ b/src/topics/replication/types.js
+@@ -28,7 +28,7 @@ export const typeGroups = [
+           sim: { read: 0.6, write: 0.13, pack: 2.6, badge: true, crash: { after: 1, every: 4, open: 13 } },
+           ...say(
+             ['Somebody hears “Done”. But the main shop closes before the helpers leave. Another shop becomes the main shop, and its book does not have this change. The person comes back, and the line is not there. The change is lost.',
+-              'Oruthar “Done” nu kekuranga. Aana helper kelambaradhuku munnadi main kadai moodiduchu. Vera kadai main kadai aagudhu, adhoda book la indha maatram illa. Avanga thirumba vandhu paatha, andha line-e illa. Maatram tholanjuduchu.'],
++              'Main kadai oruthar kitta “Done” nu solludhu. Aana helper kelambaradhuku munnadi kadai moodiduchu. Vera kadai main kadai aagudhu, adhoda book la indha maatram illa. Avanga thirumba vandhu paatha, andha line-e illa. Maatram tholanjuduchu.'],
+             ['Somebody gets “Done”. But the primary stops before the change is sent. A replica becomes the primary, and it does not have this change. The person asks again, and the row is not there. The change is lost.',
+               'Oruthar-ku “Done” varudhu. Aana change anuppuradhuku munnadi primary ninnuduchu. Oru replica primary aagudhu, aana adhula indha change illa. Avanga marubadi ketta, andha row-e illa. Change tholanjuduchu.']),
+         },
+@@ -36,7 +36,7 @@ export const typeGroups = [
+           ['It is quick. A closed or far shop never stops the main shop.', 'Idhu fast. Moodina kadaiyo dhoorathu kadaiyo main kadaiya eppavum nippaatadhu.'],
+           ['It is quick. A stopped or far replica never blocks the primary.', 'Idhu fast. Ninnu pona replica-vo dhoorathu replica-vo primary-a eppavum thadukkadhu.']),
+         cost: say(
+-          ['The other books are late. And a change can get lost, although somebody heard “Done”.', 'Matha book ellam late-a irukum. “Done” nu ketta apramum oru maatram tholaya vaaippu iruku.'],
++          ['The other books are late. And a change can get lost, although somebody heard “Done”.', 'Matha book ellam late-a irukum. “Done” nu sonna apramum oru maatram tholaya vaaippu iruku.'],
+           ['The replicas are late. And a change can get lost, although the app got “Done”.', 'Replica ellam late-a irukum. App-ku “Done” vandha apramum oru change tholaya vaaippu iruku.']),
+         when: say(
+           ['Speed is more important than the last few lines, or the shops are far from each other.', 'Kadaisi sila line-a vida speed mukkiyam na, illana kadaigal romba dhoorama irundha.'],
+@@ -64,7 +64,7 @@ export const typeGroups = [
+               'Database 3 ninnuduchu. Adhu yes sollum nu primary wait pannudhu, aana badhil varadhu. So yaarukum “Done” varala. Change ellam wait panni, kadaisi la fail aagudhu. Oru replica ninnadhala ella change-um thadaipadudhu.']),
+         },
+         gain: say(
+-          ['Whoever hears “Done” can be sure: the change is in every book.', '“Done” nu ketta, andha maatram ella book laiyum iruku nu urudhiya nambalam.'],
++          ['Whoever hears “Done” can be sure: the change is in every book.', 'Kadai “Done” nu sonna, andha maatram ella book laiyum iruku nu urudhiya nambalam.'],
+           ['Whoever gets “Done” can be sure: the change is on every machine.', '“Done” vandha, andha change ella machine laiyum iruku nu urudhiya nambalam.']),
+         cost: say(
+           ['Every change is as slow as the farthest shop. And one closed shop stops all changes.', 'Romba dhoorathula irukura kadai evlo slow-o, ovvoru maatramum avlo slow. Oru kadai moodina ella maatramum ninnudum.'],
+diff --git a/src/topics/scaling/content.js b/src/topics/scaling/content.js
+index 44e3e39..a5a670e 100644
+--- a/src/topics/scaling/content.js
++++ b/src/topics/scaling/content.js
+@@ -231,7 +231,7 @@ export const recap = {
+       head: 'Tools people use',
+       body: {
+         en: 'Kubernetes and Docker Swarm run many copies of an app. Terraform writes down the size and the number of machines. AWS, Azure and Google Cloud rent small and big machines by the hour or less.',
+-        ta: 'Kubernetes, Docker Swarm rendum oru app-a niraya copy-a oda vekkum. Terraform la machine oda size-um number-um ezhudhi vekalam. AWS, Azure, Google Cloud la chinna machine, periya machine rendum mani kanakku la vaadagaiku kidaikum.',
++        ta: 'Kubernetes, Docker Swarm rendum oru app-a niraya copy-a oda vekkum. Terraform la machine evlo perusu, ethana venum nu ezhudhi vekalam. AWS, Azure, Google Cloud la chinna machine, periya machine rendum mani kanakku la vaadagaiku kidaikum.',
+       },
+     },
+   ],
+diff --git a/src/topics/scaling/notes.js b/src/topics/scaling/notes.js
+index 468f7e9..50f1dff 100644
+--- a/src/topics/scaling/notes.js
++++ b/src/topics/scaling/notes.js
+@@ -44,7 +44,7 @@ export const areas = [
+         notes: [
+           note('cluster.fork()', 'One Node.js program runs its JavaScript on one core. So we start one copy for each core, or a bigger machine will not help much.', 'Oru Node.js program adhoda JavaScript-a oru core la thaan odum. So ovvoru core-kum oru copy start pannurom, illana periya machine perusa udhavaadhu.'),
+           note('await fetch(', 'This is the one book from step 8. The server asks the shared store and remembers nothing itself.', 'Step 8 la vandha ore book idhu thaan. Server shared store-a kekkum, than kitta edhaiyum vechukaadhu.'),
+-          note("'If-None-Match': '*'", 'Two servers may ask at the same moment. The store writes only the first one, and tells the second one 412.', 'Rendu server ore nerathula kekkalam. Store mudhal onna mattum ezhudhum, rendavadhuku 412 nu sollum.'),
++          note("'If-None-Match': '*'", 'Two servers may ask at the same moment. The store writes only the first one, and tells the second server 412. That server then tells the app 409.', 'Rendu server ore nerathula kekkalam. Store mudhal onna mattum ezhudhum, rendavadhu server kitta 412 nu sollum. Andha server app kitta 409 nu sollum.'),
+         ],
+       },
+       {
+@@ -125,7 +125,7 @@ export const areas = [
+           {
+             id: 'out', name: 'More tanks', file: 'devops.terraform.out.tf',
+             notes: [
+-              note('default = 4', 'The number of servers. Write 6, and Terraform adds two and leaves the others alone.', 'Server oda number. 6 nu ezhudhina, Terraform rendu serkum, mathadha thodaadhu.'),
++              note('default = 4', 'The number of servers. Write 6, and Terraform adds two and leaves the others alone.', 'Motham ethana server nu inga iruku. 6 nu ezhudhina motham 6 aagum: Terraform innum rendu serkum, mathadha thodaadhu.'),
+               note('count ', 'count makes that many equal servers from one block.', 'count, oru block la irundhu avlo ore maari server create pannum.'),
+               note('instance_type', 'All of them have the same normal size. A load balancer must stand in front of them.', 'Ellam ore saadharana size. Idhuku munnadi oru load balancer nikkanum.'),
+             ],
+diff --git a/src/topics/sessions/content.js b/src/topics/sessions/content.js
+index 13ad06f..b12a385 100644
+--- a/src/topics/sessions/content.js
++++ b/src/topics/sessions/content.js
+@@ -68,11 +68,11 @@ export const steps = [
+     title: 'Counters may come and go',
+     shop: {
+       en: 'Counter 2 closes, and later it opens again with a new tea master. Its people simply go to another counter. The tea master there looks into the same book. No count is lost, because no count was in that head.',
+-      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula edhuvume illa.',
++      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula endha kanakum illa.',
+     },
+     computer: {
+       en: 'Server 2 stops, and later a new one starts in its place. Its requests simply go to another server, which asks the same store. No cart is lost, because no cart was in that server. So you can add, remove and replace stateless servers at any time.',
+-      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la edhuvume illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
++      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la endha cart-um illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
+     },
+   },
+   {
+@@ -141,7 +141,7 @@ export const moods = {
+     ['One server remembers every cart. Now start a second server, or restart this one.', 'Ore server ella cart-aiyum nyabagam vechiruku. Ippo rendavadhu server start pannu, illana idha restart pannu.'], true),
+   split: say(
+     ['Each tea master knows only a part of your count, so counts get lost. Pick another way to remember.', 'Ovvoru tea master-kum un kanaku la oru part mattum thaan theriyum, so kanaku pogudhu. Nyabagam vechuka vera vazhi select pannu.'],
+-    ['Each server has only a part of your cart, so carts get lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku, so cart pogudhu. Nyabagam vechuka vera vazhi select pannu.']),
++    ['Each server has only a part of your cart. When you buy, a part is missing, so the cart counts as lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku. Vaangumbodhu oru part kaanom, so andha cart tholanja maari thaan. Nyabagam vechuka vera vazhi select pannu.']),
+   gone: say(
+     ['Some counts were only in a head that is not here any more. They are lost, and these people must start again.', 'Sila kanaku ippo inga illadha oruthar manasula mattum irundhuchu. Adhu poiduchu, avanga marubadiyum mudhalla irundhu aarambikkanum.'],
+     ['Some carts were only in a memory that is empty now. They are lost, and these users must start again.', 'Sila cart ippo kaali aana memory la mattum irundhuchu. Adhu poiduchu, andha users marubadiyum mudhalla irundhu aarambikkanum.']),
+diff --git a/src/topics/sessions/notes.js b/src/topics/sessions/notes.js
+index 556d56e..979b3c8 100644
+--- a/src/topics/sessions/notes.js
++++ b/src/topics/sessions/notes.js
+@@ -154,7 +154,7 @@ export const areas = [
+           ]),
+           variant('same', 'Always the same counter', 'devops.kubernetes.same.yaml', [
+             note('replicas: 2', 'Two copies run, and each one has only its own carts.', 'Rendu copy odudhu, ovvonnukum adhoda cart mattum thaan theriyum.'),
+-            note('sessionAffinity: ClientIP', 'The same address always goes to the same copy.', 'Adhe address eppavum adhe copy-ku thaan pogum.'),
++            note('sessionAffinity: ClientIP', 'The same address goes to the same copy, as long as you keep coming and that copy runs.', 'Nee thodarndhu vandhutte irundha, andha copy-um odura varaikum, adhe address adhe copy-ku pogum.'),
+             note('timeoutSeconds: 3600', 'If nothing comes from you for one hour, Kubernetes may pick another copy.', 'Oru mani neram un kitta irundhu edhuvum varala na, Kubernetes vera copy-a select pannalam.'),
+           ]),
+           variant('copy', 'Everybody tells everybody', 'devops.kubernetes.copy.yaml', [
+diff --git a/src/topics/sharding/claims.js b/src/topics/sharding/claims.js
+index 462a76c..19911e1 100644
+--- a/src/topics/sharding/claims.js
++++ b/src/topics/sharding/claims.js
+@@ -71,7 +71,7 @@ export const claims = {
+     [
+       { says: 'All four counters have work', from: 3, share: 0.85, because: 'now and then one line is empty for a moment', test: (s) => lines(s).every((n) => n > 0) },
+       { says: 'nobody is sent away', test: (s) => s.lost === 0 },
+-      { says: 'every bag is found at the first counter', test: (s) => s.asks <= 1 && s.people.every((p) => p.seen.length <= 1) },
++      { says: 'nobody has to ask at a second counter', test: (s) => s.asks <= 1 && s.people.every((p) => p.seen.length <= 1) },
+       { says: 'The whole town stands at the four counters.', from: 3, share: 0.95, because: 'now and then a few go home at the same time', test: (s) => s.waiting >= 7 },
+     ],
+   ],
+diff --git a/src/topics/sharding/content.js b/src/topics/sharding/content.js
+index 55a4aef..5bf2ade 100644
+--- a/src/topics/sharding/content.js
++++ b/src/topics/sharding/content.js
+@@ -46,8 +46,8 @@ export const steps = [
+       ta: 'So Malar oru rule podranga. 1 to 20 Counter 1 la, 21 to 40 Counter 2 la, 41 to 60 Counter 3 la. Ellarum oru box la irundhu token edukuranga. Number-a paatha podhum, ellarum nera sariyana counter-ku poidranga.',
+     },
+     computer: {
+-      en: 'So the app gets a rule. Each database keeps its own part of the numbers. This is called sharding, and each part is a shard. What decides the place is the shard key. Here it is the order number, and it comes by chance, from 1 to 60. Now the app asks only one database.',
+-      ta: 'So app-ku oru rule kudukuranga. Ovvoru database-um numbers la adhadhoda pangu mattum vechukum. Idhuku peru sharding, ovvoru pangum oru shard. Enga vekkanum nu mudivu pannuradhuku peru shard key. Inga adhu order number, 1 to 60 la edhavadhu onnu varum. Ippo app ore oru database-a thaan kekudhu.',
++      en: 'So the app gets a rule. Each database keeps its own part of the numbers. This is called sharding, and each part is a shard. The rule looks at one value, the shard key. Here it is the order number, and it comes by chance, from 1 to 60. 1 to 20 go to Database 1, 21 to 40 to Database 2, and 41 to 60 to Database 3. Now the app asks only one database.',
++      ta: 'So app-ku oru rule kudukuranga. Ovvoru database-um numbers la adhadhoda pangu mattum vechukum. Idhuku peru sharding, ovvoru pangum oru shard. Rule oru value-a mattum paakum, adhuku peru shard key. Inga adhu order number, 1 to 60 la edhavadhu onnu varum. 1 to 20 Database 1 ku, 21 to 40 Database 2 ku, 41 to 60 Database 3 ku pogum. Ippo app ore oru database-a thaan kekudhu.',
+     },
+   },
+   {
+@@ -70,8 +70,8 @@ export const steps = [
+       ta: 'Malar rule-a maathuranga. Token 1 Counter 1 ku, 2 Counter 2 ku, 3 Counter 3 ku, 4 marubadi Counter 1 ku. Ippo pudhusa varra ovvoruthar-um munnadi vandhavanga pona counter-ku pogama, adutha counter-ku poranga. Moonukum ore alavu vela, line-um chinnadhave iruku.',
+     },
+     computer: {
+-      en: 'The app now does a small sum with each number, and the result says which database. This sum is called a hash. The next number always gets another database. All three have the same work, and the lines stay short.',
+-      ta: 'Ippo app ovvoru number-kum oru chinna kanakku podudhu, andha badhil endha database nu sollum. Indha kanakkuku peru hash. Adutha number eppavum vera database-ku pogum. Moonukum ore alavu vela, line-um chinnadhave iruku.',
++      en: 'The app now does a small sum with each number, and the result says which database. This sum is called a hash. With this sum, the next order number always gets another database. All three have the same work, and the lines stay short. With other keys, the parts may not be so equal.',
++      ta: 'Ippo app ovvoru number-kum oru chinna kanakku podudhu, andha badhil endha database nu sollum. Indha kanakkuku peru hash. Indha kanakku la, adutha order number eppavum vera database-ku pogum. Moonukum ore alavu vela, line-um chinnadhave iruku. Vera key na, ivlo samama piriyama pogalam.',
+     },
+   },
+   {
+@@ -102,8 +102,8 @@ export const steps = [
+     sim: { rule: 'hash', shops: 4, rate: 2, start: 32, stay: 13, seed: 21 },
+     title: 'You use this every day',
+     shop: {
+-      en: 'It is the evening before Deepavali. The whole town stands at the four counters. But everybody looks at the number and knows where to go. All four counters have work, nobody is sent away, and every bag is found at the first counter.',
+-      ta: 'Deepavali-ku mundhina naal saayangaalam. Oore naalu counter la nikkudhu. Aana ellarum number-a paathu enga poganum nu therinjukuranga. Naalu counter-kum vela iruku, yaaraiyum thiruppi anuppala, ovvoru bag-um mudhal counter laiye kidaikudhu.',
++      en: 'It is the evening before Deepavali. The whole town stands at the four counters. But everybody looks at the number and knows where to go. All four counters have work, nobody is sent away, and nobody has to ask at a second counter.',
++      ta: 'Deepavali-ku mundhina naal saayangaalam. Oore naalu counter la nikkudhu. Aana ellarum number-a paathu enga poganum nu therinjukuranga. Naalu counter-kum vela iruku, yaaraiyum thiruppi anuppala, yaarum rendavadhu counter la poi kekka vendam.',
+     },
+     computer: {
+       en: 'It is the night of the cricket final, and lakhs of people order food at the same time. With sharding, the order number says which database has the order. All four databases have work, no request fails, and the first database that is asked has the answer.',
+diff --git a/src/topics/sql-nosql/content.js b/src/topics/sql-nosql/content.js
+index 2f40f68..a6b4bdb 100644
+--- a/src/topics/sql-nosql/content.js
++++ b/src/topics/sql-nosql/content.js
+@@ -125,7 +125,7 @@ export const steps = [
+     },
+     computer: {
+       en: 'Each document is complete, so the documents can be shared out between many servers. More people? Add a server. This is called sharding. Linked tables need each other, so they are harder to share out. That is one reason why many very big apps use NoSQL.',
+-      ta: 'Ovvoru document-um mulusa iruku, so adha neraya server-ku pirichu vekkalam. Innum adhigam per varangala? Oru server add pannu. Idhuku peru sharding. Link aana table onnuku onnu thevai, so adha pirikuradhu kashtam. Neraya periya app NoSQL use panna idhuvum oru karanam.',
++      ta: 'Ovvoru document-um mulusa iruku. So sila document oru server la, matha document vera server la nu pirichu vekkalam. Innum adhigam per varangala? Oru server add pannu. Idhuku peru sharding. Link aana table onnuku onnu thevai, so adha pirikuradhu kashtam. Neraya periya app NoSQL use panna idhuvum oru karanam.',
+     },
+   },
+   {
+@@ -246,7 +246,7 @@ export const recap = {
+       head: 'You may not need it when',
+       body: {
+         en: 'Your app is small. Then you do not need both. One SQL database is a good start for most apps, and it can take you very far.',
+-        ta: 'Un app chinnadhu na rendum thevai illa. Mukkalvaasi app-ku oru SQL database la aarambikuradhu nalladhu, adhuve romba dhooram varaikum podhum.',
++        ta: 'Un app chinnadhu na, rendaiyum serthu use panna thevai illa. Mukkalvaasi app-ku oru SQL database la aarambikuradhu nalladhu, adhuve romba dhooram varaikum podhum.',
+       },
+     },
+     {
+diff --git a/src/topics/sql-nosql/notes.js b/src/topics/sql-nosql/notes.js
+index 2002681..2f27d77 100644
+--- a/src/topics/sql-nosql/notes.js
++++ b/src/topics/sql-nosql/notes.js
+@@ -84,7 +84,7 @@ export const areas = [
+           document: [
+             { line: 'GetCollection<BsonDocument>("trips")', en: 'BsonDocument means a document of any shape. We did not plan any columns.', ta: 'BsonDocument na endha maari document-um varalam. Columns edhuvum plan pannala.' },
+             { line: 'trips.Find(sameName)', en: 'One read brings the whole trip. No JOIN is needed.', ta: 'Ore oru read, mulu trip-um vandhudum. JOIN thevai illa.' },
+-            { line: 'trip.Remove("_id")', en: 'MongoDB gives each document its own number. The app does not need it.', ta: 'Ovvoru document-kum MongoDB thaniya oru number kudukkum. App-ku adhu thevai illa.' },
++            { line: 'trip.Remove("_id")', en: 'MongoDB gives each document an ID of its own, called _id. The app does not need it, so we take it out of the answer.', ta: 'Ovvoru document-kum MongoDB thaniya oru ID kudukkum, adhu peru _id. App-ku adhu thevai illa, so badhil la irundhu adha edukurom.' },
+           ],
+           keyvalue: [
+             { line: 'ConnectionMultiplexer.ConnectAsync', en: 'One connection is opened once, and all requests share it.', ta: 'Oru connection-a oru thadava open pannuvom, ella request-um adhaye share pannum.' },
+diff --git a/src/topics/transactions/content.js b/src/topics/transactions/content.js
+index 52760ed..978a616 100644
+--- a/src/topics/transactions/content.js
++++ b/src/topics/transactions/content.js
+@@ -56,8 +56,8 @@ export const steps = [
+       ta: 'Ippo Selvi rendu maatrathaiyum mudhalla oru slip la ezhudhi, apram stamp poduranga. Stamp irukura slip mattum thaan book-ku pogum. Stamp-ku munnadi light pona, andha slip-a kizhichuduvanga. Book munnadi irundha maariye irukum, Selvi pudhu slip ezhudhuvanga.',
+     },
+     computer: {
+-      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone, and the app tries again. This is a rollback. All or nothing: such a transaction is called atomic.',
+-      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum, app marubadi try pannum. Idhu rollback. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
++      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone. This is a rollback. Then the app tries again. All or nothing: such a transaction is called atomic.',
++      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum. Idhu rollback. Apram app marubadi try pannum. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
+     },
+   },
+   {
+@@ -130,8 +130,8 @@ export const tryIt = {
+     ta: 'Indha thadava kadai unnudhu. Selvi-yum Arun-um slip illama vela pannuranga. Light-a sila thadava off pannu, koottatha perusa aaku, book la irukura coin-a paaru. Apram slip use pannu, oruthar mudikura varaikum innoruthara wait panna vei. Ippavum number thappa pogudha nu paaru. Pudhu book potta, ella number-um marubadi correct aagidum.',
+   },
+   computer: {
+-    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? The backup puts all numbers right again.',
+-    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. Backup potta, ella number-um marubadi correct aagidum.',
++    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? “Load the backup” puts all numbers right again.',
++    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. “Load the backup” tap panna, ella number-um marubadi correct aagidum.',
+   },
+ }
+ 
+@@ -184,19 +184,19 @@ export const moods = {
+     ['One change was already committed. The server reads it from the log and finishes it.', 'Oru change already commit aayiduchu. Server adha log la irundhu padichu mudikudhu.'], true),
+   missing: say(
+     ['Coins are missing. The lights went out after the first number and before the second. Use slips, then start a new book.', 'Coin kuraiyudhu. Mudhal number maathina apram, rendavadhuku munnadi light poiduchu. Slip use pannu, apram pudhu book podu.'],
+-    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram backup podu.']),
++    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram “Load the backup” tap pannu.']),
+   clashNoSlip: say(
+     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Use slips and let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Slip use pannu, oruthara wait panna vei, apram pudhu book podu.'],
+-    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram backup podu.']),
++    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram “Load the backup” tap pannu.']),
+   clash: say(
+     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Oruthara wait panna vei, apram pudhu book podu.'],
+-    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram backup podu.']),
++    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram “Load the backup” tap pannu.']),
+   halfSafe: say(
+     ['The slips help from now on, but the coins from before are still missing. Let one wait too, then start a new book.', 'Inimel slip udhavum, aana munnadi pona coin innum kuraiyudhu. Oruthara wait pannavum vei, apram pudhu book podu.'],
+-    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram backup podu.']),
++    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram “Load the backup” tap pannu.']),
+   oldMistake: say(
+     ['The work is safe now, but the old mistake is still in the book. Start a new book.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum book la iruku. Pudhu book podu.'],
+-    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. Backup podu.']),
++    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. “Load the backup” tap pannu.']),
+   crowd: say(
+     ['The numbers are right, but too many people come, and some give up. Make the crowd smaller.', 'Number ellam correct, aana romba per varanga, sila per wait panna mudiyama kelambidranga. Koottatha kammi pannu.'],
+     ['The numbers are right, but too many requests come, and some fail. Send fewer.', 'Number ellam correct, aana romba request varudhu, sila request fail aagudhu. Kammiya anuppu.']),
+diff --git a/src/topics/transactions/notes.js b/src/topics/transactions/notes.js
+index 81aeffd..319e486 100644
+--- a/src/topics/transactions/notes.js
++++ b/src/topics/transactions/notes.js
+@@ -25,7 +25,7 @@ const postgres = {
+   ],
+   lock: [
+     { line: "SET LOCAL lock_timeout = '5s'", en: 'This is only for this transaction. Without it, we could wait very long.', ta: 'Idhu indha transaction-ku mattum. Idhu illana romba neram wait panna vendi varalam.' },
+-    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So two payments between the same people do not block each other.', ta: 'Ellarum ore order la row-a lock pannuvanga. So adhe rendu per naduvula nadakura rendu payment onna onnu thadukkadhu.' },
++    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So one payment may wait for the other, but two of them never wait for each other. That would be a deadlock.', ta: 'Ellarum ore order la row-a lock pannuvanga. So oru payment innonnukaga wait pannalam, aana rendume onnukonnu wait pannadhu. Apdi nadandha adhu deadlock.' },
+     { line: 'FOR UPDATE', en: 'This is the padlock. It is opened by the commit or by a rollback.', ta: 'Idhu thaan poottu. Commit illana rollback aagum bodhu adhu thirakkum.' },
+   ],
+   version: [
+diff --git a/src/topics/webhooks/content.js b/src/topics/webhooks/content.js
+index 3350855..69af393 100644
+--- a/src/topics/webhooks/content.js
++++ b/src/topics/webhooks/content.js
+@@ -59,8 +59,8 @@ export const steps = [
+       ta: 'Shop 2 konja neram moodirukum. Helper moodina kadhavu munnadi ninnutu thirumbi poranga. Aana office note-a pathirama vechukum, helper apram marubadi varuvanga. Ovvoru thadavaiyum moodi irundha, adutha gap innum perusu. Kadai thorandha apram, ella news-um vandhu serndhudum.',
+     },
+     computer: {
+-      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. When the app is back, all its news still comes. After some hours or days, many services give up.',
+-      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. App thirumba vandha apram, ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum.',
++      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. Here the app is back in time, so all its news still comes. After some hours or days, many services give up. Then the news can be lost.',
++      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. Inga app nerathoda thirumba vandhuduchu, so ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum. Appo news miss aagalam.',
+     },
+   },
+   {
+@@ -155,8 +155,8 @@ export const moods = {
+     ['Your shop says OK quickly. But when the helper does not hear it, the same note is written twice.', 'Un kadai seekiram OK solludhu. Aana helper-ku adhu kekkala na, adhe note rendu thadava yerudhu.'],
+     ['Your app answers quickly. But when its OK gets lost, the same message is counted twice.', 'Un app seekiram badhil solludhu. Aana andha OK tholanja, adhe message rendu thadava kanakku yerudhu.']),
+   once: say(
+-    ['The helper comes only one time for each note. Your shop must never be closed. Close it, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Un kadai eppovum moodave koodadhu. Moodi paaru.'],
+-    ['Each message comes only one time. Your app must never be down. Stop it, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Un app eppovum down aagave koodadhu. Niruthi paaru.']),
++    ['The helper comes only one time for each note. What if your shop is closed just then? Press “Close the shop”, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Appo paathu un kadai moodirundha? “Close the shop” tap panni paaru.'],
++    ['Each message comes only one time. What if your app is down just then? Press “Stop the app”, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Appo paathu un app down aana? “Stop the app” tap panni paaru.']),
+   safe: say(
+     ['Your board is right. No note counts twice, and the cheat has no chance. Now close the shop for a while.', 'Un board correct. Endha note-um rendu thadava yeradhu, yemaathukaarar-ku chance-e illa. Ippo kadai-a konja neram moodu.'],
+     ['Your list is right. No message counts twice, and the stranger has no chance. Now stop the app for a while.', 'Un list correct. Endha message-um rendu thadava yeradhu, theriyaadhavanga yemaatha mudiyadhu. Ippo app-a konja neram niruthu.'], true),
