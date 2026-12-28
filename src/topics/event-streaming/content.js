@@ -26,7 +26,7 @@ export const steps = [
     },
   },
   {
-    title: 'Everyone has an own place',
+    title: 'Everyone has their own place',
     shop: {
       en: 'Arun and Banu each have a clip on the paper. The clip shows which ball they read next. Now Arun serves tea, and his clip stays where it is. Divya writes on, and Banu reads on. Then Arun comes back, starts at his clip, and quickly reads what he missed. His board is right again.',
       ta: 'Arun-kum Banu-kum paper la aaluku oru clip. Adutha padika vendiya ball edhu nu andha clip kaatum. Ippo Arun tea kuduka poranga, avanga clip angaye iruku. Divya ezhudhitte irukanga, Banu padichitte irukanga. Arun thirumbi vandhu, clip irukura edathula irundhu miss aana ball ellam seekirama padikuranga. Board marubadi correct aagudhu.',
@@ -50,23 +50,23 @@ export const steps = [
   {
     title: 'Read it all again',
     shop: {
-      en: 'Arun made a mistake. He added only 4 runs for each six. A customer tells him, “A six is six runs!” So he wipes his board, puts his clip back on ball 1, and counts everything again. Now the board is right. Banu does not have to do anything again.',
-      ta: 'Arun oru thappu pannitanga. Ovvoru six-kum 4 run thaan kootunanga. Oru customer, “Six na aaru run!” nu solluranga. So Arun board-a azhichutu, clip-a thirumba ball 1 la pottu, ellathaiyum marubadi kooturanga. Ippo board correct. Banu edhaiyum marubadi seiya vendam.',
+      en: 'Arun has many customers today, so Deepak adds up the runs. He is new, and thinks that a six is 4 runs too. A customer tells him, “A six is six runs!” So he wipes the board, puts the clip back on ball 1, and counts everything again. Now the board is right. Banu does not have to do anything again.',
+      ta: 'Inaiku Arun-ku neraya customer, so Deepak run kooturanga. Avanga pudhusu, six-kum 4 run thaan nu nenachutanga. Oru customer, “Six na aaru run!” nu solluranga. So Deepak board-a azhichutu, clip-a thirumba ball 1 la pottu, ellathaiyum marubadi kooturanga. Ippo board correct. Banu edhaiyum marubadi seiya vendam.',
     },
     computer: {
-      en: 'The code of Runs has a mistake. It adds only 4 runs for each six. The team corrects the code, sets the number to 0, and moves the offset back to event 1. Runs reads everything again, and now the number is right. This is called replay. Outs has its own offset, so it just goes on.',
-      ta: 'Runs service code la oru thappu. Ovvoru six-kum 4 run thaan kootudhu. Team code-a sari panni, number-a 0 aaki, offset-a thirumba event 1-ku maathuranga. Runs ellathaiyum marubadi padikudhu, ippo number correct. Idhuku peru replay. Outs-ku thani offset iruku, so adhu paatuku pogudhu.',
+      en: 'Today Runs has new code, and the new code has a mistake. It adds only 4 runs for each six. The team corrects the code, sets the number to 0, and moves the offset back to event 1. Runs reads everything again, and now the number is right. This is called replay. Outs has its own offset, so it just goes on.',
+      ta: 'Inaiku Runs service-ku pudhu code, adhula oru thappu. Ovvoru six-kum 4 run thaan kootudhu. Team code-a sari panni, number-a 0 aaki, offset-a thirumba event 1-ku maathuranga. Runs ellathaiyum marubadi padikudhu, ippo number correct. Idhuku peru replay. Outs-ku thani offset iruku, so adhu paatuku pogudhu.',
     },
   },
   {
     title: 'One paper for each match',
     shop: {
-      en: 'Today there are three matches at once, and two friends help Divya. But there is only one paper, and only one person can write at its end. The others wait with slips in their hands. Then each match gets its own paper. Now all three write at the same time, and on each paper the balls are still in the right order.',
-      ta: 'Inaiku ore nerathula moonu match. Divya-ku rendu friends help pannuranga. Aana paper onnu thaan, adhoda kadaisila oruthar mattum thaan ezhudha mudiyum. Mathavanga kaila slip vechutu wait pannuranga. Apram ovvoru match-kum thani paper. Ippo moonu perum ore nerathula ezhudhuranga, ovvoru paper-layum ball innum correct varisaila thaan iruku.',
+      en: 'Today there are three matches at once, and two friends help Divya. But there is only one paper, and only one person can write at its end. The others wait with slips in their hands. So they hang two more papers. The old balls stay on paper 1. From now on each match has its own paper, and all three write at the same time.',
+      ta: 'Inaiku ore nerathula moonu match. Divya-ku rendu friends help pannuranga. Aana paper onnu thaan, adhoda kadaisila oruthar mattum thaan ezhudha mudiyum. Mathavanga kaila slip vechutu wait pannuranga. So innum rendu paper maaturanga. Pazhaya ball ellam paper 1 laye irukum. Ini ovvoru match-kum thani paper, moonu perum ore nerathula ezhudhuranga.',
     },
     computer: {
-      en: 'Today three matches send events at once, and one log cannot take them quickly enough. They wait. So the log is cut into three parts, called partitions. Each event has a key, here the number of the match. The same key always goes to the same partition. So the balls of one match stay in the right order.',
-      ta: 'Inaiku moonu match ore nerathula event anuppudhu, oru log-aala adha vegama vaanga mudiyala. Event wait pannudhu. So log-a moonu part-a pirikuranga, adhuku peru partition. Ovvoru event-kum oru key iruku, inga adhu match number. Ore key eppovum ore partition-ku thaan pogum. So oru match oda ball ellam correct varisaila irukum.',
+      en: 'Today three matches send events at once, and one log cannot take them quickly enough. They wait. So the log gets two more parts. Each part is called a partition, and the old events stay in partition 1. Each event has a key, here the match number. From now on, the same key always goes to the same partition, so each match stays in order.',
+      ta: 'Inaiku moonu match ore nerathula event anuppudhu, oru log-aala adha vegama vaanga mudiyala. Event wait pannudhu. So log-ku innum rendu part serkuranga. Ovvoru part-kum peru partition, pazhaya event ellam partition 1 laye irukum. Ovvoru event-kum oru key iruku, inga adhu match number. Ini ore key eppovum ore partition-ku thaan pogum, so ovvoru match-um correct varisaila irukum.',
     },
   },
   {
@@ -83,23 +83,23 @@ export const steps = [
   {
     title: 'The wall is full',
     shop: {
-      en: 'The wall has room for three rows. When a new row starts, Divya cuts off the oldest row and throws it away. She does not ask who has read it. Arun serves tea, but he is back in time, and his next ball is still there. A new reader cannot start at ball 1 any more, only at the oldest ball on the wall.',
-      ta: 'Suvathula moonu row-ku thaan edam. Pudhu row aarambikum bodhu, Divya romba pazhaya row-a vetti pottuduvanga. Yaar padichanga nu keka maatanga. Arun tea kuduka poranga, aana neratha thirumbi vandhutanga, avanga adutha ball innum iruku. Ini pudhu aal ball 1 la aarambika mudiyadhu, suvathula irukura pazhaya ball la irundhu thaan.',
+      en: 'The wall has room for four rows. When a new row starts, Divya cuts off the oldest row. She does not ask who has read it. Arun serves tea, but he is back in time, and his next ball is still there. Later Chitra comes. Ball 1 is gone, so she can only start at the oldest ball on the wall.',
+      ta: 'Suvathula naalu row-ku thaan edam. Pudhu row aarambikum bodhu, Divya romba pazhaya row-a vettiduvanga. Yaar padichanga nu keka maatanga. Arun tea kuduka poranga, aana correct time-ku thirumbi vandhutanga, avanga adutha ball innum iruku. Apram Chitra varanga. Ball 1 poiduchu, so suvathula irukuradhulaye romba pazhaya ball la irundhu thaan aarambika mudiyum.',
     },
     computer: {
-      en: 'A log cannot grow for ever. So the oldest events are deleted after a set time, or when the log is too big. This is called retention. The log does not check who has read them. Runs stops for some time, but it is back early enough, and its next event is still there. A new consumer starts at the oldest event that is left.',
-      ta: 'Log-aala eppovum valandhutte irukka mudiyadhu. So oru kurippitta neram kazhichu, illana log romba perusa aana, pazhaya event delete aagum. Idhuku peru retention. Yaar padichanga nu log paakadhu. Runs konja neram nikkudhu, aana neratha thirumbi vandhuduchu, adhoda adutha event innum iruku. Pudhu consumer, irukuradhulaye pazhaya event la irundhu aarambikum.',
+      en: 'A log cannot grow for ever. So the oldest events are deleted after a set time, or when the log is too big. This is called retention. The log does not check who has read them. Runs stops, but it is back in time, and its next event is still there. Later Sixes starts. Event 1 is gone, so at best it can start at the oldest event that is left.',
+      ta: 'Log-aala eppovum valandhutte iruka mudiyadhu. So oru kurippitta neram kazhichu, illana log romba perusa aana, pazhaya event delete aagum. Idhuku peru retention. Yaar padichanga nu log paakadhu. Runs konja neram nikkudhu, aana correct time-ku thirumbi vandhuduchu, adhoda adutha event innum iruku. Apram Sixes aarambikudhu. Event 1 poiduchu, so best case la, irukuradhulaye pazhaya event la irundhu aarambika mudiyum.',
     },
   },
   {
     title: 'You use this every day',
     shop: {
-      en: 'Think of the evening of a cricket final. The paper is long enough for the whole match today. Divya writes each ball once. Arun, Banu and Chitra read it, each for a different board. Grandfather comes late from work. He starts at ball 1, and reads the match as if it began just now.',
-      ta: 'Cricket final nadakura saayangalam nenachu paaru. Inaiku paper muzhu match-kum podhum. Divya ovvoru ball-aiyum ore oru thadava ezhudhuranga. Arun, Banu, Chitra moonu perum adha padikuranga, aaluku oru board. Thatha velai mudichu late-a varanga. Avanga ball 1 la irundhu, match ippo thaan aarambicha maari padikuranga.',
+      en: 'Think of the evening of a cricket final. Divya took all the old posters off the wall, so today there is room for the whole match. She writes each ball once. Arun, Banu and Chitra read it, each for a different board. Grandfather comes late from work. He starts at ball 1, and reads the match as if it began just now.',
+      ta: 'Cricket final nadakura saayangalam nenachu paaru. Divya suvathula irundha pazhaya poster ellam eduthutanga, so inaiku muzhu match-kum edam iruku. Ovvoru ball-aiyum ore oru thadava ezhudhuranga. Arun, Banu, Chitra moonu perum adha padikuranga, aaluku oru board. Thatha velai mudichu late-a varanga. Avanga ball 1 la irundhu, match ippo thaan aarambicha maari padikuranga.',
     },
     computer: {
-      en: 'Think of the scores on your phone in a cricket final. Each ball is written once, and this log keeps the whole match. Runs, Outs and Sixes read it for their own numbers. Story starts late, reads from event 1, and writes about the whole match. Apps that show a moving bus or a new payment can work like this too.',
-      ta: 'Cricket final appo un phone la varura score-a nenachu paaru. Ovvoru ball-um ore oru thadava ezhudhapadum, indha log muzhu match-aiyum vechirukum. Runs, Outs, Sixes moonum than number-kaaga adha padikum. Story service late-a aarambichu, event 1 la irundhu padichu, muzhu match pathi ezhudhum. Odura bus-a kaatura app, pudhu payment-a kaatura app kooda ippadi velai seiyalam.',
+      en: 'Think of the scores on your phone in a cricket final. Each ball is written once. For this match the log is set to delete nothing. Runs, Outs and Sixes read it for their own numbers. Story starts late, reads from event 1, and writes about the whole match. Apps that show a moving bus or a new payment can work like this too.',
+      ta: 'Cricket final appo un phone la varura score-a nenachu paaru. Ovvoru ball-aiyum ore oru thadava thaan ezhudhum. Indha match-ku mattum, log edhaiyum delete panna koodadhu nu setting. Runs, Outs, Sixes moonum than number-kaaga adha padikum. Story service late-a aarambichu, event 1 la irundhu padichu, muzhu match pathi ezhudhum. Odura bus-a kaatura app, pudhu payment-a kaatura app kooda ippadi velai seiyalam.',
     },
   },
 ]
@@ -153,8 +153,8 @@ export const recap = {
     {
       head: 'Tools people use',
       body: {
-        en: 'Apache Kafka is the best known one. Others are Amazon Kinesis Data Streams, Azure Event Hubs, Apache Pulsar, Redpanda and Redis Streams.',
-        ta: 'Apache Kafka thaan romba famous. Amazon Kinesis Data Streams, Azure Event Hubs, Apache Pulsar, Redpanda, Redis Streams idhellamum use pannuvanga.',
+        en: 'Apache Kafka is the best known one. Others are Amazon Kinesis Data Streams, Azure Event Hubs, Apache Pulsar and Redis Streams.',
+        ta: 'Apache Kafka thaan romba famous. Amazon Kinesis Data Streams, Azure Event Hubs, Apache Pulsar, Redis Streams idhellamum use pannuvanga.',
       },
     },
   ],
@@ -165,7 +165,7 @@ export const quiz = [
     q: 'Two services read the same log. The first one has read event 7. What happens to event 7?',
     options: ['It is deleted at once', 'It stays, and the second service can read it too', 'It moves to the second service'],
     right: 1,
-    why: { en: 'Reading takes nothing away, as in step 2. Old events go only when their time is over, or when there is no more room.', ta: 'Padicha edhuvum pogadhu, step 2 maari. Neram mudinja, illana edam illana thaan pazhaya event pogum.' },
+    why: { en: 'Reading takes nothing away, as in step 2. A setting of the log decides which old events go, and when.', ta: 'Padikuradhala edhuvum pogadhu, step 2 maari. Endha pazhaya event eppo poganum nu log oda setting thaan mudivu pannum.' },
   },
   {
     q: 'A service was down for five minutes. How does it know where to go on?',

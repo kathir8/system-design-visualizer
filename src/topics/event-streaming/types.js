@@ -7,7 +7,7 @@ export const typesIntro = {
   title: 'Three things you must decide',
   text: words(
     'Whoever keeps everything in a long list must decide three things. Where does a new one go, if there are many lists? What happens to the old ones? And what if a reader stops in the middle? For cricket scores the answer is not the same as for votes or prices. That is why there are different types. Pick one, and see its good day and its bad day.',
-    'Ellathaiyum neela list la vecha, moonu vishayam mudivu pannanum. Neraya list irundha, pudhusu edhula pogum? Pazhayadhu enna aagum? Padikuravanga nadula ninnu pona enna aagum? Cricket score-ku oru badhil na, vote-kum vilaikum vera badhil. Adhanala thaan ivlo types. Onna select panni, adhoda nalla naal, ketta naal rendaiyum paaru.'),
+    'Ellathaiyum neela list la vecha, moonu vishayam mudivu pannanum. Neraya list irundha, pudhusu edhula pogum? Pazhayadhu enna aagum? Padikuravanga naduvula ninnu pona enna aagum? Cricket score-ku oru badhil na, vote-kum vilaikum vera badhil. Adhanala thaan ivlo types. Onna select panni, adhoda nalla naal, ketta naal rendaiyum paaru.'),
 }
 
 export const typeGroups = [
@@ -26,10 +26,10 @@ export const typeGroups = [
         },
         bad: {
           shop: words(
-            'Match 1 is very quick today, and the other two are slow. So nearly all balls go to paper 1. Its helper cannot keep up, and more and more balls wait there. The other two helpers mostly have nothing to do, but a match may not change its paper.',
+            'Match 1 is very quick today, and the other two are slow. So most of the balls go to paper 1. Its helper cannot keep up, and more and more balls wait there. The other two helpers mostly have nothing to do, but a match may not change its paper.',
             'Inaiku match 1 romba vegam, matha rendum slow. So mukkalvaasi ball paper 1 ku thaan pogudhu. Andha helper-aala mudiyala, anga padikaadha ball yeritte pogudhu. Matha rendu helper mukkalvaasi neram summa irukanga, aana oru match than paper-a maatha koodadhu.'),
           computer: words(
-            'Match 1 sends very many events today, and the other two send few. So nearly all events go to partition 1. Its consumer cannot keep up, and the lag grows. The other two consumers mostly have nothing to do. This is called a hot partition.',
+            'Match 1 sends very many events today, and the other two send few. So most of the events go to partition 1. Its consumer cannot keep up, and the lag grows. The other two consumers mostly have nothing to do. This is called a hot partition.',
             'Inaiku match 1 romba neraya event anuppudhu, matha rendum konjam thaan. So mukkalvaasi event partition 1 ku thaan pogudhu. Andha consumer-aala mudiyala, lag yeritte pogudhu. Matha rendu consumer mukkalvaasi neram summa iruku. Idhuku peru hot partition.'),
         },
         gain: {
@@ -37,7 +37,7 @@ export const typeGroups = [
           computer: words('Events with the same key stay in the right order.', 'Ore key irukura event ellam correct varisaila irukum.'),
         },
         cost: {
-          shop: words('If one match is much quicker, its paper gets too full, and the other helpers cannot take that work.', 'Oru match mattum romba vegam na, andha paper la vela kooda aagum. Matha helpers adha eduthuka mudiyadhu.'),
+          shop: words('If one match is much quicker, its helper gets too much work, and the other helpers cannot take it over.', 'Oru match mattum romba vegam na, adhoda helper-ku velai romba adhigam aagum. Matha helpers adha eduthuka mudiyadhu.'),
           computer: words('One key with very many events can overload its partition, and more consumers do not help there.', 'Oru key-ku mattum romba neraya event vandha, andha partition-aala mudiyadhu. Consumer add pannalum adhuku help aagadhu.'),
         },
         when: {
@@ -68,7 +68,7 @@ export const typeGroups = [
             'Ippo event ellam ore match oda score: 10, apram 16, apram 20. Adhu moonu partition-kum mura vechu pogudhu, moonu consumer-um ore number-a thaan maathudhu. Rendavadhu consumer slow, pazhaya score-oda varudhu. So number pinnadi pogudhu, 20 la irundhu 16 ku.'),
         },
         gain: {
-          shop: words('Every paper gets the same amount of work.', 'Ella paper-kum ore alavu vela.'),
+          shop: words('Every paper gets the same amount of work.', 'Ella paper-kum ore alavu velai.'),
           computer: words('Every partition gets about the same number of events.', 'Ella partition-kum kitta thatta ore alavu event.'),
         },
         cost: {
@@ -93,19 +93,19 @@ export const typeGroups = [
         id: 'time', name: 'Cut off the oldest', tech: 'Retention by time or size',
         good: {
           shop: words(
-            'The wall has room for three rows. When a new row starts, Divya cuts off the oldest one. Arun, Banu and Chitra are quick today, and they have read the old row long before. So the wall is never too full, and all boards are right.',
-            'Suvathula moonu row-ku edam. Pudhu row aarambikum bodhu, Divya romba pazhaya row-a vetti eduthuduvanga. Arun, Banu, Chitra inaiku fast, andha pazhaya row-a eppovo padichutanga. So suvaru nirambi vazhiyadhu, ella board-um correct.'),
+            'The wall has room for four rows. When a new row starts, Divya cuts off the oldest one. Arun, Banu and Chitra are quick today, and they have read the old row long before. So the wall is never too full, and all boards are right.',
+            'Suvathula naalu row-ku edam. Pudhu row aarambikum bodhu, Divya romba pazhaya row-a vetti eduthuduvanga. Arun, Banu, Chitra inaiku fast, andha pazhaya row-a eppovo padichutanga. So suvaru nirambi vazhiyadhu, ella board-um correct.'),
           computer: words(
-            'The log keeps 18 events. When there are more, the oldest ones are deleted. Runs, Outs and Sixes are quick today, and they have read the old events long before. So the log never gets too big, and all numbers are right.',
-            'Log 18 event vechukum. Adhuku mela pona, romba pazhaya event delete aagum. Runs, Outs, Sixes inaiku fast, andha pazhaya event-a eppovo padichuduchu. So log romba perusa aagadhu, ella number-um correct.'),
+            'The log keeps at most 24 events. When it is full, a whole block of the oldest ones is deleted. Runs, Outs and Sixes are quick today, and they have read the old events long before. So the log never gets too big, and all numbers are right.',
+            'Log maximum 24 event vechukum. Adhu full aana, romba pazhaya event oru block-a delete aagum. Runs, Outs, Sixes inaiku fast, andha pazhaya event-a eppovo padichuduchu. So log romba perusa aagadhu, ella number-um correct.'),
         },
         bad: {
           shop: words(
-            'The wall has room for only two rows, and Arun is away for a very long time. When he comes back, his next ball is cut off. He can only start at the oldest ball on the wall. The runs in between are missing, and his board stays too low.',
-            'Suvathula rendu row-ku mattum thaan edam, Arun romba neram kadaila illa. Thirumbi vandhu paatha, avanga adutha ball-a vettiyachu. Suvathula irukura pazhaya ball la irundhu thaan aarambika mudiyum. Naduvula pona run kidaikala, so board kammiyave iruku.'),
+            'Today Divya keeps only two rows on the wall, and Arun is away for a very long time. When he comes back, his next ball is cut off. He can only start at the oldest ball on the wall. The runs in between are missing, and his board stays too low.',
+            'Inaiku Divya suvathula rendu row mattum thaan vechukuranga, Arun romba neram kadaila illa. Thirumbi vandhu paatha, avanga adutha ball-a vettiyachu. Suvathula irukuradhulaye romba pazhaya ball la irundhu thaan aarambika mudiyum. Naduvula pona run kidaikala, so board kammiyave iruku.'),
           computer: words(
-            'The log keeps only 12 events, and Runs is down for a very long time. When it is up again, its next event is deleted. It can only start at the oldest event that is left. The runs in between are missing, and its number stays too low.',
-            'Log 12 event mattum thaan vechukum, Runs romba neram down. Marubadi up aagi paatha, adhoda adutha event delete aagiduchu. Irukuradhulaye pazhaya event la irundhu thaan aarambika mudiyum. Naduvula pona run kidaikala, so number kammiyave iruku.'),
+            'The log keeps at most 12 events, and Runs is down for a very long time. When it is up again, its next event is deleted. At best, it can start at the oldest event that is left. The runs in between are missing, and its number stays too low.',
+            'Log maximum 12 event thaan vechukum, Runs romba neram down. Marubadi up aagi paatha, adhoda adutha event delete aagiduchu. Best case la, irukuradhulaye pazhaya event la irundhu aarambika mudiyum. Naduvula pona run kidaikala, so number kammiyave iruku.'),
         },
         gain: {
           shop: words('The paper never needs more room than you have.', 'Unkitta irukura edathuku mela paper pogave pogadhu.'),
@@ -128,11 +128,11 @@ export const typeGroups = [
         id: 'last', name: 'Keep only the last one of each name', tech: 'Log compaction',
         good: {
           shop: words(
-            'Now each slip on the paper has a name and all runs of this player so far: “Kumar 4”, later “Kumar 12”. From time to time Divya takes out the older slips of each name. The last one always stays. A new reader comes, reads only a few slips, and has the right runs of every player.',
-            'Ippo paper la ovvoru slip-layum oru peru, andha player idhu varaikum adicha ella run-um irukum: “Kumar 4”, apram “Kumar 12”. Appo appo Divya ovvoru peroda pazhaya slip-a eduthuduvanga. Kadaisi slip eppovum irukum. Pudhu aal vandhu, sila slip mattum padichu, ella player oda run-um correct-a therinjikuranga.'),
+            'Now each slip on the paper has a name and all runs of this player so far: “Kumar 4”, later “Kumar 12”. From time to time Divya takes out the older slips of each name. The last one always stays. A new reader comes, reads only two slips, and has the right runs of both players.',
+            'Ippo paper la ovvoru slip-layum oru peru, andha player idhu varaikum adicha ella run-um irukum: “Kumar 4”, apram “Kumar 12”. Appo appo Divya ovvoru peroda pazhaya slip-a eduthuduvanga. Kadaisi slip eppovum irukum. Pudhu aal vandhu, rendu slip mattum padichu, rendu player oda run-um correct-a therinjikuranga.'),
           computer: words(
-            'Now the key of each event is a player, and the value is all runs so far: “Kumar 4”, later “Kumar 12”. From time to time the older events of each key are deleted. The last one always stays. A new consumer starts, reads only a few events, and has the right runs of every player.',
-            'Ippo ovvoru event oda key oru player, value idhu varaikum adicha ella run-um: “Kumar 4”, apram “Kumar 12”. Appo appo ovvoru key oda pazhaya event delete aagum. Kadaisi event eppovum irukum. Pudhu consumer aarambichu, sila event mattum padichu, ella player oda run-um correct-a vechukudhu.'),
+            'Now the key of each event is a player, and the value is all runs so far: “Kumar 4”, later “Kumar 12”. From time to time the older events of each key are deleted. The last one always stays. A new consumer starts, reads only two events, and has the right runs of both players.',
+            'Ippo ovvoru event oda key oru player, value idhu varaikum adicha ella run-um: “Kumar 4”, apram “Kumar 12”. Appo appo ovvoru key oda pazhaya event delete aagum. Kadaisi event eppovum irukum. Pudhu consumer aarambichu, rendu event mattum padichu, rendu player oda run-um correct-a vechukudhu.'),
         },
         bad: {
           shop: words(
@@ -151,11 +151,11 @@ export const typeGroups = [
           computer: words('The older values are gone, so you cannot see how a value changed.', 'Pazhaya value poidum. So oru value eppadi maarichu nu paaka mudiyadhu.'),
         },
         when: {
-          shop: words('Each slip says everything about its name, and only the newest one counts.', 'Ovvoru slip-um andha per pathi muzhusa sollum, pudhusu mattum thaan mukkiyam na.'),
+          shop: words('Each slip says everything about its name, and only the newest one counts.', 'Ovvoru slip-um andha peru pathi muzhusa sollum, pudhusu mattum thaan mukkiyam na.'),
           computer: words('Each event has the whole value of its key, and only the newest one counts.', 'Ovvoru event-layum key oda muzhu value irukum, pudhusu mattum thaan mukkiyam na.'),
         },
         real: {
-          shop: words('The phone list on the fridge. An uncle gets a new number, and the old one is taken off.', 'Fridge mela otti irukura phone number list. Mama number maathina, pazhaya number-a eduthuduvom.'),
+          shop: words('The price board of a vegetable shop. A new price for onions comes, and the old one is wiped off.', 'Kaai kadaila irukura price board. Vengayathuku pudhu vilai vandha, pazhaya vilaiya azhichuduvanga.'),
           computer: words('A shopping app that tells its other programs the address of each customer. Only the newest address counts.', 'Oru shopping app, ovvoru customer oda address-a than matha program-kum sollum. Pudhu address mattum thaan mukkiyam.'),
         },
       },
@@ -238,11 +238,11 @@ export const typeGroups = [
         id: 'after', name: 'Work, then move the clip', tech: 'At least once',
         good: {
           shop: words(
-            'Banu has a list with the names of all players. When somebody is out, she puts a line through the name, and then moves her clip. Once she is called away in between. Deepak takes over at the clip and puts a line through the same name again. The list is still right.',
-            'Banu kitta ella player perum irukura oru list iruku. Yaaravadhu out aana, andha per mela oru kodu pottu, apram clip-a nagathuvanga. Oru thadava naduvula avangala yaaro koopiduranga. Deepak clip irukura edathula irundhu thodarndhu, adhe per mela marubadi kodu podranga. Appovum list correct thaan.'),
+            'Banu has a list with the names of all players. When somebody is out, Divya writes the name on the paper too. Banu puts a line through the name, and then moves her clip. Once she is called away in between. Deepak takes over at the clip and puts a line through the same name again. The list is still right.',
+            'Banu kitta ella player perum irukura oru list iruku. Yaaravadhu out aana, Divya paper la avanga peraiyum ezhudhuvanga. Banu andha peru mela oru kodu pottu, apram clip-a nagathuvanga. Oru thadava naduvula avangala yaaro koopiduranga. Deepak clip irukura edathula irundhu thodarndhu, adhe peru mela marubadi kodu podranga. Appovum list correct thaan.'),
           computer: words(
-            'Outs has a list with the names of all players. When somebody is out, it marks the name as “out”, and then saves its offset. Once it stops in between. Another copy goes on at the saved offset and marks the same name again. The list is still right.',
-            'Outs kitta ella player perum irukura oru list iruku. Yaaravadhu out aana, andha pera “out” nu mark panni, apram offset-a save pannum. Oru thadava naduvula adhu ninnuduchu. Innoru copy, save aana offset la irundhu thodarndhu, adhe pera marubadi mark pannudhu. Appovum list correct thaan.'),
+            'Outs has a list with the names of all players. When somebody is out, the event has the name in it. Outs marks this name as “out”, and then saves its offset. Once it stops in between. Another copy goes on at the saved offset and marks the same name again. The list is still right.',
+            'Outs kitta ella player perum irukura oru list iruku. Yaaravadhu out aana, event-laye avanga peru irukum. Outs andha pera “out” nu mark panni, apram offset-a save pannum. Oru thadava naduvula adhu ninnuduchu. Innoru copy, save aana offset la irundhu thodarndhu, adhe pera marubadi mark pannudhu. Appovum list correct thaan.'),
         },
         bad: {
           shop: words(
