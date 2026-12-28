@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Idempotency
@@ -200,3 +200,84 @@ Simpler than in real life, on purpose:
 
 For the checks: in `viewWords` use whole words. Only Shop: Murali, Yamuna, coupon, book, call, beep, board, pad. Only Computer: app, database, request, row, server, key, table, retry, network, tap. In both: phone, order, number, answer, can, door, line.
 In step 2, `once` bad and `finger` bad somebody does not get a can that was wanted. The words say it.
+
+## Problems of the Story checker, round 1
+
+Must fix: words that teach something wrong or contradict each other**
+
+1. **`content.js` step 5 Shop, with types `key` and `token`** (rules: "Does the comparison stay true?"; types must really differ).
+   - Sentence: "So Murali gives her a pad of coupons. Each has its own number".
+   - In Shop view the shop makes the numbers already in step 5. But `key` is called "The number of the caller", and `token` is called "The shop gives the number" with the gain "Only the shop makes the numbers". So in Shop view `key` and `token` are the same thing.
+   - The Computer view says the opposite of step 5 Shop: "the app makes a number for each order". The plan also says that the asking side "makes the number itself".
+   - The numbers must come from Ramya. If they do, say why the numbers of two doors do not get mixed up.
+
+2. **`types.js` `key`, "What you gain", Shop and Computer, en and ta** (Facts; two parts contradict each other).
+   - Sentence: "A second try and a new wish can never be mixed up, also with the same words." / "A retry and a new order can never be mixed up".
+   - "Never" is false. Step 6 mixes them up, because a new number on a retry makes two cans.
+   - With a coupon that was not torn off (`key` bad) and the same words, a real new wish gets only the old "OK" and no can. It is true only if the numbers are used in the right way.
+
+3. **`types.js` `version`, "What you gain", Shop and Computer, en and ta** (Facts).
+   - Sentence: "A second try can never wipe out what somebody else changed." / "A retry can never wipe out…".
+   - The words compare only the number ("If it still says 1", "If the row is still at 1"). If somebody makes it 2 and then 1 again, the old retry goes through and wipes that out.
+   - "Never" is true only for a tag that is new after each change, and the words do not mention one.
+
+4. **`types.js` `version`, Computer view, both days, and the plan row "tag A", "tag B", "tag C"** (mistakes list: "A thing in the picture that the story never explains").
+   - Sentence: "If the row is still at 1, set it to 2."
+   - The picture shows a tag, and the technical name is "If-Match", but no sentence says what a tag is or that the request carries it. If-Match compares the tag, not the value 1.
+
+5. **`types.js` `token`, "What you gain", Shop** (Facts; the Tanglish must say the same as the English).
+   - Sentence: "so nobody can invent one or use one twice by mistake."
+   - The caller can very well use 31 twice by mistake for a new wish, just as in `key` bad.
+   - The Tanglish says something else: "oru number rendu per-ku varadhu" (two people never get the same number). The Computer text says that too, and it is the right one.
+
+6. **`content.js` recap, "You may not need it when", en and ta** (contradicts the type `set`).
+   - Sentence: "The request only reads, sets a value, or deletes. Then it is already safe to repeat."
+   - `set` bad shows that a late "set it to 2" wipes out Arul's 3. The sentence needs the condition that nobody else changes it in between.
+
+**Must fix: the plan in `stories/idempotency.md`**
+
+7. **"People and things" (beep) and step 4** (the picture must match all the time).
+   - Sentence: "from the cut on, for 1.6 s", with the pairs "cut after (T + 3.4), the second at T + 4.6".
+   - The beep fills Ramya's bubble until T + 5.0, but her second call begins at T + 4.6. For 0.4 s the same bubble must show both, in all four pairs. All other scenes leave 3.2 s after the cut.
+
+8. **"Sizes", wide box** (nothing on top of another thing; the plan says "nothing overlaps").
+   - Sentence: "A coupon that is torn off goes up by 12 and fades, and stays right of Arul."
+   - On the wide box the pad is at x 230 to 270, y 352 to 398, so the paper goes up to y 340. Arul's bubble is at x from 230, y 324 to 346.
+   - His bubble is there at that time: in step 7 Tuesday Ramya tears at 25.4 and his answer stays until 26.3; in step 9 she tears at 32.4 and it stays until 33.3. So the coupon goes over his words. The phone box is fine.
+
+9. **"Sizes", back door** (the picture must be believable).
+   - Sentence: "Back door 240 to 270, 72 to 122", and Yamuna "goes to the back door in a straight line".
+   - On the phone the door is 50 high and she is 64 high. Her feet are at y 100, but the door ends at y 122. On the wide box the door is 58 high and she is 72 high, with her feet at 112 and the door ending at 134.
+   - She cannot go through it: her head is above the door and her feet hang in the air.
+
+10. **Live numbers** (the numbers must match the words).
+    - Sentence: "Mark a number red only when it is really wrong: more lines than wishes".
+    - The plan does not say how "Cans wanted" and "In the book" count on the second day. In step 6 "The lines of Monday stay in the book". So on the good Tuesday there are 3 lines for 1 wish (2 with Monday), and the rule makes the good day red. If Monday's lines stay in step 7 too, the same happens there (16, 16, 17).
+    - Say for steps 2, 6 and 7 what both numbers show on Tuesday.
+
+11. **Live numbers in step 4, `set` and `version`** (the label must match the picture).
+    - Sentence: "Cans wanted", "In the book" ("In the database").
+    - These scenes show the board "Every morning" and no book, so "In the book" names something that is not there. Step 4 also gives no value for "Cans wanted" in any of its four pairs.
+
+12. **Steps 8 and 9, Yamuna at the phone / "Server 2"** (writer's lesson: "What was introduced in one step … stays in the later steps, or the words say why not").
+    - Sentence: "only in step 7, the last double call of step 9 … In all other scenes nobody is there".
+    - Step 7 says "Now there are two servers". In step 8 the second server is gone without a word, and in step 9 it appears in the middle of the loop. In Shop view nothing says how Yamuna gets to the phone in step 9.
+    - Let them stay, or say in the words why they are away.
+
+**Tanglish** (rule: "sound like a friend talking", spelling)
+
+13. **`types.js` `token`, "What it costs", Shop and Computer**: "Sila number kudukka padum, aana use aagave aagadhu." The form "kudukka padum" is written Tamil, not how a friend talks (for example "Sila number kuduthuduvanga" in Shop, "Sila number kuduthudum" in Computer).
+
+14. **`content.js` recap, "Use it when"**: "so idhu ellame marubadi anuppa padalam". This has the same problem and is hard to understand (for example "idhu ellame marubadi vara vaaipu iruku").
+
+15. **`types.js` `version`, good and bad, and the stairs and shared page examples**: "Innum 1 nu iruntha", "off-a iruntha", "save panniruntha". The spelling is wrong. `content.js` of this topic and nearly all other topics write "irundha".
+
+**What I checked and found right**
+
+- **Times:** I worked out all step and type times again from the plan's rules, by hand, including `version`, `token` and `set` bad. They are right, apart from point 7.
+- **"Try it yourself":** A script calculated all 24 combinations. The numbers of cans and the shortest message times are right (6.8 s is the shortest).
+- **Sizes:** I measured the words in Chrome with the fonts of the site. The headlines and rows fit in the columns of the book. The places do not overlap, apart from points 8 and 9.
+- **Stripe and Adyen:** Their own pages are blocked here too. Web search results from their official documentation, and the IETF draft, confirm that both take an `Idempotency-Key` header.
+- **IETF draft:** It is still a draft, and nothing calls it a finished standard. The newest version is -09, not -07. It still says 400, 409 and 422, so only the link in the plan is old.
+- **Google:** Its guide (google.aip.dev) is blocked here and I could not check it. No text for the learner depends on it. I also did not check the Google Drive line under "Facts".
+- **Length of steps 4, 5 and 7:** They have 90, 87 and 86 words in Computer view. Each is one idea, and other passed stories have up to 93, so this is not a problem.
