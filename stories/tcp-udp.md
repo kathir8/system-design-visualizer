@@ -1,0 +1,132 @@
+State: written
+Round: 1
+
+# TCP and UDP
+
+Folder: `src/topics/tcp-udp/`. Words: `content.js` and `types.js`. The Builder adds every `sim:`, `labels` and `moods`. The first view is called **Balcony**, and its heading is "On the balcony".
+
+## The story
+
+Dev hurt his leg and stays at home, and his friend Kayal lives on the other side of the street, so she sends him a story by paper planes, one page on each.
+The wind takes a plane, another one is overtaken, and the story is in the wrong order with a page missing. So they make careful rules: numbers, answers, copies, and a hello first (TCP).
+But when Kayal tells him where the big temple car is now, the careful rules make everything late, so for that she just throws (UDP).
+
+Why it differs from the nearest topics: "Request and response" is about what is written on the slip, here it is only about how it gets there. "Latency" asks where the time goes and "Polling and WebSockets" who may speak first, here the question is
+"must every piece arrive?". "IP address and DNS" ends at the door of the house, here step 8 goes on to the window. No shop, no line of people. "Event streaming" calls out a match, so this topic does not use a match for the live news.
+
+## People and places
+
+| On the balcony | In the computer | Notes |
+|---|---|---|
+| Kayal on her balcony | the phone | always throws. Next to her a row with the copies of the pages (from step 4 on). A copy gets a green tick as soon as an answer says that Dev has that page |
+| Dev on his balcony, one leg in a bandage | the server | opens and hangs up what comes |
+| The street between the houses, with wind | the network | a lost plane falls on the street, turns red, lies there for 1 s and fades. Wind lines are drawn only in scenes with a loss |
+| A paper plane with one page | a packet | the **same path in both views**. In Computer view a small card. A number is on it only from step 3 on |
+| A small white plane back | an answer (ACK) | always in a second lane, never in the lane of the pages. On it the number of the page that is needed next, and "All" when nothing is missing |
+| A rope with clips and places 1 to 6 | the film in the server | **folded** = arrived, but still waiting. **Open** = the picture on the page is seen. An empty place has a dashed red edge |
+| The six pages: a seed, a sprout, a small plant, a young tree, a tree with flowers, a tree with mangoes | six parts of the film, the same six pictures | the size alone shows the order. Each page has its own light colour too |
+| Temple car on the main road with 24 lamp posts, and Dev's map with a toy car | the race car in the game, and the same car as the server knows it | only in steps 6, 7, 9 and in "Try it yourself". Two strips with the same 24 marks, so that the learner can compare the two places |
+
+Times: a plane or an answer needs 1.5 s for the way. A plane that goes "a long way round" needs 2.9 s, in its own curve beside the lane. Everything below has a **fixed order of events**, no chance, and the numbers were calculated with a script.
+Rules of the careful way in the simulation: an answer for each plane that lands; Kayal throws a copy when **three more** answers ask for the same page (the first one that asks does not count), or when 4 s pass without news. The hello takes 3.7 s: hello at 0.5, "Hello!" back at 2.2, "Yes!" at 3.8, the first page at 4.2.
+From step 5 on every careful scene starts with this hello, also steps 6 and 9 and the types.
+
+## Steps
+
+| Step | The one new idea | What moves on the balcony | In the computer | True all the time |
+|---|---|---|---|---|
+| 1 | Cut it into small pieces | Loop 13 s. At 0.5 the thick plane drops at Kayal's feet and stays there until 2. She takes it apart. Then six planes at 3, 3.9 ... 7.5, the last one lands at 9. No wind | The big card does not go out, then six packets | The thick one never leaves the balcony. All six arrive in the right order. Nothing is lost. No answers, no numbers yet |
+| 2 | The way is not sure | Loop 12 s, two rounds in turn. Planes at 1, 1.9 ... 5.5. Round A: page 3 is lost, page 4 goes round, so they land as 1, 2, 5, 4, 6. Round B: page 5 is lost, page 2 goes round: 1, 3, 2, 4, 6. Dev hangs them **side by side as they come**, without empty places. A live number "Arrived 5 of 6" | Same | Every round exactly one is lost and one is overtaken. At the end of each round five pages hang there in a wrong order (seen from 7 s to 12 s, in both rounds). No numbers on the planes |
+| 3 | The number gives the order | The same two rounds and times. Numbers on the planes. The rope has six fixed places. Round A: 1 opens at 2.5, 2 at 3.4, then 5, 4 and 6 hang folded, place 3 is empty. Round B: 1 opens at 2.5, 3 waits folded at 4.3, 2 comes at 4.8 and opens 2 and 3, 4 opens at 5.2, 6 stays folded, place 5 is empty | Same | An open page never stands after an empty place. Each plane is at the place with its number. The lost place stays empty until the loop ends, and Kayal looks happy, because nobody told her |
+| 4 | Answers and copies | Loop 15 s, two rounds. Planes as in step 3, no detour. Round A, 3 lost: answers "2" (at Kayal at 4.0), "3" (4.9), "3" (6.7), "3" (7.6), "3" (8.5). At 8.5 she throws the copy, it lands at 10, and 3, 4, 5, 6 open together. "All" at 11.5. Round B, 2 lost: copy at 7.6, lands at 9.1, "All" at 10.6 | Same, "ACK 3" on the answer | Every landed plane gets exactly one answer. The copy goes out only after the answers asked for it. At the end of each round all six are open. Folded at most 4 |
+| 5 | A hello first | Loop 20 s. Dev's chair is empty until 5.5. Hello at 1, it lands at 2.5 on the empty balcony and fades. Second hello at 5, Dev is back, hears it at 6.5, "Hello!" at 7, at Kayal 8.5, "Yes!" at 8.5, pages from 8.9 to 13.4 (every 0.9), the last one lands at 14.9, "All" at 16.4. Words on the three planes, or in speech bubbles, never both | "Hello" twice, then the server lamp turns on | No page flies before "Yes!". While the chair is empty, nothing is thrown except the hello. No page is lost |
+| 6 | The careful way makes live news late | Loop 32 s. The real car passes one lamp post each second, from post 1 at 4.2 to post 24 at 27.2, and Kayal throws a plane with that number at the same moment. Planes 5 and 15 are lost. The toy car stands at 4 from 8.7 to 15.7 and at 14 from 18.7 to 25.7. Six planes wait folded, then all open at once and the toy car jumps from 4 to 11, and from 14 to 21 | Same | The toy car stands at the newest **opened** number. It never passes the real one. Folded planes are there only while one is missing. It is up to 8 posts behind, and 4 or more for about 41% of the time. Answers fly all the time. The copy of 5 would start together with 11 at 14.2: throw it 0.5 s later, so that they never lie on each other |
+| 7 | Just throw | Loop 27 s. The same road, planes at 1, 2 ... 24. Lost: 5, 10, 15, 20. Every plane that lands is opened at once, and the toy car moves | Same | No hello, no answers, no copies, nothing folded. The toy car is never more than 3 posts behind |
+| 8 | The port | Loop 23 s, three windows side by side. Part 1: six planes from 1 on, every 1.2 s, with "House 12" on them. All land in a heap at the front door, the last one at 8.5. The three shake their heads. At 10 the heap is taken away. Part 2: eight planes from 11 on, every 1.2 s, to windows 1, 2, 3, 1, 3, 2, 1, 3, with the window number. The last one lands at 20.9 | Three programs: 443 Website, 25 Mail, 53 DNS. Part 1 only the IP address, part 2 with the port | Part 1: nobody gets a plane. Part 2: each plane lands at the window with its number. Count the heap as "Nobody took it", not as "Lost", because no word says lost here |
+| 9 | Where you meet it | Loop 27 s. Two windows, 1 Dev (left) and 2 Priya (right), as in step 8. Right lane, to Priya: hello, then the pages at 4.2, 6.2 ... 14.2, page 3 is lost, the copy flies at 17.2, all open at 18.7, "All" at 20.2. Left lane, to Dev: planes at 1, 3 ... 23 with posts 1, 3 ... 23. Posts 9 and 17 are lost | Left "Game", right "Photo". The six pages are six parts of one photo here: draw one mango tree, cut into six | Answers only on the side of Priya. Both lanes work at the same time. Priya always gets all six. The toy car is never more than 5 posts behind and never stands for more than 4.1 s |
+
+The steps fit together: 2 shows two problems, 3 solves the order, 4 the loss, 5 the start, and gives the whole its name. 6 shows where it hurts, 7 the other way. 8 is true for both. 9 uses both.
+
+## Types
+
+One group with three types. Left out on purpose: SCTP (used inside phone networks, and hidden inside other tools such as WebRTC), and sending to many at once with UDP (a special use, not a third way). RTP for calls is used on top of UDP and is not a choice next to it.
+
+`tcp` bad and `udp` good show the **same** question, and `tcp` good and `udp` bad the **same** twelve pages and the same small table, so that the learner can compare.
+
+| Type and day | The one idea | What moves | True all the time |
+|---|---|---|---|
+| `tcp` good | Nobody throws faster than the other one reads | Loop 25 s. Hello, pages 1 to 3 at 4.2, 4.6, 5.0. Dev needs 1.2 s for a page. After each page he throws "+1", and only then Kayal throws one more: 8.4, 9.6, 10.9, 12.7 ... 19.3. The last page is read at 22. A sign at the table: "Free places". In this scene the answer says only "+1" | Never more than 3 planes in the air and on the table together with the one in his hand. The table never has more than 2. Nothing falls. 12 of 12 are read, and nothing is missing at the end. No wind |
+| `tcp` bad | The hello costs more than the question | Loop 28 s, three small houses with Mani, Sara and Gokul (three servers), one after another. For Mani: hello 1.0, back 2.8, "Yes!" 4.4, question 4.8, answer 6.8, "Got it" 8.5. The next friend starts at 9.4, the third at 17.8 | Exactly six planes for each friend. The question never flies before "Yes!". Each question starts 3.8 s after its first hello. The two important ones (question and answer) have a colour, the other four are white. Nothing is lost |
+| `udp` good | Two planes are enough | Loop 19 s. Mani: question at 1, answer back at 4.5. Sara: question at 5 is lost, asked again at 9, answer back at 12.5. Gokul: question at 13, answer back at 16.5 | No hello, no "Got it". Each of the three has an answer at the end. Only one question is lost, and it is asked again |
+| `udp` bad | Nobody says "slower" | Loop 15 s. No hello. Twelve planes from 1 on, every 0.4 s, no number on them. Dev reads one in 1.2 s, three lie on the table, the next one slides off the table to the street. Calculated: 7 are read, 5 are lost, the last page is read at 11. Kayal shows a happy face and "Thrown 12", Dev's side shows "Read 7" | A plane falls only when all three places are taken. No answer flies. The read pages stand side by side without empty places, and the plant in them grows in jumps |
+| `quic` good | One lost plane stops only its own story | Loop 18 s. Hello, then Y1 B1 Y2 B2 Y3 B3 Y4 B4, every 0.9 s from 4.2 on. B2 is lost. Yellow opens at 5.7, 7.5, 9.3, 11.1. Blue 1 opens at 6.6, B3 and B4 wait folded. The copy of B2 flies at 12.6 and lands at 14.1, and then all blue ones open. Two ropes with four places each. She throws the copy when three planes that were thrown after B2 have been answered (Y3, B3, Y4) | Yellow is never folded. Blue is folded only while B2 is missing. The answers have the colour of their story. At the end both stories are complete. All planes have stripes |
+| `quic` bad | Not everyone lets it through | Loop 21 s. Striped hello at 1, caught by the net at 2. Again at 4, caught at 5. At 7 a plain hello, it lands at 8.5, "Hello!" at 8.8, "Yes!" at 10.4, six plain pages from 10.8 on, every 0.9 s, the last one lands at 16.8, "All" at 18.3 | Every striped plane is caught, every plain one goes through. Before 10.8 no page flies. The six pages all arrive. In Computer view the watchman is a gate with "No UDP" |
+
+## Sizes for the phone picture
+
+Box 380 x 460 (a 320 px phone shows it at about 0.8). Kayal's balcony at the top (y 0 to 125), the street (y 125 to 290), Dev's balcony below (y 290 to 460). On the wide picture (860 x 480) Kayal is left, Dev right, the lanes lie under each other.
+
+| Thing | Size and place |
+|---|---|
+| Plane or packet | 40 wide, 26 high, number 16. In 1.5 s it goes about 165 down, so planes with a gap of 0.9 s are 99 apart, and with 0.4 s still 44. Never more than 3 in one lane in one direction, and 4 in `udp` bad |
+| Lanes | pages at x 130, answers at x 250, the long way round out to x 60. In step 9: temple car 80, pages 230, answers 320 |
+| Rope with six places | six of 46 x 34, gap 6: 306 wide, from x 37 on. In `quic` two ropes of four places: 202 wide, one above the other, 40 apart. In step 9 the rope of Priya has two rows of three (150 wide), right. Dev's map is left, 160 wide, with only every second post drawn |
+| Folded planes in step 6 | at most 6 wait, the seventh comes and all open. Seven places of 40, gap 6: 316 wide, in their own row above the map |
+| Road and map | 24 posts, 13 apart: 312 wide. The road is in the top part of the picture, the map in the lowest part. A number only on posts 1, 6, 12, 18 and 24, and on the car itself |
+| Copies beside Kayal | six of 28 x 20, gap 5: 193 wide. In step 6 no copies are drawn except the one that is missing |
+| Twelve pages (`tcp` good, `udp` bad) | two rows of six, each 46 x 24. The table with three places: 3 x 46 |
+| Three windows (step 8), three houses (types) | each 110 wide, gap 12: 354. The names fit with size 14 ("Grandmother" and "443 Website" are the longest, 11 letters, about 85) |
+| Heap at the door in step 8 | six planes in one row, 40 wide, gap 4: 260 |
+
+## Try it yourself
+
+Scene: Kayal and Dev as in step 4. The start is: story, just throw, a light wind. So the first round already has a hole. Each story and each run of the car starts a new round after a short rest.
+
+| The learner can | What breaks | How to fix it |
+|---|---|---|
+| What: the story / the place of the temple car (film / place in the game) | | |
+| How: careful / just throw (TCP / UDP) | Story + just throw + wind: one page of six is missing in each round. Car + careful + wind: the toy car stands still again and again | Story: careful. Car: just throw. Or no wind |
+| Wind: none / light / strong (packet loss). Light = every 6th plane is lost, strong = every 3rd | Strong + careful + story: complete, but late (22 s, without wind 12 s). Strong + careful + car: nearly always far behind (about 85% of the time), a round lasts about 94 s | A lighter wind |
+| Button "Knock one plane down" ("Lose one packet"). Only on when a page or a car plane is in the air | The next loss at once, also without wind | |
+
+Calculated: car + careful + light wind is 4 or more posts behind for 63% of the time, car + just throw is never more than 3 behind, in any wind. With a strong wind up to 10 planes wait folded: draw 7 and then "+3". In the strong wind the answers get lost too, and that does no harm, because the next answer says the same.
+
+Live messages that are needed: all pages are here (careful) and why; all pages are here with "just throw", but only because no plane was lost; a page is missing and Dev cannot tell Kayal (red); a page is missing, and the copy is on its way; the toy car stands still, because Dev waits for an old plane (red);
+the toy car follows closely, and lost planes do not matter; the careful way with a strong wind gets the story complete, but it takes long. In "just throw" Dev hangs pages side by side as in step 2. A message about a small table, windows or stripes does not belong here.
+
+## Ideas for the code (the Builder decides)
+
+- Backend ("Mainly used here"): a small TCP server and a small UDP server without packages. Node.js: `node:net` and `node:dgram`. C#: `TcpListener` and `UdpClient`. In UDP the asking side needs its own time limit and second try.
+- Frontend ("Small part"): a web page cannot open a plain TCP or UDP connection. `fetch` takes TCP or QUIC by itself. An `RTCDataChannel` with `ordered: false` and `maxRetransmits: 0` behaves like "just throw".
+- DevOps ("Important part"): NGINX (`stream` with `listen ... udp`, and `listen 443 quic`) and Kubernetes (a Service with `protocol: TCP` and `protocol: UDP`). "Which type?" fits for NGINX: tcp, udp, quic.
+
+## Facts
+
+| Fact | Page |
+|---|---|
+| TCP is reliable and in order. It finds losses with sequence numbers and sends again. Both sides use ports. The handshake has three messages. The receiver says in its answers how much it can take (window). | https://www.rfc-editor.org/rfc/rfc9293.html, 2.2, 3.4, 3.5, 3.8 |
+| The answer names the next number that is needed. Three more answers that ask for the same one count as a loss, and the sender sends at once. | https://www.rfc-editor.org/rfc/rfc5681.html, 3.2 |
+| Without an answer the sender tries again after some time (at first 1 second, then longer each time). | https://www.rfc-editor.org/rfc/rfc6298.html |
+| UDP does not promise that a message arrives, or arrives only once. It has ports. Who needs order and safety should take TCP. The name is User Datagram Protocol. | https://www.rfc-editor.org/rfc/rfc768.html |
+| UDP has no brake of its own. The app must do that. A full buffer at the receiver loses messages. | https://www.rfc-editor.org/rfc/rfc8085.html, 3.1 and 5.1 |
+| DNS mostly asks with UDP on port 53, asks again when a question is lost, and must be able to use TCP too. | https://www.rfc-editor.org/rfc/rfc1035.html, 4.2, and https://www.rfc-editor.org/rfc/rfc7766.html |
+| Asking for the time over the network (NTP) uses UDP. | https://www.rfc-editor.org/rfc/rfc5905.html |
+| Port 443 is for https, port 25 for mail between servers. | https://www.rfc-editor.org/rfc/rfc9110.html, 4.2.2, and https://www.rfc-editor.org/rfc/rfc5321.html, 4.5.4.2 |
+| QUIC is built on UDP, and a loss stops only the streams that were in that packet. It is encrypted. | https://www.rfc-editor.org/rfc/rfc9000.html, 1 and 13 |
+| QUIC counts a packet as lost when a packet that was sent three later has been answered. | https://www.rfc-editor.org/rfc/rfc9002.html, 6.1.1 |
+| 3 to 5% of networks block all UDP, so an app on QUIC must be able to go back to TCP. | https://www.rfc-editor.org/rfc/rfc9308.html, 2 |
+| The newest HTTP (HTTP/3) runs on QUIC. | https://www.rfc-editor.org/rfc/rfc9114.html |
+| Calls in the browser are sent with RTP, mostly over UDP. | https://www.rfc-editor.org/rfc/rfc8834.html and https://www.rfc-editor.org/rfc/rfc8835.html |
+| SCTP is inside WebRTC data channels. | https://www.rfc-editor.org/rfc/rfc8831.html |
+| A network link takes only small pieces (every IPv6 link at least 1280 bytes, many not much more). | https://www.rfc-editor.org/rfc/rfc8200.html, 5 |
+| NGINX passes on TCP and UDP, and knows QUIC. | https://nginx.org/en/docs/stream/ngx_stream_core_module.html and https://nginx.org/en/docs/quic.html |
+
+Simpler than in real life, on purpose:
+- TCP numbers the bytes, not the packets. The words only say that each packet has a number.
+- TCP also slows down when the network itself is full, and a real receiver may answer for two packets together. No sentence speaks about it. In `tcp` good the answer comes only after reading. That stands for "there is room again".
+- A real TCP connection also ends with a goodbye. The words say only that six planes fly in this picture.
+- The answers carry only the next number. TCP can also say which later packets are already there.
+- A browser often tries QUIC and TCP nearly at the same time, so a real user hardly notices a blocked QUIC. In `quic` bad it is one after the other, so that it can be seen.
+- Real losses are mostly far fewer than one of six.
+
+For the checks: in `viewWords` use whole words. The Tanglish "ther" (temple car) and "theriyum" (knows) begin the same way. "Send" and "anuppu" are normal words in both views in "Try it yourself".
