@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # Rate limiting
@@ -269,3 +269,17 @@ My own script gives the plan's numbers for all scenes, apart from small differen
 19. `types.js` `machine` when computer: "user evlo kattirukanga nu poruthu limit maarum na" should be "evlo kattirukanga ngura-dha poruthu" or "user kattura kaasa poruthu".
 
 20. `types.js` `bell` when shop: "bell apram konja neram kootam vandhaalum" should be "bell-ku apram" or "bell adicha apram", as the same file writes it elsewhere.
+
+## Problems of the Story checker, round 2
+
+Only two are left. All 20 old problems are fixed in both views and both languages. The step 5 and 6 pictures now show a clear difference: a line of 7 against at most 2, and 12 tins against 6. My own script gives the plan's numbers for the changed scenes, apart from point 2.
+
+1. Live message `watch`, both views, en and ta. Rule: a message must be true as long as it is shown. "Something has changed. Watch the line and the gate for a moment." / "Edho maarirukku. ..." also comes when nothing was changed for a long time.
+   - **Example:** Start, then set Vicky to "now and then" at 25 s. The messages are `full`, then `catchUp` at 30.9 s, and at 48.5 s "Something has changed", 23 s after the last change. A learner who only waits looks for a change that is not there.
+   - **How often:** in 1,500 random games this happened 318 times more than 10 s after the last change, and 381 more times within 10 s of it. It comes after `catchUp`, and sometimes after `houseSent`.
+   - **Fix:** leave out the first sentence. "Watch the line and the gate for a moment." / "Konja neram line-aiyum gate-aiyum paaru." is always true. Do the same with "limiter" in Computer view.
+
+2. `stories/rate-limiting.md`, step 6 in the table of all times. Rule: right numbers for the Builder. "V reads the slips. After a slip he sends one tin for each coin, 0.2 s after it falls." This rule does not give the plan's own numbers.
+   - **By this rule:** a tin also leaves at 9.2 s, after the coin of 9 s. It is sent home at 10.39 s, because the tin at 9.21 s already took that coin. That makes 4 slips, not the 3 of the table and the list of moments.
+   - **Cause:** the Writer's script has one more condition, which the plan does not say: after a slip Vicky sends a tin only when no other child of his is on the way.
+   - **Fix:** add this condition to the row.
