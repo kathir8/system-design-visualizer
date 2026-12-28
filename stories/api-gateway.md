@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 2
 
 # API gateway
@@ -188,3 +188,20 @@ Plan: numbers and pictures (`stories/api-gateway.md`)**
 21. Type `check`, "Choose it when" in Shop: "adhe kanakku" for "the same counting". In step 8 "kanakku" is the word for the fee sums that must **not** be at the window, so this tells the learner the opposite of step 8.
 
 **Not opened:** the websites of Kong, KrakenD, Envoy Gateway and Apigee are blocked here too. The official READMEs of the first three confirm the sentences about them. The Writer's Microsoft page names Apigee as a tool; I did not open that page. The two Microsoft pages (gateway, offloading), the NGINX `auth_request` page and the AWS JWT page that I opened agree with the plan, except for problem 15.
+
+## Problems of the Story checker, round 2
+
+All 21 old problems are fixed, in both languages and both views. Three new ones come from the changes:
+
+1. Step 9 Computer, English and Tanglish. Rule: "Can a ten-year-old tell the story again after reading it once?" Sentence: "On the last day everybody opens the school app." / "Kadaisi naal la ellarum school app-a open pannuranga." The words never say the last day of what. Only the School view says "of the school year" ("School varushathoda kadaisi naal"). A learner in Computer view does not see that text, and nothing before it in Computer view speaks about a last day.
+
+2. Plan, type `check` bad, against step 4. Rule: "two steps that contradict each other". Plan: "A card has the name of the child", with the slips "Marks: Divya / Card: Divya" and "Marks: Nila / Card: Varun".
+   - Step 4 says that Geetha "writes the name of the parent on the slip" / "slip la parent oda pera ezhudhuranga".
+   - The step 4 plan uses Divya as the name of a **parent** (Ravi, Latha, Mohan, Divya). In `check` bad the same name is a child.
+   - So the window writes two different things on the slip in the two pictures, and no word says why. This is the one idea of that day, so the learner must be able to read it correctly.
+
+3. Plan, step 8. Rule: "give the Builder numbers that work". Sentence: "In part 2 the book is never at the window". This does not fit the other numbers in the same row.
+   - I simulated the row, starting with one fees and one bus slip in the line. "The line is gone at about 23 s" is true only if Geetha finishes the fees slip that she has at 16 s with the book. Then the book stays at the window until about 18.7 s, and the line still grows to 8.
+   - If the book really leaves at 16 s, the line is gone at about 19 s.
+   - The row must say which one it is, because the proof "never at the window" fails in the first case.
+   - The rest of step 8 is right: the line grows in part 1, and after 24 s nothing waits at the window or in a tray.
