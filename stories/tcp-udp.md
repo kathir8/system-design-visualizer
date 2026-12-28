@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 3
 
 # TCP and UDP
@@ -213,3 +213,9 @@ All 12 old problems are fixed, in both languages and both views. The changed ste
 - I could not open the study or the Chromium blog either. Both are blocked here (403). In round 1 I knew them only from search results and should have said so. The Facts table should not say more than that.
 - I could open https://blog.cloudflare.com/http3-usage-one-year-on, a public source. It says that between about 23% and 30% of the requests it measured in 2022 used HTTP/3, which runs on QUIC. That supports wide use of QUIC, but it does not name Google or Facebook as websites that use it.
 - The draft about starting QUIC and TCP nearly together opens, and it does cover both.
+
+## For the Builder: hints of the Story checker (PASS in round 3)
+
+- Step 8, phone: the sign "House 12" stands between Dev's bubble and window 1, from x 262 on. The tail of the bubble must pass left of it, at about x 250 to 260.
+- Step 9: "as in step 8" means only the window numbers and the people. The two windows stand left and right there, not one below the other.
+- "Try it yourself": measure the times again.
