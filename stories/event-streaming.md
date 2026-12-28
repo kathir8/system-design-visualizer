@@ -1,4 +1,4 @@
-State: written
+State: problems
 Round: 1
 
 # Event streaming
@@ -129,3 +129,46 @@ Simpler than in real life, on purpose:
 - `all`: some tools have a longest time, for example Kinesis with 365 days.
 
 For the checks: in `viewWords` use whole words. "ball", "match", "runs", "outs" and "sixes" are used in both views (Runs, Outs and Sixes with a big letter are the services). "phone" is only in Computer view. "row" is only in Shop view. "Paper", "clip", "board", "card", "slip" and "wall" are only in Shop view.
+
+## Problems of the Story checker, round 1
+
+**Story and picture**
+1. **`content.js` step 5, "Two steps that contradict each other":** "He added only 4 runs for each six." In steps 3 and 4 the same Arun has the right board, and those balls include sixes. Nothing says why he now counts a six as 4. It also feels unnatural for a scorer.
+2. **`content.js` step 6 and plan, "the picture must match its words" and "contradict each other":** "Then each match gets its own paper." / "So the log is cut into three parts." The plan shows three empty papers in part 2, so the first paper and its balls disappear. Step 2 promised "Nothing is rubbed out" and "it still stays there". An empty new log is also not a log "cut into three parts". Say or show where the old balls went.
+3. **`content.js` step 8, "contradict each other":** "The wall has room for three rows." With the plan's numbers, step 4 reaches 22 balls and step 5 reaches 23. That is four rows on the same wall, with nothing cut.
+4. **`content.js` step 9, the same rule:** "The paper is long enough for the whole match today." Step 8 said that the wall is the limit, not the paper. Step 9 has 24 balls, which is four rows. Nothing says why the wall has room now.
+5. **`content.js` step 8, "Can every sentence be seen in the picture?":** "A new reader cannot start at ball 1 any more, only at the oldest ball on the wall." / "A new consumer starts at the oldest event that is left." The plan has no new reader in this step. For the first 12 s, ball 1 is still on the wall, so the sentence is false then.
+6. **`types.js` `key` bad, "the picture must match its words":** "So nearly all balls go to paper 1." / "So nearly all events go to partition 1." The plan sends two thirds there, not nearly all. Write "most", or change the numbers. The Tanglish "mukkalvaasi" already fits.
+7. **`types.js` `time` good and bad (Computer), "match its words all the time":** "The log keeps 18 events. When there are more, the oldest ones are deleted." / "The log keeps only 12 events". The plan deletes a whole row of six, so right after a cut only 13 or 7 events are left. Write "at most", and say that a whole block goes.
+8. **`types.js` `after` good and plan, "Can every sentence be seen" and the lesson "say who told them":** "When somebody is out, she puts a line through the name". A ball box shows only its number and `OUT`, with no name. Nothing shows how Banu, Outs or Deepak know which player is out.
+9. **`types.js` `last` good and bad, plan list, facts:** Kumar, Ravi and Vijay score in turns (Kumar, Ravi, Vijay, Kumar, Ravi, Kumar, Vijay ...) with nobody out. In cricket only two batters are in at a time, so this list is impossible in one match. Cricket fans will see it at once. Use two names, put outs in between, or say that there are two matches.
+10. **Plan for steps 6 and 7 and group 1, Design (320 px, readable):** the plan says only "Rows of six boxes ... This fits a tall phone picture too", which is for one paper. Three papers side by side on the 380-wide phone drawing leave about 20 units for each box. That is about 15 px on a 320 px phone, too small for a number and `OUT`. `key` bad also needs about 31 balls on paper 1. The plan must give a phone layout, such as papers below each other at full width, and the most rows for each paper.
+
+**Facts**
+
+11. **`content.js` step 8 (Computer):** "A new consumer starts at the oldest event that is left." This is not true by default. In Kafka, `auto.offset.reset` is `latest`, so a new group starts at the newest end. Write "can start at the oldest ... at best".
+12. **`types.js` `time` bad (Computer):** "It can only start at the oldest event that is left." This is false for the same reason. It can also jump to the newest event, which is Kafka's default, and then it misses even more. The oldest is the best case, not the only one.
+13. **`content.js` quiz 1, reason:** "Old events go only when their time is over, or when there is no more room." The type `last` on the same page deletes events because a newer one has the same key. "Only" is wrong.
+14. **`content.js` recap, "Tools people use", Redpanda, could not be checked:** docs.redpanda.com is blocked here (403), and its GitHub README does not say what the tool does. The plan's fact table has no source for Pulsar, Redpanda or Redis Streams, so the Writer must add them. Redis Streams is confirmed ("acts like an append-only log"). For Apache Pulsar I could only read its official GitHub sources. They support the name, but by default Pulsar deletes a message once all subscriptions have acknowledged it.
+
+**English**
+
+15. **`content.js` step 3, heading:** "Everyone has an own place" is not correct English. Write "Everyone has their own place".
+16. **`types.js` `key` cost (Shop), "say the same in both languages" and "match the picture":** "its paper gets too full". The paper is not full. The helper cannot keep up. The Tanglish says "too much work on that paper", which is something else.
+
+**Tanglish**
+
+17. **`content.js` step 8, both views:** "neratha thirumbi vandhutanga" / "neratha thirumbi vandhuduchu". "neratha" is the object form ("neratha nyabagam vechuka"), not "in time". Write "correct time-ku", as other topics do.
+18. **`content.js` step 8 (Shop) and `types.js` `time` bad (Shop):** "suvathula irukura pazhaya ball la irundhu thaan". This says "from an old ball on the wall", but the English says "the oldest". The Computer text has it right: "irukuradhulaye pazhaya".
+19. **`types.js` `after` good (Shop) and `last` when (Shop), lesson "per means people":** "andha per mela oru kodu pottu", "adhe per mela marubadi kodu podranga", "andha per pathi muzhusa sollum". This sounds like a line drawn on those people. Write "peru".
+20. **`types.js`, spelling:** "nadula" in the intro, but "naduvula" everywhere else. "vela" in `key` cost (Shop) and `turn` gain (Shop), but "velai" everywhere else in this topic.
+
+**Views**
+
+21. **Plan, "For the checks", against `types.js` `last` real (Shop):** the plan says "'phone' is only in Computer view", but the Shop text has "The phone list on the fridge" / "phone number list". `npm run check` would refuse this. Change the example or the plan's word list.
+
+**The Writer's questions**
+- **8 types:** this breaks no rule, and other topics also have 8 or 9. `key` good repeats steps 6 and 7, but the rule asks for every common type, also those in the story. Its bad day (hot partition) and all of `turn` are new.
+- **Step 6 in one loop:** possible. The times are right (about 7 slips waiting, gone after about 7 s), but problem 2 must be solved.
+- **Grid at 320 px:** fine for one paper, not planned for three (problem 10).
+- **Tool names:** see problem 14.
