@@ -299,8 +299,8 @@ export const moods = {
   },
   other: {
     ok: false,
-    shop: { en: 'The register knows the painting, but it lies in the cupboard of the other room. Try one cabinet for both.', ta: 'Register-ku andha padam theriyum, aana adhu innoru room oda cupboard la iruku. Rendukum ore cabinet try pannu.' },
-    computer: { en: 'The database knows the photo, but it is on the disk of the other server. Try one shared drive for both.', ta: 'Database-ku andha photo theriyum, aana adhu innoru server oda disk la iruku. Rendukum ore shared drive try pannu.' },
+    shop: { en: 'Some people are sent to the wrong room. The register knows the painting, but it lies in the cupboard of the other room. Try one cabinet for both.', ta: 'Sila per thappana room-ku poidranga. Register-ku andha padam theriyum, aana adhu innoru room oda cupboard la iruku. Rendukum ore cabinet try pannu.' },
+    computer: { en: 'Some requests come to the wrong server. The database knows the photo, but it is on the disk of the other server. Try one shared drive for both.', ta: 'Sila request thappana server-ku pogudhu. Database-ku andha photo theriyum, aana adhu innoru server oda disk la iruku. Rendukum ore shared drive try pannu.' },
   },
   oneCabinet: {
     ok: true,
@@ -309,7 +309,7 @@ export const moods = {
   },
   fullRoom: {
     ok: false,
-    shop: { en: 'A cupboard is full. Children leave with their painting still in the hand.', ta: 'Oru cupboard full. Pasanga padatha kaila vechutte thirumbi poranga.' },
+    shop: { en: 'A cupboard is full. Whoever brings a painting there must take it home again.', ta: 'Oru cupboard full. Anga padam kondu varavanga adha thirumba veetuku eduthutu poganum.' },
     computer: { en: 'A disk is full. New photos cannot be saved there, so they fail.', ta: 'Oru disk full. Pudhu photo anga save aagama fail aagudhu.' },
   },
   fullCabinet: {
@@ -344,8 +344,8 @@ export const moods = {
   },
   good: {
     ok: true,
-    shop: { en: 'All good. People go to the storehouse themselves, and the helpers are free at once.', ta: 'Ellam super. Ellarum thaanave godown-ku poranga, helpers udane free aagiduranga.' },
-    computer: { en: 'All good. The phones get the photos straight from the object storage, and the servers are free at once.', ta: 'Ellam super. Phone neraa object storage la irundhu photo-va vaangudhu, server udane free aagidudhu.' },
+    shop: { en: 'All good now. People go to the storehouse themselves, and the helpers are free at once.', ta: 'Ippo ellam super. Ellarum thaanave godown-ku poranga, helpers udane free aagiduranga.' },
+    computer: { en: 'All good now. The phones get the photos straight from the object storage, and the servers are free at once.', ta: 'Ippo ellam super. Phone neraa object storage la irundhu photo-va vaangudhu, server udane free aagidudhu.' },
   },
   miceRoom: {
     ok: false,
@@ -359,8 +359,8 @@ export const moods = {
   },
   gone: {
     ok: false,
-    shop: { en: 'People still ask for the paintings that the mice ate. These do not come back. In the storehouse they would be safe.', ta: 'Eli saapta padathaiyum innum kekuranga. Adhu thirumba varadhu. Godown la irundha adhuku onnum aagi irukadhu.' },
-    computer: { en: 'Requests still ask for the photos that were on the broken disk. These do not come back. In object storage they would be safe.', ta: 'Udanja disk la irundha photo-vaiyum innum kekudhu. Adhu thirumba varadhu. Object storage la irundha adhuku onnum aagi irukadhu.' },
+    shop: { en: 'The paintings that the mice ate do not come back. Whoever asks for one gets nothing. In the storehouse they would be safe.', ta: 'Eli saapta padam thirumba varadhu. Adha kekuravangaluku onnum kidaikadhu. Godown la irundha adhuku onnum aagi irukadhu.' },
+    computer: { en: 'The photos on the broken disk do not come back. Every request for one of them fails. In object storage they would be safe.', ta: 'Udanja disk la irundha photo thirumba varadhu. Adha kekura request ellam fail aagum. Object storage la irundha adhuku onnum aagi irukadhu.' },
   },
   miceStore: {
     ok: true,
@@ -371,6 +371,16 @@ export const moods = {
     ok: false,
     shop: { en: 'Nothing is lost, because two buildings still have everything. But people wait, because the helpers carry. Turn on the slips.', ta: 'Edhuvum tholaiyala, rendu building la innum ellame iruku. Aana helpers thookitu poradhala ellarum wait pannuranga. Slips-a on pannu.' },
     computer: { en: 'Nothing is lost, because two data centres still have everything. But requests wait, because the servers carry. Turn on the signed links.', ta: 'Edhuvum tholaiyala, rendu data centre la innum ellame iruku. Aana server thookitu poradhala request wait pannudhu. Signed links-a on pannu.' },
+  },
+  left: {
+    ok: false,
+    shop: { en: 'Some people waited too long, or will give up soon. A shorter line would help.', ta: 'Sila per romba neram wait pannitanga, illana seekiram kelambiduvanga. Line chinnadha iruntha nalla irukum.' },
+    computer: { en: 'Some requests waited too long, or will fail soon. Fewer requests would help.', ta: 'Sila request romba neram wait panniduchu, illana seekiram fail aagidum. Request kammiya iruntha nalla irukum.' },
+  },
+  again: {
+    ok: true,
+    shop: { en: 'Some people went home with nothing before. At the moment the lines are short.', ta: 'Munnadi sila per verum kaiyoda ponanga. Ippo line ellam chinnadha iruku.' },
+    computer: { en: 'Some requests failed before. At the moment few requests wait.', ta: 'Munnadi sila request fail aachu. Ippo konjam request thaan wait pannudhu.' },
   },
   quiet: {
     ok: true,

@@ -4,6 +4,7 @@ import { CLASS } from './words.js'
 const mix = (a, b, t) => a + (b - a) * t
 const between = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) })
 const soft = (t) => t * t * (3 - 2 * t)
+const smooth = (t) => (t + soft(t)) / 2 // not so fast in the middle: the way around the register is long
 
 // A point on a way with corners. t goes from 0 to 1.
 export function along(points, t) {
@@ -23,16 +24,19 @@ export function layout(sim, tall) {
   const one = cfg.rooms === 1
   const wideRooms = ['cupboard', 'block'].includes(place)
   if (tall) {
-    const w = place === 'store' ? 100 : 130
-    L.rooms = one ? [{ x: 4, y: 126, w: 372, h: 330 }] : [{ x: 4, y: 104, w, h: place === 'cupboard' ? 352 : 102 }, { x: 274 - w, y: 104, w, h: place === 'cupboard' ? 352 : 102 }]
-    L.register = { x: 284, y: 126, w: 92, h: 82 }
-    L.head = one ? [{ x: 34, y: 112 }] : [{ x: 34, y: 91 }, { x: 244, y: 91 }]
+    // Room 2 stands more to the left where the register needs two columns.
+    const w = place === 'store' ? 92 : place === 'cabinet' ? 100 : 130
+    const x2 = place === 'store' ? 148 : place === 'cabinet' ? 110 : 144
+    const h2 = x2 + w - 30
+    L.rooms = one ? [{ x: 4, y: 126, w: 372, h: 330 }] : [{ x: 4, y: 104, w, h: place === 'cupboard' ? 352 : 102 }, { x: x2, y: 104, w, h: place === 'cupboard' ? 352 : 102 }]
+    L.register = place === 'store' ? { x: 244, y: 126, w: 132, h: 82, cols: 2, rows: 5 } : place === 'cabinet' ? { x: 216, y: 126, w: 160, h: 82, cols: 2, rows: 5 } : { x: 284, y: 126, w: 92, h: 202, cols: 1, rows: 12 }
+    L.head = one ? [{ x: 34, y: 112 }] : [{ x: 34, y: 91 }, { x: h2, y: 91 }]
     L.slot = (r, q) => ({ x: L.head[r].x, y: L.head[r].y - 19.5 * q })
-    L.outX = one ? [84] : place === 'block' ? [112, 166] : [92, 186]
+    L.outX = one ? [84] : place === 'block' ? [112, 166] : place === 'store' ? [78, 166] : place === 'cabinet' ? [92, 122] : [92, 186]
     L.out = (r, q, side) => ({ x: mix(L.head[r].x, L.outX[r], side), y: L.head[r].y - 19.5 * q })
-    L.home = one ? [{ x: 34, y: 148 }] : [{ x: 34, y: 124 }, { x: 244, y: 124 }]
-    L.laneX = [118, 160]
-    L.stand = [118, 48, 160, 230].map((x) => ({ x, y: 242 }))
+    L.home = one ? [{ x: 34, y: 148 }] : [{ x: 34, y: 124 }, { x: h2, y: 124 }]
+    L.laneX = [106, 138]
+    L.stand = [106, 48, 138, 210].map((x) => ({ x, y: 242 }))
     L.road = { x: 0, y: 212, w: 380, h: 44 }
     L.back = 221
     L.house = { x: 4, y: 256, w: 372, h: 200 }
@@ -44,16 +48,17 @@ export function layout(sim, tall) {
     L.atBook = { x: 116, y: 410 }
     L.cupboards = L.rooms.map((r) => ({ x: r.x + 6, y: 256, w: r.w - 12, h: 194, cols: 3 }))
     L.boxes = { x: 10, y: 226, w: 360, h: 226, cols: 4 }
-    L.small = { x: 50, y: 238, w: 124, h: 214 }
-    L.big = { x: 200, y: 238, w: 132, h: 214 }
-    L.single = { x: 60, y: 238, w: 262, h: 214 }
-    L.path = { x: 150, y: 230 }
-    L.name = one ? [{ x: 176, y: 146 }] : place === 'store' ? [{ x: 79, y: 121 }, { x: 200, y: 121 }] : place === 'block' ? [{ x: 98, y: 121 }, { x: 182, y: 121 }] : [{ x: 100, y: 199 }, { x: 178, y: 199 }]
+    L.small = { x: 50, y: 238, w: 124, h: 197 }
+    L.big = { x: 200, y: 238, w: 132, h: 197 }
+    L.single = { x: 60, y: 238, w: 262, h: 197 }
+    L.path = { x: 191, y: 449 }
+    L.name = one ? [{ x: 176, y: 146 }] : place === 'store' ? [{ x: 71, y: 121 }, { x: 173, y: 121 }] : place === 'cabinet' ? [{ x: 75, y: 199 }, { x: 139, y: 199 }] : place === 'block' ? [{ x: 98, y: 121 }, { x: 182, y: 121 }] : [{ x: 100, y: 199 }, { x: 178, y: 199 }]
   } else {
     const w = place === 'block' ? 625 : wideRooms ? 625 : 265
+    const pages = Math.max(2, Math.min(4, Math.ceil(sim.lines.length / 4)))
     const h = wideRooms ? 186 : place === 'store' ? 136 : 150
     L.rooms = one ? [{ x: 225, y: 10, w: 625, h: 460 }] : [{ x: 225, y: 10, w, h }, { x: 225, y: 470 - h, w: place === 'block' ? 265 : w, h }]
-    L.register = { x: 302, y: 202, w: 190, h: 78 }
+    L.register = place === 'store' ? { x: 302, y: 197, w: 190, h: 88, cols: 2, rows: 5 } : place === 'cabinet' ? { x: 302, y: 172, w: 190, h: 136, cols: 2, rows: 7 } : { x: 302, y: 202, w: 100 * pages, h: 78, cols: pages, rows: 4 }
     const cy = one ? [240] : place === 'store' ? [78, 402] : [88, 392]
     L.slot = (r, q) => ({ x: 196 - 37 * q, y: cy[r] })
     L.out = (r, q, side) => ({ x: 196 - 37 * q, y: cy[r] + 53 * side })
@@ -94,7 +99,7 @@ export function layout(sim, tall) {
     const a = L.spot(r, from)
     const b = L.spot(r, to)
     if ([from, to].includes('store') && place === 'cabinet') {
-      const mid = tall ? [213, 216].map((y, i) => ({ x: i ? L.spot(r, 'store').x : L.home[r].x, y: cfg.bigger ? y : i ? 226 : 206 })) : [{ x: 470, y: L.home[r].y }]
+      const mid = tall ? [0, 1].map((i) => ({ x: i ? L.spot(r, 'store').x : L.home[r].x, y: 222 })) : [{ x: 470, y: L.home[r].y }]
       return from === 'home' ? [a, ...mid, b] : [a, ...[...mid].reverse(), b]
     }
     return [a, b]
@@ -134,7 +139,15 @@ export function shelfCell(L, sim, item) {
   const g = grid({ ...L.shelves, x: L.shelves.x + label, w: L.shelves.w - label }, n, rowsOf(sim))
   const at = g.at(item.shelf * n + item.cell)
   // With versions there is a name above and below each painting, so it is a little smaller.
-  return sim.cfg.versions ? { x: at.x, y: at.y - (L.tall ? 5 : 3), k: g.k * 0.72, g } : { ...at, k: g.k * 0.86, g }
+  return sim.cfg.versions ? { x: at.x, y: at.y - (L.tall ? 0 : 3), k: g.k * 0.72, g } : { ...at, k: g.k * 0.86, g }
+}
+
+// A list with not enough room: the newest lines, the ones that somebody looks for now, and how many more there are.
+export function page(list, wanted, room) {
+  if (list.length <= room) return { shown: list, more: 0 }
+  const newest = list.slice(-(room - 1))
+  const old = list.slice(0, -(room - 1)).filter(wanted)
+  return { shown: [...old, ...newest.filter((x, i) => i >= old.length || wanted(x))].slice(0, room - 1), more: list.length - room + 1 }
 }
 
 // The last paintings in one of the three buildings.
@@ -145,8 +158,13 @@ export function buildingCell(L, sim, item, b) {
   const g = grid({ x: box.x + 4, y: box.y + (L.tall ? 4 : 26), w: box.w - 8, h: box.h - (L.tall ? 24 : 30) }, cols, rows)
   return { ...g.at((n < 0 ? sim.items.length : n) % (cols * rows)), k: g.k * 0.9 }
 }
-// The way of a painting inside the storehouse. It never crosses the name of a building.
-export const wayIn = (L, sim, home, cell) => (sim.cfg.copies && !L.tall ? [home, { x: L.buildings[0].x + 25, y: home.y }, { x: L.buildings[0].x + 25, y: cell.y }, cell] : [home, cell])
+// The way of a painting inside the storehouse. It never crosses the name of a building, or the list.
+export const wayIn = (L, sim, home, cell) => {
+  if (sim.cfg.level === undefined && sim.cfg.shelf && L.hall && L.tall) return [home, { x: home.x, y: 224 }, { x: cell.x, y: 224 }, cell]
+  if (L.tall || L.hall) return [home, cell]
+  const x = sim.cfg.copies ? L.buildings[0].x + 25 : L.shelves.x - 20
+  return [home, { x, y: home.y }, { x, y: cell.y }, cell]
+}
 export const inBuilding = (L, sim) => sim.items.slice(-(L.tall ? 9 : 8))
 
 // Drawer, folder and place in the cabinet.
@@ -242,8 +260,8 @@ function carriers(L, sim) {
   const by = (r) => (L.tall ? { x: L.home[r].x, y: 215 } : { x: 520, y: L.home[r].y }) // around the register
   return [0, 1].map((r) => {
     const mine = n % 2 === r
-    if (moving.lead < 1) return { r, ...along([L.home[r], by(r), small(r)], soft(moving.lead)) }
-    if (n >= items.length) return { r, ...along([(items.length - 1) % 2 === r ? big(items.length - 1) : small(items.length), by(r), L.home[r]], soft(moving.tail)) }
+    if (moving.lead < 1) return { r, ...along([L.home[r], by(r), small(r)], (L.tall ? smooth : soft)(moving.lead)) }
+    if (n >= items.length) return { r, ...along([(items.length - 1) % 2 === r ? big(items.length - 1) : small(items.length), by(r), L.home[r]], (L.tall ? smooth : soft)(moving.tail)) }
     if (mine) return { r, ...between(small(n), big(n), moving.t), hand: { pic: items[n].pic } }
     return { r, ...between(n ? big(n - 1) : small(1), small(n + 1), n ? moving.t : 0) }
   })
@@ -254,7 +272,7 @@ export function placeHelpers(L, sim) {
   return sim.rooms.map((room, r) => {
     const s = room.job?.steps[room.job.i]
     if (!s) return { r, ...L.spot(r, sim.place === 'block' && r === 0 ? 'box' : 'home') }
-    if (s.from) return { r, s, hand: s.hand, ...along(L.way(r, s.from, s.to), soft(Math.min(1, room.job.t / s.d))) }
+    if (s.from) return { r, s, hand: s.hand, ...along(L.way(r, s.from, s.to), (L.tall ? smooth : soft)(Math.min(1, room.job.t / s.d))) }
     if (s.at === 'hatch') {
       // To the hatch, and back again. The first step of the job walks there, the last one walks back.
       const rest = L.spot(r, r === 0 ? 'box' : 'home')

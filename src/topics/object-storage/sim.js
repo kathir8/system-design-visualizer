@@ -15,7 +15,7 @@ const WALK = 1.35 // parts of the way to the storehouse in one second
 const NEAR = 0.62 // nobody walks closer behind another one
 const RECENT = 8 // seconds that a trouble is still told
 const READ = 3.6 // seconds that a message needs, so that it can be read
-const CALM = ['soFar', 'oneCabinet', 'calm', 'soon', 'good', 'miceStore', 'quiet']
+const CALM = ['soFar', 'oneCabinet', 'calm', 'soon', 'good', 'miceStore', 'quiet', 'again']
 const TRIP = { down: 1.7, find: 0.9, up: 1.7, late: 1.3, back: 1.4 }
 const LONG = { out: 1.1, dot: 0.7, in: 1.1, swap: 0.3 }
 
@@ -60,6 +60,8 @@ export class Sim {
     this.windows = [null, null, null, null] // the work at each window of the storehouse
     this.items = []
     this.lines = [] // the register: one short line for each painting
+    this.pics = {} // what each line of the register is about
+    this.missedRoom = false // somebody was sent to the wrong room
     this.nextId = cfg.first ?? 17
     this.nextPic = cfg.nextPic ?? 0
     this.cap = cfg.cap ?? Infinity
@@ -68,6 +70,7 @@ export class Sim {
     this.user = null // the room that has its hands in the cabinet
     this.hatch = null // a question from Room 2 to Room 1
     this.eaten = 0 // paintings that are lost
+    this.gone = new Set()
     this.lastAsk = 0
     this.moving = null
     this.empty = false // Building 2 after the mice
@@ -107,6 +110,7 @@ export class Sim {
   newItem(pic, id = this.nextId) {
     this.nextId = Math.max(this.nextId, id + 1)
     const p = pic ?? id % 6
+    this.pics[id] = p
     return { id, pic: p, v: 1, room: 0, slot: 0, shelf: 0, cell: 0, listed: false, copies: [false, false, false], at: this.clock, sun: false }
   }
 
@@ -177,6 +181,7 @@ export class Sim {
     p.failed = true
     p.why = why
     this.lost++
+    if (why === 'other') this.missedRoom = true
     this.note('fail', { why, room: p.room, hand: Boolean(p.hand), known: this.lines.includes(this.find(p)?.id) })
     this.fails.push({ at: this.clock, why })
   }
@@ -267,7 +272,8 @@ export class Sim {
     const room = a === b ? this.random(2) : a < b ? 0 : 1
     if (Math.min(a, b) >= LINE) return
     if (kind === 'save') return this.come({ room, kind })
-    const last = this.lines.slice(-8)
+    // Nobody asks for a painting that is still on the way. What the mice ate is still asked for.
+    const last = this.lines.slice(-8).filter((id) => this.items.some((x) => x.id === id) || this.gone.has(id))
     if (last.length) this.come({ room, kind, id: last[this.random(last.length)] })
   }
 
@@ -444,10 +450,9 @@ export class Sim {
       op.t -= long
       op.i++
       if (name === 'place' && op.kind === 'again') { op.old.before = op.old.v; op.old.v++; op.old.sun = true; op.old.newAt = this.clock; this.note('again', { id: op.old.id, whole: op.item.pic === op.old.pic }) }
-      if (name === 'place' && op.kind === 'put') this.settle(op.item)
+      if (name === 'place' && op.kind === 'put') { this.settle(op.item); op.item.listed = true } // its line is there from now on, first in yellow
       if (name.startsWith('copy')) op.item.copies[+name[4]] = true
       if (name === 'copy2') { this.settle(op.item); op.item.listed = true }
-      if (name === 'list' && op.kind === 'put') op.item.listed = true
       if (op.i < op.stages.length) return
       this.windows[w] = null
       op.end()
@@ -596,7 +601,7 @@ export class Sim {
         },
       },
       look,
-      { n: 'give', at: 'home', d: 0.25, end: () => { if (hand) this.served(p, hand); else { this.fail(p, p.item !== undefined && !this.find(p) ? 'gone' : 'other'); p.go = 'out' } } },
+      { n: 'give', at: 'home', d: 0.25, end: () => { if (hand) this.served(p, hand); else { this.fail(p, this.whyNot(p)); p.go = 'out' } } },
     ])
     this.rooms[r].job.pic = this.find(p)?.pic ?? p.pic ?? p.item % 6
   }
@@ -709,6 +714,7 @@ export class Sim {
     this.fails = [] // the trouble from before is over
     const eaten = (x) => this.place === 'cabinet' || x.room === 0
     const before = this.items.length
+    for (const x of this.items) if (eaten(x)) this.gone.add(x.id)
     this.items = this.items.filter((x) => !eaten(x))
     this.eaten += before - this.items.length
     // What the helper has in the hand is still safe. What was looked for is gone.
@@ -822,11 +828,13 @@ export class Sim {
   setRate(rate) {
     this.rate = rate
     if (rate) this.untilPerson = Math.min(this.untilPerson, 0.3)
+    this.touch()
   }
 
   setFresh(fresh) {
     this.fresh = fresh
     if (fresh) this.untilFresh = Math.min(this.untilFresh, 1.5)
+    this.touch()
   }
 
   setSlips(on) {
@@ -881,26 +889,42 @@ export class Sim {
     return this.people.some((p) => p.failed)
   }
 
+  // Why somebody gets nothing here: the mice ate it, or it lies in the other room.
+  whyNot(p) {
+    return this.place === 'cupboard' && this.find(p) ? 'other' : 'gone'
+  }
+
+  // What is true at this moment. Each message holds for as long as it stands there, see truth.test.js.
   get wants() {
-    const mice = this.clock - this.miceAt < 7
-    // A long line, or somebody who waits so long already that he may give up soon.
+    // A long line, or somebody in it who waits so long already that he may give up soon.
     const tired = this.rooms.some((room) => room.line.some((p, i) => i > 0 && p.wait > this.cfg.patience - 5))
-    const crowd = this.longest >= 4 || tired || this.recent('line')
+    const long = this.longest >= 4 || (this.longest >= 3 && ['lineRooms', 'lineCabinet', 'carry', 'miceCarry', 'soon'].includes(this.said?.key))
+    const sadLine = this.people.some((p) => p.failed && p.why === 'line')
+    const nobody = !this.people.length && this.rate === 0 && this.fresh === 0
     if (this.place === 'store') {
-      if (mice || this.empty) return crowd && !this.slips ? 'miceCarry' : 'miceStore'
-      if (this.sad || crowd) return this.slips ? 'soon' : 'carry'
-      if (!this.people.length && this.rate === 0 && this.fresh === 0) return 'quiet'
-      return this.slips ? 'good' : 'calm'
+      const crowd = long || (this.waiting >= 2 && (tired || sadLine))
+      // Not when the building is full again before anybody can read it.
+      const left = this.miceAt + (this.cfg.mend ?? 9) - this.clock + this.items.filter((x) => !x.copies[1]).length * 0.25
+      const mice = crowd && !this.slips ? 'miceCarry' : 'miceStore'
+      if (this.empty && (left > READ || this.said?.key === mice)) return mice
+      if (crowd) return this.slips ? 'soon' : 'carry'
+      if (sadLine) return this.slips ? 'soon' : 'left'
+      if (nobody) return 'quiet'
+      return this.slips ? 'good' : this.lost ? 'again' : 'calm'
     }
     const one = this.place === 'cabinet'
-    if (mice) return one ? 'miceCabinet' : 'miceRoom'
-    if (this.recent('gone')) return 'gone'
-    if (this.recent('full')) return one ? 'fullCabinet' : 'fullRoom'
-    if (crowd) return one ? 'lineCabinet' : 'lineRooms'
-    if (this.recent('other', 14)) return 'other'
-    if (this.sad) return this.said?.key ?? 'other'
-    if (!this.people.length && this.rate === 0 && this.fresh === 0) return 'quiet'
-    if (this.missed) return 'other'
+    const sad = (why) => this.people.some((p) => p.failed && p.why === why)
+    if (this.clock - this.miceAt < 7) return one ? 'miceCabinet' : 'miceRoom'
+    if (this.recent('gone') || this.missed === 'gone' || sad('gone')) return 'gone'
+    const full = one ? this.full : this.rooms.some((_, r) => this.fullFor(r))
+    if (full && (this.recent('full') || sad('full'))) return one ? 'fullCabinet' : 'fullRoom'
+    if (long) return one ? 'lineCabinet' : 'lineRooms'
+    if (sadLine || tired) return 'left'
+    if (this.missedRoom || this.missed) return 'other'
+    if (full) return one ? 'fullCabinet' : 'fullRoom'
+    if (this.eaten) return 'gone'
+    if (nobody) return 'quiet'
+    if (this.lost) return 'again'
     return one ? 'oneCabinet' : 'soFar'
   }
 
@@ -909,6 +933,8 @@ export class Sim {
     let key = this.wants
     // Somebody who stands here already is in the wrong room, so "so far" would be false in a moment.
     if (key === 'soFar' && !this.said && this.doomed) key = 'other'
+    // Three people wait, and more may come at once: no good message can start now.
+    if (this.longest >= 3 && this.rate + this.fresh > 0.3 && CALM.includes(key) && key !== 'soon' && key !== 'miceStore' && !CALM.includes(this.said?.key)) key = { store: this.slips ? 'soon' : 'carry', cabinet: 'lineCabinet', cupboard: 'lineRooms' }[this.place]
     if (this.said && (this.said.key === key || this.clock - this.said.since < READ)) return
     // A good message comes only when nobody on the way here will go home with nothing in the next moment.
     if (CALM.includes(key)) {
@@ -918,9 +944,10 @@ export class Sim {
     this.said = { key, since: this.clock }
   }
 
-  // A helper found nothing and is on the way back to say it.
+  // A helper found nothing and is on the way back to say it. This is the reason.
   get missed() {
-    return this.rooms.some(({ job }) => job?.steps.some((x) => x.none))
+    const job = this.rooms.map((r) => r.job).find((j) => j?.steps.some((x) => x.none))
+    return job ? this.whyNot(job.who) : null
   }
 
   // Places that are left when everybody in the line has given a painting.

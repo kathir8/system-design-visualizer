@@ -1,4 +1,4 @@
-import { along, buildingCell, cabinetCell, cabinetParts, cupboardCell, grid, inBuilding, layout, levelCell, levelRows, placeHelpers, placePeople, rowsOf, shelfCell, wayIn } from './places.js'
+import { along, buildingCell, cabinetCell, cabinetParts, cupboardCell, grid, inBuilding, layout, levelCell, levelRows, page, placeHelpers, placePeople, rowsOf, shelfCell, wayIn } from './places.js'
 import { CLASS, FILES, KIDS, NAMES, SHOW, words } from './words.js'
 import { BLUE, Coins, Cross, GREEN, GREY, INK, Link, Mouse, Note, Painting, Person, Phone, RED, Say, Slip, Txt, YELLOW, COIN } from './art.jsx'
 
@@ -38,7 +38,7 @@ function Shop(see) {
       {L.rooms.map((r, i) => <Box key={i} {...r} machine={machine} fill={inside} />)}
       {L.rooms.map((r, i) => (
         <g key={i}>
-          <Txt x={L.name[i].x} y={L.name[i].y} s={L.tall ? (place === 'store' ? 13 : 14) : 17}>{`${say.room} ${i + 1}`}</Txt>
+          <Txt x={L.name[i].x} y={L.name[i].y} s={L.tall ? (place === 'store' ? 12 : 14) : 17}>{`${say.room} ${i + 1}`}</Txt>
           {/* The desk where people are served. */}
           {L.tall
             ? <path d={`M${L.head[i].x - 20} ${r.y}h40`} stroke={machine ? BLUE : '#c98a4b'} strokeWidth="7" />
@@ -99,7 +99,7 @@ function HelperSays({ L, sim, machine, say, h }) {
   const none = h.s?.none || (s === 'give' && sim.rooms[h.r].job.steps.some((x) => x.none)) || (last?.failed && last.go)
   const text = s === 'full' ? say.full : s === 'yes' ? say.yes : none ? (last?.why === 'full' ? say.full : say.none) : null
   if (text && (L.tall || h.x < 450)) {
-    const at = L.tall ? { x: home.x + (h.r ? -1 : 1) * 54, y: home.y - 2 } : { x: (s === 'back' ? h.x : home.x) + 70, y: h.y + (machine ? 0 : -8) }
+    const at = L.tall ? sim.place === 'cabinet' ? { x: h.r ? 143 : 71, y: home.y + 34 } : { x: home.x + (h.r ? -1 : 1) * 54, y: home.y - 2 } : { x: (s === 'back' ? h.x : home.x) + 70, y: h.y + (machine ? 0 : -8) }
     return <Say {...at} lines={[text]} s={L.tall ? 13 : 16} c={s === 'yes' ? 's-good' : 's-bad'} edge={s === 'yes' ? GREEN : RED} />
   }
   if (s === 'slip') {
@@ -173,7 +173,7 @@ function Name({ L, p, right }) {
   if (!p.name || (p.phase === 'line' ? p.q > 1.2 || p.q < 0 : p.phase === 'out' ? p.q > 1.4 : !p.old && !(p.phase === 'window' && p.refused))) return null
   if (L.tall) {
     const side = right ? 1 : -1
-    const asks = p.kind === 'copy' && p.phase === 'line' && !p.got && !p.failed && p.q <= 0.6 // the bubble with the wish stands there
+    const asks = p.phase === 'line' && !['ask', 'save'].includes(p.kind) && !p.got && !p.failed && !p.hand && !p.slip && p.q <= 0.6 // the bubble with the wish stands there
     if (p.phase !== 'line' && p.phase !== 'out') return p.p < -1.5 || (p.p > 0.3 && p.p < 1.9) ? null : <Txt x={-14} y={4} s={13} c="s-line" textAnchor="end">{p.name}</Txt>
     if (p.phase === 'line') return <Txt x={side * (p.hand || p.failed ? 25 : 14)} y={asks ? -19 : 4} s={13} c="s-line" textAnchor={right ? 'start' : 'end'}>{p.name}</Txt>
     return null
@@ -213,12 +213,11 @@ function Wish({ L, sim, machine, say, v }) {
 
 function Register({ L, sim, machine, say }) {
   const R = L.register
-  const cols = L.tall ? 1 : 2
-  const rows = 4
+  const { cols, rows } = R
   const s = L.tall ? 11.500 : 13
   const store = sim.place === 'store'
   const text = (id) => {
-    const item = { id, pic: sim.items.find((x) => x.id === id)?.pic ?? sim.rooms.map((r) => r.job?.keeps).find((x) => x?.id === id)?.pic ?? id % 6 }
+    const item = { id, pic: sim.pics[id] }
     if (store) return keyOf(sim, machine, item)
     const name = KIDS[item.pic]
     return machine ? `${name.toLowerCase()}: ${NAMES[item.pic]}` : `${name}: ${NAMES[item.pic]}`
@@ -228,7 +227,8 @@ function Register({ L, sim, machine, say }) {
     const n = j.steps[j.i]?.n
     return n === 'read' && j.who && (sim.find(j.who)?.id === id || j.who.item === id)
   }) || (id === sim.lines.at(-1) && jobs.some((j) => j.i < 3 && ['walk', 'cross'].includes(j.steps[j.i]?.n) && j.steps[j.i].hand))
-  const shown = sim.lines.slice(-rows * cols)
+  const { shown, more } = page(sim.lines, hot, rows * cols)
+  const cells = more ? [null, ...shown] : shown
   const top = L.tall ? 19 : 4
   const h = (R.h - top - 3) / rows
   return (
@@ -236,15 +236,16 @@ function Register({ L, sim, machine, say }) {
       <Box {...R} machine={machine} r={3} fill={machine ? '#fff' : '#fffdf4'} />
       {L.tall
         ? <Txt x={R.x + R.w / 2} y={R.y + 14} s={13.500}>{say.register}</Txt>
-        : <Txt x={R.x - 38} y={R.y + 44} s={16}>{say.register}</Txt>}
-      {!L.tall && <path d={`M${R.x + R.w / 2} ${R.y}v${R.h}`} stroke={machine ? GREY : INK} strokeWidth="1.600" />}
-      {shown.map((id, i) => {
+        : <Txt x={R.x - 38} y={R.y + R.h / 2 + 5} s={16}>{say.register}</Txt>}
+      {Array.from({ length: cols - 1 }, (_, i) => <path key={i} d={`M${R.x + (i + 1) * R.w / cols} ${R.y + (L.tall ? 19 : 0)}v${R.h - (L.tall ? 19 : 0)}`} stroke={machine ? GREY : INK} strokeWidth="1.600" />)}
+      {cells.map((id, i) => {
         const x = R.x + Math.floor(i / rows) * (R.w / cols)
         const y = R.y + top + (i % rows) * h
+        if (id === null) return <Txt key="more" x={x + (L.tall ? 5 : 8)} y={y + h * 0.76} s={s} textAnchor="start" c="s-soft">{`+ ${more} more`}</Txt>
         return (
           <g key={id}>
             {hot(id) && <rect x={x + 2} y={y} width={R.w / cols - 4} height={h} fill={YELLOW} />}
-            <Txt x={x + (L.tall ? 6 : 8)} y={y + h * 0.76} s={s} textAnchor="start">{text(id)}</Txt>
+            <Txt x={x + (L.tall ? 5 : 8)} y={y + h * 0.76} s={s} textAnchor="start">{text(id)}</Txt>
           </g>
         )
       })}
@@ -521,7 +522,7 @@ function Storehouse(see) {
   return (
     <g>
       <Box {...L.house} machine={machine} fill={night ? '#aab2d6' : machine ? '#edf0fb' : '#fff6e3'} strokeWidth="2.600" />
-      <Txt x={L.tall ? 323 : L.shelves.x + 102} y={L.tall ? (sim.cfg.copies ? 283 : 279) : 27} s={L.tall ? 13.500 : 16}>{night && L.tall ? say.night : say.house}</Txt>
+      <Txt x={L.tall ? 323 : L.shelves.x + 102} y={L.tall ? (sim.cfg.copies ? 283 : 276) : 27} s={L.tall ? 13.500 : 16}>{night && L.tall ? say.night : say.house}</Txt>
       {night && !L.tall && <Txt x={619} y={245} s={13}>{say.night}</Txt>}
       {sim.cfg.copies ? <Buildings {...see} /> : <><Shelves {...see} /><List {...see} /></>}
       <Windows {...see} />
@@ -532,7 +533,29 @@ function Storehouse(see) {
 const opOf = (sim, item) => sim.windows.find((op) => op?.item?.id === item.id)
 const stageOf = (op) => op?.stages[op.i]?.[0]
 
-function Shelves({ L, sim, machine, say }) {
+// The numbers of the shelves and the names of the versions. They stay in front of a painting that passes.
+function ShelfWords({ L, sim, machine, say }) {
+  if (!sim.cfg.shelf) return null
+  const label = L.tall ? 15 : 24
+  const g = grid(L.shelves, 1, rowsOf(sim))
+  const fresh = sim.clock - sim.shelfAt < 1.600
+  return (
+    <g>
+      {Array.from({ length: sim.shelves }, (_, i) => <Txt key={i} x={L.shelves.x + label / 2 - 2} y={L.shelves.y + (i + 1 - 0.36) * g.h - 2} s={L.tall ? 14 : 18} c={fresh && i === sim.shelves - 1 ? 's-good s-line' : 's-soft s-line'}>{i + 1}</Txt>)}
+      {sim.cfg.versions && sim.items.filter((x) => x.id === 17).map((item) => {
+        const at = shelfCell(L, sim, item)
+        return (
+          <g key={item.id} transform={`translate(${at.x} ${at.y})`}>
+            <Txt x={0} y={at.k * 18 + (L.tall ? 11 : 20)} s={L.tall ? 12.500 : 14} c="s-line">{keyOf(sim, machine, item)}</Txt>
+            {item.before && <Txt x={0} y={-at.k * 20 - (L.tall ? 1 : 4)} s={L.tall ? 12.500 : 14} c="s-line">{say.v[0]}</Txt>}
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+function Shelves({ L, sim, machine }) {
   const n = sim.cfg.shelf
   const rows = rowsOf(sim)
   const label = L.tall ? 15 : 24
@@ -548,21 +571,17 @@ function Shelves({ L, sim, machine, say }) {
             {machine
               ? <rect x={L.shelves.x + label - 2} y={y - g.h + 4} width={L.shelves.w - label + 2} height={g.h - 5} rx="8" fill={last ? '#c8f0df' : '#fff'} stroke={last ? GREEN : INK} strokeWidth={last ? 3 : 1.600} />
               : <path d={`M${L.shelves.x + label - 3} ${y}h${L.shelves.w - label + 3}`} stroke={last ? GREEN : '#7a4a21'} strokeWidth={last ? 7 : 4.500} strokeLinecap="round" />}
-            <Txt x={L.shelves.x + label / 2 - 2} y={y - g.h * 0.36} s={L.tall ? 14 : 18} c={last ? 's-good' : 's-soft'}>{i + 1}</Txt>
           </g>
         )
       })}
       {sim.items.map((item) => {
         const at = shelfCell(L, sim, item)
-        const on = stageOf(opOf(sim, item)) === 'fetch'
-        const v = sim.cfg.versions
+        const on = sim.windows.some((op) => op?.item?.id === item.id && stageOf(op) === 'fetch')
         return (
           <g key={item.id} transform={`translate(${at.x} ${at.y})`}>
             {on && <rect x={-at.g.w / 2 + 1} y={-at.g.h / 2 + 2} width={at.g.w - 2} height={at.g.h - 5} rx="5" fill={YELLOW} />}
-            {item.before && <g transform={`translate(${9 * at.k} ${-9 * at.k})`}><Painting pic={item.pic} machine={machine} k={at.k * 0.85} /></g>}
-            <g transform={item.before ? `translate(${-6 * at.k} ${5 * at.k})` : undefined}><Painting pic={item.pic} sun={item.sun} machine={machine} file={fileOf(sim, machine, item.pic)} k={at.k * (item.before ? 0.85 : 1)} /></g>
-            {v && item.id === 17 && <Txt x={0} y={at.k * 18 + (L.tall ? 13 : 20)} s={L.tall ? 12.500 : 14} c="s-line">{keyOf(sim, machine, item)}</Txt>}
-            {v && item.before && <Txt x={0} y={-at.k * 25} s={L.tall ? 12.500 : 14} c="s-line">{say.v[0]}</Txt>}
+            {item.before && <g transform={`translate(${8 * at.k} ${-6 * at.k})`}><Painting pic={item.pic} machine={machine} k={at.k * (L.tall ? 0.62 : 0.74)} /></g>}
+            <g transform={item.before ? `translate(${-6 * at.k} ${6 * at.k})` : undefined}><Painting pic={item.pic} sun={item.sun} machine={machine} file={fileOf(sim, machine, item.pic)} k={at.k * (item.before ? (L.tall ? 0.62 : 0.74) : 1)} /></g>
           </g>
         )
       })}
@@ -573,26 +592,27 @@ function Shelves({ L, sim, machine, say }) {
 // The storehouse has its own list: which painting lies on which shelf.
 function List({ L, sim, machine, say }) {
   const b = L.list
-  const oneCol = L.tall || L.hall
-  const s = L.tall ? 12 : L.hall ? 15 : 13
+  const oneCol = L.tall
+  const s = L.tall ? 12 : 13
   const top = L.tall ? 38 : L.hall ? 26 : 22
-  const row = L.tall ? (L.hall ? 13.700 : 14) : L.hall ? 17.500 : 16
+  const row = L.tall ? (L.hall ? 13.700 : 14) : 16
   const rows = Math.floor((b.h - top - 3) / row)
   const cols = oneCol ? 1 : 2
   const all = sim.items.filter((x) => x.listed).sort((x, y) => x.id - y.id)
-  const shown = all.slice(-rows * cols)
+  const isOn = (item) => sim.windows.some((op) => op?.item?.id === item.id && (stageOf(op) === 'list' || op.kind === 'put')) // two may ask for the same one
+  const { shown, more } = page(all, isOn, rows * cols)
+  const cells = more ? [null, ...shown] : shown
   return (
     <g>
       <rect x={b.x} y={b.y + (L.tall ? 20 : 0)} width={b.w} height={b.h - (L.tall ? 20 : 0)} rx="4" fill="#fff" stroke={INK} strokeWidth="1.600" />
       <Txt x={b.x + b.w / 2} y={b.y + (L.tall ? 34 : L.hall ? 18 : 16)} s={L.tall ? 12.500 : 14}>{L.tall ? say.listShort : say.list}</Txt>
-      {shown.map((item, i) => {
-        const op = opOf(sim, item)
-        const on = stageOf(op) === 'list' || (op?.kind === 'put' && op.item === item)
+      {cells.map((item, i) => {
         const x = b.x + Math.floor(i / rows) * (b.w / cols)
         const y = b.y + top + (i % rows) * row
+        if (!item) return <Txt key="more" x={x + 6} y={y + row * 0.8} s={s} textAnchor="start" c="s-soft">{`+ ${more} more`}</Txt>
         return (
           <g key={item.id}>
-            {on && <rect x={x + 2} y={y + 1} width={b.w / cols - 4} height={row} fill={YELLOW} />}
+            {isOn(item) && <rect x={x + 2} y={y + 1} width={b.w / cols - 4} height={row} fill={YELLOW} />}
             <Txt x={x + 6} y={y + row * 0.8} s={s} textAnchor="start">{keyOf(sim, machine, item)}</Txt>
             <Txt x={x + b.w / cols - 7} y={y + row * 0.8} s={s} textAnchor="end">{item.shelf + 1}</Txt>
           </g>
@@ -626,7 +646,17 @@ function Buildings({ L, sim, machine }) {
 function Flights({ L, sim, machine, say }) {
   const cell = (item, b) => (sim.cfg.copies ? buildingCell(L, sim, item, b) : sim.cfg.shelf ? shelfCell(L, sim, item) : levelCell(L, sim, item, levelsOf(sim)))
   const mend = sim.repair > 0 && sim.mending && inBuilding(L, sim).includes(sim.mending)
-  const names = sim.cfg.copies && sim.place === 'store' && L.buildings.map((b, i) => <Txt key={`n${i}`} x={b.x + b.w / 2} y={b.y + (L.tall ? b.h - 6 : 19)} s={L.tall ? 13 : 15.500} c={i === 1 && sim.empty ? 's-bad s-line' : 's-line'}>{`${say.building} ${i + 1}`}</Txt>)
+  const hidden = Math.max(0, sim.items.length - (L.tall ? 9 : 8)) // more paintings than places in the picture
+  const names = sim.cfg.copies && sim.place === 'store' && L.buildings.map((b, i) => {
+    const y = b.y + (L.tall ? b.h - 6 : 19)
+    const empty = i === 1 && sim.empty
+    return (
+      <g key={`n${i}`}>
+        <Txt x={hidden && L.tall ? b.x + 4 : b.x + b.w / 2} y={y} s={L.tall ? 13 : 15.500} textAnchor={hidden && L.tall ? 'start' : undefined} c={empty ? 's-bad s-line' : 's-line'}>{`${say.building} ${i + 1}`}</Txt>
+        {hidden > 0 && !empty && <Txt x={b.x + b.w - 5} y={y} s={L.tall ? 12 : 14} textAnchor="end" c="s-soft s-line">{`+ ${hidden}`}</Txt>}
+      </g>
+    )
+  })
   return (
     <g>
       {mend && (() => {
@@ -663,6 +693,7 @@ function Flights({ L, sim, machine, say }) {
         return null
       })}
       {names}
+      <ShelfWords {...{ L, sim, machine, say }} />
     </g>
   )
 }

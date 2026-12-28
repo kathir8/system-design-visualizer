@@ -38,6 +38,8 @@ const watch = ([, cfg, does], look, every = 12) => {
 function drawn(sim, skin, tall) {
   const texts = []
   const movers = []
+  const boxes = [] // everything with four sides: rooms, papers, frames and bubbles
+  let order = 0
   const walk = (el, at) => {
     if (Array.isArray(el)) return el.forEach((e) => walk(e, at))
     if (!el || typeof el !== 'object') return
@@ -47,6 +49,11 @@ function drawn(sim, skin, tall) {
     const k = Number(/scale\((\S+?)[ )]/.exec(p.transform ?? '')?.[1] ?? 1)
     const now = { x: at.x + dx * at.k, y: at.y + dy * at.k, k: at.k * k, who: p['data-who'] ?? at.who }
     if (p['data-who']) movers.push({ who: now.who, x: now.x, y: now.y })
+    if (type === 'rect' && p.width) {
+      const l = now.x + Number(p.x ?? 0) * now.k
+      const t = now.y + Number(p.y ?? 0) * now.k
+      boxes.push({ l, t, r: l + p.width * now.k, b: t + p.height * now.k, fill: p.fill, edge: p.stroke, who: now.who, order: order++ })
+    }
     if (type === 'text') {
       const text = [p.children].flat().join('')
       const size = Number(p.fontSize ?? p.style?.fontSize ?? 12) * now.k
@@ -55,12 +62,12 @@ function drawn(sim, skin, tall) {
       const base = now.y + Number(p.y ?? 0) * now.k
       const anchor = p.style?.textAnchor ?? p.textAnchor
       const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2
-      if (text) texts.push({ text, l: left, r: left + w, t: base - size * 0.7, b: base, red: /s-bad/.test(p.className ?? ''), who: now.who })
+      if (text) texts.push({ text, l: left, r: left + w, t: base - size * 0.7, b: base, red: /s-bad/.test(p.className ?? ''), who: now.who, order: order++ })
     }
     walk(p.children, now)
   }
   walk(Stage({ sim, skin, tall, step: { title: '' } }), { x: 0, y: 0, k: 1 })
-  return { texts, movers }
+  return { texts, movers, boxes }
 }
 
 test('nobody who walks or waits ever covers a name or a sign, in every scene, view and size', () => {
@@ -180,4 +187,67 @@ test('the words between two rounds say only that it starts again', () => {
     watch(scene, (s) => { if (s.curtain > 0.5) { seen++; assert.equal(drawn(s, 'shop', true).texts.at(-1).text, 'From the start') } }, 6)
     assert.ok(seen > 0, scene[0])
   }
+})
+
+// How far two boxes lie on each other.
+const over = (a, b) => Math.min(Math.min(a.r, b.r) - Math.max(a.l, b.l), Math.min(a.b, b.b) - Math.max(a.t, b.t))
+
+test('no bubble, paper or frame covers a word, or cuts through it, in every scene, view and size', () => {
+  const found = new Set()
+  for (const scene of scenes) watch(scene, (s) => {
+    if (s.curtain > 0) return
+    for (const [skin, tall] of VIEWS) {
+      const { texts, boxes } = drawn(s, skin, tall)
+      for (const t of texts) for (const b of boxes) {
+        if (t.who && b.who !== t.who && /^\d+$/.test(t.text)) continue // somebody walks past another phone
+        // A shelf number has a white edge and stays in front of what passes. A prize stands on the corner of its painting.
+        const inside = b.l <= t.l + 3 && b.r >= t.r - 3 && b.t <= t.t + 2 && b.b >= t.b - 2
+        if (s.busyMoving || (b.order < t.order && boxes.some((c) => c.order > b.order && c.order < t.order && c.fill !== 'none' && c.l <= t.l + 3 && c.r >= t.r - 3 && c.t <= t.t + 2 && c.b >= t.b - 2))) continue // a bubble of its own hides what is behind it
+        if (b.order > t.order ? b.fill !== 'none' && over(t, b) > 2 : b.edge && !/^\d$/.test(t.text) && !inside && over(t, b) > 1.5) found.add(`${scene[0]}, ${skin}, tall ${tall}: ${b.order > t.order ? 'on' : 'through'} “${t.text.replace(/\d+/, 'N')}”`)
+      }
+    }
+  })
+  assert.deepEqual([...found], [])
+})
+test('the register and the list show every line that somebody looks for, and say how many more there are', () => {
+  const found = new Set()
+  let looked = 0
+  for (const scene of scenes) if (scene[1].scene !== 'hall' || scene[1].shelf) watch(scene, (s) => {
+    if (['book', 'block'].includes(s.place) || s.cfg.show) return
+    for (const [skin, tall] of VIEWS) {
+      const { texts, boxes } = drawn(s, skin, tall)
+      const yellow = boxes.filter((b) => b.fill === '#ffc931').flatMap((b) => texts.filter((t) => t.order > b.order && over(t, b) > 4).map((t) => t.text))
+      const where = `${scene[0]}, ${skin}, tall ${tall}`
+      // Whoever is read about has a yellow line in the register.
+      if (s.cfg.scene !== 'hall') for (const { job } of s.rooms) if (job?.steps[job.i]?.n === 'read') {
+        looked++
+        const id = s.find(job.who)?.id ?? job.who.item
+        const name = s.place === 'store' ? new RegExp(`-${id}$`) : new RegExp(`: ${['elephant', 'kite', 'fish', 'peacock', 'flower', 'boat'][s.pics[id]]}`)
+        if (!yellow.some((t) => name.test(t))) found.add(`${where}: no line for ${id}`)
+      }
+      // Whoever goes home with a copy from the storehouse had a yellow line in its list.
+      if (s.cfg.shelf) for (const op of s.windows) if (op && op.kind === 'get' && op.stages[op.i][0] === 'list') { looked++; if (!yellow.some((t) => t.endsWith(`-${op.item.id}`))) found.add(`${where}: list, no line for ${op.item.id}`) }
+      // Lines that are drawn, and lines that are not.
+      const lines = texts.filter((t) => (s.place === 'store' ? /^[a-z]+-\d+$/ : /^\w+: [a-z]+$/).test(t.text)).length
+      const more = texts.filter((t) => /^\+ \d+ more$/.test(t.text)).reduce((n, t) => n + parseInt(t.text.slice(2)), 0)
+      const all = (s.cfg.scene === 'hall' ? 0 : s.lines.length) + (s.cfg.shelf ? s.items.filter((x) => x.listed).length : 0)
+      if (!s.cfg.versions && lines + more !== all) found.add(`${where}: ${lines} lines and ${more} more, but there are ${all}`)
+    }
+  })
+  assert.ok(looked > 500)
+  assert.deepEqual([...found], [])
+})
+test('in every step but the longest ones, all lines of the register are there at once, on the phone too', () => {
+  for (const scene of scenes.filter(([n]) => /^step [235678]$|^file bad$/.test(n))) watch(scene, (s) => {
+    for (const tall of [false, true]) assert.ok(!drawn(s, 'shop', tall).texts.some((t) => /more$/.test(t.text)), `${scene[0]}, tall ${tall}`)
+  }, 30)
+})
+test('Mala, Ravi and Grandpa have their name in the picture while they stand in front of a room', () => {
+  for (const scene of scenes) watch(scene, (s) => {
+    for (const tall of [false, true]) for (const p of s.people) {
+      if (!p.name || p.phase !== 'line' || p.q > 1 || (!tall && p.room)) continue
+      if (s.people.some((x) => x.phase === 'out' && x.room === p.room && Math.abs(x.q - p.q) < 2)) continue
+      assert.ok(drawn(s, 'shop', tall).texts.some((t) => t.text === p.name), `${scene[0]}, tall ${tall}: ${p.name}`)
+    }
+  }, 30)
 })
