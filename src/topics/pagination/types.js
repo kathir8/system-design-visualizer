@@ -6,8 +6,8 @@ const words = (en, ta) => ({ en, ta })
 export const typesIntro = {
   title: 'Every list is a little different',
   text: words(
-    'One list never changes, and another gets something new every second. One person wants to jump far into the list, and another only wants to go on. No way is good at everything. So there are different ways to find the place, and different ways to bring the next part.',
-    'Oru list maarave maaradhu, innonnu la ovvoru second-um pudhusu varum. Oruthar-ku list la romba thalli thaavanum, innoruthar-ku thodarndha podhum. Ellathukum nalla vazhi nu onnu illa. So edatha kandupudika vera vera vazhi iruku, adutha paguthiya kondu varavum vera vera vazhi iruku.',
+    'One list never changes, and another gets something new every second. So there are different ways to find the place where the next part begins. That is the first group. The second group is about something else: does the next part come when you ask, or by itself? Each of these two still needs a way from the first group to find the place. So you choose one from each group.',
+    'Oru list maarave maaradhu, innonnu la ovvoru second-um pudhusu varum. So adutha paguthi enga aarambikudhu nu kandupudika vera vera vazhi iruku. Adhu mudhal group. Rendavadhu group vera vishayam: adutha paguthi nee ketta varuma, illa thaanave varuma? Indha rendukum edatha kandupudika mudhal group la irundhu oru vazhi kandippa venum. So ovvoru group la irundhum onna choose pannuva.',
   ),
 }
 
@@ -34,8 +34,8 @@ export const typeGroups = [
             'Ippo list la 24 post iruku, user-ku kadaisi page venum. Database irubadhu post-a thaandi, adha ellam thooki podudhu. Naalu post anuppuradha vida idhuku romba neram aagudhu. Adhuku munnadi page kettalum, kitta thatta adhe vela marubadiyum. Unmaiyana list la adhu latcha kanakula irukalam.'),
         },
         gain: {
-          shop: words('Very easy to understand. You can jump to any round, and the cards can hang in any order.', 'Puriyuradhu romba easy. Endha round-kum thaavalam, card endha order la thonginaalum paravala.'),
-          computer: words('Easy to build. Users see page numbers and can jump to any page, and it works with any way of sorting.', 'Build pannuradhu easy. User-ku page number theriyum, endha page-kum thaavalam, eppadi sort pannaalum idhu vela seiyum.'),
+          shop: words('Very easy to understand, and you can jump to any round.', 'Puriyuradhu romba easy, endha round-kum nera thaavalam.'),
+          computer: words('Easy to build. Users see page numbers and can jump to any page.', 'Build pannuradhu easy. User-ku page number theriyum, endha page-kum nera thaavalam.'),
         },
         cost: {
           shop: words('Far back there is much to count. If a card comes or goes, one is heard twice or missed.', 'Romba thalli irundha neraya ennanum. Oru card vandhaalo ponaalo, onnu rendu thadava varum, illana miss aagum.'),
@@ -51,22 +51,22 @@ export const typeGroups = [
         },
       },
       {
-        id: 'keyset', name: 'After the last card', tech: 'Keyset pagination, also called seek',
+        id: 'keyset', name: 'After the last card', tech: 'Cursor pagination, also called keyset or seek',
         good: {
           shop: words(
             'Teacher has heard four cards, down to 17. Then somebody takes just this card 17 away, and a new card comes. “After 17,” says Teacher. Diya looks for the first number under 17. That is 16, and she reads on from there. Nothing comes twice, and nothing is skipped.',
             'Teacher naalu card kettutanga, kadaisiya 17. Appo yaaro andha card 17-aye eduthutu poranga, oru pudhu card-um varudhu. “17-ku apram” nu Teacher solluranga. 17-ku keezha irukura mudhal number-a Diya theduranga. Adhu 16, anga irundhu padikuranga. Edhuvum rendu thadava varala, edhuvum vidupadala.'),
           computer: words(
-            'The phone has four posts, down to 17. Then just this post 17 is deleted, and a new post comes. The phone asks: after 17. The database looks for the first ID under 17. That is 16, and it goes on from there. Nothing comes twice, and nothing is skipped.',
-            'Phone kitta naalu post iruku, kadaisi 17. Appo andha post 17-e delete aagudhu, oru pudhu post-um varudhu. Phone kekkudhu: 17-ku apram. 17-ku keezha irukura mudhal ID-a database thedudhu. Adhu 16, anga irundhu thodarudhu. Edhuvum rendu thadava varala, edhuvum vidupadala.'),
+            'This is the cursor of step 6. The phone has four posts, down to 17. Then just this post 17 is deleted, and a new post comes. The phone asks: after 17. The database looks for the first ID under 17. That is 16, and it goes on from there. Nothing comes twice, and nothing is skipped.',
+            'Idhu thaan step 6 la paatha cursor. Phone kitta naalu post iruku, kadaisi 17. Appo andha post 17-e delete aagudhu, oru pudhu post-um varudhu. Phone kekkudhu: 17-ku apram. 17-ku keezha irukura mudhal ID-a database thedudhu. Adhu 16, anga irundhu thodarudhu. Edhuvum rendu thadava varala, edhuvum vidupadala.'),
         },
         bad: {
           shop: words(
-            'Teacher has heard these cards before. Now she wants only round 4 again. But nobody knows which card comes before round 4. So the children read round 1, round 2 and round 3 first. She does not want these twelve cards, and waits for the four that she likes.',
-            'Indha card ellam Teacher munnadiye kettutanga. Ippo round 4 mattum marubadi venum. Aana round 4-ku munnadi endha card nu yaarukum theriyadhu. So pasanga mudhalla round 1, round 2, round 3 padikuranga. Andha pannendu card avangaluku vendam, pudicha naalu card-ku wait pannuranga.'),
+            'Teacher wants only round 4. But cards come and go so often that nobody here counts any more. Each reader only goes on after a card, and nobody knows which card comes before round 4. So the children read round 1, round 2 and round 3 first. She does not want these twelve cards, and waits for the four that she likes.',
+            'Teacher-ku round 4 mattum venum. Aana card adikadi varudhu pogudhu, so inga yaarum ippo ennuradhu illa. Oru card-ku apram thodara mattum thaan padikuravangaluku theriyum. Round 4-ku munnadi endha card nu yaarukum theriyadhu. So pasanga mudhalla round 1, round 2, round 3 padikuranga. Andha pannendu card avangaluku vendam, pudicha naalu card-ku wait pannuranga.'),
           computer: words(
-            'The user wants to go straight to page 4. But for that, the phone needs the last ID of page 3, and it does not have it. So it loads page 1, page 2 and page 3 first. The user does not need these twelve posts, and waits for the right four.',
-            'User-ku nera page 4 venum. Aana adhuku page 3 oda kadaisi ID venum, adhu phone kitta illa. So mudhalla page 1, page 2, page 3 load pannudhu. Andha pannendu post user-ku vendam, correct-ana naaluku wait pannuranga.'),
+            'The user wants to go straight to page 4. But this server does not count, it only goes on after a post. For that, the phone needs the last ID of page 3, and it does not have it. So it loads page 1, page 2 and page 3 first. The user does not need these twelve posts, and waits for the right four.',
+            'User-ku nera page 4 venum. Aana indha server ennadhu, oru post-ku apram thodara mattum thaan seiyum. Adhuku page 3 oda kadaisi ID venum, adhu phone kitta illa. So mudhalla page 1, page 2, page 3 load pannudhu. Andha pannendu post user-ku vendam, correct-ana naaluku wait pannuranga.'),
         },
         gain: {
           shop: words('Nobody counts. Cards may come and go, and the place is still right.', 'Yaarum enna vendam. Card varalam, pogalam, edam correct-a thaan irukum.'),
@@ -92,8 +92,8 @@ export const typeGroups = [
             'Today the cards with the most flowers hang in front. After four cards the reader writes the place on a slip, closes it and gives it to Teacher. She does not open it. She only gives it to the next reader, who finds the right place at once. After the last card there is no slip.',
             'Inaiku adhiga poo irukura card munnadi thonguthu. Naalu card padichadhum, padikuravanga edatha oru chit la ezhudhi, moodi, Teacher kitta kudukuranga. Teacher adha thirakala. Adutha aalu kitta appadiye kudukuranga, avanga udane correct-ana edathuku poranga. Kadaisi card-ku apram chit illa.'),
           computer: words(
-            'Today the posts with the most likes come first. With each page the server sends a short text that says nothing to the phone. It is called a page token. The phone only sends it back, and the server finds the right place. After the last page there is no token.',
-            'Inaiku adhiga like vaangina post mudhalla varudhu. Ovvoru page koodavum server oru chinna text anuppudhu, adhu phone-ku puriyadhu. Adhuku peru page token. Phone adha appadiye thiruppi anuppudhu, server correct-ana edatha kandupudikudhu. Kadaisi page-ku apram token illa.'),
+            'Today the posts with the most likes come first. With each page the server sends a short text that says nothing to the phone. It is called a page token: a cursor in a closed form. The phone only sends it back, and the server finds the right place. After the last page there is no token.',
+            'Inaiku adhiga like vaangina post mudhalla varudhu. Ovvoru page koodavum server oru chinna text anuppudhu, adhu phone-ku puriyadhu. Adhuku peru page token, moodi vecha oru cursor maari. Phone adha appadiye thiruppi anuppudhu, server correct-ana edatha kandupudikudhu. Kadaisi page-ku apram token illa.'),
         },
         bad: {
           shop: words(
@@ -124,16 +124,16 @@ export const typeGroups = [
         id: 'held', name: 'A reader who stays', tech: 'Database cursor',
         good: {
           shop: words(
-            'Only Teacher listens today, and Surya has time. He does not go out, and he waits beside his last card. New cards come, and the string moves one place. Surya moves with his card. “Go on,” says Teacher, and he reads the next one at once.',
-            'Inaiku Teacher mattum thaan kekkuranga, Surya-ku neram iruku. Avanga veliya pogala, kadaisi card pakkathulaye wait pannuranga. Pudhu card varudhu, kayiru oru edam nagarudhu. Surya-um avanga card kooda nagaruranga. “Thodarndhu padi” nu Teacher sonnadhum, udane aduthadha padikuranga.'),
+            'Only Teacher listens today, and Surya has time. In step 6 she remembered the place, and now he does it for her. He does not go out, and he waits beside his last card. New cards come, and the string moves one place. Surya moves with his card. “Go on,” says Teacher, and he reads the next one at once.',
+            'Inaiku Teacher mattum thaan kekkuranga, Surya-ku neram iruku. Step 6 la Teacher edatha nyabagam vechikitanga, ippo Surya adha pannuranga. Avanga veliya pogala, kadaisi card pakkathulaye wait pannuranga. Pudhu card varudhu, kayiru oru edam nagarudhu. Surya-um avanga card kooda nagaruranga. “Thodarndhu padi” nu Teacher sonnadhum, udane aduthadha padikuranga.'),
           computer: words(
-            'One program reads the whole list at night, four posts at a time. The database keeps the place open and waits beside the last post. New posts come at the top, and the open place still belongs to the same post. “Go on,” says the program, and the next four come at once.',
-            'Oru program raathiri la mulu list-aiyum naalu naala padikudhu. Database andha edatha open-a vechu, kadaisi post pakkathulaye wait pannudhu. Pudhu post mela varudhu, aanalum open-a irukura edam adhe post kitta thaan iruku. “Thodaru” nu program sonnadhum, adutha naalu udane varudhu.'),
+            'This has the same name as the cursor of step 6, but it is another thing. There the phone remembers the place, and here the database does. One program reads the whole list at night, four posts at a time. The database keeps the place open and waits beside the last post. New posts come at the top, and the open place still belongs to the same post. “Go on,” says the program, and the next four come at once.',
+            'Peru step 6 la irukura cursor maari thaan, aana idhu vera. Anga phone edatha nyabagam vechikudhu, inga database. Oru program raathiri la mulu list-aiyum naalu naala padikudhu. Database andha edatha open-a vechu, kadaisi post pakkathulaye wait pannudhu. Pudhu post mela varudhu, aanalum open-a irukura edam adhe post kitta thaan iruku. “Thodaru” nu program sonnadhum, adutha naalu udane varudhu.'),
         },
         bad: {
           shop: words(
-            'Three guests want to hear cards too. Surya, Diya and Kavin each read four cards to one guest, and then wait beside the string. But the guests go to drink tea and do not come back. Now Teacher wants to hear cards, and nobody is free.',
-            'Moonu guest-um card kekka aasai padranga. Surya, Diya, Kavin aalukoru guest-ku naalu card padichutu, kayiru pakkathula wait pannuranga. Aana guest ellam tea kudika poi, thirumbi varave illa. Ippo Teacher-ku card kekkanum, aana yaarum free-a illa.'),
+            'Three guests want to hear cards too. Surya, Diya and Kavin, another grandson, each read four cards to one guest, and then wait beside the string. But the guests go to drink tea and do not come back. Now Teacher wants to hear cards, and nobody is free.',
+            'Moonu guest-um card kekka aasai padranga. Surya, Diya, apram innoru peran Kavin, aalukoru guest-ku naalu card padichutu, kayiru pakkathula wait pannuranga. Aana guest ellam tea kudika poi, thirumbi varave illa. Ippo Teacher-ku card kekkanum, aana yaarum free-a illa.'),
           computer: words(
             'Three phones each get four posts, and for each of them the database keeps a place open. But the users put their phones away and do not come back. In our picture the database can keep only three places open. Now a fourth phone asks, and it gets no answer.',
             'Moonu phone-kum naalu naalu post varudhu, ovvonnukum database oru edatha open-a vechikudhu. Aana user ellam phone-a vechitu, thirumbi varave illa. Namma picture la database-aala moonu edam thaan open-a vechika mudiyum. Ippo naalavadhu phone kekkudhu, adhuku badhil varala.'),
@@ -143,7 +143,7 @@ export const typeGroups = [
           computer: words('No new search for each part. In PostgreSQL the program even sees the list as it was at the start.', 'Ovvoru paguthi-kum pudhusa theda vendam. PostgreSQL la, aarambathula irundha maariye list theriyum, naduvula maarinaalum.'),
         },
         cost: {
-          shop: words('One child must stand there for each listener, also when nobody listens.', 'Ovvoru kekuravangalukum oru aalu nikkanum, yaarum kekkalana kooda.'),
+          shop: words('One child must stand there for each listener, also when nobody listens.', 'Ovvoru kekkuravangalukum oru aalu nikkanum, yaarum kekkalana kooda.'),
           computer: words('Each open place needs memory and usually its own connection to the database, also when nobody asks.', 'Open-a irukura ovvoru edathukum memory venum, perumbaalum database-ku thani connection-um venum, yaarum kekkalana kooda.'),
         },
         when: {
@@ -174,7 +174,7 @@ export const typeGroups = [
             'Sunday yaarum post podala. User Sunday tap panna, kaali page varudhu. Apram Monday tap pannuranga. Andha naal padhinoru post vandhuchu, server ellathaiyum ore page la anuppudhu. User aaru post paathutu phone-a vechiduranga. Meedhi waste.'),
         },
         gain: {
-          shop: words('You go straight to the day that you want. New cards never change an old day.', 'Venum-na naalukku nera pogalam. Pudhu card pazhaya naala maathadhu.'),
+          shop: words('You go straight to the day that you want. New cards never change an old day.', 'Venungura naaluku nera pogalam. Pudhu card pazhaya naala maathadhu.'),
           computer: words('People think in days and months, so it is easy to use. Old pages do not move when new posts come.', 'Naal, maasam nu thaan ellarum yosipanga, so use pannuradhu easy. Pudhu post vandhaalum pazhaya page nagaradhu.'),
         },
         cost: {
@@ -199,16 +199,16 @@ export const typeGroups = [
         id: 'more', name: 'Ring for more', tech: '“Load more” button',
         good: {
           shop: words(
-            'Teacher has a small bell. She hears four cards, rings once, and hears four more. Then she has heard enough and does not ring. Nobody comes, and nobody reads for nothing. The bell stays beside her for later.',
-            'Teacher kitta oru chinna bell iruku. Naalu card kettutu, oru thadava adikuranga, innum naalu kekkuranga. Apram podhum nu thonudhu, so bell adikala. Yaarum varala, yaarum summa padikala. Apram venumna, bell pakkathulaye iruku.'),
+            'Teacher has a small bell. She hears four cards, rings once, and hears four more. The bell only calls the next reader, who still goes on after the last card. Then she has heard enough and does not ring. Nobody comes, and nobody reads for nothing. The bell stays beside her for later.',
+            'Teacher kitta oru chinna bell iruku. Naalu card kettutu, oru thadava adikuranga, innum naalu kekkuranga. Bell adutha aala koopida mattum thaan. Avanga eppavum pola kadaisi card-ku apram thaan padikuranga. Apram podhum nu thonudhu, so bell adikala. Yaarum varala, yaarum summa padikala. Apram venumna, bell pakkathulaye iruku.'),
           computer: words(
-            'Under the posts there is a button: “Load more”. The user sees four posts, taps once, and gets four more. Then the user has seen enough and does not tap. No request is sent, and nothing is loaded for nothing. The button stays there for later.',
-            'Post ellathukum keezha oru button: “Load more”. User naalu post paathutu, oru thadava tap pannuranga, innum naalu varudhu. Apram podhum nu thonudhu, so tap pannala. Request pogadhu, summa edhuvum load aagadhu. Apram venumna button angaye iruku.'),
+            'Under the posts there is a button: “Load more”. The user sees four posts, taps once, and gets four more. The button only asks. Behind it, the server still finds the place with a cursor or an offset. Then the user has seen enough and does not tap. No request is sent, and nothing is loaded for nothing. The button stays there for later.',
+            'Post ellathukum keezha oru button: “Load more”. User naalu post paathutu, oru thadava tap pannuranga, innum naalu varudhu. Button kekka mattum thaan. Pinnadi server cursor illana offset vechu thaan edatha kandupudikudhu. Apram podhum nu thonudhu, so tap pannala. Request pogadhu, summa edhuvum load aagadhu. Apram venumna button angaye iruku.'),
         },
         bad: {
           shop: words(
-            'Teacher looks for one old card. It is number 5, far back. She rings, hears four cards, and it is not there. She rings again, and again. After every four cards there is a gap, and only in the fourth round card 5 comes.',
-            'Teacher oru pazhaya card-a theduranga. Adhu number 5, romba thalli iruku. Bell adikuranga, naalu card kekkuranga, adhu illa. Marubadi adikuranga, marubadiyum. Ovvoru naalu card-kum apram oru idaiveli, naalavadhu round la thaan card 5 varudhu.'),
+            'Teacher looks for one old card. It is number 5, far back. She hears the first four cards, and it is not there. She rings for four more, and rings again, and again. After every four cards there is a gap, and only in the fourth round card 5 comes.',
+            'Teacher oru pazhaya card-a theduranga. Adhu number 5, romba thalli iruku. Mudhal naalu card kekkuranga, adhu illa. Innum naaluku bell adikuranga, marubadiyum, marubadiyum. Ovvoru naalu card-kum apram oru idaiveli, naalavadhu round la thaan card 5 varudhu.'),
           computer: words(
             'The user looks for one old post. It is number 5, far down. The first four posts come, and it is not there. The user taps “Load more”, and again, and again. After every four posts there is a wait, and only on the fourth page post 5 comes.',
             'User oru pazhaya post-a theduranga. Adhu number 5, romba keezha iruku. Mudhal naalu post varudhu, adhu illa. “Load more” tap pannuranga, marubadiyum, marubadiyum. Ovvoru naalu post-kum apram wait, naalavadhu page la thaan post 5 varudhu.'),
@@ -234,11 +234,11 @@ export const typeGroups = [
         id: 'endless', name: 'Reading without a stop', tech: 'Infinite scroll',
         good: {
           shop: words(
-            'Teacher is wide awake today and wants to hear every card. While Surya reads the last cards of his four, Diya already stands at the next one. So the reading never stops, and Teacher asks for nothing. After twenty cards: “That was all.”',
-            'Inaiku Teacher nalla muzhichu irukanga, ella card-um kekkanum. Surya avanga naalu card-a mudikurathukulla, Diya adutha card kitta vandhu ninnuduranga. So padikuradhu nikkave illa, Teacher edhuvum kekka vendam. Irubadhu card mudinjadhum: “Avlo thaan.”'),
+            'Teacher is wide awake today and wants to hear every card. While Surya reads the last cards of his four, Diya already stands at the card after them. So the reading never stops, and Teacher asks for nothing. After twenty cards: “That was all.”',
+            'Inaiku Teacher nalla muzhichu irukanga, ella card-um kekkanum. Surya avanga naalu card-a mudikurathukulla, Diya adhuku apram irukura card kitta vandhu ninnuduranga. So padikuradhu nikkave illa, Teacher edhuvum kekka vendam. Irubadhu card mudinjadhum: “Avlo thaan.”'),
           computer: words(
-            'The user has time and only scrolls. Before the last posts of a page pass by, the app already asks for the next page. So there is no wait and no button. After twenty posts: “No more posts.” This is called infinite scroll.',
-            'User-ku neram iruku, summa scroll pannuranga. Oru page oda kadaisi post poradhukulla, app adutha page-a kettududhu. So wait illa, button-um illa. Irubadhu post mudinjadhum: “No more posts.” Idhuku peru infinite scroll.'),
+            'The user has time and only scrolls. Before the last posts of a page pass by, the app already asks for the next page. So there is no wait and no button. The server still finds the place with a cursor or an offset. After twenty posts: “No more posts.” This is called infinite scroll.',
+            'User-ku neram iruku, summa scroll pannuranga. Oru page oda kadaisi post poradhukulla, app adutha page-a kettududhu. So wait illa, button-um illa. Edatha server cursor illana offset vechu thaan kandupudikudhu. Irubadhu post mudinjadhum: “No more posts.” Idhuku peru infinite scroll.'),
         },
         bad: {
           shop: words(

@@ -7,7 +7,7 @@ export const steps = [
     title: 'Everything in one go',
     shop: {
       en: 'Rajam Teacher does not work any more, and her knees hurt. Soon it is Teachers’ Day, and her old pupils send cards. Twenty hang on one long string, the newest next to the door. Each new card gets the next number. Her grandson Surya reads them all aloud, without a break. After six cards she falls asleep, and the rest is for nothing.',
-      ta: 'Rajam Teacher retire aagitanga, avangaluku muzhangaal vali. Teachers’ Day varapogudhu, pazhaya students card anuppuranga. Oru neela kayithula irubadhu card thonguthu, pudhusu vaasal pakkathula. Ovvoru pudhu card-kum adutha number. Peran Surya niruthaama ellathaiyum saththama padikuranga. Aaru card mudinjadhum Teacher thoongidranga, meedhi ellam waste.',
+      ta: 'Rajam Teacher retire aagitanga, avangaluku muzhangaal vali. Teachers’ Day varapogudhu, pazhaya students card anuppuranga. Oru neelamana kayithula irubadhu card thonguthu, pudhusu vaasal pakkathula. Ovvoru pudhu card-kum adutha number. Peran Surya niruthaama ellathaiyum saththama padikuranga. Aaru card mudinjadhum Teacher thoongidranga, meedhi ellam waste.',
     },
     computer: {
       en: 'A school app has a long list of posts, the newest first. Each new post gets the next number, its ID. A phone asks for the list, and the server sends all twenty. But the user looks at only six and puts the phone away. The rest still comes, for nothing. A real list can have lakhs of posts.',
@@ -29,11 +29,11 @@ export const steps = [
     title: 'Count first, then read',
     shop: {
       en: 'Surya cannot stand there all day. So he goes out to play, and his cousin Diya reads the next four. After her, he comes back. But the new reader never knows where the last one stopped. Teacher knows only how many cards she heard: “Skip four.” So the reader counts from the door. Each time there is more to count.',
-      ta: 'Surya naal mulukka angaye nikka mudiyadhu. So avanga velayada poidranga, adutha naala cousin Diya padikuranga. Avangaluku apram Surya marubadi varanga. Aana munnadi padichavanga enga niruthinanga nu adutha aalu-ku theriyadhu. Ethana card kettom nu mattum thaan Teacher-ku theriyum: “Naala thaandi padi.” So vaasal la irundhu ennanum. Ovvoru thadavaiyum enna vendiyadhu adhigam aagudhu.',
+      ta: 'Surya-aala naal mulukka angaye nikka mudiyadhu. So avanga velayada poidranga, adutha naala cousin Diya padikuranga. Avangaluku apram Surya marubadi varanga. Aana munnadi padichavanga enga niruthinanga nu adutha aalu-ku theriyadhu. Ethana card kettom nu mattum thaan Teacher-ku theriyum: “Naala thaandi padi.” So vaasal la irundhu ennanum. Ovvoru thadavaiyum enna vendiyadhu adhigam aagudhu.',
     },
     computer: {
       en: 'A server cannot wait for every phone. It forgets, and the next request can reach another server. So the phone says: skip four posts, send four. The number to skip is called the offset. The database must first go past all these posts. So each page takes longer than the one before.',
-      ta: 'Ovvoru phone-kum server wait panna mudiyadhu. Adhu marandhudum, adutha request vera server-ku pogalam. So phone solludhu: naalu post-a thaandi, naalu anuppu. Thaanda vendiya number-ku peru offset. Database mudhalla andha post ellathaiyum thaandi poganum. So ovvoru page-um munnadi page-a vida late aagudhu.',
+      ta: 'Ovvoru phone-kum server-aala wait panna mudiyadhu. Adhu marandhudum, adutha request vera server-ku pogalam. So phone solludhu: naalu post-a thaandi, naalu anuppu. Thaanda vendiya number-ku peru offset. Database mudhalla andha post ellathaiyum thaandi poganum. So ovvoru page-um munnadi page-a vida late aagudhu.',
     },
   },
   {
@@ -107,12 +107,12 @@ export const steps = [
 export const tryIt = {
   title: 'Now it is your turn',
   shop: {
-    en: 'This time you decide in the house. Choose how the next reader finds the place: count from the door, or go on after the last card. Then hang a new card on the string, or take one away. It happens as soon as the reader has left. Can you make Teacher hear one twice, or miss one? And how do you fix it?',
-    ta: 'Indha thadava veetla nee thaan mudivu pannura. Adutha aalu edatha eppadi kandupudikanum nu choose pannu: vaasal la irundhu ennanuma, illa kadaisi card-ku apram poganuma? Apram oru pudhu card maatu, illana onna edu. Padikuravanga ponadhum adhu nadakum. Teacher oru card-a rendu thadava kekka, illana miss panna vekka mudiyuma? Adha eppadi sari pannuva?',
+    en: 'This time you decide in the house. Choose how the next reader finds the place: count from the door, or go on after the last card. Then hang a new card on the string, or take one away. It happens before the next reader comes. Can you make Teacher hear one twice, or miss one? And how do you fix it?',
+    ta: 'Indha thadava veetla nee thaan mudivu pannura. Adutha aalu edatha eppadi kandupudikanum nu choose pannu: vaasal la irundhu ennanuma, illa kadaisi card-ku apram poganuma? Apram oru pudhu card maatu, illana onna edu. Adutha aalu varadhukulla adhu nadandhidum. Teacher oru card-a rendu thadava kekka, illana miss panna vekka mudiyuma? Adha eppadi sari pannuva?',
   },
   computer: {
-    en: 'This time the server is yours. Choose how it finds the next page: with an offset, or with a cursor. Then write a new post, or delete one. It happens as soon as a page is finished. Can you make the user see one twice, or miss one? And how do you fix it?',
-    ta: 'Indha thadava server unnudhu. Adutha page-a adhu eppadi kandupudikanum nu choose pannu: offset-a, cursor-a? Apram oru pudhu post podu, illana onna delete pannu. Oru page mudinjadhum adhu nadakum. User oru post-a rendu thadava paaka, illana miss panna vekka mudiyuma? Adha eppadi sari pannuva?',
+    en: 'This time the server is yours. Choose how it finds the next page: with an offset, or with a cursor. Then write a new post, or delete one. It happens before the next page is asked for. Can you make the user see one twice, or miss one? And how do you fix it?',
+    ta: 'Indha thadava server unnudhu. Adutha page-a adhu eppadi kandupudikanum nu choose pannu: offset-a, cursor-a? Apram oru pudhu post podu, illana onna delete pannu. Adutha page-a kekkuradhukulla adhu nadandhidum. User oru post-a rendu thadava paaka, illana miss panna vekka mudiyuma? Adha eppadi sari pannuva?',
   },
 }
 
@@ -146,8 +146,8 @@ export const recap = {
     {
       head: 'What it costs', tone: 'cost',
       body: {
-        en: 'There are more requests, and somebody must remember the place. Counting is slow far back and goes wrong when the list changes. A cursor cannot jump to page 40, and it needs a fixed order with no two things the same.',
-        ta: 'Request adhigam aagum, vitta edatha yaaravadhu nyabagam vechikanum. Enni poradhu romba thalli slow, list maarina thappa pogum. Cursor-aala nera page 40-ku thaava mudiyadhu, adhuku maaradha order venum, rendu item onna maari iruka koodadhu.',
+        en: 'There are more requests, and somebody must remember the place. Counting is slow far back and goes wrong when the list changes. A cursor cannot jump to page 40. Both ways need a fixed order, with no two things the same.',
+        ta: 'Request adhigam aagum, vitta edatha yaaravadhu nyabagam vechikanum. Enni poradhu romba thalli slow, list maarina thappa pogum. Cursor-aala nera page 40-ku thaava mudiyadhu. Rendu vazhikum maaradha order venum, rendu item onna maari iruka koodadhu.',
       },
     },
     {
@@ -181,7 +181,7 @@ export const quiz = [
   },
   {
     q: 'People want to jump to page 40 of a short list that hardly ever changes. What fits?',
-    options: ['A cursor', 'An offset with page numbers', 'Infinite scroll'],
+    options: ['A cursor', 'An offset with page numbers', 'A page token'],
     right: 1,
     why: { en: 'Only counting can jump to any page. The list is short and quiet, so counting is quick and nothing moves.', ta: 'Enni pona mattum thaan endha page-kum nera poga mudiyum. List chinnadhu, maaradhu, so ennuradhum fast, edhuvum nagaradhu.' },
   },

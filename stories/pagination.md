@@ -1,5 +1,5 @@
-State: problems
-Round: 1
+State: written
+Round: 2
 
 # Pages of a long list
 
@@ -65,7 +65,8 @@ In step 3 "Skip nothing" can be left out on the picture. Then the line shows "Re
 
 ## Types
 
-Two groups. "How do you find the place?" are the ways of the server, "What brings the next part?" are the ways of the screen. Page numbers under a list belong to the type `offset`, so they are no own type.
+Two groups. "How do you find the place?" are the ways of the server, "What brings the next part?" are the ways of the screen (what the user does), and each of them still needs a way from the first group behind it. The intro and both types say so. In the pictures of `more` and `endless` the readers use the last card, as in step 6.
+"Cursor" has two meanings, and the words say it: `keyset` is "the cursor of step 6" (also the one in "Try it yourself"), `token` is the same in a closed form, and `held` (database cursor) has only the same name. Page numbers under a list belong to the type `offset`, so they are no own type.
 Left out on purpose: joining several lists into one feed (belongs to "Photo feed"), and the total number of pages ("page 3 of 515"), because it is a separate count.
 
 | Type and day | The one idea | What moves (both views) | True all the time |
@@ -73,40 +74,48 @@ Left out on purpose: joining several lists into one feed (belongs to "Photo feed
 | `offset` good | Jump in a quiet, short list | Loop 22.1 s. Twelve cards. "Round 3, please" (Computer: "Page 3"): Surya counts 8, reads 4 3 2 1, 3.5–6.3. "Round 1": Diya 9.1–11.9. "Round 2": Surya counts 4, reads 16.3–19.1 | The string never changes. Each of the twelve is heard exactly once. No red |
 | `offset` bad | Far back, counting is longer than reading | Loop 26.1 s. 24 cards. "Round 6": Surya counts 20 (0.3–8.3), reads 4 3 2 1 (8.3–11.1). "Round 5": Diya comes at 13.6, counts 16, reads 8 7 6 5 (20.3–23.1) | Each count is more than twice as long as the reading after it. No red |
 | `keyset` good | The last card itself is gone, and the place is still right | Loop 21.1 s. First 20 to 17. 4.1 card 17 goes, 4.9 card 21 comes. "After 17": Diya goes to 18 and reads 16 to 13, 7.8–10.6. 11.6 card 13 goes, 12.4 card 22 comes. "After 13": Surya reads 12 to 9, 15.3–18.1 | Nothing twice, no old card missed. No counting |
-| `keyset` bad | No jump | Loop 22.0 s. 24 cards. Teacher says "Round 4, please" (Computer: "Page 4") all the time. Surya, Diya, Surya read rounds 1 to 3: 0.3–3.1, 5.6–8.4, 10.9–13.7, rest only 1.0 s. All these copies are grey. Diya reads round 4: 12 11 10 9, 16.2–19.0, coloured | Before 16.2 there is no coloured copy. Nothing twice, nothing missed |
-| `token` good | A closed slip knows the place | Loop 20.7 s. The twelve cards of step 7. Surya reads the first four 0.3–3.1. At 3.6 a small closed slip is in Teacher's hand. At 5.5 it goes to the door in 0.6 s and is gone into the hand of Diya. She reads 7.6–10.4, new slip at 10.9. It goes at 12.8. Surya reads 14.9–17.7. No slip, "That was all" | The slip is always closed, no words on it. Teacher says only "Next four, please". Never two slips. Nothing twice, nothing missed |
+| `keyset` bad | No jump, because in this scene nobody counts | Loop 22.0 s. 24 cards. Teacher says "Round 4, please" (Computer: "Page 4") all the time. Surya, Diya, Surya read rounds 1 to 3: 0.3–3.1, 5.6–8.4, 10.9–13.7, rest only 1.0 s. All these copies are grey, and no "Counted" is shown. Diya reads round 4: 12 11 10 9, 16.2–19.0, coloured | Before 16.2 there is no coloured copy. Nothing twice, nothing missed |
+| `token` good | A closed slip knows the place | Loop 20.7 s. The twelve cards of step 7. Surya reads the first four 0.3–3.1. The reader writes until 3.6, and in this moment the closed slip pops up in Teacher's hand, as the copies do in the rows. At 5.5 it goes to the door in 0.6 s, and Diya takes it there as she comes in. She reads 7.6–10.4, new slip at 10.9. It goes at 12.8. Surya reads 14.9–17.7. No slip, "That was all" | The slip is always closed, no words on it. Teacher says only "Next four, please". Never two slips. Nothing twice, nothing missed |
 | `token` bad | The slip gets too old | Loop 16.5 s. Cards 20 to 1. Surya reads 20 to 17, 0.3–3.1, slip at 3.6. Teacher sleeps 4.6–7.6, line "One hour later" from 6.0 on. The slip goes at 8.1, is at the door at 8.7 and turns grey: "Too old" until 10.2. Diya reads 20 to 17 again, 10.2–13.0, new slip at 13.5 | From 10.2 on the cards in both rows are the same and red. The slip is never used after it is grey |
 | `held` good | One reader keeps the place | Loop 16.7 s. Surya 0.3–3.1. 4.1 card 21 comes, and he moves with card 17 from place 4 to place 5. "Go on": 16 to 13, 5.6–8.4. 9.4 card 22, he moves with card 13 from place 9 to 10. 12 to 9, 10.9–13.7 | Surya is always there, always under the last card that he read. No way from the door after the start. No counting, no red |
-| `held` bad | Every place that is kept costs one reader | Loop 20 s. Twenty cards. Instead of the two rows there are three guests ("Guest 1" to "Guest 3", Computer "Phone 1" to "Phone 3", their screens only from y 30 to 76 in the phone picture, and Teacher is "Phone 4"). Under each guest the name of the reader in the colour of the shirt. The three stand on the string from the start, under places 9, 5 and 1. Surya reads places 9–12, 0.5–3.3. Diya 5–8, 2.0–4.8. Kavin 1–4, 3.5–6.3. Each copy pops up for a moment above the guest. The guests leave the chair at 3.8, 5.3 and 6.8 (empty chair with a tea cup, Computer: dark screen). At 8.0 Teacher asks "And me?", and the line says "Nobody is free" | After 6.8 all three stand still under places 12, 8 and 4. Teacher never hears a card. The guests never come back |
+| `held` bad | Every place that is kept costs one reader | Loop 20 s. Twenty cards. Instead of the two rows there are three guests ("Guest 1" to "Guest 3", Computer "Phone 1" to "Phone 3", their screens only from y 30 to 76 in the phone picture, and Teacher is "Phone 4"). Under each guest the name of the reader in the colour of the shirt. The three stand on the string from the start, under places 9, 5 and 1. Kavin is new here, the words call him another grandson. Surya reads places 9–12, 0.5–3.3. Diya 5–8, 2.0–4.8. Kavin 1–4, 3.5–6.3. Each copy pops up in the hands of the guest, under the face, and the next one takes its place (Computer: on the screen). When the guest leaves, it is gone. The guests leave the chair at 3.8, 5.3 and 6.8 (empty chair with a tea cup, Computer: dark screen). At 8.0 Teacher asks "And me?", and the line says "Nobody is free" | After 6.8 all three stand still under places 12, 8 and 4. Teacher never hears a card. The guests never come back |
 | `day` good | Go straight to a day | Loop 19.5 s. Thu 12 11 10, Wed 9 8 7 6, Tue 5 4 3, Mon 2 1. "Tuesday": Surya reads 1.5–3.6. "Thursday": Diya comes at 6.1, reads 7.6–9.7. "Wednesday": Surya 12.2, reads 13.7–16.5 | No counting. Each round has exactly the cards of the day that was asked for. No red |
 | `day` bad | Days are not the same size | Loop 16.2 s. Tue 20 19, Mon 18 to 8, no Sunday, Sat 7 6 5. "Sunday": Diya goes between 8 and 7, there at 1.5, "Nothing there" until 3.6. "Monday" at 3.2: Surya comes at 4.0, reads eleven 5.5–13.2. The rows show 11 small boxes as in step 1. Teacher falls asleep at 9.7, the last five are grey | Sunday never has a card. Exactly six are heard, five are for nothing |
 | `more` good | It comes only when you ask | Loop 18 s. Cards 20 to 1. A bell in the line under the rows (Computer: the button "Load more"). Surya 0.3–3.1. The bell rings at 4.8 and moves a little, Diya 7.1–9.9. Then nobody comes until the end. The bell stays | Exactly eight cards are heard, none for nothing. No reader without a ring, except the first |
-| `more` bad | Many rings for a long way | Loop 23.8 s. Beside the bell "Card 5?" (Computer: "Post 5?"). Four rounds, 0.3–3.1, 6.2–9.0, 12.1–14.9, 18.0–20.8, rest 1.6 s. A ring before the rounds 2, 3 and 4. At 20.1 card 5 is read, it gets a yellow star, and Teacher smiles | Card 5 is the last of the sixteen. Between two rounds nobody reads for more than 3 s |
+| `more` bad | Many rings for a long way | Loop 23.8 s. The first four come without a ring. Beside the bell "Card 5?" (Computer: "Post 5?"). Four rounds, 0.3–3.1, 6.2–9.0, 12.1–14.9, 18.0–20.8, rest 1.6 s. A ring before the rounds 2, 3 and 4. At 20.1 card 5 is read, it gets a yellow star, and Teacher smiles | Card 5 is the last of the sixteen. Between two rounds nobody reads for more than 3 s |
 | `endless` good | The next one is there before the end | Loop 21.8 s. Here reading takes 0.9 s. Twenty cards without a break, 0.3–18.3. When the third card of a four begins, the next reader fades in under the first card of the next four and waits there. When the four are over, the old one fades out and the new one reads on. "That was all" until the end | Between 0.3 and 18.3 there is always a yellow card. Teacher says nothing. No red |
 | `endless` bad | The end never comes | Loop 18.8 s. 24 cards, the same reading, 24 to 5. A tea cup on a tray in the line under the rows: when the third card of a four begins, it comes from the right end of the line towards Teacher. When the next four begins, it goes back and fades. Computer: a link "Help" comes up into this line from below by 8 units, and is pushed down and fades | The cup never reaches her (it stops 30 units before). The four oldest cards still hang there unread when the loop ends. There is always a yellow card |
 
 ## Try it yourself
 
-Scene: the string, Teacher, and the readers who take turns. It runs by itself, round after round, with a rest of 2.5 s. After the last card: "That was all", 3 s, the rows and marks get empty, and it starts from the door again, with the string as it is now.
+Scene: the string, Teacher, and the readers who take turns. It runs by itself. One **run** goes from the door to the end, in rounds of four cards, and then the next run starts.
+
+The rules, in this order:
+1. A round: the reader comes in (0.3 s), finds the place (counting 0.4 s for each card, or 1.2 s straight; in the first round nothing), and reads up to four cards (0.7 s each).
+2. Then the reader looks if one more hangs behind the last card that was read (0.5 s). If yes: "There is more", and a rest of 2.5 s. If no: "That was all", and the run is over.
+3. In a rest: the changes of the learner happen, then the next round comes. Nothing looks again. So with counting it can be that a reader finds nothing at the counted place: rule 5.
+4. The run is over: "That was all" stands for 3 s. **Nothing on the string changes in this time.** Then the rows and all red marks get empty, then the changes happen that the learner asked for during the last round or this pause, and then the new run starts from the door with this string. So a press after the last round never makes one more round. A new card is simply heard first in the new run.
+5. Nothing at the counted place: "There is more" was right, but then so many cards were taken away that the string is now too short. The reader counts to the end, stands under the first empty place for 0.8 s, and the line says "Nothing there". In this moment the cards that were skipped get the red dashed edge, and "Missed" goes up. No copy comes, no look, and the run is over: "Nothing there" instead of "That was all", for 3 s, then as in rule 4. This never happens after the last card.
 
 | The learner can | What breaks | How to fix it |
 |---|---|---|
 | Choose the way: "Count from the door" / "After the last card" (Computer: "Offset" / "Cursor"). It starts with counting. A new choice starts again from the door with a fresh string | Counting goes wrong as soon as the string changes | "After the last card" |
-| Button "Hang a new card" (Computer: "Write a new post") | Counting: exactly one card comes twice for each new one | choose the other way |
-| Button "Take a card away" (Computer: "Delete a post"). It takes the newest card that Teacher has already heard in this run. If she has heard none, the second one from the door | Counting: exactly one is missed for each one taken away, but not after the last round | choose the other way |
+| Button "Hang a new card" (Computer: "Write a new post") | Counting: one card comes twice in the next round for each new one | choose the other way |
+| Button "Take a card away" (Computer: "Delete a post"). It takes the newest card that Teacher has already heard in this run. If she has heard none, the second one from the door | Counting: one is missed in the next round for each one taken away (if two are taken away and only one was left to read, only this one is missed) | choose the other way |
 | Choose how long the string is: 12 or 20 cards | 20, with counting: the way to the last round gets long (6.4 s of counting) | choose the other way, or 12 |
 
-A press during the reading waits until the reader has left. Then it happens 1.0 s later, a second one 0.8 s after it, and the rest gets that much longer. At most two can wait. The new card waits small in the door, so that the learner sees it. The string has at most 24 cards and at least 8. At these limits the button is off.
-All were calculated: 2 ways, 2 lengths, and after every round one of 7 kinds of changes (none, new, away, and each two of them), 34,300 runs. With "After the last card" there is never one twice or missed. With counting: each new card gives one twice in the next round, each card away gives one missed, and one of each in the same rest gives nothing, because the places are right again. No round has both, one twice and one missed. A new card after the last round makes one more round with one card, which comes twice. A run has at most 6 rounds.
+A press never changes the string while a reader is there. It waits, and happens in the next rest, 1.0 s after the reader has left, a second one 0.8 s after the first. In a rest where fewer than two changes happened, a press happens at once, and the next reader waits until it is done. A rest (or the pause at the end of a run) takes at most two changes. When two are waiting, both buttons are off. The string has at most 24 cards and at least 8, with the waiting ones counted, and at these limits the button is off.
+A script played these rules with 60,000 random games of three runs (779,684 rounds, 2 ways, 2 lengths, none to two changes in every rest and every pause) and checked every message below against what really happened. With "After the last card" nothing ever came twice, was missed, or was not found. No round has both, twice and missed. A new and an away in the same rest cancel each other out. At most two come twice or are missed in one round. A run has at most 6 rounds. Rule 5 happened 6,475 times, always with at least one missed.
 
-Live messages that are needed. The message is chosen at the moment when the reading of a round begins, and stays until the next reading begins (at least 3.5 s, usually 5 s or more). The first that is true wins:
-1. in this round one came twice (red: a new one came, so all moved);
-2. in this round one was missed (red: one went away, so all moved up);
-3. counting, and one or more came twice or were missed earlier in this run (red: this round is right, but it already went wrong, try the other way);
-4. counting, one new and one away in the same rest (green: the count is right again, by luck);
+Live messages that are needed. The message is chosen at the moment when the reader is at the place and begins to read, or finds nothing there (rule 5). It stays until the next such moment (at least 4.5 s). The first that is true wins:
+1. in this round something comes twice (red: something new came, so all moved back, and she hears again what she already knows). The words say no number, because it can be one or two;
+2. in this round something is missed (red: something went away, so all moved up, and the count goes past what she never heard). Also no number, and it must be true for "Nothing there" too, so not "she reads on";
+3. counting, and something came twice or was missed earlier in this run (red: this round is right, but in this run it already went wrong, try the other way);
+4. counting, the string changed in this run, and nothing went wrong (green: as many came as went away, so the count is still right, by luck). This is the only way in which a change does no harm;
 5. after the last card, and the string has changed in this run (green: the last card still shows the place);
-6. counting, eight or more to count (green: nothing has changed, but there is more to count each time);
-7. counting, quiet (green); 8. after the last card, quiet (green).
+6. counting, eight or more to count, and the string has **not** changed in this run (green: nothing has changed, but there is more to count each time);
+7. counting, less than eight, not changed (green); 8. after the last card, not changed in this run (green).
+Changes in the pause between two runs belong to no run: the new run starts with the string as it is then, so they do not count as "changed".
 No message may ask for a button that is off. Do not promise that a new card will be heard in this run. A press shows at once that it was seen (the new card waits small in the door, for "away" the button looks pressed until it happens, because the card is chosen only then), not with a message.
 A new choice of the way or of the length starts with a fresh string of 12 or 20 cards.
 
@@ -117,11 +126,11 @@ Checked with a script: no two things overlap, nothing leaves the picture, and no
 | Thing | Phone 380 x 460 | Wide 860 x 480 |
 |---|---|---|
 | Teacher (phone) | x 8 to 54, y 8 to 76 | x 30 to 90, y 30 to 120 |
-| Her name | x 2 to 60, y 78 to 94 | x 24 to 96, y 124 to 142 |
-| Upper row, lower row: four copies, 50 x 30, every 53 | x 66 to 275, y 8 to 38 and 44 to 74 | x 16 to 248, every 58, y 170 to 204 and 212 to 246 |
-| The line for what she says, also bell, tea and "Load more" | x 66 to 278, y 78 to 98 | x 16 to 248, y 256 to 280 |
-| Slip in her hand, 18 x 14 | x 36 to 60, y 100 to 120 | x 222 to 250, y 120 to 140 |
-| Name of the reader | x 64 to 122, y 102 to 120 | x 16 to 100, y 290 to 310 |
+| Her name | x 5 to 57, y 78 to 94 | x 24 to 96, y 124 to 142 |
+| Upper row, lower row: four copies, 50 x 30, every 53 | x 70 to 279, y 8 to 38 and 44 to 74 | x 16 to 248, every 58, y 170 to 204 and 212 to 246 |
+| The line for what she says, also bell, tea and "Load more" | x 70 to 279, y 78 to 98 | x 16 to 248, y 256 to 280 |
+| Slip in her hand, drawn on top of her (Computer: on the lower part of the phone) | x 36 to 54, y 50 to 64 | x 68 to 90, y 78 to 94 |
+| Name of the reader | x 70 to 122, y 102 to 120 | x 16 to 100, y 290 to 310 |
 | The small line beside it | x 126 to 278, y 102 to 120 | x 104 to 264, y 290 to 310 |
 | Door (server) | x 2 to 26, y 128 to 200 | x 268 to 302, y 14 to 112 |
 | Top of string row k (0 to 3) | y 128 + 80k | y 14 + 116k |
@@ -131,16 +140,17 @@ Checked with a script: no two things overlap, nothing leaves the picture, and no
 | Side ways of the reader | x 14 and x 363 | x 286 and x 838 |
 | The last lane ends at | y 444 | y 469 |
 
-Small boxes of step 1 and `day` bad: 20 wide, every 21, two rows of ten, x 66 to 275 (wide: 21 wide, every 23).
-Guests of `held` bad: middles x 96, 160, 224, 44 wide, y 8 to 76, names y 78 to 94, the reader below each one y 102 to 120. "And me?" (48) stands under Teacher, x 2 to 60, y 102 to 120. "Nobody is free" (Computer: "No server is free" is wrong here, write "No place is free") stands over the empty chairs, x 100 to 220, y 6 to 24, because all guests are gone then. The chairs begin at y 30. In the wide picture the guests stand in the left column in the place of the two rows: middles x 48, 132, 216, y 170 to 240, names y 244 to 262, readers y 266 to 284, "And me?" y 146 to 164, "Nobody is free" y 172 to 190, the chairs begin at y 196.
+Small boxes of step 1 and `day` bad: 20 wide, every 21, two rows of ten, x 70 to 279 (wide: 21 wide, every 23).
+Guests of `held` bad: middles x 96, 160, 224, 44 wide, y 8 to 76, names y 78 to 94, the reader below each one y 102 to 120. "And me?" (48) stands under Teacher, x 5 to 57, y 102 to 120. "Nobody is free" (Computer: "No server is free" is wrong here, write "No place is free") stands over the empty chairs, x 100 to 220, y 6 to 24, because all guests are gone then. The chairs begin at y 30. In the wide picture the guests stand in the left column in the place of the two rows: middles x 48, 132, 216, y 170 to 240, names y 244 to 262, readers y 266 to 284, "And me?" y 146 to 164, "Nobody is free" y 172 to 190, the chairs begin at y 196.
+A copy in the hands of a guest: phone 40 x 22, middle of the guest, y 48 to 70. The face is above y 44, and in Computer view it lies on the screen (y 30 to 76). Wide 54 x 26, y 206 to 232, the face above y 202, the screen y 196 to 240. So it is always inside the place of the guest and over no name.
 
 Widths, size 14: "Teacher" 47, "Phone 4" 50, "Guest 1" 44, "Server 2" 51, "20" 15, "Wed" 27. On a phone card the day and the number stand side by side in size 13 (about 40 of 48). A badge is 15 wide, and with a number of two digits it needs 32.
-Size 13: "After 3 flowers, card 12" 130, "After 3 likes, post 12" 115, "Skip 12, read four" 98, "Rows skipped: 20" 98, "No card that day" 95, "Next four, please" 96, "One hour later" 83, "Now from the door again" fits into 212, "Load more" 60. All fit in their places.
+Size 13: "After 3 flowers, card 12" 130, "After 3 likes, post 12" 115, "Skip 12, read four" 98, "Rows skipped: 20" 98, "No card that day" 95, "Next four, please" 96, "One hour later" 83, "Now from the door again" fits into 209, "Load more" 60. All fit in their places.
 
 Paths, checked every 2 units with the real size, in both pictures: nothing goes over a name, a card of another place, a person or the corner, and nothing is cut at an edge.
 - The reader only uses the lanes and the two side ways, never a card. Between two rows a card has its lane, and the side ways are free of cards. The door stands behind the reader at the start.
 - Cards that move go sideways in their row, and at the end of a row straight down (or up) to the next row. They cross only the lane, and no reader is there then. In `held` good Surya is under place 4 or 9 then, never at the end of a row.
-- The slip goes from her hand to the left to x 14 and then down to the door. In the wide picture it goes to the right to x 286 and then up. No name is on this way.
+- The slip gets small (10 x 10) when it leaves her hand. On the phone it goes to the right to x 63, between her name and the rows down to y 100, to the left to x 14, and down to the door. In the wide picture it goes from her hand straight to the right to the door at y 86. No name and no row is on this way.
 - A new card starts small in the door and grows on its way to place 1.
 
 ## Ideas for the code (the Builder decides)
