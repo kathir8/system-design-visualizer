@@ -386,7 +386,9 @@ For each part:
 **Since 28 December 2026, for now:** ChatGPT is not connected yet. The owner decided that Claude agents do all four parts until the
 owner says that ChatGPT is ready. Do not run `npm run chatgpt` until then. Each checker is a new, separate agent, never the maker and never the
 main chat. It follows its file in `.chatgpt/` as Claude, and needs no `RESULT` line. The Final checker writes `reviews/<topic>.md` itself.
-The owner also decided, until they say otherwise: the Writer and the Story checker go on with the next stories, also when more than 3 are ready.
+The owner decided on 28 December 2026: the Writer and the Story checker are **paused**, because many stories are ready. The Builder and the
+Final checker go on without a stop. When only 3 stories with `State: passed` are left for the Builder, the Writer and the Story checker start again
+by themselves, first with the unfinished story (`load-shedding`). From then on the normal limit of 3 stories holds.
 
 Claude and ChatGPT talk in a pull request from `cloud` to `main`. The owner allowed this pull request and these comments. `npm run chatgpt`
 makes it, asks, and reads the answer. Never merge it by hand. Publishing closes it, and the next question makes a new one.
