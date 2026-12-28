@@ -317,6 +317,11 @@ export const moods = {
     shop: { en: 'The cabinet is full. New paintings have no place. The storehouse adds shelves.', ta: 'Cabinet full. Pudhu padathuku edam illa. Godown na innum shelf serkuvanga.' },
     computer: { en: 'The shared drive is full. New photos fail. Object storage grows by itself.', ta: 'Shared drive full. Pudhu photo fail aagudhu. Object storage na thaanave valarum.' },
   },
+  nearFull: {
+    ok: false,
+    shop: { en: 'There is hardly any place left in the cabinet. The storehouse adds shelves.', ta: 'Cabinet la edam kitta thatta mudinjiduchu. Godown na innum shelf serkuvanga.' },
+    computer: { en: 'There is hardly any place left on the shared drive. Object storage grows by itself.', ta: 'Shared drive la edam kitta thatta mudinjiduchu. Object storage na thaanave valarum.' },
+  },
   lineRooms: {
     ok: false,
     shop: { en: 'Too many people for two helpers. The lines are long, and some may give up and leave.', ta: 'Rendu helper-ku romba neraya per. Line romba perusu, sila per kaduppu aagi kelambalam.' },
@@ -364,7 +369,7 @@ export const moods = {
   },
   miceStore: {
     ok: true,
-    shop: { en: 'The mice are in Building 2, but nothing is lost. The copies come from the other two.', ta: 'Eli Building 2 kulla iruku, aana edhuvum tholaiyala. Copy ellam matha rendu building la irundhu varudhu.' },
+    shop: { en: 'The mice ate everything in Building 2, but nothing is lost. The copies come from the other two.', ta: 'Building 2 la irundha ellathaiyum eli saaptududhu, aana edhuvum tholaiyala. Copy ellam matha rendu building la irundhu varudhu.' },
     computer: { en: 'The disks in Data centre 2 broke, but nothing is lost. The photos come from the other two.', ta: 'Data centre 2 la disk udanju pochu, aana edhuvum tholaiyala. Photo ellam matha rendula irundhu varudhu.' },
   },
   miceCarry: {

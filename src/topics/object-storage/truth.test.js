@@ -6,16 +6,19 @@ import { scores } from './scores.js'
 
 // Each live message of "Try it yourself" says something about the picture and the live numbers. Here is what must be
 // true for it, read from the people, the paintings and the numbers, and not from the code that chooses the message.
+// Words that say where the mice are now are true only while mice are drawn.
+const HERE = /mice are\b|\beli .*kulla iruku/i
 const number = (s, label) => scores(s, 'shop').find((x) => x.label.startsWith(label))?.value ?? 0
 const wrongRoom = (s) => s.people.some((p) => p.kind === 'copy' && s.items.some((x) => x.id === p.item && x.room !== p.room))
 const line = (s) => Math.max(...s.rooms.map((r) => r.line.length))
-const cupboardFull = (s) => [0, 1].some((r) => s.items.filter((x) => x.room === r).length >= s.cap - 1)
+const cupboardFull = (s) => [0, 1].some((r) => s.items.filter((x) => x.room === r).length >= s.cap)
 const holds = {
   soFar: (s) => s.place === 'cupboard' && number(s, 'Went home') === 0 && !s.people.some((p) => p.failed),
   other: (s, seen) => s.place === 'cupboard' && (seen.wrong || wrongRoom(s)),
   oneCabinet: (s) => s.place === 'cabinet' && number(s, 'Free') > 0 && number(s, 'Went home') === 0 && s.eaten === 0,
   fullRoom: (s) => s.place === 'cupboard' && cupboardFull(s),
-  fullCabinet: (s) => s.place === 'cabinet' && s.items.length >= s.cap - 2,
+  fullCabinet: (s) => s.place === 'cabinet' && s.items.length >= s.cap && number(s, 'Free') === 0,
+  nearFull: (s) => s.place === 'cabinet' && s.cap - s.items.length <= 4 && number(s, 'Free') <= 4,
   lineRooms: (s) => s.place === 'cupboard' && line(s) >= 3,
   lineCabinet: (s) => s.place === 'cabinet' && line(s) >= 3,
   calm: (s) => s.place === 'store' && !s.slips && number(s, 'Went home') === 0, // it says nothing about the lines
@@ -33,6 +36,7 @@ const holds = {
 }
 // A message stays 3.6 seconds, so a message about trouble may be there a moment after the trouble. A good one may not be false at all.
 const MOMENT = 2.5
+const EXACT = ['fullRoom', 'fullCabinet', 'miceStore', 'miceCarry', 'nearFull'] // they say where something is, or how many places are free
 
 function play(cfg, does, seconds, found, name) {
   const s = new Sim(tryIt.sim)
@@ -48,9 +52,10 @@ function play(cfg, does, seconds, found, name) {
     if (s.lost === 0) seen = {}
     if (s.people.some((p) => p.failed && p.why === 'other')) seen.wrong = true
     const key = s.mood
+    if (Object.values(moods[key].shop).some((x) => HERE.test(x)) && !(s.clock - s.miceAt < (s.place === 'store' ? tryIt.sim.mend : 7))) found.set(`${key} here`, `${key}: the mice are not there ${name} at ${s.time.toFixed(1)}`)
     if (holds[key](s, seen)) { bad = 0; return }
     bad += 1 / 60
-    if (bad > (moods[key].ok ? 0.05 : MOMENT)) found.set(key, `${key} ${name} at ${s.time.toFixed(1)}`)
+    if (bad > (moods[key].ok || EXACT.includes(key) ? 0.05 : MOMENT)) found.set(key, `${key} ${name} at ${s.time.toFixed(1)}`)
   }
   for (let i = 0; i < seconds * 60; i++) {
     if (does(s, i)) { bad = 0; look() }

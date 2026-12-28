@@ -366,7 +366,7 @@ function Cabinet({ L, sim, machine, say }) {
         const at = cabinetCell(box, item, each, L.tall)
         return <g key={item.id} transform={`translate(${at.x} ${at.y})`}><Painting pic={item.pic} machine={machine} k={deep ? at.k * 0.75 : at.k} /></g>
       })}
-      {full && <Say x={box.x + box.w / 2} y={title} lines={[say.full]} s={L.tall ? 13 : 17} c="s-bad" edge={RED} />}
+      {full && <Say {...(title ? { x: box.x + box.w / 2, y: title } : { x: box.x + box.w - (L.tall ? 27 : 34), y: box.y + (L.tall ? 13 : 15) })} lines={[say.full]} s={L.tall ? 13 : 17} c="s-bad" edge={RED} />}
       {broken && <Trouble {...{ L, machine, age }} box={box} />}
     </g>
   )
@@ -376,7 +376,7 @@ function Cabinet({ L, sim, machine, say }) {
     const shown = stage < 2 ? stage + 1 : stage === 2 ? 3 : parts.length
     return <Txt x={L.path.x} y={L.path.y} s={L.tall ? 14 : 17} c="s-line">{parts.slice(0, shown).join('')}</Txt>
   }
-  if (!cfg.bigger) return <g>{one(L.single, cap / 6, sim.items, sim.items.length >= cap, L.single.y + L.single.h / 2)}{path()}</g>
+  if (!cfg.bigger) return <g>{one(L.single, cap / 6, sim.items, sim.items.length >= cap)}{path()}</g>
   const early = moving && !moving.done
   const each = cfg.cap / 6
   const [from, to] = [sim.items.slice(early ? moving.n : 0), sim.items.slice(0, early ? moving.n : 0)]

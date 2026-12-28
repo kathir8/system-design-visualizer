@@ -916,7 +916,7 @@ export class Sim {
     const sad = (why) => this.people.some((p) => p.failed && p.why === why)
     if (this.clock - this.miceAt < 7) return one ? 'miceCabinet' : 'miceRoom'
     if (this.recent('gone') || this.missed === 'gone' || sad('gone')) return 'gone'
-    const full = one ? this.full : this.rooms.some((_, r) => this.fullFor(r))
+    const full = one ? this.items.length >= this.cap : this.rooms.some((_, r) => this.fullFor(r))
     if (full && (this.recent('full') || sad('full'))) return one ? 'fullCabinet' : 'fullRoom'
     if (long) return one ? 'lineCabinet' : 'lineRooms'
     if (sadLine || tired) return 'left'
@@ -924,6 +924,7 @@ export class Sim {
     if (full) return one ? 'fullCabinet' : 'fullRoom'
     if (this.eaten) return 'gone'
     if (nobody) return 'quiet'
+    if (one && this.tight) return 'nearFull'
     if (this.lost) return 'again'
     return one ? 'oneCabinet' : 'soFar'
   }
@@ -956,6 +957,11 @@ export class Sim {
     const rooms = one ? this.rooms : [this.rooms[r]]
     const come = rooms.reduce((n, x) => n + (x.job?.keeps ? 1 : 0) + x.line.filter((p) => p.kind === 'save' && !p.taken && !p.go).length, 0)
     return this.cap - come - this.items.filter((x) => one || x.room === r).length
+  }
+
+  // Only a few places are left, and more paintings come.
+  get tight() {
+    return this.cap - this.items.length <= 4 && (this.fresh > 0 || this.freeSoon(0) < 0)
   }
 
   // Somebody in a line who will not get what he wants.

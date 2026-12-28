@@ -20,13 +20,18 @@ const VIEWS = [['shop', false], ['shop', true], ['computer', false], ['computer'
 const crowd = { 2: (s) => s.setRate(0.8), 4: (s) => s.setFresh(0.3), 20: (s) => s.mice(), 40: (s) => s.setRate(0.3) }
 const cabinet = { 0: (s) => s.setPlace('cabinet'), ...crowd }
 const store = { 0: (s) => s.setPlace('store'), ...crowd, 30: (s) => s.setSlips(true), 50: (s) => s.mice() }
+// "Try it yourself" in all its states: each place, each slider at both ends, first with time to get full, then the mice, then without them.
+const states = ['cupboard', 'cabinet', 'store', 'slips'].flatMap((place) => [0, 0.8].flatMap((rate) => [0, 0.3].map((fresh) => [
+  `try it, ${place}, people ${rate * 10}, new ${fresh * 10}`, tryIt.sim,
+  { 0: (s) => { if (place !== 'cupboard') s.setPlace(place === 'slips' ? 'store' : place); if (place === 'slips') s.setSlips(true); s.setRate(rate); s.setFresh(fresh) }, 75: (s) => s.mice() }, 100,
+])))
 const scenes = [
-  ...steps.map((s, i) => [`step ${i + 1}`, s.sim]), ['try it', tryIt.sim], ['busy cupboards', tryIt.sim, crowd], ['busy cabinet', tryIt.sim, cabinet], ['busy storehouse', tryIt.sim, store],
+  ...steps.map((s, i) => [`step ${i + 1}`, s.sim]), ['try it', tryIt.sim], ['busy cupboards', tryIt.sim, crowd], ['busy cabinet', tryIt.sim, cabinet], ['busy storehouse', tryIt.sim, store], ...states,
   ...allTypes.flatMap((t) => [[`${t.id} good`, t.good.sim], [`${t.id} bad`, t.bad.sim]]),
 ]
-const watch = ([, cfg, does], look, every = 12) => {
+const watch = ([, cfg, does, seconds], look, every = 12) => {
   const s = new Sim(cfg)
-  const end = cfg.loop || 70
+  const end = seconds || cfg.loop || 70
   for (let i = 0; i < end * 60; i++) {
     if (i % 60 === 0) does?.[i / 60]?.(s)
     s.step(1 / 60)
@@ -250,4 +255,15 @@ test('Mala, Ravi and Grandpa have their name in the picture while they stand in 
       assert.ok(drawn(s, 'shop', tall).texts.some((t) => t.text === p.name), `${scene[0]}, tall ${tall}: ${p.name}`)
     }
   }, 30)
+})
+
+test('the states of “Try it yourself” really get full, and the mice really come and go', () => {
+  const [full, empty] = [new Set(), new Set()]
+  for (const scene of states) watch(scene, (s) => {
+    const { texts } = drawn(s, 'shop', true)
+    if (texts.some((t) => t.text === 'Full')) full.add(s.place)
+    if (s.time > 75 && s.time < 78) empty.add(s.place)
+    if (s.items.length >= s.cap && s.place === 'cabinet') assert.ok(texts.some((t) => t.text === 'Full'), scene[0])
+  }, 30)
+  assert.deepEqual([[...full].sort(), [...empty].sort()], [['cabinet', 'cupboard'], ['cabinet', 'cupboard', 'store']])
 })
