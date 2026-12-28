@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { answers, question } from './chatgpt.js'
+import { answers, cancellation, question, REASONS } from './chatgpt.js'
 
 const commit = 'abcdef1234567890'
 const id = 'final/proxy/round-2/abcdef1'
@@ -32,8 +32,11 @@ test('nobody else can say PASS, because the project is public', () => {
 test('a limit, a missing setup and silence are never a PASS', () => {
   assert.equal(answer([asked, says('You have reached your Codex usage limits.')], now(11)).state, 'LIMIT')
   assert.equal(answer([asked, says('To use Codex here, create an environment for this repo.')], now(11)).state, 'SETUP')
-  assert.equal(answer([asked], now(89)).state, 'WAITING')
-  assert.equal(answer([asked], now(90)).state, 'NO ANSWER')
+  const begun = { ...asked, started: true }
+  assert.equal(answer([asked], now(29)).state, 'WAITING')
+  assert.equal(answer([asked], now(30)).state, 'NO ANSWER')
+  assert.equal(answer([begun], now(89)).state, 'STARTED')
+  assert.equal(answer([begun], now(90)).state, 'NO ANSWER')
   assert.equal(answer([asked, says('Looks good to me.')], now(90)).state, 'UNCLEAR')
   assert.equal(answer([asked, says(`RESULT ${id}: PASS\nRESULT ${id}: PROBLEMS`)], now(11)).state, 'UNCLEAR')
 })
@@ -50,9 +53,14 @@ test('two checks at the same time do not mix, and an old round does not count', 
   assert.deepEqual(answers([story, says('RESULT story/saga/round-1/abcdef1: PASS'), next], now(21)).map((a) => a.state), ['WAITING'])
 })
 
-test('after a limit the same question can be asked again', () => {
-  const limit = says('You have reached your Codex usage limits.', 5)
-  const again = { ...asked, at: at(60) }
-  assert.equal(answer([asked, limit, again], now(61)).state, 'WAITING')
-  assert.equal(answer([asked, limit, again, says(`RESULT ${id}: PASS`, 70)], now(71)).state, 'PASS')
+test('when Claude takes over, ChatGPT is told, and its late answer does not count', () => {
+  const stop = { login: 'kathir8', at: at(20), body: cancellation(id, REASONS.LIMIT) }
+  assert.doesNotMatch(stop.body, /@codex/) // a mention would start a new task
+  assert.ok(asked.body.includes(`CANCELLED ${id}`)) // the question says that this line means stop
+  assert.equal(answer([asked, stop, says(`RESULT ${id}: PASS`, 30)], now(31)).state, 'CANCELLED')
+  assert.equal(answer([asked, { ...stop, login: 'stranger' }, says(`RESULT ${id}: PASS`, 30)], now(31)).state, 'PASS')
+})
+
+test('Claude never takes over while ChatGPT works or after a real result', () => {
+  for (const state of ['WAITING', 'STARTED', 'PASS', 'PROBLEMS', 'CANCELLED']) assert.equal(REASONS[state], undefined)
 })
