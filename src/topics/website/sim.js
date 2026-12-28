@@ -5,6 +5,7 @@ export const TRAVEL = 0.9 // seconds for one way
 export const TALK = 1.8 // seconds the owner needs to tell one person
 export const READY = 0.15 // seconds to hand over a page that is already made
 export const START_PRICE = 20
+export const HEAL = 4 // seconds that the message after a repair stays at least
 
 // The parts of a real page. The first one is the list that names the others.
 export const PARTS = ['words', 'looks', 'actions', 'picture']
@@ -23,6 +24,7 @@ export class Sim {
     this.wantsOwn = cfg.wantsOwn ?? false // visitors ask about their own order
     this.keepFirst = cfg.keepFirst ?? false // the first part is remembered after one visit
     this.newPhones = cfg.newPhones ?? false // every visit starts with an empty home or screen
+    this.tryIt = cfg.tryIt ?? false // the learner can break things, so every kind of visit is counted
     this.marks = cfg.marks ?? false // the page is a list of exam marks, not a price list
     this.heavy = cfg.heavy ?? 1 // how much slower the first part comes back
     this.events = cfg.events ?? []
@@ -38,8 +40,11 @@ export class Sim {
     this.queue = []
     this.busy = null
     this.left = 0
-    this.done = 0
-    this.lost = 0
+    // Every finished visit adds one to exactly one of these three. They never count files.
+    this.done = 0 // the whole page came
+    this.partly = 0 // a page came, but one or more of its parts did not
+    this.lost = 0 // no page came
+    this.healing = null // when the learner repaired the last thing, while somebody still shows the damage
     this.wrong = 0 // pages that opened but did not answer the visitor
     this.recent = [] // last opened pages: seconds each one took
     this.firstTimes = [] // the same, only for visits that had to bring the kept part
@@ -51,7 +56,7 @@ export class Sim {
   setVisitors(n) {
     while (this.visitors.length < n) {
       const i = this.visitors.length
-      this.visitors.push({ page: null, busy: false, round: 0, pending: 0, since: 0, kept: false, failed: false, next: this.time + 0.2 + (i * this.every) / Math.max(n, 1) })
+      this.visitors.push({ page: null, busy: false, round: 0, pending: 0, since: 0, kept: false, short: false, partly: false, next: this.time + 0.2 + (i * this.every) / Math.max(n, 1) })
     }
     if (this.visitors.length > n) {
       this.visitors.length = n
@@ -70,7 +75,7 @@ export class Sim {
     const v = this.visitors[who]
     if (v.busy) return
     if (this.newPhones) Object.assign(v, { page: null, kept: false })
-    Object.assign(v, { busy: true, failed: false, first: !v.kept, since: this.time, round: v.round + 1 })
+    Object.assign(v, { busy: true, short: false, first: !v.kept, since: this.time, round: v.round + 1 })
     this.ask(who, this.keepFirst && v.kept ? this.parts.slice(1) : this.parts.slice(0, 1))
   }
 
@@ -84,7 +89,7 @@ export class Sim {
   // Somebody new moves in, so this home has nothing yet.
   newHome(who) {
     this.drop((r) => r.who === who)
-    Object.assign(this.visitors[who], { page: null, busy: false, kept: false, pending: 0, next: this.time + 0.8 })
+    Object.assign(this.visitors[who], { page: null, busy: false, kept: false, short: false, partly: false, pending: 0, next: this.time + 0.8 })
   }
 
   turnOff() {
@@ -101,13 +106,12 @@ export class Sim {
   // The desk is closed, so the helper turns back with nothing.
   refuse(r) {
     Object.assign(r, { phase: 'back', t: 0, found: false, refused: true })
+    this.visitors[r.who].short = true
   }
 
-  // Home again with no answer. The old page is replaced only if the first part failed.
+  // Home again with no answer. Without the first part there is no page at all.
   fail(r) {
-    this.lost++
     const v = this.visitors[r.who]
-    v.failed = true
     if (r.part === this.parts[0]) v.page = { error: 'noAnswer', parts: new Set() }
     this.arrived(v)
   }
@@ -118,12 +122,11 @@ export class Sim {
     if (r.part === this.parts[0]) {
       if (!r.found) {
         v.page = { error: 'notFound', parts: new Set() }
-        v.failed = true
-        this.lost++
         return this.arrived(v)
       }
       v.page = { parts: new Set([r.part]), price: r.price, own: this.own }
       v.kept = true
+      v.partly = false
       if (this.parts.length > 1) return this.ask(r.who, this.parts.slice(1))
     } else if (r.found) {
       v.page.parts.add(r.part)
@@ -132,18 +135,26 @@ export class Sim {
     this.arrived(v)
   }
 
-  // One asked part is settled. When all are, the visit is over.
+  // One asked part is settled. When all are, the visit is over, and it is counted once.
   arrived(v) {
     if (--v.pending > 0) return
     v.busy = false
     v.next = this.time + this.every * (0.9 + Math.random() * 0.2)
-    if (v.failed) return
+    if (v.page.error) return this.lost++
+    v.partly = v.short
+    if (v.partly) return this.partly++
     this.done++
     if (this.wantsOwn && !v.page.own) this.wrong++
     const took = this.time - v.since
     this.recent = [...this.recent, took].slice(-8)
     if (v.first) this.firstTimes.push(took)
     else this.nextTimes.push(took)
+  }
+
+  // A tap on the button inside the page. The page answers by itself, so nobody goes to the desk or the server.
+  buy(who) {
+    const { page } = this.visitors[who]
+    if (page?.parts.has('actions')) page.bought = true
   }
 
   runEvents() {
@@ -189,6 +200,7 @@ export class Sim {
       this.left -= dt
       if (this.left <= 0) {
         Object.assign(this.busy, { phase: 'back', t: 0, price: this.price, found: !this.missing.has(this.busy.part) })
+        if (!this.busy.found) this.visitors[this.busy.who].short = true
         this.busy = null
       }
     }
@@ -198,6 +210,17 @@ export class Sim {
       this.left = this.busy.part === this.parts[0] ? this.work : READY
     }
     this.trips = this.trips.filter((r) => r.phase !== 'gone')
+
+    // After a repair the message stays until everybody has seen the good page again, and long enough to read it.
+    const hurt = this.visitors.some((v) => this.isHurt(v))
+    if (!this.on || this.missing.size) this.healing = null
+    else if (hurt) this.healing ??= this.time
+    else if (this.healing !== null && this.time - this.healing > HEAL && !this.visitors.some((v) => this.isOld(v))) this.healing = null
+  }
+
+  // This visitor has no page, only a part of it, or is just bringing home less than was asked for.
+  isHurt(v) {
+    return v.partly || !!v.page?.error || (v.busy && v.short)
   }
 
   isOld(v) {
@@ -221,6 +244,7 @@ export class Sim {
   get mood() {
     if (!this.on) return 'off'
     for (const part of PARTS) if (this.missing.has(part)) return `no-${part}`
+    if (this.healing !== null || this.visitors.some((v) => this.isHurt(v))) return 'repaired'
     if (this.visitors.some((v) => this.isOld(v))) return 'old'
     return 'good'
   }

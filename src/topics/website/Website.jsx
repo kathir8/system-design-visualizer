@@ -10,12 +10,19 @@ import { typeGroups, typesIntro } from './types.js'
 import { Stage } from './Stage.jsx'
 import { code } from './code.js'
 
+const time = (sim) => (sim.averageTime ? `${sim.averageTime.toFixed(1)}s` : '–')
 const mood = (sim, skin) => ({ ok: moods[sim.mood].ok, ...moods[sim.mood][skin] })
-const scores = (sim, skin) => [
+// "Try it yourself" counts every finished visit once: the full page, only a part of it, or no page.
+const scores = (sim, skin) => sim.tryIt ? [
+  { label: labels.visitsFull, value: sim.done },
+  { label: labels.visitsPart, value: sim.partly, bad: sim.partly > 0 },
+  { label: labels.visitsNone, value: sim.lost, bad: sim.lost > 0 },
+  { label: labels.time, value: time(sim) },
+] : [
   { label: sim.talk ? labels.answered : labels.opened[skin], value: sim.done },
   { label: labels.waiting, value: sim.waiting },
   sim.wantsOwn ? { label: labels.wrong, value: sim.wrong, bad: sim.wrong > 0 } : { label: labels.lost, value: sim.lost, bad: sim.lost > 0 },
-  { label: labels.time, value: sim.averageTime ? `${sim.averageTime.toFixed(1)}s` : '–' },
+  { label: labels.time, value: time(sim) },
 ]
 
 export function Website() {

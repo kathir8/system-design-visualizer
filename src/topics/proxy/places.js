@@ -71,7 +71,7 @@ export function layout(tall, sim, skin) {
       front, building: { x: 4, y: front, w: 372, h: 184 },
       desk: P(cx, 362), trayIn: P(cx - 29, 354), trayOut: P(cx + 29, 354), deskName: many === 4 ? P(304, 372) : cfg.share || cfg.second ? P(80, 366) : P(machine ? 82 : 98, 417), second: P(326, 362), secondName: P(326, 408),
       list: { x: 8, y: 338, w: 118, h: many === 4 ? 88 : 62 }, book: { x: 256, y: 338, w: 116, h: 62 }, pile: P(62, 368), keyAt: P(236, 366),
-      thief: P(cx, 424), knows: { x: 282, y: 68, w: 94, h: 62 },
+      thief: P(cx, 424), knows: { x: 264, y: 68, w: 112, h: 62 },
       places: Array.from({ length: many }, (_, p) => (wideRooms
         ? { x: placeX(p) - roomW / 2, y: front, w: roomW, h: 184, name: P(placeX(p), 372), work: P(placeX(p), 412), entry: P(placeX(p), front + 10), key: P(placeX(p) + 38, 412), book: { x: placeX(p) - 54, y: 438, w: 108, h: 72 } }
         : { x: placeX(p) - roomW / 2, y: roomY, w: roomW, h: roomH, name: P(placeX(p) + (cfg.cupboard ? 0 : 7), roomY + (cfg.cupboard ? 17 : 60)), work: P(placeX(p) + (cfg.cupboard ? -42 : many === 4 ? 12 : 16), roomY + (cfg.cupboard ? 32 : 26)), entry: P(placeX(p) - (cfg.cupboard ? 42 : many === 4 ? 24 : 32), roomY + (cfg.cupboard ? 32 : 27)) })),
@@ -126,7 +126,7 @@ export function layout(tall, sim, skin) {
     desk: P(576, cy), trayIn: P(550, cy - 20), trayOut: P(550, cy + 20), enter: (desk) => (desk.y > cy + 50 ? P(498, 356) : P(498, cy)), // through the door, and not over a name
     bend: (from, to) => (sim.desk ? [P(hostel ? 304 : 110, from.y), P(hostel ? 352 : 300, to.y)] : [P(286, from.y)]), deskName: P(572, 298), second: P(572, 392), secondName: P(572, 450),
     list: { x: 530, y: 20, w: 146, h: many === 4 ? 116 : 96 }, book: { x: 530, y: 366, w: 146, h: 98 }, pile: P(600, 92), keyAt: P(572, 178),
-    thief: P(648, cy), knows: { x: 52, y: 212, w: 158, h: 84 },
+    thief: P(648, cy), knows: { x: 46, y: 212, w: 170, h: 84 },
     places: Array.from({ length: many }, (_, p) => (wideRooms
       ? { x: front, y: placeY(p) - 74, w: 332, h: 148, name: P(666, placeY(p) - 44), work: P(622, placeY(p) + 14), entry: P(front + 14, placeY(p)), key: P(556, placeY(p) - 44), book: { x: 714, y: placeY(p) - 62, w: 130, h: 124 } }
       : { x: roomX, y: placeY(p) - roomH / 2, w: roomW, h: roomH, name: P(roomX + roomW / 2, placeY(p) - roomH / 2 + 22), work: P(cfg.cupboard ? roomX + 26 : roomX + roomW / 2 + 14, placeY(p) + 16), entry: P(roomX + 18, placeY(p) + 12) })),

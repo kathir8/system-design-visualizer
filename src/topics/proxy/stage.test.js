@@ -162,3 +162,21 @@ test('one line is “1 line”', () => {
   })
   assert.ok(said.has('1 line') && said.has('2 lines') && !said.has('1 lines'), [...said].join(', '))
 })
+test('phone: in each list of addresses, the name ends well before its arrow, also after the addresses change', () => {
+  const wide = { Pages: 34, Payments: 57, Photos: 41, Search: 42, Printing: 48, Binding: 46, Photo: 34, 'ID cards': 48 } // a little more than measured in the browser
+  let rows = 0
+  const orders = new Set()
+  for (const [id, cfg] of scenes) for (const skin of ['shop', 'computer']) {
+    watch(cfg, 40, (s) => {
+      const all = drawn(s, skin, true).filter((e) => e.type === 'text')
+      for (const arrow of all.filter((e) => /^→ \d$/.test(e.text))) {
+        const name = all.find((e) => e.anchor === 'start' && Math.abs(e.y + e.h - arrow.y - arrow.h) < 0.1 && e.x < arrow.x && arrow.x - e.x < 110)
+        assert.ok(wide[name?.text], `${id}: no name before ${arrow.text}`)
+        assert.ok(arrow.x + arrow.w - 20 - name.x - wide[name.text] > 6, `${id} ${skin} at ${s.time.toFixed(1)}: “${name.text}” runs into its arrow`)
+        rows++
+        orders.add(`${name.text} ${arrow.text}`)
+      }
+    }, 60)
+  }
+  assert.ok(rows > 500 && orders.size > 8, `${rows} ${orders.size}`)
+})

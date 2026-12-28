@@ -1,13 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLang } from './i18n.jsx'
 import { paint } from './paint.js'
+
+// Its message belongs to one sample and to the newest press. Another sample gets a new button, so an old answer or timer never reaches it.
+function CopyButton({ text }) {
+  const [say, setSay] = useState('Copy')
+  const press = useRef(0)
+  const timer = useRef(0)
+  useEffect(() => () => { press.current = -1; clearTimeout(timer.current) }, [])
+
+  const copy = async () => {
+    const mine = ++press.current
+    clearTimeout(timer.current)
+    setSay('Copy')
+    const good = await Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => true, () => false)
+    if (mine !== press.current) return
+    setSay(good ? 'Copied' : 'Not copied')
+    timer.current = setTimeout(() => setSay('Copy'), 2000)
+  }
+  return <button className="copy" onClick={copy}>{say}</button>
+}
 
 // `type` is the type picked elsewhere on the page. Samples with one file per type open on it.
 export function CodeSamples({ code, type }) {
   const { t } = useLang()
   const [areaId, setArea] = useState(code.start)
   const [chosen, setChosen] = useState({})
-  const [copied, setCopied] = useState('')
   const [variantId, setVariant] = useState(type)
   useEffect(() => setVariant(type), [type])
   const area = code.areas.find((a) => a.id === areaId)
@@ -16,16 +34,6 @@ export function CodeSamples({ code, type }) {
   const sample = variants ? variants.find((v) => v.id === variantId) ?? variants[0] : language
   const lines = sample.text.split('\n')
   const badge = new Map(sample.notes.map((n, i) => [lines.findIndex((l) => l.includes(n.line)), i + 1]))
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(sample.text)
-      setCopied(sample.file)
-    } catch {
-      setCopied('failed')
-    }
-    setTimeout(() => setCopied(''), 2000)
-  }
 
   return (
     <section className="code" id="code">
@@ -54,7 +62,7 @@ export function CodeSamples({ code, type }) {
                 <button key={s.name} aria-pressed={s === language} onClick={() => setChosen({ ...chosen, [areaId]: area.samples.indexOf(s) })}>{s.name}</button>
               ))}
             </div>
-            <button className="copy" onClick={copy}>{copied === sample.file ? 'Copied' : copied ? 'Not copied' : 'Copy'}</button>
+            <CopyButton key={`${areaId} ${language.name} ${sample.file}`} text={sample.text} />
           </div>
           <pre key={sample.file} tabIndex={0} aria-label={`${language.name} code${variants ? `, ${sample.name}` : ''}`}><code>
             {lines.map((l, i) => (

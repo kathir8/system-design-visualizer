@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { PARTS, Sim } from './sim.js'
+import { HEAL, PARTS, Sim } from './sim.js'
 import { moods, steps, tryIt } from './content.js'
 
 // Each step's words make a claim. These tests check the animation really shows it.
@@ -167,5 +167,108 @@ test('"all good" is true: whoever asks after it gets the full page with the new 
     run(sim, 30)
     sim.visitors.forEach((v, i) => assert.ok(v.round > asked[i] && v.page && !v.page.error && !sim.isOld(v)))
     assert.equal(sim.mood, 'good')
+  }
+})
+
+// One phone, and nobody comes by itself.
+const one = (cfg = {}) => new Sim({ ...tryIt.sim, visitors: 1, every: 1000, ...cfg })
+const visits = (s) => [s.done, s.partly, s.lost]
+const untilHtml = (s) => { while (!s.visitors[0].page) s.step(1 / 60) }
+
+test('one visit is counted once: the server stops just after the HTML arrives', () => {
+  const s = one()
+  untilHtml(s)
+  s.turnOff()
+  run(s, 8)
+  assert.deepEqual(visits(s), [0, 1, 0])
+  assert.equal(s.visitors[0].page.price, 20, 'the price stays')
+  s.visit(0)
+  run(s, 8)
+  assert.deepEqual(visits(s), [0, 1, 1], 'a new visit with the server off brings nothing')
+  assert.equal(s.visitors[0].page.error, 'noAnswer')
+  s.turnOn()
+  s.visit(0)
+  s.visit(0) // two quick taps are one visit
+  run(s, 8)
+  assert.deepEqual(visits(s), [1, 1, 1])
+  assert.ok(PARTS.every((p) => s.visitors[0].page.parts.has(p)))
+})
+test('one visit is counted once, whenever the server stops', () => {
+  const seen = new Set()
+  for (let at = 0; at < 6; at += 0.1) {
+    const s = one()
+    run(s, at)
+    s.turnOff()
+    run(s, 10)
+    assert.equal(s.done + s.partly + s.lost, 1, `stopped after ${at.toFixed(1)}`)
+    assert.equal(s.done === 1, PARTS.every((p) => s.visitors[0].page.parts.has(p)))
+    assert.equal(s.lost === 1, Boolean(s.visitors[0].page.error))
+    assert.equal(s.partly === 1, s.visitors[0].partly)
+    seen.add(visits(s).indexOf(1))
+  }
+  assert.equal(seen.size, 3)
+})
+test('a page without one of its files is a visit with only a part, and without the HTML it is no page', () => {
+  for (const part of PARTS) {
+    const s = one()
+    s.missing.add(part)
+    run(s, 8)
+    assert.deepEqual(visits(s), part === 'words' ? [0, 0, 1] : [0, 1, 0], part)
+    if (part === 'words') assert.equal(s.visitors[0].page.error, 'notFound', 'this is not the same as a server that is off')
+  }
+})
+test('the three numbers together are the visits that were started', () => {
+  for (let k = 0; k < 20; k++) {
+    const s = new Sim(tryIt.sim)
+    let started = 0
+    const real = s.visit.bind(s)
+    s.visit = (i) => { if (!s.visitors[i].busy) started++; real(i) }
+    for (let i = 0; i < 40; i++) {
+      if (i % 5 === k % 5) s.on ? s.turnOff() : s.turnOn()
+      if (i % 7 === k % 7) { const p = PARTS[(i + k) % 4]; if (!s.missing.delete(p)) s.missing.add(p) }
+      s.visit(i % 3)
+      run(s, 0.4 + ((i * k) % 9) / 10, (x) => assert.equal(x.done + x.partly + x.lost + x.visitors.filter((v) => v.busy).length, started))
+    }
+    assert.ok(started > 5)
+  }
+})
+test('the button inside the page never starts a visit, and says "Thank you!" only when the actions came', () => {
+  for (const part of [null, 'actions']) {
+    const s = one()
+    if (part) s.missing.add(part)
+    untilHtml(s)
+    s.buy(0)
+    assert.ok(!s.visitors[0].page.bought, 'the actions are still on the way')
+    run(s, 8)
+    const before = [s.trips.length, s.visitors[0].round, ...visits(s)]
+    s.buy(0)
+    assert.deepEqual([s.trips.length, s.visitors[0].round, ...visits(s)], before)
+    assert.ok(!s.visitors[0].busy)
+    assert.equal(Boolean(s.visitors[0].page.bought), !part)
+    s.visit(0)
+    run(s, 8)
+    assert.ok(!s.visitors[0].page.bought, 'a new page has a new button')
+  }
+})
+test('after a repair the message stays, tells the truth and never comes back without a click', () => {
+  for (const homes of [1, 2, 3, 4]) for (let k = 0; k < 60; k++) {
+    const s = new Sim(tryIt.sim)
+    s.setVisitors(homes)
+    run(s, 4 + k / 7)
+    const files = k % 3 === 1
+    files ? s.missing.add(PARTS[k % 4]) : s.turnOff()
+    if (k % 3 === 2) s.missing.add(PARTS[k % 4])
+    run(s, (k % 11) * 0.9)
+    s.missing.clear()
+    s.turnOn()
+    if (k % 2) s.price += 5
+    const heard = [[s.mood, s.time]]
+    run(s, 30, (x) => {
+      if (x.mood !== heard.at(-1)[0]) heard.push([x.mood, x.time])
+      if (x.mood === 'good') assert.ok(x.visitors.every((v) => !x.isHurt(v) && !x.isOld(v)))
+    })
+    const words = heard.map(([m]) => m).join(' ')
+    assert.match(words, /^((repaired|old) )?good$/, words)
+    if (heard[0][0] === 'repaired') assert.ok(heard[1][1] - heard[0][1] > HEAL - 0.1, `${heard[1][1] - heard[0][1]}`)
   }
 })

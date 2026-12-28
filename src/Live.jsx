@@ -28,8 +28,18 @@ export function Live({ sim, playing, skin, step, Stage, scores, mood, change }) 
   )
 }
 
-// Up to this page width styles.css puts Pause and Restart on the picture, and only the tall picture keeps that corner free.
+// Up to this page width styles.css shows the layout for phones, with the tall picture.
 const PHONE = 620
+
+export function usePhone() {
+  const [phone, setPhone] = useState(() => window.innerWidth <= PHONE)
+  useEffect(() => {
+    const look = () => setPhone(window.innerWidth <= PHONE)
+    window.addEventListener('resize', look)
+    return () => window.removeEventListener('resize', look)
+  }, [])
+  return phone
+}
 
 // Moves the simulation forward and draws it again on every frame.
 function Film({ sim, playing, skin, step, Stage, change, onFrame }) {

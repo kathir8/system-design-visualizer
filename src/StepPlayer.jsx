@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { ui, useLang } from './i18n.jsx'
-import { calm, Live, makeSim } from './Live.jsx'
+import { calm, Live, makeSim, usePhone } from './Live.jsx'
 import { showTypes } from './Types.jsx'
 
 // Step buttons, the moving picture with its explanation, and "Try it yourself" as the last step.
@@ -25,6 +25,7 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
   const [, refresh] = useState(0)
   const top = useRef(null)
   const trying = at === last
+  const phone = usePhone()
   const step = trying ? tryIt : steps[at]
   const sim = useMemo(() => makeSim(Sim, step.sim), [at, round])
 
@@ -33,6 +34,14 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
     setPlaying(!calm)
     if (top.current.getBoundingClientRect().top < 60) top.current.scrollIntoView({ block: 'start' })
   }
+  // On a phone, Pause and Restart of a story step stand beside its heading, below the picture. So they never cover it.
+  const controls = (
+    <div className="controls">
+      <button onClick={() => setPlaying((p) => !p)}>{playing ? ui.pause : ui.play}</button>
+      <button onClick={() => { setRound((n) => n + 1); setPlaying(true) }}>{ui.replay}</button>
+    </div>
+  )
+  const beside = phone && !trying
   const change = (fn) => { fn(sim); refresh((n) => n + 1) }
 
   return (
@@ -56,16 +65,14 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
               <button aria-pressed={skin === 'shop'} onClick={() => setSkin('shop')}>{ui.shop}</button>
               <button aria-pressed={skin === 'computer'} onClick={() => setSkin('computer')}>{ui.computer}</button>
             </div>
-            <div className="controls">
-              <button onClick={() => setPlaying((p) => !p)}>{playing ? ui.pause : ui.play}</button>
-              <button onClick={() => { setRound((n) => n + 1); setPlaying(true) }}>{ui.replay}</button>
-            </div>
+            {!beside && controls}
           </div>
           <Live key={`${at}-${round}`} {...{ sim, playing, skin, step, Stage, scores }}
             mood={trying ? mood : undefined} change={trying ? change : undefined} />
         </section>
 
         <section className="talk">
+          {beside && controls}
           <div aria-live="polite">
             <h2>{step.title}</h2>
             {trying ? <p className="try-intro">{t(tryIt[skin])}</p> : (

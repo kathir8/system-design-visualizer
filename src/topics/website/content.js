@@ -104,7 +104,7 @@ export const steps = [
 ]
 
 export const tryIt = {
-  sim: { visitors: 3, every: 6, parts: PARTS },
+  sim: { visitors: 3, every: 6, parts: PARTS, tryIt: true },
   title: 'Now it is your turn',
   shop: {
     en: 'Change the price, take away one of the “Parts of the page”, or turn off “Shop desk is open”. When nobody from a home is on the road any more, ask again from that home in the picture. What does it get now?',
@@ -122,6 +122,10 @@ export const labels = {
   answered: 'Answered',
   waiting: 'Waiting',
   lost: 'Got nothing',
+  // In "Try it yourself" these three count finished visits, each visit once. They never count files.
+  visitsFull: 'Visits: full page',
+  visitsPart: 'Visits: only a part',
+  visitsNone: 'Visits: no page',
   wrong: 'Not helpful',
   time: 'Time each',
   visitors: { shop: 'Homes', computer: 'Phones' },
@@ -149,8 +153,12 @@ export const moods = {
     ['Some homes still have the old price. They get the new one when they ask again.', 'Sila veetla innum pazhaya vilai thaan iruku. Marubadiyum kekkum bodhu pudhu vilai kidaikum.'],
     ['Some phones still show the old price. They get the new one after a refresh.', 'Sila phone la innum pazhaya vilai thaan theriyudhu. Refresh pannina pudhu vilai varum.']),
   off: say(
-    ['The desk is closed. Whoever asks now gets no answer.', 'Desk close. Ippo yaar kettalum badhil kidaikadhu.'],
-    ['The server is off. Whoever opens or refreshes the page now gets no answer.', 'Server off. Ippo yaar page-a open pannalum, refresh pannalum badhil varadhu.']),
+    ['The desk is closed. Whoever asks now gets no answer. A home that was still getting its page keeps only the parts that came.', 'Desk close. Ippo yaar kettalum badhil kidaikadhu. Page paadhi vandhutu irundha veetla, vandha part mattum thaan irukum.'],
+    ['The server is off. Whoever opens or refreshes the page now gets no answer. A phone that was still loading keeps only the parts that came.', 'Server off. Ippo yaar page-a open pannalum, refresh pannalum badhil varadhu. Loading paadhi la irundha phone la, vandha part mattum thaan irukum.']),
+  // Shown after a repair, also when a price changed at the same time. It stays true until everybody has the new page.
+  repaired: say(
+    ['Some visits brought no page, or only a part of it. All is ready again now. Ask again from a home, and the full page comes with today’s price.', 'Sila visit la page varala, illana oru part mattum thaan vandhuchu. Ippo ellam ready. Veetla irundhu marubadiyum kelu, innaiku vilai-oda full page varum.'],
+    ['Some visits got no page, or only a part of it. All files are ready again now. Refresh a phone, and the full page comes with today’s price.', 'Sila visit la page varala, illana oru part mattum thaan vandhuchu. Ippo ella file-um ready. Phone-a refresh pannu, innaiku vilai-oda full page varum.']),
   'no-words': say(
     ['The words are missing. Whoever asks again gets no page at all.', 'Words illa. Marubadiyum kettavangaluku page-e kidaikadhu.'],
     ['The HTML is missing. After a refresh there is no page at all. This is the famous “404 Not Found”.', 'HTML illa. Refresh pannina page-e varadhu. Famous-ana “404 Not Found” idhu thaan.']),

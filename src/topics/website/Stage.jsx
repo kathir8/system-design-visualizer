@@ -9,12 +9,11 @@ const words = {
   home: 'Home', phone: 'Phone', owner: 'Owner', laptop: 'Your laptop', desk: 'Shop desk', server: 'Server',
   asleep: 'Sleeping', closed: 'Closed', off: 'Off',
   old: 'Old price', wrong: 'Not my order', noAnswer: 'No answer', notFound: 'Not found', orders: 'Orders', marks: 'Marks', waiting: 'Waiting', opening: 'Opening', school: 'School',
-  coming: 'More is coming', again: 'Asking again', reopening: 'Opening again', newHome: 'New home', newPhone: 'New phone',
+  coming: 'More is coming', again: 'Asking again', reopening: 'Opening again', newHome: 'New home', newPhone: 'New phone', part: 'Only a part',
 }
 const PAGE = { w: 100, h: 84 }
 
 // Wide picture for laptops, tall picture for phones. Same story, same parts.
-// On phones the top right corner stays empty, because Pause and Restart are there.
 function layout(tall, n) {
   if (tall) {
     const gap = 372 / n
@@ -150,7 +149,7 @@ function Page({ page, sim, who }) {
       <text x="72" y="37" className="page-number" style={{ fill: old ? RED : page.own ? CLOTHES[who] : INK }}>{number}</text>
       <path d="M52 46h40M52 53h28" stroke="#8d91a8" strokeWidth="2.6" strokeLinecap="round" />
       <rect x="6" y="63" width="88" height="15" rx={looks ? 7 : 0} fill={looks ? '#ffc931' : '#fff'} stroke={looks ? INK : '#8d91a8'} strokeWidth="1.4" strokeDasharray={has('actions') || app ? undefined : '3 3'} />
-      <text x="50" y="74.5" className="page-button">{page.own ? 'My order' : has('actions') || app ? 'Buy' : 'Buy ?'}</text>
+      <text x="50" y="74.5" className="page-button">{page.own ? 'My order' : page.bought ? 'Thank you!' : has('actions') || app ? 'Buy' : 'Buy ?'}</text>
     </>
   )
 }
@@ -171,26 +170,27 @@ function Marks() {
   )
 }
 
-function Home({ v, i, at, L, sim, skin, onTap }) {
+// A tap or a key on something in the picture. Each one does only its own action.
+const tapOn = (name, act) => ({
+  role: 'button', tabIndex: 0, className: 'tap', 'aria-label': name, onClick: act,
+  onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act() } },
+})
+
+function Home({ v, i, at, L, sim, skin, change }) {
   const shop = skin === 'shop'
   const name = `${words[shop ? 'home' : 'phone']} ${i + 1}`
   const { page } = v
   const wrong = sim.wantsOwn && page && !page.error && !page.own
-  const bad = page?.error ?? (wrong ? 'wrong' : sim.isOld(v) ? 'old' : '')
-  const complete = page && (page.parts.has('page') || sim.parts.every((p) => page.parts.has(p) || sim.missing.has(p)))
+  const bad = page?.error ?? (wrong ? 'wrong' : sim.isOld(v) ? 'old' : v.partly && !v.busy ? 'part' : '')
+  const complete = page && (v.partly || page.parts.has('page') || sim.parts.every((p) => page.parts.has(p) || sim.missing.has(p)))
   const isNew = sim.keepFirst && !sim.newPhones && !v.kept
   const state = bad || (isNew ? (shop ? 'newHome' : 'newPhone') : !v.busy ? '' : !page || page.error || sim.talk ? 'waiting'
     : complete ? (shop ? 'again' : 'reopening') : shop ? 'coming' : 'opening')
   const { w, h } = PAGE
-  const tap = onTap && {
-    role: 'button', tabIndex: 0, className: 'tap', onClick: () => onTap(i),
-    'aria-label': `Refresh ${name}${state ? `, ${words[state]}` : ''}`,
-    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(i) } },
-  }
   // The phone has a thick edge, so its name starts lower.
   const below = (h / 2) * L.size + (shop ? 0 : Math.max(0, 7 * L.size - 6))
   return (
-    <g transform={`translate(${at.x} ${at.y})`} {...tap}>
+    <g transform={`translate(${at.x} ${at.y})`}>
       <g transform={`scale(${L.size}) translate(${-w / 2} ${-h / 2})`}>
         {shop ? <path d={`M-9 -2L${w / 2} -20L${w + 9} -2z`} fill={CLOTHES[i]} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
           : <rect x="-5" y="-7" width={w + 10} height={h + 14} rx="8" fill={INK} />}
@@ -206,6 +206,22 @@ function Home({ v, i, at, L, sim, skin, onTap }) {
       <text y={below + 20} className="s-label">{L.size < 0.9 && state && L.tall ? '' : name}{state && !L.tall ? ': ' : ''}
         {state && !L.tall && <tspan className={bad ? 's-bad' : 's-soft'}>{words[state]}</tspan>}</text>
       {state && L.tall && <text y={below + (L.size < 0.9 ? 20 : 36)} className={`s-small s-line ${bad ? 's-bad' : 's-soft'}`}>{words[state]}</text>}
+      {/* The whole home or phone asks again. The button of the page lies on top and is for itself. */}
+      {change && (
+        <g {...tapOn(`Refresh ${name}${state ? `, ${words[state]}` : ''}`, () => change((s) => s.visit(i)))}>
+          <rect x={-(w / 2 + 5) * L.size} y={-(h / 2 + (shop ? 18 : 7)) * L.size} width={(w + 10) * L.size} height={(h / 2 + (shop ? 18 : 7)) * L.size + below + 24} fill="transparent" />
+          <g className="again" transform={`translate(${(w / 2 - 12) * L.size} ${(8 - h / 2) * L.size}) scale(${L.size})`}>
+            <circle r="10.5" fill="#fff" stroke={INK} strokeWidth="1.8" />
+            <path d="M3.700 -4.400a5.700 5.700 0 1 0 1.900 5.300" fill="none" stroke="#2340c7" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M7 -7.200v6h-6z" fill="#2340c7" />
+          </g>
+        </g>
+      )}
+      {change && page && !page.error && (
+        <g {...tapOn(`Buy on ${name}${page.bought ? ', Thank you!' : page.parts.has('actions') ? '' : ', it does nothing yet'}`, () => change((s) => s.buy(i)))}>
+          <rect x={(4 - w / 2) * L.size} y={(58 - h / 2) * L.size} width={(w - 8) * L.size} height={25 * L.size} fill="transparent" />
+        </g>
+      )}
     </g>
   )
 }
@@ -267,7 +283,6 @@ function Desk({ sim, L, skin }) {
 
 export function Stage({ sim, playing, skin, step, tall, change }) {
   const seen = useRef(new Map())
-  const onTap = change && ((i) => change((s) => s.visit(i)))
   const L = layout(tall, sim.visitors.length)
   const before = seen.current
   const now = new Map()
@@ -283,7 +298,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
   const people = sim.trips.filter((r) => now.has(r.id))
   const names = namesToWrite(people, now, skin, tall, L.homes)
   return (
-    <svg viewBox={`0 0 ${bw} ${bh}`} role={onTap ? 'group' : 'img'} aria-label={step.title}>
+    <svg viewBox={`0 0 ${bw} ${bh}`} role={change ? 'group' : 'img'} aria-label={step.title}>
       {sim.night && (
         <g>
           <rect width={bw} height={bh} fill={INK} opacity=".16" />
@@ -294,7 +309,7 @@ export function Stage({ sim, playing, skin, step, tall, change }) {
         {L.homes.map((h, i) => { const d = L.door(h); return <path key={i} d={`M${d.x} ${d.y}L${L.front.x} ${L.front.y}`} strokeDasharray={sim.on ? undefined : '2 9'} /> })}
       </g>
       <Desk {...{ sim, L, skin }} />
-      {L.homes.map((at, i) => <Home key={i} v={sim.visitors[i]} {...{ i, at, L, sim, skin, onTap }} />)}
+      {L.homes.map((at, i) => <Home key={i} v={sim.visitors[i]} {...{ i, at, L, sim, skin, change }} />)}
       <g pointerEvents="none">{people.map((r) => <Traveller key={r.id} r={r} {...now.get(r.id)} skin={skin} tall={tall} talk={sim.talk} named={names.has(r.id)} home={L.homes[r.who]} />)}</g>
     </svg>
   )

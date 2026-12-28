@@ -58,14 +58,65 @@ export async function withSite(work) {
 
 // Runs inside the page: presses every button that changes words or pictures.
 const walk = async () => {
+  // Sizes are only right with the real fonts.
+  await Promise.all([...document.fonts].map((f) => f.load()))
   const all = (s) => [...document.querySelectorAll(s)]
   const rest = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))
   const press = async (b) => { b.click(); await rest() }
   const bad = new Set()
   let looks = 0
-  const look = (where) => {
+  const seen = (el) => {
+    const box = el?.getBoundingClientRect()
+    return Boolean(el?.innerText.trim() && box.width && box.height && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+  }
+  // A story step shows both explanation cards. The first place can have any name, such as "In the library".
+  const story = (say) => {
+    const views = all('.story .picture-top .seg button').map((b) => b.textContent)
+    const cards = all('.story .talk .say')
+    if (cards.length !== 2) say(`there are ${cards.length} explanation cards, not 2`)
+    if (!seen(document.querySelector('.story .talk h2'))) say('the heading of the step cannot be seen')
+    cards.forEach((card, k) => {
+      const name = `the card of view ${k + 1}${views[k] ? ` (${views[k]})` : ''}`
+      if (!seen(card.querySelector('b'))) say(`${name} has no heading that can be seen`)
+      if (!seen(card.querySelector('span'))) say(`${name} has no text that can be seen`)
+    })
+    if (cards.length === 2 && cards[0].innerText.split('\n')[0] === cards[1].innerText.split('\n')[0]) say('both cards have the same heading')
+  }
+  // The last step has a text and things to change instead of the cards.
+  const tryIt = (say) => {
+    if (!seen(document.querySelector('.trying .talk h2'))) say('the heading cannot be seen')
+    if (!seen(document.querySelector('.trying .try-intro'))) say('the text cannot be seen')
+    if (!seen(document.querySelector('.trying .mood'))) say('the live message cannot be seen')
+    if (!all('.trying .talk > :not(.move) :is(button, input)').some((b) => b.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) say('there is nothing to change')
+  }
+  // Pause and Restart may not lie on a word, on a drawing or on anything else that can be tapped.
+  const playback = (say) => {
+    const controls = all('.controls button')
+    const others = all('button, a, input, .tap, h1, h2, h3, p, .say span, .say b, dt, dd').filter((el) => !controls.includes(el))
+    for (const button of controls) {
+      const a = button.getBoundingClientRect()
+      if (!seen(button)) { say(`the button "${button.textContent}" cannot be seen`); continue }
+      const covers = (el) => {
+        // A heading can flow around the buttons, so only its lines of words count.
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        const boxes = /^(H1|H2|H3|P)$/.test(el.tagName) ? [...range.getClientRects()] : [el.getBoundingClientRect()]
+        return boxes.some((b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1)
+      }
+      const over = others.find(covers)
+      if (over) say(`the button "${button.innerText}" lies on "${(over.innerText || over.getAttribute('aria-label') || over.tagName).slice(0, 40)}"`)
+      // Everything in a picture can move, so the buttons stay off the whole picture. The message names what is there now.
+      for (const svg of all('.stage > svg').filter(covers)) {
+        const what = [...svg.querySelectorAll('text')].filter(covers).map((t) => `"${t.textContent}"`)
+        say(`the button "${button.innerText}" lies on the picture${what.length ? `, on ${what.join(' and ')}` : ''}`)
+      }
+    }
+  }
+  const look = (where, more) => {
     looks++
     const say = (text) => bad.add(`${where}: ${text}`)
+    more?.(say)
+    playback(say)
     if (document.documentElement.scrollWidth > innerWidth) say('something runs off the side')
     for (const b of all('button')) if (b.scrollWidth > b.clientWidth + 1) say(`the button "${b.innerText}" is cut`)
     if (/undefined|NaN|\[object/.test(document.body.innerText)) say('the page shows undefined, NaN or [object')
@@ -79,6 +130,17 @@ const walk = async () => {
       }
     }
   }
+  // "Copied" belongs to one sample. The clipboard is a pretend one, so that nothing outside this page changes.
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } })
+  const copyLook = async (where, button) => {
+    const word = () => document.querySelector('.editor .copy').innerText
+    if (word() !== 'Copy') bad.add(`${where}: before a copy, the button says "${word()}"`)
+    await press(document.querySelector('.editor .copy'))
+    for (let i = 0; i < 100 && word() === 'Copy'; i++) await rest() // a busy computer needs a moment
+    if (word() !== 'Copied') bad.add(`${where}: after a copy, the button says "${word()}"`)
+    await press(button)
+    if (word() !== 'Copy') bad.add(`${where}: after a copy and a change of the sample, the button says "${word()}"`)
+  }
   const langs = all('.bar .seg button')
   for (const lang of langs) {
     await press(lang)
@@ -86,8 +148,10 @@ const walk = async () => {
       const dots = all('.dots button')
       for (let i = 0; i < dots.length; i++) {
         await press(dots[i])
-        await press(all('.picture-top .seg')[0].children[skin])
-        look(`${lang.innerText}, view ${skin + 1}, ${i === dots.length - 1 ? 'try it' : `step ${i + 1}`}`)
+        // On a phone a story step has no switch. There the cards change the view.
+        await press(all('.play .picture-top .seg')[0]?.checkVisibility() ? all('.play .picture-top .seg')[0].children[skin] : all('.say')[skin])
+        const last = i === dots.length - 1
+        look(`${lang.innerText}, view ${skin + 1}, ${last ? 'try it' : `step ${i + 1}`}`, last ? tryIt : story)
       }
       for (const type of all('.type-list button')) {
         await press(type)
@@ -103,7 +167,10 @@ const walk = async () => {
         if (all('.variants button')[v]) await press(all('.variants button')[v])
         for (let k = 0; k < all('.editor .seg button').length; k++) {
           await press(all('.editor .seg button')[k])
-          look(`${lang.innerText}, code ${area.innerText.split('\n')[0]} ${k + 1}`)
+          const where = `${lang.innerText}, code ${area.innerText.split('\n')[0]} ${k + 1}`
+          look(where)
+          if (v === 0) await copyLook(where, all('.editor .seg button')[1 - k])
+          await press(all('.editor .seg button')[k])
         }
       }
     }
@@ -120,9 +187,8 @@ export async function checkScreens(browser, url, path) {
     await page.goto(`${url}#/${path}`)
     await page.waitForSelector('.dots button')
     const { bad, looks, heads } = await page.evaluate(walk)
-    for (const h of ['In the shop', 'In the computer', 'What to remember', 'See it in code', 'Check yourself']) {
-      // The first two may use another place, such as "In the library".
-      if (!/^In the /.test(h) && !heads.some((x) => x.toLowerCase() === h.toLowerCase())) bad.push(`the heading "${h}" is missing`)
+    for (const h of ['What to remember', 'See it in code', 'Check yourself']) {
+      if (!heads.some((x) => x.toLowerCase() === h.toLowerCase())) bad.push(`the heading "${h}" is missing`)
     }
     return { looks, bad: [...bad, ...errors].map((b) => `${width}x${height}: ${b}`) }
   })))
@@ -131,6 +197,7 @@ export async function checkScreens(browser, url, path) {
 
 // Runs inside the page: draws one scene at several moments, wide and tall, in both views, with its words.
 const drawScene = async ({ path, scene, moments }) => {
+  await Promise.all([...document.fonts].map((f) => f.load())) // sizes are only right with the real fonts
   const { default: React } = await import('/@id/react')
   const client = await import('/@id/react-dom/client')
   const { createRoot } = client.default ?? client
