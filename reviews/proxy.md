@@ -1,8 +1,8 @@
 # Review of proxy
 
-Version: 49a86d2bc3
+Version: 8cbe607889
 
-Round 2. The 11 problems of round 1 are fixed. One new problem was found, in two scenes on the phone.
+Round 3. The one problem of round 2 is fixed. I drew the version of round 2 again and compared it: only the pictures of `named bad` and `gate good` changed, and no word, simulation or sample. I looked at those two again. The other rows are what I saw in round 2.
 
 | What | Result | What I saw |
 |---|---|---|
@@ -16,8 +16,8 @@ Round 2. The 11 problems of round 1 are fixed. One new problem was found, in two
 | step 8 | OK | The desk is empty, people turn back with red crosses, and no slip is in a room. Then Latha works, then Selvi, never both. In Computer view the second proxy takes over. |
 | step 9 | OK | Eleven people, one desk, all three rooms busy, nobody fails. On the phone "Forward proxy" has two lines and lies on no home and no box. |
 | named good | OK | Only Anu's slips reach the game shop, Bala gets a "no", the rest is served. |
-| named bad | WRONG | The idea is right: Dev walks around Mani to all shops, and the books show "Room 4" in red. On the phone in Shop view Charu's hair covers the end of her name. |
-| gate good | WRONG | The idea is right: all four go through Mani, and the wall is whole on both sides now. On the phone in Shop view Charu's hair covers the end of her name. |
+| named bad | OK | Dev walks around Mani to all shops, and the books show "Room 4" in red, also at the game shop. On the phone the names of all four people are free now, at 320 and 360 pixels, for 90 seconds, at home and while they walk. |
+| gate good | OK | All four go through Mani at the only gate, also Dev, and every line in the books says Mani. The wall is whole on both sides. On the phone the names of all four people are free now, at 320 and 360 pixels, for 90 seconds. |
 | gate bad | OK | Closed boxes with the red mark pass Mani, and chips arrive in the rooms. The wall is whole on both sides, also on the phone. |
 | closed good | OK | The box is closed on the whole way, open only at the shop, and closed on the way back. |
 | closed bad | OK | Mani walks again and again, and the book shows only "Mani: exam paper". |
@@ -37,7 +37,3 @@ Round 2. The 11 problems of round 1 are fixed. One new problem was found, in two
 | tanglish | OK | I read all of it, also the new messages. It sounds like a friend, says the same as the English, and people get the respectful form. |
 | facts | OK | Proxy kinds, HTTPS through a tunnel, X-Forwarded-For, TLS termination and caching are right. |
 | code | OK | The Node.js sample ran as a copy on localhost, together with the JavaScript sample: 200, 404, 405 and 502 as the notes say. C# and Angular were only read. NGINX and Squid were checked in their documentation, and the comment about NAT is right now. |
-
-## Problems
-
-1. **named bad and gate good, phone, Shop view.** In the room of Charu her hair covers the right part of the last letter of the name "Charu". It is there in the first picture, and always while she is at home: about 40% of the time in `named` bad and 63% in `gate` good. It happens where four rooms stand side by side (`room` in `places.js`, `Hostel` in `Stage.jsx`), at 320 and 360 pixels. Rule: a label must not lie under or on something else.
