@@ -153,6 +153,7 @@ function Hostel({ L, sim, skin }) {
     const here = !a.order && a.has
     const at = L.room(r)
     const small = L.tall
+    const narrow = small && !machine && L.hostel.cells.length > 3 // four rooms: each name ends before the hair of its owner
     const left = small ? c.x + 4 : c.x + 10
     const title = machine && r === 3 ? 'New phone' : `${say.room} ${r + 1}` // Dev has a new one
     const under = machine && sim.cfg.rule?.may ? `Login: ${words.shop.names[r]}` : say.names[r]
@@ -163,7 +164,7 @@ function Hostel({ L, sim, skin }) {
           ? <Txt x={c.x + (machine ? c.w / 2 : 25)} y={c.y + 15} s={machine && r === 3 ? 11.5 : 12.5}>{title}</Txt>
           : <Txt x={left} y={c.y + c.h / 2 - 3} s={16} textAnchor="start">{title}</Txt>}
         {small
-          ? <Txt x={c.x + (machine ? c.w / 2 : 25)} y={c.y + (machine ? 28 : 31)} s={machine ? 11.5 : 13} c={machine ? '' : 's-soft'}>{under}</Txt>
+          ? <Txt x={c.x + (machine ? c.w / 2 : narrow ? 37 : 25)} y={c.y + (machine ? 28 : 31)} s={machine ? 11.5 : 13} c={machine ? '' : 's-soft'} textAnchor={narrow ? 'end' : undefined}>{under}</Txt>
           : <Txt x={left} y={c.y + c.h / 2 + 15} s={14} c="s-soft" textAnchor="start">{under}</Txt>}
         {machine && here && <g transform={`translate(${at.x} ${at.y}) scale(${small ? 0.72 : 1})`}><Had has={a.has} sim={sim} skin={skin} /></g>}
       </g>

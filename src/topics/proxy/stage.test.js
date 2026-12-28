@@ -39,7 +39,7 @@ function drawn(s, skin, tall, change) {
     if (type === 'text') {
       const text = [p.children].flat().join('')
       const w = text.length * p.style.fontSize * 0.53
-      out.push({ ...now, type, text, c: p.className, ...box(n(p.x) - (p.style.textAnchor === 'start' ? 0 : p.style.textAnchor === 'end' ? w : w / 2), n(p.y) - p.style.fontSize * 0.75, w, p.style.fontSize * 0.75) })
+      out.push({ ...now, type, text, c: p.className, anchor: p.style.textAnchor, ...box(n(p.x) - (p.style.textAnchor === 'start' ? 0 : p.style.textAnchor === 'end' ? w : w / 2), n(p.y) - p.style.fontSize * 0.75, w, p.style.fontSize * 0.75) })
     }
     if (type === 'rect') out.push({ ...now, type, ...box(n(p.x), n(p.y), n(p.width), n(p.height)) })
     if (type === 'circle') out.push({ ...now, type, ...box(n(p.cx) - n(p.r), n(p.cy) - n(p.r), 2 * p.r, 2 * p.r) })
@@ -99,6 +99,31 @@ test('step 7: the paper with the two names covers no other name, not the box and
       assert.ok(!/s-bad/.test(from.c), `${where}: “${from.text}” is no problem, but it is red`)
     })
     assert.ok(seen > 200, `${seen}`)
+  }
+})
+test('phone: nobody covers the name of a room, at home or on the way', () => {
+  const wide = { Anu: 22.5, Bala: 23.7, Charu: 33.5, Dev: 22.4 } // measured in the browser
+  for (const [id, cfg] of scenes.filter(([, c]) => c.students)) {
+    let looks = 0
+    watch(cfg, 90, (s) => {
+      const { L, people } = placesOf(s, true, 'shop')
+      const names = drawn(s, 'shop', true).filter((e) => e.type === 'text' && e.c.includes('s-soft') && wide[e.text])
+        .map((e) => ({ ...e, w: wide[e.text], x: e.x + (e.w - wide[e.text]) / (e.anchor === 'end' ? 1 : 2) }))
+      assert.equal(names.length, cfg.students, id)
+      for (const p of people) {
+        const k = p.home ? 0.95 : L.k
+        const long = !p.helper && p.who.kind === 'student' && p.who.i % 2 === 0
+        const hair = { x: p.x - 12.3 * k, y: p.y - 15 * k, w: 24.6 * k, h: 19 * k }
+        const body = { x: p.x - 11.8 * k, y: p.y - 5.8 * k, w: 23.6 * k, h: 21.6 * k }
+        for (const n of names) {
+          const dx = Math.max(n.x - p.x, 0, p.x - n.x - n.w)
+          const dy = Math.max(n.y - (p.y - 11 * k), 0, p.y - 11 * k - n.y - n.h)
+          assert.ok(Math.hypot(dx, dy) > 9.3 * k && !over(body, n) && !(long && over(hair, n)), `${id} at ${s.time.toFixed(1)}: ${p.key} covers “${n.text}”`)
+        }
+      }
+      looks++
+    }, 3)
+    assert.ok(looks > 1000)
   }
 })
 test('homes stand beside the road, and no home and no box lies on the name of somebody in the middle', () => {
