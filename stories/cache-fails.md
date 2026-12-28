@@ -1,4 +1,4 @@
-State: written
+State: passed
 Round: 3
 
 # When the cache fails
@@ -296,3 +296,8 @@ I calculated these again with the new times, and they agree with the plan within
 - **Types:** `lock` good, `warm` bad, `none` good and bad, `list` good, `copies` bad, `pocket` good and bad.
 - **By hand:** `early`, `warm` good, the driver in `few`, and the new phone rows.
 - **Not calculated:** the numbers of "Try it yourself", `list` bad and `lock` bad.
+
+## For the Builder: hints of the Writer (PASS in round 3)
+
+- "Try it yourself": measure the times again. With the Pongal crowd up to 21 people wait, so the picture shows 12 and "+n".
+- The walking paths on the phone were only thought through, not calculated. Watch that nobody walks over a person or a name.
