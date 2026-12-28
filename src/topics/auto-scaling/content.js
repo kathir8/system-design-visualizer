@@ -4,6 +4,7 @@
 
 export const steps = [
   {
+    sim: { tables: 5, rate: 0.42, money: 'idle', show: ['none'] },
     title: 'Five artists, and nobody comes',
     shop: {
       en: 'Rani has a small henna shop. Artists draw red patterns on people’s hands there. Yesterday evening was very full, so today she calls five artists. But it is afternoon, and only a few people come. Most artists have nothing to do, and Rani must pay all five.',
@@ -15,6 +16,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 1, rate: 1, patience: 9, show: ['none'] },
     title: 'One artist, and everybody comes',
     shop: {
       en: 'The next day Rani calls only one artist. That is cheap. But in the evening the street is full, and everybody wants henna. The line gets long, and some people give up and leave.',
@@ -26,6 +28,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 1, rate: [[0, 0.4], [3, 0.4], [20, 1.15], [60, 1.15]], rule: { kind: 'line', per: 2, down: false }, loop: 46, cut: true, show: ['rule'] },
     title: 'Count the line, call one more',
     shop: {
       en: 'Now Rani has a rule. When more than two people wait for each artist, she phones one more. The new artist comes by scooter and opens a table. The street fills up slowly, and the shop grows with it. So the line never gets very long.',
@@ -37,6 +40,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 1, rate: [[0, 0.3], [4, 0], [17, 0], [18, 1.1], [40, 1.1]], groups: [{ at: 4, n: 13, over: 2, hurry: [3, 6, 8, 9, 12] }], patience: 22, ride: 7, rule: { kind: 'line', per: 2, down: false }, loop: 36, cut: true, show: ['rule'], from: 'film', tag: 'Cricket match' },
     title: 'The new artist is still on the road',
     shop: {
       en: 'Tonight a film ends next door, and a big crowd comes at once. Rani phones more artists right away. But they are still on the road, and only one table is open. Some people do not want to wait and leave. When the artists are here, the line gets short again.',
@@ -48,6 +52,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 5, rate: [[0, 1.6], [4, 1.5], [17, 0.3], [60, 0.3]], seated: [0.4, 0.8, 1.2, 1.6, 4], rule: { kind: 'line', per: 2 }, loop: 34, cut: true, show: ['rule'] },
     title: 'Finish the hand, then go home',
     shop: {
       en: 'It is late, and only a few people still come. When nobody waits, Rani lets one artist go home, then the next. An artist first finishes the hand on her table, and no new person sits down there. So nobody leaves with half a pattern, and Rani pays less.',
@@ -59,6 +64,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 3, rate: 0, groups: [0, 1, 2, 3, 4, 5].map((k) => ({ at: 0.2 + 14 * k, n: 7, over: 1.2 })), rule: { kind: 'line', per: 2, timer: 11, max: 3 }, timerFrom: 36.8, loop: 82, cut: true, show: ['part', 'timer'], from: 'bus' },
     title: 'A short break is not the end',
     shop: {
       en: 'Now people come by bus, with a short break after each bus. First Rani sends artists home in the break. Then the next bus comes, and she must call them back. So she gets a sand timer and turns it when nobody waits. Now the next bus comes before the sand is through, and the same artists are still here.',
@@ -70,6 +76,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 1, hand: 3, rate: [[0, 0], [5, 0], [5, 0.3], [7, 0.1], [9, 1.7], [60, 1.7]], first: 0.99, patience: 7.5, rule: { kind: 'line', per: 2, timer: 6 }, loop: 48, cut: true, show: ['limits', 'timer', 'sky'], day: [[0, 'Morning'], [8, 'Evening']] },
     title: 'Never less than one, never more than five',
     shop: {
       en: 'Rani writes two numbers on the wall: at least 1, at most 5. In the morning nobody comes, but one artist is there for the first person. In the evening a very big crowd comes. All five tables are full, and the line still grows. Rani cannot pay for more artists, so some people leave.',
@@ -81,6 +88,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 2, hand: 1.2, rate: 1.1, patience: 9, grandma: 2.6, rule: { kind: 'line', per: 2, timer: 6 }, show: ['rule'] },
     title: 'More artists, but one grandmother',
     shop: {
       en: 'Until now every artist brought her own henna. Today it is all used up, and only Rani’s grandmother can make more, one cone at a time. The line is long, so the rule calls more artists. But now most of them wait for the grandmother. The line stays long, and some people leave.',
@@ -92,6 +100,7 @@ export const steps = [
     },
   },
   {
+    sim: { tables: 1, rate: [[0, 0.22], [12, 0.22], [30, 1.15], [38, 1.15], [50, 0.2], [66, 0.2]], rule: { kind: 'line', per: 2, timer: 3 }, loop: 66, show: ['sky', 'timer'], day: [[0, 'Morning'], [16, 'Evening'], [46, 'Night']] },
     title: 'You use this every day',
     shop: {
       en: 'It is the day before Deepavali. In the morning few people come, and one artist is enough. In the evening everybody wants henna, and one artist after another comes by scooter. Late at night the street is empty, and one artist is left. Nobody had to wait very long, and Rani did not pay for empty tables all day.',
@@ -105,6 +114,7 @@ export const steps = [
 ]
 
 export const tryIt = {
+  sim: { tables: 2, rate: 0.6, patience: 9, timer: 10, hand5: true, money: 'idle', show: ['try'], from: 'bus' },
   title: 'Now it is your turn',
   shop: {
     en: 'This time the henna shop is yours. The rule is off, so you choose how many artists come. Let more people come, and then a full bus. Then turn the rule on. Can you keep the line short, and not pay for empty tables?',
@@ -114,6 +124,66 @@ export const tryIt = {
     en: 'This time the servers are yours. Auto scaling is off, so you choose how many servers run. Send more requests, and then a sudden crowd. Then turn auto scaling on. Can you keep the line short, and not pay for servers with nothing to do?',
     ta: 'Indha thadava server ellam unnodadhu. Auto scaling off-a iruku, so ethana server odanum nu nee thaan sollanum. Innum neraya request anuppu, apram oru periya kootatha onna anuppu. Apram auto scaling-a on pannu. Line-a chinnadhave vechutu, summa irukura server-ku kaasu kattama iruka mudiyuma?',
   },
+}
+
+// Names of the numbers and of the controls. `shop` and `computer` when the two views need different words.
+export const labels = {
+  served: { shop: 'Served', computer: 'Answered' },
+  waiting: { shop: 'In line', computer: 'Waiting' },
+  lost: { shop: 'Gave up', computer: 'Failed' },
+  idle: { shop: 'Paid for nothing', computer: 'Paid for nothing' },
+  cost: { shop: 'Pay each hour', computer: 'Cost each hour' },
+  crowd: { shop: 'People in 10 seconds', computer: 'Requests in 10 seconds' },
+  bus: { shop: 'A full bus comes', computer: 'A sudden crowd comes' },
+  rule: { shop: 'Rani’s rule', computer: 'Auto scaling' },
+  tables: { shop: 'Artists', computer: 'Servers' },
+  min: { shop: 'At least', computer: 'At least' },
+  max: { shop: 'At most', computer: 'At most' },
+  timer: { shop: 'Sand timer', computer: 'Cooldown' },
+}
+
+// Live messages in "Try it yourself", for each view. `ok` ones are green, the others are red.
+const say = (shop, computer, ok) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
+export const moods = {
+  good: say(
+    ['All good. Nobody waits long, and most artists have work.', 'Ellam super. Yaarum romba neram wait pannala, mukkavaasi artists-ku velai iruku.'],
+    ['All good. No request waits long, and most servers have work.', 'Ellam super. Endha request-um romba neram wait pannala, mukkavaasi server-ku velai iruku.'], true),
+  quiet: say(
+    ['Nobody comes now. An artist is ready for the first person.', 'Ippo yaarum varala. Mudhal aalukaaga artist ready-a irukanga.'],
+    ['No requests come now. A server is ready for the first one.', 'Ippo endha request-um varala. Mudhal request-kaaga server ready-a iruku.'], true),
+  idle: say(
+    ['Nobody waits long, but at least half of the artists have nothing to do, and you pay them. Choose fewer, or turn the rule on.', 'Yaarum romba neram wait pannala, aana paadhi artists-kaavadhu velai illa, avangalukum kaasu kudukura. Number-a kammi pannu, illana rule-a on pannu.'],
+    ['Nothing waits long, but at least half of the servers have nothing to do, and you pay for them. Choose fewer, or turn auto scaling on.', 'Edhuvum romba neram wait pannala, aana paadhi server-kaavadhu velai illa, adhukum kaasu kattura. Number-a kammi pannu, illana auto scaling-a on pannu.']),
+  idleMin: say(
+    ['At least half of the artists have nothing to do. Rani keeps them, because you chose this lowest number. Make “At least” smaller to pay less.', 'Paadhi artists-kaavadhu velai illa. Nee choose panna kammiyaana number-aala Rani avangala anuppala. Selavu koraiya “At least” number-a kammi pannu.'],
+    ['At least half of the servers have nothing to do. They stay, because you chose this lowest number. Make “At least” smaller to pay less.', 'Paadhi server-kaavadhu velai illa. Nee choose panna kammiyaana number-aala adhu nikkala. Selavu koraiya “At least” number-a kammi pannu.']),
+  goingHome: say(
+    ['Fewer people come, so not every artist is needed. When nobody waits, Rani sends one home, then the next.', 'Ippo kammi per varanga, so ella artist-um thevai illa. Yaarum wait pannala na, Rani oruthar pinnadi oruthara veetuku anuppuvanga.'],
+    ['Fewer requests come, so not every server is needed. When nothing waits, one server is stopped, then the next.', 'Ippo kammi request varudhu, so ella server-um thevai illa. Edhuvum wait pannala na, onnu pinnadi onna server nikkum.'], true),
+  shorter: say(
+    ['There is still a line, but the open tables can serve it. It gets shorter.', 'Innum line iruku, aana open-a irukura table adha samaalichidum. Line kammi aagudhu.'],
+    ['Some requests still wait, but the running servers can answer them. The line gets shorter.', 'Innum sila request wait pannudhu, aana odura server adha samaalichidum. Line kammi aagudhu.'], true),
+  shorterLate: say(
+    ['Some people waited too long. But the open tables can serve everybody who comes now, and the line gets shorter.', 'Sila per romba neram wait pannitanga. Aana ippo varravangala open-a irukura table samaalichidum, line-um kammi aagudhu.'],
+    ['Some requests waited too long. But the running servers can answer all that come now, and the line gets shorter.', 'Sila request romba neram wait pannuchu. Aana ippo varradha odura server samaalichidum, line-um kammi aagudhu.']),
+  slowly: say(
+    ['More people come than the open tables can serve. When the line is long enough for the rule, Rani phones one more artist.', 'Open-a irukura table samaalikuradha vida adhigam per varanga. Rule solra alavuku line neelama aana, Rani innoru artist-ku phone pannuvanga.'],
+    ['More requests come than the running servers can answer. When the line is long enough for the rule, one more server starts.', 'Odura server samaalikuradha vida adhigam request varudhu. Rule solra alavuku line neelama aana, innoru server start aagum.']),
+  onTheRoad: say(
+    ['The line is too long, so one more artist is called. New artists need time to come, and until then people wait.', 'Line romba neelama iruku, so innoru artist-a koopiduranga. Pudhu artists vara neram aagum, adhu varaikum ellarum wait pannanum.'],
+    ['The line is too long, so one more server is started. New servers need time to start, and until then requests wait.', 'Line romba neelama iruku, so innoru server start aagudhu. Pudhu server start aaga neram aagum, adhu varaikum request wait pannanum.']),
+  tooMany: say(
+    ['Too many people for the open tables. Choose more artists, or turn the rule on.', 'Open-a irukura table-ku kootam romba adhigam. Innum artists-a serthuko, illana rule-a on pannu.'],
+    ['Too many requests for the running servers. Choose more servers, or turn auto scaling on.', 'Odura server-ku request romba adhigam. Innum server serthuko, illana auto scaling-a on pannu.']),
+  atMax: say(
+    ['The line is long, but Rani calls nobody, because the highest number is reached. Make “At most” bigger.', 'Line neelama iruku, aana maximum number vandhuduchu, so Rani yaaraiyum koopidala. “At most” number-a perusu aaku.'],
+    ['The line is long, but no new server starts, because the highest number is reached. Make “At most” bigger.', 'Line neelama iruku, aana maximum number vandhuduchu, so pudhu server start aagala. “At most” number-a perusu aaku.']),
+  atMaxFive: say(
+    ['The line is long, and all five tables are open. There is no place for more. Let fewer people come.', 'Line neelama iruku, anju table-um open thaan. Idhuku mela edam illa. Kammi per-a vara vidu.'],
+    ['The line is long, and all five servers are running. This is the limit here. Send fewer requests.', 'Line neelama iruku, anju server-um odudhu. Inga idhu thaan limit. Request-a kammi pannu.']),
+  flapping: say(
+    ['Artists go home and are called back again and again. Turn the sand timer on.', 'Artists veetuku poranga, udane marubadiyum koopiduranga, idhe thirumba thirumba nadakudhu. Sand timer-a on pannu.'],
+    ['Servers stop and start again and again. This is flapping. Turn the cooldown on.', 'Server nikkudhu, udane marubadiyum start aagudhu, idhe thirumba thirumba nadakudhu. Idhu thaan flapping. Cooldown-a on pannu.']),
 }
 
 export const recap = {

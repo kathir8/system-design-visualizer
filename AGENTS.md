@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 97 | 25 | 72 |
+| 97 | 26 | 71 |
 
 **Next topic: TCP and UDP** (level 1, Start from zero)
 
@@ -40,7 +40,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] What is a database
 - [x] Frontend and backend
 
-### Level 2: Handle more people (7 of 9)
+### Level 2: Handle more people (8 of 9)
 
 - [x] Latency and throughput
 - [x] Bigger machine or more machines
@@ -50,7 +50,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [ ] When the cache fails
 - [x] CDN
 - [x] Proxy and reverse proxy
-- [ ] Auto scaling
+- [x] Auto scaling
 
 ### Level 3: Store data well (6 of 11)
 
@@ -576,6 +576,7 @@ src/
   topics/cache/          Cache
   topics/cdn/            CDN
   topics/proxy/          Proxy and reverse proxy
+  topics/auto-scaling/   Auto scaling
   topics/sql-nosql/      SQL and NoSQL
   topics/index/          Index
   topics/transactions/   Transactions (ACID)

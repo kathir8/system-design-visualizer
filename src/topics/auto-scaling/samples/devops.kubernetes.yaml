@@ -1,0 +1,51 @@
+# Part 1: the app. It needs a Service in front of it, as in "Load balancer".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      # After the stop signal, a copy has 30 seconds to finish its work.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: shop
+          image: my-shop:1.0
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 500m
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3000
+---
+# Part 2: the rule.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: shop
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: shop
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300

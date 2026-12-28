@@ -20,6 +20,7 @@ import { Sessions } from './topics/sessions/Sessions.jsx'
 import { Cache } from './topics/cache/Cache.jsx'
 import { Cdn } from './topics/cdn/Cdn.jsx'
 import { Proxy } from './topics/proxy/Proxy.jsx'
+import { AutoScaling } from './topics/auto-scaling/AutoScaling.jsx'
 import { SqlNosql } from './topics/sql-nosql/SqlNosql.jsx'
 import { Index } from './topics/index/Index.jsx'
 import { Transactions } from './topics/transactions/Transactions.jsx'
@@ -48,6 +49,7 @@ const pages = {
   'cache': Cache,
   'cdn': Cdn,
   'proxy': Proxy,
+  'auto-scaling': AutoScaling,
   'sql-nosql': SqlNosql,
   'index': Index,
   'transactions': Transactions,

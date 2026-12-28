@@ -8,7 +8,7 @@ export const levels = [
   {
     name: 'Handle more people',
     about: 'Keep the website fast when a crowd comes.',
-    topics: [{ name: 'Latency and throughput', path: 'latency' }, { name: 'Bigger machine or more machines', path: 'scaling' }, { name: 'Load balancer', path: 'load-balancer' }, { name: 'Stateless servers and sessions', path: 'sessions' }, { name: 'Cache', path: 'cache' }, 'When the cache fails', { name: 'CDN', path: 'cdn' }, { name: 'Proxy and reverse proxy', path: 'proxy' }, 'Auto scaling'],
+    topics: [{ name: 'Latency and throughput', path: 'latency' }, { name: 'Bigger machine or more machines', path: 'scaling' }, { name: 'Load balancer', path: 'load-balancer' }, { name: 'Stateless servers and sessions', path: 'sessions' }, { name: 'Cache', path: 'cache' }, 'When the cache fails', { name: 'CDN', path: 'cdn' }, { name: 'Proxy and reverse proxy', path: 'proxy' }, { name: 'Auto scaling', path: 'auto-scaling' }],
   },
   {
     name: 'Store data well',

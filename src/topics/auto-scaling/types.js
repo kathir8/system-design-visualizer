@@ -17,6 +17,7 @@ export const typeGroups = [
       {
         id: 'target', name: 'Keep the line the same', tech: 'Target tracking',
         good: {
+          sim: { tables: 1, rate: [[0, 0.3], [6, 0.3], [26, 1.15], [32, 1.15], [50, 0.25], [60, 0.3]], rule: { kind: 'line', per: 2, timer: 3 }, loop: 60, show: ['rule', 'timer'] },
           shop: words(
             'Rani wants about two people in line for each artist, not more. The crowd grows slowly, and one artist after another comes. Later the crowd gets smaller, and one after another goes home. The line stays short all evening.',
             'Ovvoru artist-kum line la rendu per thaan irukanum nu Rani nenaikuranga, adhuku mela vendam. Kootam mella yerudhu, oruthar pinnadi oruthar artists varanga. Apram kootam koraiyudhu, oruthar pinnadi oruthar veetuku poranga. Saayangalam muzhukka line chinnadhave iruku.'),
@@ -25,6 +26,7 @@ export const typeGroups = [
             'Ovvoru server-kum rendu request thaan wait pannanum nu team nenaikuranga, adhuku mela vendam. Kootam mella yerudhu, onnu pinnadi onna server start aagudhu. Apram kootam koraiyudhu, onnu pinnadi onna nikkudhu. Saayangalam muzhukka line chinnadhave iruku.'),
         },
         bad: {
+          sim: { tables: 1, rate: [[0, 0.3], [5, 0], [15, 0], [16, 0.8], [40, 0.8]], groups: [{ at: 5, n: 13, over: 1.8, hurry: [4, 7, 9, 11] }], patience: 22, ride: 6.5, rule: { kind: 'line', per: 2, timer: 6, down: false }, loop: 34, cut: true, show: ['rule'], from: 'bus' },
           shop: words(
             'Today a full bus stops at the door, and the line is long at once. Rani looks only at the line, so she did not see it coming. She phones now, but the artists need time to come. Some people leave.',
             'Inniku oru full bus vaasal laye nikkudhu, udane line neelama aagudhu. Rani line-a mattum thaan paapanga, so idhu varum nu avangaluku munnadiye theriyala. Ippo thaan phone pannuranga, aana artists vara neram aagum. Sila per kelambidranga.'),
@@ -52,6 +54,7 @@ export const typeGroups = [
       {
         id: 'steps', name: 'A longer line, more at once', tech: 'Step scaling',
         good: {
+          sim: { tables: 1, rate: 0, groups: [{ at: 1, n: 6, over: 1 }, { at: 17, n: 13, over: 1.5 }], patience: 20, rule: { kind: 'list', down: false }, loop: 38, cut: true, show: ['list'] },
           shop: words(
             'Rani has a list on the wall. More than 3 people in line: call one artist. More than 8 in line: call three at once. First a few people come, and one artist is called. Then a big group comes, and she calls three together. Nobody waits very long.',
             'Rani sevuthula oru list vechirukanga. Line la 3 perukku mela na oru artist-a koopidu. 8 perukku mela na moonu pera onna koopidu. Mudhalla konjam per varanga, oru artist-a koopiduranga. Apram oru periya group varudhu, moonu pera onna koopiduranga. Yaarum romba neram wait pannala.'),
@@ -60,6 +63,7 @@ export const typeGroups = [
             'Team oru list ezhudhuranga. Line la 3 request-ku mela na oru server-a start pannu. 8-ku mela na moonu server-a onna start pannu. Mudhalla konjam request varudhu, oru server start aagudhu. Apram periya kootam varudhu, moonum onna start aagudhu. Edhuvum romba neram wait pannala.'),
         },
         bad: {
+          sim: { tables: 2, rate: 0, walk: 0.5, groups: [{ at: 1.5, n: 14, over: 1.2, kind: 'kid', need: 0.35 }], patience: 20, ride: 6.5, rule: { kind: 'list', down: false }, loop: 26, cut: true, money: 'idle', show: ['list'] },
           shop: words(
             'The list is from last year. Today a class of children comes, and they all want one tiny flower. That is quick work. But more than 8 are in line, so the list says three more artists. When they arrive, the line is already gone. They have nothing to do, and Rani must pay them.',
             'Andha list pona varusham ezhudhinadhu. Inniku oru class pasanga varanga, ellarukum oru kutti poo podhum. Adhu seekiram mudiyura velai. Aana line la 8 perukku mela irukanga, so list innum moonu artist-a koopida solludhu. Avanga vandha nerathula line-e illa. Avangaluku velai illa, aanalum Rani kaasu kudukanum.'),
@@ -87,6 +91,7 @@ export const typeGroups = [
       {
         id: 'clock', name: 'By the clock', tech: 'Scheduled scaling',
         good: {
+          sim: { tables: 1, rate: [[0, 0], [17, 0], [17, 1.3], [29, 1.3], [33, 0], [60, 0]], groups: [{ at: 14, n: 10, over: 2.5 }], plan: [{ at: 5, call: 3 }, { at: 38, home: 3 }], loop: 48, cut: true, show: ['clock'], from: 'film', tag: 'Live class', hours: [[0, 460], [5, 470], [14, 480], [38, 540], [48, 555]], says: 'Plan: 7:50, 9:00' },
           shop: words(
             'Every evening at 8 a film ends next door. So at 7:50 three more artists come, before anybody stands in line. At 8 the crowd comes, and all four tables are ready. At 9 the three go home.',
             'Dhinamum rathiri 8 maniku pakkathu theatre la padam mudiyum. So 7:50 ke innum moonu artist varanga, appo line la yaarume illa. 8 maniku kootam varudhu, naalu table-um ready. 9 maniku andha moonu perum veetuku poranga.'),
@@ -95,6 +100,7 @@ export const typeGroups = [
             'Oru learning app la dhinamum rathiri 8 maniku live class aarambikum. So 7:50 ke innum moonu server start aagudhu, appo kootame illa. 8 maniku kootam varudhu, naalu server-um ready. 9 maniku andha moonum nikkudhu.'),
         },
         bad: {
+          sim: { tables: 1, rate: 0, groups: [{ at: 2.5, n: 11, over: 2.5 }], patience: 8, plan: [{ at: 24, call: 3 }], loop: 40, cut: true, money: 'idle', show: ['clock'], from: 'film', tag: 'Live class', hours: [[0, 415], [2.5, 420], [24, 470], [40, 505]], says: 'Plan: 7:50, 9:00' },
           shop: words(
             'Today the film ends early, at 7. The crowd comes, but only one artist is there, and some people leave. At 7:50 the three artists come as always. Now the street is empty, and Rani must pay them for nothing.',
             'Inniku padam seekirame, 7 maniku mudinjuduchu. Kootam varudhu, aana ore oru artist thaan irukanga, sila per kelambidranga. 7:50 ku andha moonu artist eppavum pola varanga. Ippo theru kaali, summa ukkaandhu irukuradhuku Rani kaasu kudukanum.'),
@@ -122,6 +128,7 @@ export const typeGroups = [
       {
         id: 'predict', name: 'Look at the last weeks', tech: 'Predictive scaling',
         good: {
+          sim: { tables: 1, rate: [[0, 0.1], [6, 0], [14, 0], [14, 1.25], [40, 1.25]], groups: [{ at: 13, n: 9, over: 2 }], plan: [{ at: 4, call: 3 }], loop: 36, cut: true, show: ['book'], hours: [[0, 390], [4, 402], [13, 420], [36, 465]] },
           shop: words(
             'Rani writes in a book how many people come in each hour. The last Fridays were all the same: quiet at 5, full at 7. Today is Friday again. So the artists come a little before 7, and they are ready when the crowd comes.',
             'Ovvoru mani nerathulayum ethana per varanga nu Rani oru book la ezhudhuranga. Pona Friday ellam ore maari: 5 maniku amaidhi, 7 maniku full. Inniku marubadiyum Friday. So 7 maniku konjam munnadiye artists varanga, kootam varum bodhu avanga ready.'),
@@ -130,6 +137,7 @@ export const typeGroups = [
             'Oru program pona sila vaarathoda number ellam vechiruku. Oru school app la pona Friday ellam ore maari: 5 maniku amaidhi, 7 maniku full. Inniku marubadiyum Friday. So 7 maniku konjam munnadiye server start aagudhu, kootam varum bodhu adhu ready.'),
         },
         bad: {
+          sim: { tables: 1, rate: 0.08, first: 0.9, plan: [{ at: 4, call: 3 }], loop: 36, cut: true, rain: true, tag: 'School closed', money: 'idle', show: ['book'], hours: [[0, 390], [4, 402], [13, 420], [36, 465]] },
           shop: words(
             'The book says: full at 7. So the artists come. But today it rains hard, and nearly everybody stays at home. The book knows nothing about rain. Most artists have nothing to do, and Rani must pay them.',
             'Book la 7 maniku full nu iruku. So artists varanga. Aana inniku semma mazhai, kitta thatta ellarum veetla irukanga. Mazhai pathi book-ku edhuvum theriyadhu. Mukkavaasi artist-ku velai illa, aanalum Rani kaasu kudukanum.'),
@@ -157,6 +165,7 @@ export const typeGroups = [
       {
         id: 'zero', name: 'Open only when somebody comes', tech: 'Event-driven, scale to zero',
         good: {
+          sim: { slots: 1, tables: 0, rate: 0, groups: [{ at: 8, n: 5, over: 1.2 }], patience: 99, rule: { kind: 'bell', min: 0, timer: 3 }, loop: 44, show: ['bell', 'timer'], far: true },
           shop: words(
             'Rani has a second shop in a village. For hours nobody comes, so no artist sits there, and she pays nobody. Then five friends come and press the bell, and it rings on Rani’s phone. She sends one artist by scooter, who draws on all five hands and goes home. The friends had time to wait.',
             'Rani-ku oru gramathula innoru kadai iruku. Pala mani neram yaarum varala, so anga endha artist-um illa, yaarukum kaasu kuduka vendam. Apram anju friends vandhu bell-a amukuranga, adhu Rani phone la adikudhu. Avanga oru artist-a scooter la anuppuranga. Artist anju kaikum marudhani pottutu, veetuku poranga. Friends-ku wait panna neram irundhuchu.'),
@@ -165,6 +174,7 @@ export const typeGroups = [
             'Oru chinna program report ready pannum. Pala mani neram yaarukum adhu thevai illa, so adhukaaga endha server-um odala, kaasu micham. Oru kutti watcher mattum eppavum muzhichutu, pudhu order varudha nu paakudhu. Apram anju report order varudhu. Watcher oru server-a start pannudhu, adhu anjaiyum mudichutu nikkudhu. Yaarukum avasaram illa.'),
         },
         bad: {
+          sim: { slots: 1, tables: 0, rate: 0, groups: [1, 19, 37].map((at) => ({ at, n: 1 })), patience: [99, 4.5, 99], rule: { kind: 'bell', min: 0, timer: 3 }, loop: 55, show: ['bell', 'timer'], far: true },
           shop: words(
             'Today people come one by one, with a long break between them. In each break the artist goes home. So for every single person the bell rings on Rani’s phone, and she sends the artist again. Each one waits for the whole ride. Some people do not like that and leave.',
             'Inniku oruthar oruthara varanga, naduvula romba neram gap. Ovvoru gap laiyum artist veetuku poidranga. So ovvoruthar varum bodhum Rani phone la bell adikudhu, avanga marubadiyum artist-a anuppuranga. Artist vandhu sera varaikum ovvorutharum wait pannanum. Sila peruku adhu pidikala, kelambidranga.'),
@@ -197,6 +207,7 @@ export const typeGroups = [
       {
         id: 'out', name: 'More tables', tech: 'Horizontal autoscaling',
         good: {
+          sim: { slots: 4, tables: 2, rate: [[0, 0.72], [3, 0.72], [12, 1.3], [60, 1.3]], first: 0.95, seated: [1, 2], groups: [{ at: 0, n: 3, over: 0.6 }], rule: { kind: 'line', per: 2, down: false }, loop: 42, cut: true, show: ['rule'] },
           shop: words(
             'Two tables are open, and more people come. So two more artists come and put their tables beside the first two. The first two go on drawing all the time. Nobody has to stop, and the line stays short.',
             'Rendu table open-a iruku, innum neraya per varanga. So innum rendu artist vandhu, pakkathulaye table poduranga. Mudhal rendu perum nikkama marudhani pottutu irukanga. Yaarum velaiya nirutha vendam, line-um chinnadhave iruku.'),
@@ -205,6 +216,7 @@ export const typeGroups = [
             'Rendu server odudhu, innum neraya request varudhu. So pakkathula innum rendu server start aagudhu. Mudhal rendum nikkama badhil anuppitu iruku. Edhuvum nikka vendam, line-um chinnadhave iruku.'),
         },
         bad: {
+          sim: { slots: 2, tables: 1, rate: 0, groups: [{ at: 0.5, n: 1, kind: 'bride', need: 24 }], rule: { kind: 'busy', down: false }, loop: 32, cut: true, money: 'idle', show: ['busy'] },
           shop: words(
             'A bride wants a very big pattern. This time the rule looks at how busy the artists are. The only artist works without a break, so the rule calls one more. But a small table has a place for one artist. The new one has nothing to do, and the bride waits just as long.',
             'Oru kalyana ponnu-ku romba periya design venum. Indha thadava rule, artist evlo busy nu paakudhu. Irukura ore artist nikkama velai seiyuranga, so rule innoruthara koopidudhu. Aana chinna table la oru artist-ku thaan edam. Pudhusa vandhavangaluku velai illa, kalyana ponnu-kum adhe neram thaan aagudhu.'),
@@ -232,6 +244,7 @@ export const typeGroups = [
       {
         id: 'up', name: 'A bigger table', tech: 'Vertical autoscaling',
         good: {
+          sim: { slots: 1, tables: 1, rate: 0, groups: [{ at: 0.3, n: 3, over: 2, kind: 'bride', need: 10.5 }, { at: 14, n: 3, over: 9, kind: 'bride', need: 10.5 }], patience: 99, grow: { after: 1, takes: 4 }, loop: 35, cut: true, show: ['up'] },
           shop: words(
             'Today only brides come, and each wants a very big pattern. One artist works without a break, so Rani puts a bigger table there, with places for three. Now three artists draw on one bride at the same time. Each bride is ready much sooner.',
             'Inniku kalyana ponnunga mattum thaan varanga, ovvoruthar-kum romba periya design venum. Oru artist nikkama velai seiyuranga, so Rani anga periya table poduranga, adhula moonu perukku edam. Ippo ore ponnu-ku moonu artist ore nerathula poduranga. Ovvoru ponnum romba seekiram ready aagidranga.'),
@@ -240,6 +253,7 @@ export const typeGroups = [
             'Inniku romba periya report mattum thaan venum. Oru core irukura server nikkama velai seiyudhu, so rule adha perusu aakudhu, ippo moonu core. Velai seiyura part thaan core. Indha report oru server oda moonu core-aiyum onna use pannum, so romba seekiram ready aagidudhu.'),
         },
         bad: {
+          sim: { slots: 1, tables: 1, rate: [[0, 0.32], [5, 0.32], [10, 0.75], [18, 0.75], [20, 0.4], [60, 0.4]], patience: 6.5, grow: { at: 9, takes: 8 }, loop: 40, cut: true, show: ['up'] },
           shop: words(
             'Rani has only this one table, and more people come. So she wants a bigger one. But she must close the table while she changes it. Nobody can sit down, the line grows, and some people leave.',
             'Rani kitta indha oru table thaan iruku, innum neraya per varanga. So periya table poda nenaikuranga. Aana maathura varaikum table-a moodanum. Yaarum ukkara mudiyala, line valarudhu, sila per kelambidranga.'),
@@ -267,6 +281,7 @@ export const typeGroups = [
       {
         id: 'room', name: 'One more room', tech: 'Cluster (node) autoscaling',
         good: {
+          sim: { slots: 6, tables: 3, rooms: 3, opening: 2.5, rate: [[0, 0.9], [6, 0.9], [9, 1.7], [18, 1.7], [22, 1.25], [30, 1.2], [34, 0.5], [54, 0.5]], rule: { kind: 'line', per: 2, min: 3, max: 4, timer: 4 }, loop: 56, cut: true, show: ['rule', 'timer'] },
           shop: words(
             'In this shop a room has places for three tables, and all three are open. More people come, so one more artist comes, but she finds no place. So Rani opens the next room, and the artist puts her table there. When the crowd is gone, Rani closes that room and pays no rent for it.',
             'Indha kadai la oru room la moonu table-ku thaan edam, moonum open-a iruku. Innum neraya per varanga, so innoru artist varanga, aana avangaluku edam illa. So Rani adutha room-a thorakuranga, artist anga table poduranga. Kootam pona apram Rani andha room-a mooduranga, adhuku vaadagai illa.'),
@@ -275,6 +290,7 @@ export const typeGroups = [
             'Inga app chinna chinna copy-a odudhu, oru machine la moonu copy-ku thaan edam. Innum neraya request varudhu, so innoru copy venum, aana adhuku edam illa. So autoscaler innoru machine-a start pannudhu, copy anga odudhu. Kootam pona apram andha machine nikkudhu, adhuku kaasu illa.'),
         },
         bad: {
+          sim: { slots: 6, tables: 3, rooms: 3, opening: 8, rate: [[0, 0.8], [4, 0.8], [5, 1.7], [20, 1.6], [24, 1.1], [60, 1.1]], patience: 6.6, rule: { kind: 'line', per: 2, min: 3, max: 4, down: false }, loop: 40, cut: true, show: ['rule'] },
           shop: words(
             'A big crowd comes, and the next room is locked and dusty. One more artist is already here, but she must stand and wait until the room is clean. That takes longer than her way to the shop. The line grows, and some people leave.',
             'Periya kootam varudhu, adutha room pootti iruku, ore dhoosi. Innoru artist vandhutanga, aana room clean aagura varaikum avanga ninnutu irukanum. Avanga kadai-ku vandha nerathai vida idhuku innum neram aagudhu. Line valarudhu, sila per kelambidranga.'),
