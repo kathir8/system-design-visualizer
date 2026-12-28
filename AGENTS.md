@@ -25,7 +25,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 <!-- status:start -->
 | Total topics | Completed | Pending |
 |---|---|---|
-| 97 | 26 | 71 |
+| 97 | 27 | 70 |
 
 **Next topic: TCP and UDP** (level 1, Start from zero)
 
@@ -52,7 +52,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] Proxy and reverse proxy
 - [x] Auto scaling
 
-### Level 3: Store data well (6 of 11)
+### Level 3: Store data well (7 of 11)
 
 - [x] SQL and NoSQL
 - [x] Index
@@ -62,7 +62,7 @@ This block is generated from `src/roadmap.js`. Do not edit it by hand. Run `npm 
 - [x] Sharding
 - [ ] Unique IDs
 - [x] Consistent hashing
-- [ ] File and object storage
+- [x] File and object storage
 - [ ] Connection pool
 - [ ] Daily work and big reports
 
@@ -583,6 +583,7 @@ src/
   topics/replication/    Replication
   topics/sharding/       Sharding
   topics/consistent-hashing/  Consistent hashing
+  topics/object-storage/      File and object storage
   topics/load-balancer/  the reference topic: copy its structure
     content.js           steps, story text, labels, live messages, recap and quiz
     sim.js               the simulation, with no drawing code

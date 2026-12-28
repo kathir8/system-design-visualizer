@@ -5,6 +5,14 @@
 export const steps = [
   {
     title: 'Paintings glued into the register',
+    sim: {
+      place: 'book', rooms: 1, loop: 36, nextPic: 5,
+      script: [
+        [0.2, 0, 'save', 5, { name: 'Mala', look: 'long' }], [1.6, 0, 'ask', 5, { name: 'Grandpa', look: 'grandpa' }], [4.2, 0, 'save', 1], [5.6, 0, 'copy', 5],
+        [8.2, 0, 'save', 2], [10.6, 0, 'save', 3], [12, 0, 'ask', 3, { look: 'grandpa' }], [15, 0, 'save', 4], [16.6, 0, 'copy', 2], [19.4, 0, 'save', 0],
+        [21.8, 0, 'save', 5], [23, 0, 'ask', 0, { look: 'grandpa' }], [25.4, 0, 'save', 1], [29, 0, 'save', 2],
+      ],
+    },
     shop: {
       en: 'Leela has a small art shop. Children bring their paintings, and Leela glues each one into her register. Families come for a colour copy. The register gets thicker every day. Grandpa only asks, “Did Mala bring a painting?” But he must wait, because Leela is still busy with a big painting.',
       ta: 'Leela oru chinna art kadai vechirukanga. Pasanga avanga varanja padatha kondu varanga, Leela ovvonnaiyum register la otti vekkuranga. Family la irundhu vandhu color copy vaanguranga. Dhinamum register innum thadi aagudhu. Oru thatha “Mala padam kuduthaala?” nu mattum thaan kekuranga. Aana avar wait pannanum, yenna Leela innum oru periya padathoda busy.',
@@ -16,6 +24,13 @@ export const steps = [
   },
   {
     title: 'A cupboard in each room',
+    sim: {
+      place: 'cupboard', rooms: 2, cap: 12, loop: 30, start: [{ pic: 1, room: 0 }, { pic: 2, room: 1 }],
+      script: [
+        [0.2, 0, 'save', 5, { name: 'Mala', look: 'long' }], [0.9, 1, 'copy', 2], [4.4, 1, 'copy', 5, { name: 'Grandma', look: 'grandma' }], [5, 0, 'copy', 1], [8, 0, 'copy', 2], [8.8, 1, 'save', 4],
+        [11.4, 0, 'copy', 5], [12.2, 1, 'copy', 1], [15, 0, 'copy', 4], [16, 1, 'copy', 4], [18.6, 0, 'save', 3], [19.6, 1, 'copy', 5], [22, 0, 'copy', 3], [23, 1, 'copy', 3],
+      ],
+    },
     shop: {
       en: 'Now the register has only a short line for each painting. The painting itself lies in a cupboard. The shop has two rooms, and each helper looks only in the cupboard of that room. Mala gave her boat in Room 1. Grandma comes to Room 2. The register knows the boat, but it is not in this cupboard. Some people get a copy, others go home with nothing.',
       ta: 'Ippo register la ovvoru padathukum oru chinna line mattum thaan. Padam oru cupboard la iruku. Kadai la rendu room, ovvoru helper-um andha room oda cupboard la mattum thaan paapanga. Mala avanga boat padatha Room 1 la kuduthanga. Paatti Room 2 ku varanga. Register-ku andha boat theriyum, aana indha cupboard la adhu illa. Sila perukku copy kidaikudhu, sila per verum kaiyoda poranga.',
@@ -27,6 +42,13 @@ export const steps = [
   },
   {
     title: 'One cabinet for both rooms',
+    sim: {
+      place: 'cabinet', rooms: 2, cap: 12, loop: 30, start: [{ pic: 1 }, { pic: 2 }, { pic: 3 }, { pic: 4 }, { pic: 0 }],
+      script: [
+        [0.2, 0, 'save', 5, { name: 'Mala', look: 'long' }], [3.4, 1, 'copy', 5, { name: 'Grandma', look: 'grandma' }], [6.6, 0, 'copy', 2], [9.8, 1, 'copy', 1], [13, 0, 'copy', 5],
+        [16.2, 1, 'copy', 4], [19.4, 0, 'copy', 3], [22.6, 1, 'copy', 5],
+      ],
+    },
     shop: {
       en: 'Leela puts one big cabinet between the two rooms, and both helpers use it. It has a drawer for each class, and inside it a folder for each child. A helper opens Class 3, then Mala, and there is the boat. Now it does not matter which room you enter. Everybody gets a copy.',
       ta: 'Leela rendu room-kum naduvula oru periya cabinet vekkuranga, rendu helper-um adha use pannuranga. Ovvoru class-kum oru drawer, adhukulla ovvoru pullaikum oru folder. Helper Class 3-a thorakuranga, apram Mala, andha boat anga iruku. Ippo nee endha room-ku ponaalum paravala. Ellarukum copy kidaikudhu.',
@@ -38,6 +60,11 @@ export const steps = [
   },
   {
     title: 'The cabinet is full',
+    sim: {
+      place: 'cabinet', rooms: 2, cap: 12, bigger: 15, bigCap: 18, loop: 41, nextPic: 3,
+      start: [{ pic: 0 }, { pic: 1 }, { pic: 2 }, { pic: 3 }, { pic: 4 }, { pic: 5 }, { pic: 0 }, { pic: 1 }, { pic: 2 }],
+      script: [0.2, 1.4, 2.7, 4.2, 5.6, 7, 8.4, 9.8, 11.2, 16, 18, 21, 22.4, 23.8, 25.2, 26.6, 28, 29.4, 30.8, 32.2, 33.6, 35, 36.4].map((t, i) => [t, i % 2, 'save']),
+    },
     shop: {
       en: 'More and more children bring paintings. One day the cabinet is full. Some leave with their painting still in the hand. So Leela buys a bigger cabinet, and the helpers move every painting into it. Soon that one is full too, and again some leave.',
       ta: 'Innum innum neraya pasanga padam kondu varanga. Oru naal cabinet full. Sila per padatha kaila vechutte kelambidranga. So Leela innum periya cabinet vaanguranga, helpers ella padathaiyum adhuku maathuranga. Seekirame adhuvum full, marubadiyum sila per kelambidranga.',
@@ -49,6 +76,13 @@ export const steps = [
   },
   {
     title: 'Give it a name, get it back by name',
+    sim: {
+      place: 'store', rooms: 2, shelf: 3, first: 17, loop: 34, start: [{ id: 16 }],
+      script: [
+        [0.2, 0, 'save'], [1.2, 1, 'save'], [4.4, 0, 'copy', 5], [5.4, 1, 'save'], [8.6, 0, 'save'], [9.8, 1, 'save'], [12.4, 0, 'copy', 1], [14, 1, 'save'],
+        [16.6, 0, 'save'], [18.2, 1, 'copy', 5, { id: 17 }], [20.8, 0, 'save'], [22.4, 1, 'copy', 3], [25, 0, 'copy', 0],
+      ],
+    },
     shop: {
       en: 'Across the road is a big storehouse. Leela rents a part of it. A helper gives a painting at a window, with a name on it: boat-17. The workers put it where there is place, and write the place in their own list. They add a new shelf when they need one. Later a helper only says “boat-17” and gets a copy. No drawers, no folders. The register keeps the name.',
       ta: 'Road-ku andha pakkam oru periya godown iruku. Leela adhula oru pangu vaadagaiku eduthutanga. Helper oru window la padatha kudukuranga, adhu mela oru peru: boat-17. Anga vela seiyuravanga edam irukura edathula vechutu, adhu enga iruku nu avanga list la ezhudhikuranga. Thevai na pudhu shelf podranga. Apram helper “boat-17” nu mattum sonna podhum, copy kidaikum. Drawer illa, folder illa. Andha pera register nyabagam vechukum.',
@@ -60,6 +94,12 @@ export const steps = [
   },
   {
     title: 'Always the whole painting',
+    sim: {
+      place: 'store', rooms: 2, shelf: 2, most: 2, first: 18, loop: 34, versions: true, start: [{ id: 15 }, { id: 17 }, { id: 16 }],
+      script: [
+        [0.2, 0, 'edit', 5, { id: 17, name: 'Mala', look: 'long' }], [14.6, 1, 'copy', 5, { id: 17, name: 'Grandma', look: 'grandma' }], [18.2, 0, 'copy', 5, { id: 17 }], [22, 1, 'copy', 5, { id: 17 }],
+      ],
+    },
     shop: {
       en: 'Mala wants a sun above her boat. But in the storehouse nobody paints. So Mala takes a copy, paints the sun on it, and the helper hands in the whole painting again, also as boat-17. Now everybody who asks for boat-17 gets the new one. Leela has asked the workers to keep old ones too, so the old boat stands behind it.',
       ta: 'Mala-ku avanga boat mela oru sooriyan venum. Aana godown la yaarum padam varaiya maatanga. So Mala oru copy vaangi, adhula sooriyan varaiyuranga. Helper andha muzhu padathaiyum marubadiyum kudukuranga, adhe boat-17 peru la. Ippo boat-17 kekura ellarukum pudhu padam thaan kidaikudhu. Pazhasaiyum vechukonga nu Leela solli irukanga, so pazhaya boat adhuku pinnadi iruku.',
@@ -71,6 +111,14 @@ export const steps = [
   },
   {
     title: 'A slip to go there yourself',
+    sim: {
+      place: 'store', rooms: 2, shelf: 4, first: 19, loop: 40, slips: true, slipsAt: 11, start: [{ id: 14 }, { id: 15 }, { id: 16 }, { id: 17 }, { id: 18 }],
+      script: [
+        [0.1, 0, 'copy', 5], [0.5, 1, 'copy', 3], [1.4, 0, 'copy', 2], [2, 1, 'copy', 4], [2.8, 0, 'copy', 0], [3.6, 1, 'copy', 5],
+        [11.6, 0, 'copy', 3], [12.6, 1, 'copy', 2], [14, 1, 'save'], [15.6, 1, 'copy', 0], [18, 0, 'copy', 5, { old: true, name: 'Ravi', look: 'boy' }], [17.6, 1, 'copy', 5],
+        [20, 1, 'copy', 4], [22.4, 1, 'copy', 3], [25.4, 1, 'copy', 1], [27.4, 0, 'copy', 0], [28.4, 1, 'copy', 5], [30, 0, 'copy', 2], [31, 1, 'copy', 3],
+      ],
+    },
     shop: {
       en: 'Until now a helper carried every painting across the road and back. Now the helper only writes a slip: one name, a time, and a stamp. With it you walk to the storehouse yourself, and the helper is free at once. There is also a slip for bringing a new painting. Ravi comes with yesterday’s slip. The workers say no, and Ravi must first get a new one.',
       ta: 'Ithana naala ovvoru padathaiyum helper thaan road-a thaandi eduthutu ponanga, vandhanga. Ippo helper oru slip mattum ezhudhuranga: oru peru, oru neram, oru seal. Adha vechutu nee-ye godown-ku nadandhu pogalam, helper udane free. Pudhu padam kondu poi kudukavum idhe maari slip iruku. Ravi nethu vaangina slip-oda varanga. Anga mudiyadhu nu solluranga, so Ravi mudhalla pudhu slip vaanganum.',
@@ -82,6 +130,13 @@ export const steps = [
   },
   {
     title: 'Mice in one building',
+    sim: {
+      place: 'store', rooms: 2, copies: true, first: 19, slips: true, slipTime: 0.6, mice: 12, mend: 9, loop: 38, start: [{ id: 14 }, { id: 15 }, { id: 16 }, { id: 17 }, { id: 18 }],
+      script: [
+        [0.2, 0, 'save'], [1.4, 1, 'copy', 5], [3.6, 0, 'copy', 3], [4.6, 1, 'save'], [9, 0, 'copy', 2], [11, 1, 'copy', 4], [13, 0, 'copy', 5], [14.4, 1, 'copy', 3], [16, 0, 'copy', 0],
+        [17.4, 1, 'copy', 5], [19, 0, 'copy', 1], [20.6, 1, 'copy', 2], [22.4, 0, 'copy', 5], [25, 1, 'copy', 4], [27.4, 0, 'save'], [29, 1, 'copy', 3], [31, 0, 'copy', 5],
+      ],
+    },
     shop: {
       en: 'This storehouse has three buildings. Every painting is copied for all three, and only then the workers say “Done”. One night mice get into Building 2 and eat the paintings there. But everybody still gets a copy, from the other two. Soon Building 2 has every painting again.',
       ta: 'Indha godown-ku moonu building iruku. Ovvoru padathaiyum moonukum copy edupanga, apram thaan “Mudinjudhu” nu solluvanga. Oru naal rathiri Building 2 kulla eli pugundhu, anga irukura padatha ellam saaptududhu. Aana ellarukum innum copy kidaikudhu, matha rendu building la irundhu. Seekirame Building 2 la marubadiyum ella padamum vandhududhu.',
@@ -93,6 +148,10 @@ export const steps = [
   },
   {
     title: 'You use this every day',
+    sim: {
+      place: 'store', rooms: 2, shelf: 5, first: 24, files: true, slips: true, slipTime: 0.6, loop: 40, start: [17, 18, 19, 20, 21, 22, 23].map((id) => ({ id })),
+      script: Array.from({ length: 44 }, (_, i) => (i % 4 === 2 ? [0.2 + i * 0.85, i % 2, 'save'] : [0.2 + i * 0.85, i % 2, 'copy', (i * 5 + 1) % 6])),
+    },
     shop: {
       en: 'It is Children’s Day, and the whole town wants to see the paintings. Families get a slip in the art shop and walk across the road. The storehouse has many windows, so nobody waits long. New paintings come in all day, and there is always place. In the register, each one is still only one short line.',
       ta: 'Inniku Children’s Day, oorukey padam paakanum. Family ellam art kadai la slip vaangitu, road-a thaandi nadandhu poranga. Godown la neraya window iruku, so yaarum romba neram wait pannala. Naal muzhukka pudhu padam vandhutte iruku, eppavum edam iruku. Register la ippavum ovvonnukum oru chinna line mattum thaan.',
@@ -106,6 +165,7 @@ export const steps = [
 
 export const tryIt = {
   title: 'Now it is your turn',
+  sim: { trying: true, place: 'cupboard', rooms: 2, cap: 12, copies: true, rate: 0.4, fresh: 0.1, patience: 13, mend: 5, start: [{ pic: 1, room: 0 }, { pic: 2, room: 1 }, { pic: 5, room: 0 }, { pic: 4, room: 1 }, { pic: 3, room: 0 }, { pic: 0, room: 1 }] },
   shop: {
     en: 'This time the art shop is yours. The paintings are in a cupboard in each room. Let more people come, and then let the mice in. Now try the cabinet, and then the storehouse with slips. Where does everybody get a copy, even with mice?',
     ta: 'Indha thadava art kadai unnodadhu. Padam ellam ovvoru room oda cupboard la iruku. Innum neraya per-a vara vidu, apram eli-a ulla vidu. Ippo cabinet-a try pannu, apram slip-oda godown-a try pannu. Eli vandhaalum ellarukum copy enga kidaikudhu?',
@@ -192,3 +252,129 @@ export const quiz = [
     why: { en: 'The rent in the cellar is very low, and nobody minds waiting some hours for an old bill.', ta: 'Cellar la vaadagai romba kammi. Oru pazhaya bill-ku sila mani neram wait panna yaarukum prachana illa.' },
   },
 ]
+
+// Labels and buttons. Always English.
+export const labels = {
+  done: { shop: 'Copies and paintings', computer: 'Requests answered' },
+  copies: { shop: 'Got a copy', computer: 'Got a photo' },
+  saved: { shop: 'Paintings kept', computer: 'Photos saved' },
+  lost: { shop: 'Went home with nothing', computer: 'Requests failed' },
+  waiting: { shop: 'Waiting now', computer: 'Waiting now' },
+  pages: { shop: 'Glued into the register', computer: 'Photos in the database' },
+  lines: { shop: 'Lines in the register', computer: 'Rows in the database' },
+  free: { shop: 'Free places', computer: 'Free places' },
+  shelves: { shop: 'Shelves', computer: 'Disks' },
+  whole: { shop: 'Whole paintings carried', computer: 'Whole photos sent' },
+  helpers: { shop: 'Helpers in their rooms', computer: 'Servers free for work' },
+  gone: { shop: 'Paintings that are lost', computer: 'Photos that are lost' },
+  boxes: { shop: 'Boxes open now', computer: 'Blocks written now' },
+  list: { shop: 'Lines on the list', computer: 'Lines in the file' },
+  opened: { shop: 'Things opened', computer: 'Folder steps' },
+  dots: { shop: 'Dots waiting', computer: 'Lines waiting' },
+  moved: { shop: 'Whole picture handed in', computer: 'Whole file sent' },
+  months: { shop: 'Months', computer: 'Months' },
+  years: { shop: 'Years', computer: 'Years' },
+  paid: { shop: 'Coins paid', computer: 'Coins paid' },
+  front: { shop: 'Front shelf would cost', computer: 'Hot would cost' },
+  month: { shop: 'Rent this month', computer: 'Bill this month' },
+  late: { shop: 'Boxes that came too late', computer: 'Files that came too late' },
+  place: { shop: 'Where do the paintings lie?', computer: 'Where do the photos lie?' },
+  places: {
+    cupboard: { shop: 'Cupboard in each room', computer: 'Disk of each server' },
+    cabinet: { shop: 'One cabinet', computer: 'Shared drive' },
+    store: { shop: 'Storehouse', computer: 'Object storage' },
+  },
+  people: { shop: 'People in 10 seconds', computer: 'Requests in 10 seconds' },
+  fresh: { shop: 'New paintings in 10 seconds', computer: 'New photos in 10 seconds' },
+  slips: { shop: 'Slips', computer: 'Signed links' },
+  mice: { shop: 'Let the mice in', computer: 'Break a disk' },
+}
+
+// The live message in "Try it yourself".
+export const moods = {
+  soFar: {
+    ok: true,
+    shop: { en: 'So far everybody was sent to the right room. Wait a little.', ta: 'Ithu varaikum ellarum sariyana room-ku ponanga. Konjam wait pannu.' },
+    computer: { en: 'So far every request came to the right server. Wait a little.', ta: 'Ithu varaikum ella request-um sariyana server-ku pochu. Konjam wait pannu.' },
+  },
+  other: {
+    ok: false,
+    shop: { en: 'The register knows the painting, but it lies in the cupboard of the other room. Try one cabinet for both.', ta: 'Register-ku andha padam theriyum, aana adhu innoru room oda cupboard la iruku. Rendukum ore cabinet try pannu.' },
+    computer: { en: 'The database knows the photo, but it is on the disk of the other server. Try one shared drive for both.', ta: 'Database-ku andha photo theriyum, aana adhu innoru server oda disk la iruku. Rendukum ore shared drive try pannu.' },
+  },
+  oneCabinet: {
+    ok: true,
+    shop: { en: 'Every painting is found from both rooms. Now let more people come, or bring more paintings.', ta: 'Endha room la kettaalum padam kidaikudhu. Ippo innum neraya per-a vara vidu, illana neraya padam kondu vara vidu.' },
+    computer: { en: 'Every photo is found from both servers. Now send more requests, or save more photos.', ta: 'Endha server la kettaalum photo kidaikudhu. Ippo innum neraya request anuppu, illana neraya photo save pannu.' },
+  },
+  fullRoom: {
+    ok: false,
+    shop: { en: 'A cupboard is full. Children leave with their painting still in the hand.', ta: 'Oru cupboard full. Pasanga padatha kaila vechutte thirumbi poranga.' },
+    computer: { en: 'A disk is full. New photos cannot be saved there, so they fail.', ta: 'Oru disk full. Pudhu photo anga save aagama fail aagudhu.' },
+  },
+  fullCabinet: {
+    ok: false,
+    shop: { en: 'The cabinet is full. New paintings have no place. The storehouse adds shelves.', ta: 'Cabinet full. Pudhu padathuku edam illa. Godown na innum shelf serkuvanga.' },
+    computer: { en: 'The shared drive is full. New photos fail. Object storage grows by itself.', ta: 'Shared drive full. Pudhu photo fail aagudhu. Object storage na thaanave valarum.' },
+  },
+  lineRooms: {
+    ok: false,
+    shop: { en: 'Too many people for two helpers. The lines are long, and some may give up and leave.', ta: 'Rendu helper-ku romba neraya per. Line romba perusu, sila per kaduppu aagi kelambalam.' },
+    computer: { en: 'Too many requests for two servers. They pile up, and some may fail.', ta: 'Rendu server-ku romba neraya request. Serndhutte pogudhu, sila fail aagalam.' },
+  },
+  lineCabinet: {
+    ok: false,
+    shop: { en: 'Both helpers want the same cabinet, and it opens only for one at a time. The lines are long.', ta: 'Rendu helper-kum adhe cabinet venum, aana adhu oru nerathula oruthar-ku thaan. Line romba perusu.' },
+    computer: { en: 'Both servers want the same shared drive, and it is busy all the time. The requests pile up.', ta: 'Rendu server-kum adhe shared drive venum, adhu eppavum busy. Request ellam serndhutte pogudhu.' },
+  },
+  calm: {
+    ok: true,
+    shop: { en: 'Everybody gets a copy, and there is always place. But look how often the helpers run across the road.', ta: 'Ellarukum copy kidaikudhu, eppavum edam iruku. Aana helpers evlo thadava road-a thaandi odranga nu paaru.' },
+    computer: { en: 'Every request is answered, and there is always place. But every photo still goes through a server.', ta: 'Ella request-kum badhil varudhu, eppavum edam iruku. Aana ovvoru photo-vum innum server vazhiya thaan pogudhu.' },
+  },
+  carry: {
+    ok: false,
+    shop: { en: 'The helpers are busy with carrying, and people wait. Turn on the slips.', ta: 'Helpers thookitu odradhulaye busy, ellarum wait pannuranga. Slips-a on pannu.' },
+    computer: { en: 'The servers are busy with carrying photos, and requests wait. Turn on the signed links.', ta: 'Server rendum photo thooki kudukuradhulaye busy, request ellam wait pannudhu. Signed links-a on pannu.' },
+  },
+  soon: {
+    ok: true,
+    shop: { en: 'The helpers only write slips now. The people from before are served one after another.', ta: 'Helpers ippo slip mattum thaan ezhudhuranga. Munnadi irundhu nikkuravangaluku onnu onna velai mudiyudhu.' },
+    computer: { en: 'The servers only make links now. The requests from before are answered one after another.', ta: 'Server rendum ippo link mattum thaan kudukudhu. Munnadi vandha request-ku onnu onna badhil varudhu.' },
+  },
+  good: {
+    ok: true,
+    shop: { en: 'All good. People go to the storehouse themselves, and the helpers are free at once.', ta: 'Ellam super. Ellarum thaanave godown-ku poranga, helpers udane free aagiduranga.' },
+    computer: { en: 'All good. The phones get the photos straight from the object storage, and the servers are free at once.', ta: 'Ellam super. Phone neraa object storage la irundhu photo-va vaangudhu, server udane free aagidudhu.' },
+  },
+  miceRoom: {
+    ok: false,
+    shop: { en: 'The mice ate everything in the cupboard of Room 1.', ta: 'Room 1 cupboard la irundha ellathaiyum eli saaptududhu.' },
+    computer: { en: 'The disk of Server 1 broke. All photos on it are lost.', ta: 'Server 1 oda disk udanju pochu. Adhula irundha ella photo-vum pochu.' },
+  },
+  miceCabinet: {
+    ok: false,
+    shop: { en: 'The mice were in the cabinet. Every painting is gone.', ta: 'Eli cabinet kulla poiduchu. Ella padamum pochu.' },
+    computer: { en: 'The disk of the shared drive broke. Every photo on it is gone.', ta: 'Shared drive oda disk udanju pochu. Adhula irundha ella photo-vum pochu.' },
+  },
+  gone: {
+    ok: false,
+    shop: { en: 'People still ask for the paintings that the mice ate. These do not come back. In the storehouse they would be safe.', ta: 'Eli saapta padathaiyum innum kekuranga. Adhu thirumba varadhu. Godown la irundha adhuku onnum aagi irukadhu.' },
+    computer: { en: 'Requests still ask for the photos that were on the broken disk. These do not come back. In object storage they would be safe.', ta: 'Udanja disk la irundha photo-vaiyum innum kekudhu. Adhu thirumba varadhu. Object storage la irundha adhuku onnum aagi irukadhu.' },
+  },
+  miceStore: {
+    ok: true,
+    shop: { en: 'The mice are in Building 2, but nothing is lost. The copies come from the other two.', ta: 'Eli Building 2 kulla iruku, aana edhuvum tholaiyala. Copy ellam matha rendu building la irundhu varudhu.' },
+    computer: { en: 'The disks in Data centre 2 broke, but nothing is lost. The photos come from the other two.', ta: 'Data centre 2 la disk udanju pochu, aana edhuvum tholaiyala. Photo ellam matha rendula irundhu varudhu.' },
+  },
+  miceCarry: {
+    ok: false,
+    shop: { en: 'Nothing is lost, because two buildings still have everything. But people wait, because the helpers carry. Turn on the slips.', ta: 'Edhuvum tholaiyala, rendu building la innum ellame iruku. Aana helpers thookitu poradhala ellarum wait pannuranga. Slips-a on pannu.' },
+    computer: { en: 'Nothing is lost, because two data centres still have everything. But requests wait, because the servers carry. Turn on the signed links.', ta: 'Edhuvum tholaiyala, rendu data centre la innum ellame iruku. Aana server thookitu poradhala request wait pannudhu. Signed links-a on pannu.' },
+  },
+  quiet: {
+    ok: true,
+    shop: { en: 'Nobody comes at the moment. Move the slider to let people in.', ta: 'Ippo yaarum varala. Slider-a nagathi per-a vara vidu.' },
+    computer: { en: 'No request comes at the moment. Move the slider to send some.', ta: 'Ippo oru request-um varala. Slider-a nagathi konjam anuppu.' },
+  },
+}

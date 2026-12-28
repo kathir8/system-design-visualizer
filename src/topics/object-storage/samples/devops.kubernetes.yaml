@@ -1,0 +1,50 @@
+# Block storage: a disk for one server, here for a database.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database-disk
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
+# File storage: one shared drive for many servers.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shared-photos
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: shared-drive # the name that your cluster has for a shared drive
+  resources:
+    requests:
+      storage: 20Gi
+---
+# Two copies of the app open the same folder.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: art-shop
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: art-shop
+  template:
+    metadata:
+      labels:
+        app: art-shop
+    spec:
+      containers:
+        - name: app
+          image: art-shop:1.0
+          volumeMounts:
+            - name: photos
+              mountPath: /photos
+      volumes:
+        - name: photos
+          persistentVolumeClaim:
+            claimName: shared-photos
