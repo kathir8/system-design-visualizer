@@ -17,6 +17,7 @@ export const typeGroups = [
       {
         id: 'own', name: 'Each shop has its own ropes', tech: 'Pool inside the app',
         good: {
+          sim: { ropes: [[0], [2], [4]], rate: 1, first: [0.8] },
           shop: words(
             'There is one shop, and its three ropes hang right beside the helpers. A helper takes a free one, and the slip is on its way at once. Nobody stands in between, and nobody else must be asked.',
             'Ore oru kadai, adhoda moonu kayirum helpers pakkathulaye thonguthu. Helper kaaliya irukura onna eduthanga na, udane slip mela pogudhu. Naduvula yaarum illa, vera yaar kittayum keka vendam.'),
@@ -25,6 +26,7 @@ export const typeGroups = [
             'App ore oru server la odudhu, adhoda moonu connection-um app kullaye iruku. Request free-a irukura onna edutha udane, kelvi poidudhu. Naduvula vera endha program-um illa.'),
         },
         bad: {
+          sim: { shops: 3, ropes: [[0, 0, 0], [1, 0, 1], [2, 1, 0], [3, 1, 1], [4, 2, 0], [5, 2, 1]], rates: [0.03, 0.03, 1.2], first: [0.85, 0.35, 0.3], crowd: 2, patience: 5.5 },
           shop: words(
             'Now there are three shops, and each has its own two ropes. Shops 1 and 2 are quiet today, and their ropes hang still. Shop 3 is full, but its helpers may use only their own two. The line there grows, and some people give up and leave.',
             'Ippo moonu kadai, ovvonnukum sondhama rendu kayiru. Inaiku kadai 1, kadai 2 rendulayum kootam illa, anga kayiru summa thonguthu. Kadai 3 full, aana anga helpers avanga sondha rendu kayira mattum thaan use pannalam. Anga line perusa aagudhu, sila per kaduppu aagi kelambidranga.'),
@@ -52,6 +54,7 @@ export const typeGroups = [
       {
         id: 'shared', name: 'One rope stand for all shops', tech: 'Shared pool (a proxy in front of the database)',
         good: {
+          sim: { shops: 3, seats: 8, stand: true, ropes: [[0], [2], [4]], rates: [0.05, 0.05, 1.2], first: [0.8, 0.5, 0.3], crowd: 2, patience: 6 },
           shop: words(
             'There are three shops, but all ropes hang at one stand between them. Shanthi looks after it. Again shop 3 is full, and the other two are quiet. So most of the slips that Shanthi gets are from shop 3. Three ropes are enough for all three shops, and nobody leaves.',
             'Moonu kadai, aana ella kayirum naduvula ore stand la thonguthu. Adha Shanthi paathukuranga. Marubadiyum kadai 3 full, matha rendulayum kootam illa. So Shanthi kitta vara slip la mukkalvaasi kadai 3 oda slip thaan. Moonu kadai-kum serthu moonu kayiru podhum, yaarum valayal illama pogala.'),
@@ -60,6 +63,7 @@ export const typeGroups = [
             'Moonu server, aana ella connection-um servers-kum database-kum naduvula irukura oru chinna program la iruku. Marubadiyum Server 3 full, matha rendulayum request kammi. So shared pool-ku vara kelvi la mukkalvaasi Server 3 oda kelvi thaan. Moonu server-kum serthu moonu connection podhum, endha request-um fail aagala.'),
         },
         bad: {
+          sim: { shops: 3, seats: 8, stand: true, ropes: [[0], [2], [4]], rates: [0.3, 0.3, 0.3], first: [0.9, 0.6, 0.3], patience: 6, happens: [[5, 'home']], loop: 34 },
           shop: words(
             'Shanthi feels ill and goes home. The ropes still hang there, and Raju is waiting upstairs. But all slips go through the stand, so now no shop gets any bangles. People wait, and then they give up and leave, in all three shops.',
             'Shanthi-ku udambu sari illa, veetuku poiduranga. Kayiru ellam angaye thonguthu, Raju-vum mela wait pannuranga. Aana ella slip-um andha stand vazhiya thaan poganum, so ippo endha kadai-kum valayal varala. Moonu kadai-layum per wait panni paathu, kaduppu aagi kelambidranga.'),
@@ -92,6 +96,7 @@ export const typeGroups = [
       {
         id: 'session', name: 'Keep it until you leave', tech: 'Session pooling',
         good: {
+          sim: { stand: true, solo: true, ropes: [[0], [2], [4]], rate: 0.27, first: [0.95], who: [{ slips: 4, wish: '2.6' }, { slips: 3 }, { slips: 4 }] },
           shop: words(
             'Here each customer holds the rope until the end. This one first calls up, “Everything in size 2.6, please”, and Raju ties a note to the rope. Then slip after slip goes up without a break, and all bangles come in the right size. When the customer leaves, Shanthi at the stand calls up, “Take the note off!”, and then the next one gets the rope.',
             'Inga ovvoru customer-um kadaisi varaikum kayira vechupanga. Indha customer mudhalla “Ellame size 2.6 la venum” nu solluranga, Raju andha kayiru la oru note katturanga. Apram onnu pinnadi onna slip mela pogudhu, ella valayal-um correct size la varudhu. Customer pona odane stand la irukura Shanthi “Andha note-a eduthudunga!” nu mela solluranga, apram kayiru adutha aalukku pogudhu.'),
@@ -100,6 +105,7 @@ export const typeGroups = [
             'Inga ovvoru app-um logout varaikum connection-a vechukum. Indha app mudhalla “Madurai branch data mattum venum” nu solludhu, database indha connection-ku adha nyabagam vechukudhu. Apram onnu pinnadi onna kelvi pogudhu, ella badhilum Madurai data thaan. App logout aana odane pool “Andha setting-a clear pannu” nu database kitta solludhu, apram connection adutha app-ku pogudhu.'),
         },
         bad: {
+          sim: { stand: true, solo: true, ropes: [[0], [2], [4]], rate: 0.3, first: [0.95], who: [{ slips: 3, think: 6, first: 2 }], patience: 7 },
           shop: words(
             'Today all customers think for a long time. They look at the bangles, talk with the family, and hold the rope all the while. Three ropes hang still in three hands, and Raju has nearly nothing to do. The others wait, and some give up and leave.',
             'Inaiku ella customer-um romba yosikuranga. Valayal-a paakuranga, veetla irukuravanga kitta pesuranga, kayira mattum vidave illa. Moonu kayirum moonu per kaila summa iruku, Raju-ku kitta thatta velaiye illa. Mathavanga wait pannuranga, sila per kaduppu aagi kelambidranga.'),
@@ -127,6 +133,7 @@ export const typeGroups = [
       {
         id: 'transaction', name: 'Give it back after each order', tech: 'Transaction pooling',
         good: {
+          sim: { stand: true, solo: true, seats: 9, seated: 9, thinks: 12, ropes: [[0], [2], [4]], who: [{ slips: 2 }] },
           shop: words(
             'The customers still think for a long time. But now the rope goes back after each order. One order can be two slips: “Two red ones”, and “Write them on my bill”. Both go up on the same rope, and then it is free. While one customer thinks, the rope works for another. Nobody waits long, and nobody leaves.',
             'Customers innum romba neram yosikuranga. Aana ippo ovvoru order mudinja odane kayira thirumba kudukanum. Oru order la rendu slip irukalam: “Sivappu rendu”, apram “Adha en bill la ezhudhunga”. Rendum ore kayiru la mela pogudhu, apram kayiru free. Oruthar yosikum bodhu, kayiru innorutharukaaga vela seiyudhu. Yaarum romba neram wait pannala, yaarum valayal illama pogala.'),
@@ -135,6 +142,7 @@ export const typeGroups = [
             'App ellam innum kelvi-ku naduvula romba neram edukudhu. Aana ippo ovvoru transaction mudinja odane connection thirumba poidum. Transaction na serndhe nadaka vendiya maatrangal, “stock la rendu kammi pannu”, “adha bill la ezhudhu” maari. Rendum ore connection la pogudhu, apram adhu free. Oru app vera vela seiyum bodhu, connection innoru app-ku vela seiyudhu. Endha request-um fail aagala.'),
         },
         bad: {
+          sim: { stand: true, solo: true, seats: 8, seated: 8, thinks: 9, keepsNote: true, ropes: [[0], [2], [4]], who: [{ slips: 2 }, { slips: 2, wish: '2.6' }, { slips: 2 }, { slips: 2 }, { slips: 2 }, { slips: 2, wish: '2.6' }, { slips: 2 }, { slips: 2 }], loop: 44 },
           shop: words(
             'Some customers call up, “Everything in size 2.6, please”, and Raju ties a note to that rope. But after the order the rope goes back, with the note still on it. Now others get size 2.6 and never asked for it. And the next order of the first customer goes up on another rope, without a note. Again and again bangles come in the wrong size.',
             'Sila customers “Ellame size 2.6 la venum” nu solluranga, Raju andha kayiru la oru note katturanga. Aana order mudinja odane kayiru thirumba poidudhu, note adhulaye iruku. Ippo kekadhavangaluku kooda size 2.6 varudhu. Mudhal customer oda adutha order vera kayiru la pogudhu, adhula note illa. Thirumba thirumba thappana size la valayal varudhu.'),
@@ -162,6 +170,7 @@ export const typeGroups = [
       {
         id: 'statement', name: 'Give it back after each slip', tech: 'Statement pooling',
         good: {
+          sim: { stand: true, solo: true, ropes: [[0], [2], [4]], keep: 7, crowd: 7, who: [{ price: true }] },
           shop: words(
             'Today everybody has only one short question: “What does this one cost?” One slip goes up, one answer comes down, and the rope is free at once. Nobody can hold a rope for longer than one slip. So a long row of people gets its answers with only three ropes, and nobody leaves.',
             'Inaiku ellarukum ore oru chinna kelvi thaan: “Idhu evlo vilai?” Oru slip mela pogudhu, oru badhil keezha varudhu, kayiru udane free. Oru slip-a thaandi yaarum kayira vechuka mudiyadhu. So moonu kayiru la oru periya kootathuke badhil kidaikudhu, yaarum badhil illama pogala.'),
@@ -170,6 +179,7 @@ export const typeGroups = [
             'Inaiku ella request-kum ore oru chinna kelvi thaan: “Idhu evlo vilai?” Oru kelvi pogudhu, oru badhil varudhu, connection udane free. Oru kelviya thaandi yaarum connection-a vechuka mudiyadhu. So moonu connection la romba neraya request-ku badhil kidaikudhu, edhuvum fail aagala.'),
         },
         bad: {
+          sim: { stand: true, solo: true, ropes: [[0], [2], [4]], rate: 0.9, first: [0.8], who: [{ price: true }, { two: true }] },
           shop: words(
             'Today many orders are two slips that belong together: “Two red ones”, and “Write them on my bill”. But here the rope goes back after each slip, and a stranger’s slip could come in between. So Shanthi at the stand does not take such orders at all. These customers leave with nothing. Only the small questions get through.',
             'Inaiku neraya order la serndhe poga vendiya rendu slip: “Sivappu rendu”, apram “Adha en bill la ezhudhunga”. Aana inga ovvoru slip-kum apram kayira thirumba kudukanum, naduvula vera yaarodavadhu slip vandhudalam. So stand la irukura Shanthi andha maari order-a eduthukave maatanga. Avanga verum kaiyoda poranga. Chinna kelvi mattum thaan pogudhu.'),
@@ -202,6 +212,7 @@ export const typeGroups = [
       {
         id: 'fixed', name: 'Always the same number', tech: 'Fixed-size pool',
         good: {
+          sim: { ropes: [[0], [2], [4]], groups: [{ at: 6, n: 7, over: 1.2 }], every: 17, van: 'bus', show: 'fixed' },
           shop: words(
             'Three ropes hang there from morning to evening. For a while nobody comes, and then suddenly many people come together. All three ropes are ready, so nobody waits until a new one is tied. And there are never more than three baskets for Raju.',
             'Kaalaila irundhu saayangalam varaikum moonu kayiru thonguthu. Konja neram yaarum varala, apram dideer-nu neraya per onna varanga. Moonu kayirum ready-a iruku, so pudhu kayiru katta yaarum wait panna vendam. Raju-kum eppavum moonu koodai-ku mela varadhu.'),
@@ -210,6 +221,7 @@ export const typeGroups = [
             'Aarambathula irundhu kadaisi varaikum moonu connection open. Konja neram edhuvum varala, apram dideer-nu neraya request onna varudhu. Moonum ready-a iruku, so pudhusu open aaga endha request-um wait panna vendam. Database-kum ore nerathula moonu kelvi-ku mela pogaadhu.'),
         },
         bad: {
+          sim: { ropes: [[2]], rate: 1.1, first: [0.9], patience: 8, show: 'fixed' },
           shop: words(
             'On quiet days one rope was enough. So Kavitha keeps exactly one. But today many customers come. Upstairs five hooks are empty, and Raju has a hand free. Still the number stays one. The line grows, and some people give up and leave.',
             'Kootam illadha naal la oru kayiru podhum-a irundhuchu. So Kavitha sariya onnu mattum vechurukanga. Aana inaiku neraya customers varanga. Mela anju hook kaali, Raju oda oru kaiyum free. Aanalum andha onnu thaan. Line perusa aagudhu, sila per kaduppu aagi kelambidranga.'),
@@ -237,6 +249,7 @@ export const typeGroups = [
       {
         id: 'grow', name: 'More when needed', tech: 'Dynamic pool (minimum and maximum)',
         good: {
+          sim: { ropes: [[2]], grow: [1, 3, 4], rate: [[0, 0.2], [6, 0.3], [26, 1.15], [36, 1.15], [44, 0.15], [64, 0.2]], every: 64, show: 'grow' },
           shop: words(
             'In the quiet morning only one rope hangs there. Slowly more people come. When somebody has to wait, Raju lets down a second rope, and then a third, but never more than three. In the evening it is quiet again, and Raju pulls two ropes up. Their hooks are free for others.',
             'Kaalaila kootam illa, oru kayiru mattum thonguthu. Mella mella innum per varanga. Yaaravadhu wait panna vendi vandha, Raju rendavadhu kayira viduranga, apram moonavadhu, adhuku mela kedaiyadhu. Saayangalam thirumba kootam kammi, Raju rendu kayira mela izhuthuduranga. Andha hook ippo vera yaarukavadhu use aagum.'),
@@ -245,6 +258,7 @@ export const typeGroups = [
             'Kaalaila request kammi, oru connection mattum open. Mella mella innum request varudhu. Edhavadhu wait panna vendi vandha, pool rendavadhu connection open pannudhu, apram moonavadhu, adhuku mela kedaiyadhu. Saayangalam thirumba request kammi, pool rendu connection-a close pannidudhu. Andha edam ippo vera yaarukavadhu use aagum.'),
         },
         bad: {
+          sim: { ropes: [[2]], grow: [1, 3, 4], groups: [{ at: 4, n: 7, over: 1.2 }], every: 27, happens: [[10.4, 'horn']], van: 'bus', show: 'grow' },
           shop: words(
             'It is quiet, and only one rope hangs there. Then a bus stops, and all its passengers want bangles at the same moment. More ropes come, but each one must first be tied. The bus does not wait that long, so some people leave with nothing. Later it is quiet, the ropes go up again, and with the next bus it is the same.',
             'Kootam illa, oru kayiru mattum thonguthu. Apo oru bus nikkudhu, adhula vandha ellarukum ore nerathula valayal venum. Innum kayiru varudhu, aana ovvonnaiyum mudhalla kattanum. Bus avlo neram nikkadhu, so sila per verum kaiyoda poranga. Apram kootam illa, kayiru thirumba mela poidudhu, adutha bus vandha marubadi idhe kadhai.'),

@@ -5,6 +5,7 @@
 export const steps = [
   {
     title: 'A new rope every time',
+    sim: { fresh: true, hooks: [2], single: true, show: 'bars', list: true },
     shop: {
       en: 'Kavitha sells bangles. Her stock is on the third floor, with Raju. For each customer a helper rings a bell. Raju asks, “Who is it?”, looks for the name in his list, ties a rope and lets it down. Only now a slip goes up in the basket, and the bangles come down. Then Raju pulls the rope up again. The rope takes much longer than the bangles!',
       ta: 'Kavitha valayal vikkuranga. Stock ellam moonavadhu maadi la, Raju kitta iruku. Ovvoru customer-kum helper oru bell adikuranga. Raju “Yaaru?” nu kettu, avanga list la pera paathu, oru kayira katti keezha viduranga. Apram thaan slip koodai la mela pogudhu, valayal keezha varudhu. Udane Raju kayira thirumba mela izhuthuduranga. Valayal-a vida kayiruku thaan romba neram aagudhu!',
@@ -16,6 +17,7 @@ export const steps = [
   },
   {
     title: 'All six hooks are taken',
+    sim: { fresh: true, rate: 1.2, first: [0.9] },
     shop: {
       en: 'It is wedding season, and many customers come. Each one still gets a new rope. But Raju has only six hooks for ropes. When all six are taken, he calls down, “No hook is free!” So some customers are sent away with nothing, although there are enough bangles upstairs.',
       ta: 'Kalyana season, neraya customers varanga. Innum ovvoruthar-kum oru pudhu kayiru thaan. Aana Raju kitta kayiru katta aaru hook mattum thaan iruku. Aarum busy na, “Hook kaali illa!” nu mela irundhu solliduranga. So mela thevaiyana valayal irundhum, sila per verum kaiyoda poranga.',
@@ -27,6 +29,7 @@ export const steps = [
   },
   {
     title: 'Three ropes stay all day',
+    sim: { ropes: [[0], [2], [4]], down: true, rate: 1.2, from: 1.4, first: [0.6], show: 'count' },
     shop: {
       en: 'Kavitha has an idea. In the morning Raju lets down three ropes, and they stay all day. A helper takes a free rope, sends the slip up, gets the bangles, and gives the rope back. The next helper uses the same rope. Nobody rings the bell again, and nobody is sent away. The crowd is as big as before, but now three hooks are enough.',
       ta: 'Kavitha-ku oru idea. Kaalaila Raju moonu kayira keezha viduranga, adhu naal muzhukka angaye thonguthu. Helper kaaliya irukura oru kayira eduthu, slip-a mela anuppi, valayal vaangitu, kayira thirumba kudukuranga. Adutha helper adhe kayira use pannuranga. Yaarum marubadi bell adika vendam, yaaraiyum verum kaiyoda anuppala. Kootam munna irundha alavu thaan, aana ippo moonu hook podhum.',
@@ -38,6 +41,7 @@ export const steps = [
   },
   {
     title: 'All three are busy',
+    sim: { ropes: [[0], [2], [4]], rate: 0.3, groups: [{ at: 4.5, n: 8, over: 1.3 }], every: 18, van: 'van' },
     shop: {
       en: 'Suddenly a van full of wedding guests stops here. All three ropes are busy. But nobody is sent away. The others wait in a line, and Kavitha gives each rope that comes back to the next one. Every rope is busy for only a moment, so the line is soon gone.',
       ta: 'Dideer-nu oru van niraya kalyana kootam vandhu irangudhu. Moonu kayirum busy. Aana yaaraiyum thirupi anuppala. Mathavanga line la wait pannuranga, thirumba vara ovvoru kayiraiyum Kavitha adutha aalukku kudukuranga. Ovvoru kayirum konja neram thaan busy, so line seekirama kaali aagidudhu.',
@@ -49,6 +53,7 @@ export const steps = [
   },
   {
     title: 'More ropes, but only two hands',
+    sim: { ropes: [[0], [2], [4]], rate: 1.05, crowd: 7, happens: [[3.6, 'size', 6], [21, 'size', 3]], loop: 41, show: 'trip' },
     shop: {
       en: 'Are more ropes faster? Kavitha tries six, and now six baskets want Raju at the same time. But Raju has only two hands. He runs from rope to rope, and loses time with running. Each basket takes longer than before, and the line grows. So Kavitha goes back to three ropes, and the line gets shorter.',
       ta: 'Kayiru adhigama irundha vegama nadakuma? Kavitha aaru kayiru vechu paakuranga. Ippo ore nerathula aaru koodai Raju-va koopidudhu. Aana Raju-ku rendu kai thaan. Oru kayiru la irundhu innonnuku odi odi, avanga neram veenaagudhu. Ovvoru koodaikum munna vida adhiga neram aagudhu, line perusa aagudhu. So Kavitha thirumba moonu kayiruke maaruranga, line kuraiyudhu.',
@@ -60,6 +65,7 @@ export const steps = [
   },
   {
     title: 'A rope that nobody gives back',
+    sim: { ropes: [[0], [2], [4]], rate: 0.75, first: [0.9], who: [{}, { bad: true }, {}, { bad: true }, { bad: true }, {}, {}, {}, {}, {}, {}, {}, {}, {}, { bad: true }, {}, {}, { bad: true }, {}, {}], patience: 6, happens: [[20, 'rule'], [20.6, 'untie', 0], [21.3, 'untie', 2], [22, 'untie', 4]], loop: 44, show: 'rule' },
     shop: {
       en: 'Sometimes Raju cannot read a slip, and the basket comes back empty. The helper runs off with the customer to write a new one, and forgets the rope. It stays tied to a pole. Soon no rope is left. Now everybody waits, and after some time people give up and leave. So Kavitha makes a rule: whatever happens, first give the rope back.',
       ta: 'Sila neram Raju-ku slip la irukuradha padika mudiyala, koodai kaaliya varudhu. Helper pudhu slip ezhudha customer-oda oduranga, kayira marandhuduranga. Adhu oru thoon la kattinapadiye iruku. Konja nerathula oru kayiru kooda micham illa. Ippo ellarum wait pannuranga, konja neram kazhichu kaduppu aagi kelambidranga. So Kavitha oru rule podranga: enna nadandhaalum, mudhalla kayira thirumba kudu.',
@@ -71,6 +77,7 @@ export const steps = [
   },
   {
     title: 'It only looks fine',
+    sim: { ropes: [[0], [2], [4]], come: [4.6, 5.6, 6.6, 13, 14, 15, 23.6, 24.6, 25.6, 32.5, 33.5], happens: [[1, 'loosen', 0], [1.8, 'loosen', 2], [2.6, 'loosen', 4], [18.6, 'test'], [20, 'loosen', 0], [20.8, 'loosen', 2], [21.6, 'loosen', 4]], loop: 38, show: 'clock' },
     shop: {
       en: 'The shop was quiet for a long time. Raju takes ropes that nobody uses off the hooks, and tells nobody. From below they look as before. A helper puts a slip in and pulls, and the whole rope falls down! Some customers leave with nothing. So now each helper pulls once before using a rope. If it is loose, Raju ties a new one, and the customer only waits a little longer.',
       ta: 'Kadai la romba neram yaarum illa. Yaarum use pannadha kayira Raju hook la irundhu kazhattiduranga, yaar kittayum sollala. Keezha irundhu paatha munna maariye iruku. Helper slip potu izhukuranga, muzhu kayirum keezha vizhundhududhu! Sila customers verum kaiyoda poranga. So ippo kayira use pannuradhuku munnadi, helper oru thadava izhuthu paapanga. Kazhandu irundha Raju pudhusu katti viduranga, customer konjam kooda wait panna podhum.',
@@ -82,6 +89,7 @@ export const steps = [
   },
   {
     title: 'Three shops, still six hooks',
+    sim: { shops: 3, ropes: [[0, 0, 0], [1, 0, 1], [2, 0, 2], [3, 1, 0], [4, 1, 1], [5, 1, 2]], rates: [0.3, 0.3, 0.3], first: [0.9, 0.57, 0.24], patience: 1.5, happens: [[17, 'recount']], loop: 46 },
     shop: {
       en: 'Kavitha opens two more shops in the same house. Each shop wants its own three ropes. The first two shops get them, and now all six hooks are taken. The third shop gets no rope, and its customers leave with nothing. So Kavitha counts for all shops together, and gives two ropes to each. Today only a few people come to each shop, so two ropes are enough there. And rarely more than three of the six baskets move at the same time, so Raju can do it with his two hands.',
       ta: 'Kavitha adhe building la innum rendu kadai thorakuranga. Ovvoru kadai-kum thani thaniya moonu kayiru venum. Mudhal rendu kadai-ku kidaikudhu, ippo aaru hook-um full. Moonavadhu kadai-ku kayire illa, anga vandhavanga verum kaiyoda poranga. So Kavitha ella kadai-aiyum serthu kanakku pottu, ovvonnukum rendu kayiru kudukuranga. Inaiku ovvoru kadai-kum konjam per thaan varanga, so anga rendu kayiru podhum. Aaru koodai la moonuku mela ore nerathula poradhu romba kammi, so Raju rendu kai vechu samaalikuranga.',
@@ -93,6 +101,7 @@ export const steps = [
   },
   {
     title: 'You use this every day',
+    sim: { shops: 3, ropes: [[0, 0, 0], [1, 0, 1], [2, 1, 0], [3, 1, 1], [4, 2, 0], [5, 2, 1]], hands: 4, keep: 4, crowd: [4, 4, 4] },
     shop: {
       en: 'It is the evening before Pongal, and all three shops are full. For today Raju has called his brother, so now there are four hands upstairs. One helper gives a rope back, and the next one takes it. People come and go the whole evening, and nobody leaves without bangles. But the ropes are still the same six from the morning.',
       ta: 'Naalaiku Pongal, moonu kadai-um full. Inaiku mattum Raju avanga thambiya koopitu irukanga, so mela ippo naalu kai. Oru helper kayira kudukuranga, adutha helper adha vaangikuranga. Saayangalam muzhukka per vandhutte irukanga, yaarum valayal illama pogala. Aana kaalaila katina adhe aaru kayiru thaan.',
@@ -106,6 +115,7 @@ export const steps = [
 
 export const tryIt = {
   title: 'Now it is your turn',
+  sim: { trying: true, fresh: true, size: 3, rate: 0.4, family: 4, first: [2.4], patience: 8, show: 'try' },
   shop: {
     en: 'This time the bangle shop is yours. First every customer gets a new rope. Bring a big crowd, and see who is sent away. Then let the ropes stay, and change how many there are. What happens with one rope, and what happens with six? At the end let a helper forget a rope, and tap it to bring it back.',
     ta: 'Indha thadava valayal kadai unnodadhu. Mudhalla ovvoru customer-kum pudhu kayiru. Periya kootatha vara vidu, yaar verum kaiyoda poranga nu paaru. Apram kayira angaye thonga vidu, ethana kayiru nu maathi paaru. Oru kayiru na enna aagudhu, aaru na enna aagudhu? Kadaisila oru helper kayira marakka vidu, adha tap panni thirumba kondu vaa.',
@@ -114,6 +124,62 @@ export const tryIt = {
     en: 'This time the app is yours. First every request opens a new connection. Send many requests, and see which ones fail. Then turn the pool on, and change its size. What happens with one connection, and what happens with six? At the end let the code forget a connection, and tap it to bring it back.',
     ta: 'Indha thadava app unnodadhu. Mudhalla ovvoru request-um pudhu connection open pannum. Neraya request anuppu, edhu ellam fail aagudhu nu paaru. Apram pool-a on pannu, adhoda size-a maathi paaru. Oru connection na enna aagudhu, aaru na enna aagudhu? Kadaisila code oru connection-a marakka vidu, adha tap panni thirumba kondu vaa.',
   },
+}
+
+// Words around the picture: the live numbers, and the controls of "Try it yourself".
+export const labels = {
+  served: { shop: 'Served', computer: 'Answered' },
+  waiting: { shop: 'In line', computer: 'Waiting' },
+  lost: { shop: 'Left with nothing', computer: 'Failed' },
+  tied: { shop: 'Ropes tied', computer: 'Opened' },
+  ropes: { shop: 'Ropes', computer: 'Connections' },
+  each: { shop: 'Ropes in each shop', computer: 'In each pool' },
+  forgotten: { shop: 'Forgotten ropes', computer: 'Lost connections' },
+  thinking: { shop: 'Thinking', computer: 'Doing other work' },
+  right: { shop: 'Right size', computer: 'Right data' },
+  wrong: { shop: 'Wrong size', computer: 'Wrong data' },
+  pool: { shop: 'The ropes stay', computer: 'Connection pool' },
+  size: { shop: 'Ropes', computer: 'Pool size' },
+  crowd: { shop: 'People in 10 seconds', computer: 'Requests in 10 seconds' },
+  forget: { shop: 'Let a helper forget a rope', computer: 'Let the code forget a connection' },
+}
+
+const say = (shop, computer, ok = false) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
+// The live messages of "Try it yourself".
+export const moods = {
+  new: say(
+    ['Every customer gets a new rope. Tying it takes longer than the bangles. How many people at once can that serve?', 'Ovvoru customer-kum pudhu kayiru. Adha katta valayal-a vida adhiga neram aagudhu. Ippadi ore nerathula ethana per-a samaalika mudiyum?'],
+    ['Every request opens a new connection. Opening it takes longer than the question. How many requests at once can that serve?', 'Ovvoru request-um pudhu connection open pannudhu. Kelviya vida adha open panna adhiga neram aagudhu. Ippadi ore nerathula ethana request-a samaalika mudiyum?'], true),
+  nobody: say(
+    ['Nobody comes now, so no rope is needed. Let some people come.', 'Ippo yaarum varala, so kayiru thevai illa. Konjam per-a vara vidu.'],
+    ['No request comes now, so no connection is needed. Send some requests.', 'Ippo endha request-um varala, so connection thevai illa. Konjam request anuppu.'], true),
+  full: say(
+    ['New ropes take too long for this crowd. When all six hooks are taken, the next customer is sent away. Let the ropes stay.', 'Indha kootathuku pudhu kayiru katta romba neram aagudhu. Aaru hook-um full aana, adutha customer verum kaiyoda poranga. Kayira angaye thonga vidu.'],
+    ['New connections take too long for so many requests. When all six are open, the next request fails. Turn the pool on.', 'Ivlo request-ku pudhu connection open panna romba neram aagudhu. Aarum open-a irundha, adutha request fail aagum. Pool-a on pannu.']),
+  ready: say(
+    ['Nobody comes now, but the ropes hang ready for the next customer.', 'Ippo yaarum varala, aana adutha customer-kaaga kayiru ready-a thonguthu.'],
+    ['No request comes now, but the open connections are ready for the next one.', 'Ippo endha request-um varala, aana adutha request-kaaga open connection ready-a iruku.'], true),
+  good: say(
+    ['All good. A rope that comes back goes to the next customer, and nobody waits long.', 'Ellam super. Thirumba vara kayiru adutha customer-ku pogudhu, yaarum romba neram wait pannala.'],
+    ['All good. A connection that comes back goes to the next request, and none waits long.', 'Ellam super. Thirumba vara connection adutha request-ku pogudhu, edhuvum romba neram wait pannala.'], true),
+  few: say(
+    ['Too few ropes when many people come together. The last ones wait long, although Raju could do more. Add one more rope.', 'Neraya per onna vandha indha kayiru pathala. Raju innum adhigama seiya mudiyum, aanalum kadaisila nikkuravanga romba neram wait pannuranga. Innoru kayiru sethuko.'],
+    ['Too few connections when many requests come together. The last ones wait long, although the database could do more. Make the pool one bigger.', 'Neraya request onna vandha indha connection pathala. Database innum adhigama seiya mudiyum, aanalum kadaisi request romba neram wait pannudhu. Pool-a onnu perusu pannu.']),
+  many: say(
+    ['Too many ropes for two hands. When many baskets hang there at once, Raju runs from rope to rope, and each one takes longer. Three or four ropes are better.', 'Rendu kaiku kayiru romba adhigam. Neraya koodai onna thonguna, Raju kayiru kayira oduvanga, ovvonnukum adhiga neram aagum. Moonu illana naalu kayiru thaan nalladhu.'],
+    ['Too many connections for two cores. When many questions are there at once, they jump from one to the next, and each answer takes longer. Three or four are better.', 'Rendu core-ku connection romba adhigam. Neraya kelvi onna vandha, core onnula irundhu innonnuku thaavum, ovvoru badhilukum adhiga neram aagum. Moonu illana naalu thaan nalladhu.']),
+  crowd: say(
+    ['This crowd is too big for two hands. More ropes would only make Raju run. Let fewer people come.', 'Rendu kaiku indha kootam romba adhigam. Innum kayiru vecha Raju oditte thaan irupanga. Kammi per-a vara vidu.'],
+    ['These are too many requests for two cores. A bigger pool would only make the cores jump. Send fewer requests.', 'Rendu core-ku indha request romba adhigam. Pool-a perusu panna core thaaviitte thaan irukum. Request-a kammi pannu.']),
+  clearing: say(
+    ['The ropes are enough for the people who come now. Only the line from before must still be served.', 'Ippo varavangaluku indha kayiru podhum. Munnadi serndha line-a mattum innum samaalikanum.'],
+    ['The connections are enough for the requests that come now. Only the ones from before must still be answered.', 'Ippo vara request-ku indha connection podhum. Munnadi serndhadhuku mattum innum badhil sollanum.']),
+  forgot: say(
+    ['One helper did not give the rope back. It is tied to the pole and helps nobody. Tap the pole to bring it back.', 'Oru helper kayira thirumba kudukala. Adhu thoon la kattinapadiye iruku, yaarukum use illa. Thoon-a tap panni kayira thirumba kondu vaa.'],
+    ['The code did not give a connection back. This is a leak, and nobody can use that connection. Tap it to bring it back.', 'Code oru connection-a thirumba kudukala. Idhu thaan leak, andha connection-a yaarum use panna mudiyadhu. Adha tap panni thirumba kondu vaa.']),
+  allForgot: say(
+    ['No rope is left, because all of them are tied to a pole. Nobody gets bangles. Tap the pole to bring a rope back.', 'Oru kayiru kooda micham illa, ellame thoon la katti iruku. Yaarukum valayal kidaikala. Thoon-a tap panni kayira thirumba kondu vaa.'],
+    ['No connection is left, because the code lost all of them. No request gets an answer. Tap one to bring it back.', 'Oru connection kooda micham illa, ellathaiyum code tholachuduchu. Endha request-kum badhil illa. Onna tap panni thirumba kondu vaa.']),
 }
 
 export const recap = {

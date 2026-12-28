@@ -13,7 +13,7 @@ export const levels = [
   {
     name: 'Store data well',
     about: 'Save data safely and find it quickly.',
-    topics: [{ name: 'SQL and NoSQL', path: 'sql-nosql' }, { name: 'Index', path: 'index' }, 'Text search', { name: 'Transactions (ACID)', path: 'transactions' }, { name: 'Replication', path: 'replication' }, { name: 'Sharding', path: 'sharding' }, 'Unique IDs', { name: 'Consistent hashing', path: 'consistent-hashing' }, { name: 'File and object storage', path: 'object-storage' }, 'Connection pool', 'Daily work and big reports'],
+    topics: [{ name: 'SQL and NoSQL', path: 'sql-nosql' }, { name: 'Index', path: 'index' }, 'Text search', { name: 'Transactions (ACID)', path: 'transactions' }, { name: 'Replication', path: 'replication' }, { name: 'Sharding', path: 'sharding' }, 'Unique IDs', { name: 'Consistent hashing', path: 'consistent-hashing' }, { name: 'File and object storage', path: 'object-storage' }, { name: 'Connection pool', path: 'connection-pool' }, 'Daily work and big reports'],
   },
   {
     name: 'Make systems talk',

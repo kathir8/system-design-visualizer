@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bangle-shop
+spec:
+  # 3 servers with 10 connections each: 30 of the 100 that PostgreSQL usually allows.
+  replicas: 3
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: bangle-shop
+  template:
+    metadata:
+      labels:
+        app: bangle-shop
+    spec:
+      containers:
+        - name: web
+          image: bangle-shop:1.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_POOL_SIZE
+              value: "10"

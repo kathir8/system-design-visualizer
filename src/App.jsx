@@ -27,6 +27,7 @@ import { Transactions } from './topics/transactions/Transactions.jsx'
 import { Replication } from './topics/replication/Replication.jsx'
 import { Sharding } from './topics/sharding/Sharding.jsx'
 import { ObjectStorage } from './topics/object-storage/ObjectStorage.jsx'
+import { ConnectionPool } from './topics/connection-pool/ConnectionPool.jsx'
 import { ConsistentHashing } from './topics/consistent-hashing/ConsistentHashing.jsx'
 import { LoadBalancer } from './topics/load-balancer/LoadBalancer.jsx'
 
@@ -57,6 +58,7 @@ const pages = {
   'replication': Replication,
   'sharding': Sharding,
   'object-storage': ObjectStorage,
+  'connection-pool': ConnectionPool,
   'consistent-hashing': ConsistentHashing,
   'load-balancer': LoadBalancer,
 }
