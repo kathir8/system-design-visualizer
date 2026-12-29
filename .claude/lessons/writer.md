@@ -1,6 +1,6 @@
 # Lessons for the Writer and the Story checker
 
-Mistakes that were really made. The main chat adds one short line when a mistake could happen again. At most 25 lines.
+Mistakes that were really made. The main chat adds one short line when a mistake could happen again. Keep it short: join lines that say the same.
 
 - For "is called" write "Idhuku peru cache", never "Idhuku per cache". "per" means people, as in "rendu per".
 - "Between two servers" is not "server-kulla". That means inside a server. Write "rendu server pesikum bodhu".
@@ -40,3 +40,7 @@ Mistakes that were really made. The main chat adds one short line when a mistake
 - A live message must not say what will happen next, and a green one may start only when nothing from before can still go wrong.
 - Be careful with "all", "always", "never" and "can". Say who does what, and name the exact switch.
 - Both languages have the same numbers and the same conditions.
+- "In real life" in Shop view is never the place or the people of the story. One story used its own match in all 12 examples.
+- A whistle, bell or bus that comes at a fixed time in the first steps also comes in the later ones, or the words say why not.
+- For a number say "number", not "en" or "engal" ("engal" also means "our"). A friend does not say "muyarchi", "gavanatha eerkkuranga" or "vizhavum" either.
+- Do not hang "-ku" on a whole Tamil verb ("kettadhu-kku"). Write a new short sentence.
