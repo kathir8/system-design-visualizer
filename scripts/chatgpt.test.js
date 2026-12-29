@@ -79,3 +79,32 @@ test('when Claude takes over, ChatGPT is told, and its late answer does not coun
 test('Claude never takes over while ChatGPT works or after a real result', () => {
   for (const state of ['WAITING', 'STARTED', 'PASS', 'PROBLEMS', 'CANCELLED']) assert.equal(REASONS[state], undefined)
 })
+
+// The real form of 28 December 2026.
+const progress = (sha, status, any = null, m = 1) => says(`<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review: { commit_sha: sha, has_any_findings: any, status }, security_review: { commit_sha: null, status: null } })} -->\nCodex Review Summary`, m)
+const story = (round, sha = commit, m = 0) => ({ login: 'kathir8', at: at(m), body: question('story', 'saga', round, sha) })
+const finding = (path, sha = commit, login = 'chatgpt-codex-connector[bot]') => ({ login, commit: sha, path, line: 7, body: 'This number is wrong.' })
+const state = (comments, findings = [], m = 5) => answers(comments, now(m), findings)[0].state
+
+test('a story is asked as a review, because GitHub refuses other tasks', () => {
+  assert.match(story(1).body, /^@codex review /)
+  assert.match(story(1).body, /\.chatgpt\/story-checker\.md/)
+  assert.match(story(2).body, /round 2: the old problems/)
+})
+
+test('a review of a story is read by its commit, and only its own files count', () => {
+  assert.equal(state([story(1), progress(commit, 'running')]), 'STARTED')
+  assert.equal(state([story(1), progress(commit, 'completed', true)], [finding('stories/saga.md')]), 'PROBLEMS')
+  assert.equal(state([story(2), progress(commit, 'completed', true)], [finding('src/topics/saga/types.js')]), 'PROBLEMS')
+  assert.equal(state([story(2), progress(commit, 'completed', false)]), 'PASS')
+  assert.equal(state([story(2), progress(commit, 'completed', true)], [finding('src/topics/saga-2/types.js')]), 'PASS')
+  assert.equal(state([story(2), progress('1111111', 'completed', false)]), 'WAITING') // the review of an older round
+})
+
+test('a review never becomes a PASS by mistake', () => {
+  assert.equal(state([story(1), progress(commit, 'completed', false)]), 'UNCLEAR')
+  assert.equal(state([story(2), { ...progress(commit, 'completed', false), login: 'stranger' }]), 'WAITING')
+  assert.equal(state([story(2), progress(commit, 'running')], [], 90), 'NO ANSWER')
+  assert.equal(state([story(2), says('You have reached your Codex usage limits for code reviews.')], [], 11), 'LIMIT')
+  assert.equal(state([story(2), says('<!-- codex-review-state:v1 {broken} -->', 1)]), 'WAITING')
+})
