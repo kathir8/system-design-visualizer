@@ -1,10 +1,10 @@
 # Review of proxy
 
-Version: d21bce07df
+Version: 52a12897b5
 
-Checked again after the fixes B3, B4, L33 and L34, in the running page at 320x640, 360x740, 740x360, 768x1024 and 1366x768, in both views and both languages. All 28 pictures were opened again.
+Second round after the fixes B3, B4, L33 and L34, in the running page at 320x640, 360x740, 740x360, 768x1024 and 1366x768, in both views and both languages.
 
-Still open: the place of Pause and Restart beside the heading on phones (B3) was being changed during this check. It is not judged here and must be looked at again.
+Pause and Restart on phones (B3) are good now. They stand in the bar between Back and Next, 50 to 52 px wide and 52 px high, and cover nothing. In all 9 steps the picture and the whole heading are above the bar: at 320 the heading ends at 566 and the bar starts at 572, at 360 it is 646 and 668. At 740x360 they stand above the picture, beside the view switch.
 
 | What | Result | What I saw |
 |---|---|---|
@@ -33,9 +33,9 @@ Still open: the place of Pause and Restart beside the heading on phones (B3) was
 | copies bad | OK | "No copy" shows at an order, all photos are different, and every order goes to the photo room. |
 | lock good | OK | Old lock, new lock at the desk, and the three rooms work on. |
 | lock bad | OK | The thief lights up when an open slip goes past him. On the road all boxes are closed. |
-| try it | WRONG | Real clicks on both proxies worked 288 of 288 times, also with the keyboard, and no message was cut or flickered in 2500 runs of four actions. But when the rooms are swapped, "deskEmpty" offers to turn the reverse proxy off, and then most requests still fail. And "wrongDoors" does not name the exact switch in Shop view. |
+| try it | WRONG | The two messages are right now: "deskEmpty" offers only the tap, and "wrongDoors" names the exact switches. Neither is cut at 320, 360 or 1366. But on a phone, a tap on Selvi or on the reverse proxy leaves a black frame of the browser in the picture until the learner taps something else. Its left line runs through the words of "Selvi's list" and "Settings". It was there before these fixes, and the first round missed it. |
 | story | OK | One story from the hostel to the print shop. The problem comes before the solution, and no step contradicts another. |
-| english | WRONG | Easy words and short sentences. Only the two live messages under "try it" need a change. |
-| tanglish | WRONG | It sounds like a friend and says the same as the English. Only the same two live messages need a change. |
+| english | OK | Easy words and short sentences, also in the two new messages. The names of the switches are the same as on the page. |
+| tanglish | OK | It sounds like a friend and says the same as the English, also in the two new messages. |
 | facts | OK | Proxy kinds, HTTPS through a tunnel, X-Forwarded-For, TLS termination and caching are right. |
 | code | OK | The Node.js sample ran as a copy on localhost with the JavaScript sample: 200, 404, 405 and 502 as the notes say. C# and Angular were only read. NGINX and Squid were only checked in their documentation. |

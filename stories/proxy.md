@@ -1,4 +1,4 @@
-State: built
+State: review problems
 Round: 2
 
 Fixes of the owner's list (part 1). Final checker, round 1:
@@ -46,3 +46,28 @@ Fixes of the owner's list (part 1). Final checker, round 1:
 - It also read my first review, which still had the step headings as WRONG. Run it again when the shared files are finished.
 
 **Samples not run:** C# and Angular (only read), NGINX and Squid (only checked in the official documentation). Node.js and JavaScript ran on localhost and gave 200, 404, 405 and 502, as the notes say.
+
+## Problems of the Final checker, round 2
+
+(`proxy`, round 2, version 52a12897b5). One problem is left, in "Try it yourself" on phones.
+
+1. **"Try it yourself" on phones: a tap leaves a black frame over the words of the list.**
+   - **What the learner sees:** After a tap on Selvi, or on the reverse proxy, a black frame stays until the learner taps something else. Its left line cuts through "Selvi's list" in Shop view, and through "Pages", "Payments" and "Photos" under "Settings" in Computer view. I measured it with real finger taps at 360x740, and it also shows in the 320x640 pictures. At 1366 the frame appears too, but crosses no words.
+   - **Broken rules:** a line lies on words, and the picture shows something the story never explains.
+   - **Cause:** It is the browser's own focus frame around `g.tap`. That group also holds the name, so the frame is wide. `src/styles.css` only styles `:focus-visible`, which is false after a tap.
+   - **When fixing:** the keyboard still needs its visible frame, and on phones that frame should not cross the list either.
+   - **Not new:** it was there before these fixes, and I missed it in round 1.
+   - **Other topics:** the same browser frame appears after a tap in `load-balancer`, `client-server`, `replication`, `sharding`, `website` and `consistent-hashing`. I did not check if it crosses words there.
+
+**What is good now**
+- **Pause and Restart (B3):**
+  - 320x640 and 360x740: in all 9 steps and both languages, the picture and the whole heading are above the bar. Both buttons are at least 50 x 52 px, work, and cover nothing.
+  - 740x360: they stand above the picture and cover nothing.
+- **`wrongDoors` and `deskEmpty`:** both are right and not cut at 320, 360 and 1366, in both views and languages. The new test follows every advice and passes.
+- **B4, L33 and L34:** still fixed.
+
+**Last line of `npm run check -- proxy`:** `NOT DONE. Fix everything above and run this again.` Only the review row "try it" is not OK. Tests, build, rules, screens and words in the pictures are all OK. The newer commit 40585b2 does not change `src/` or `scripts/`, and the version is the same.
+
+**Samples not run:** C# and Angular were only read, because neither tool is on this computer. NGINX and Squid were only checked in their official documentation. The Node.js and JavaScript samples ran in round 1 and have not changed since.
+
+All rows are in `/home/user/system-design-visualizer/reviews/proxy.md`, the only project file I changed. None of my programs is still running. The browsers that are open now belong to other agents.
