@@ -200,6 +200,20 @@ test('try it: each message is true for the picture', () => {
   const stuck = after((s) => { s.setBy('number'); s.tryMove(1) })
   assert.ok(stuck.mood === 'stuck' && stuck.done === 0 && stuck.lost > 3)
 })
+test('6: after the wipe the desk rests, and only the next call makes it ask again', () => {
+  const quiet = (s) => s.homes.forEach((h) => { if (!h.busy) h.next = Infinity })
+  const sim = run(make(6), 10)
+  assert.ok(sim.desk.notes.has('cakes'))
+  quiet(sim)
+  run(sim, 30, quiet)
+  assert.ok(!sim.desk.notes.has('cakes') && !sim.trips.length)
+  run(sim, 20, (s) => assert.ok(!s.desk.busy && !s.desk.notes.has('cakes')))
+  const asked = new Set()
+  sim.homes[1].next = sim.time
+  run(sim, 12, (s) => { if (s.desk.busy?.phase === 'out') asked.add(s.desk.busy.office); quiet(s) })
+  assert.deepEqual([...asked], [0, 1, 2])
+  assert.equal(sim.desk.notes.get('cakes').no, 24)
+})
 test('try it: any order of changes never gets stuck', () => {
   const sim = new Sim(tryIt.sim)
   const pick = (n) => Math.floor(Math.random() * n)

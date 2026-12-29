@@ -59,11 +59,11 @@ export const steps = [
     sim: { every: 1.4, tray: 3, ttl: 10, wants: usual, changes: { paper: T, first: 7, every: 12, fresh: 2 }, show: 'old' },
     title: 'Every copy has a clock',
     shop: words(
-      'Now every copy on the tray has a small clock. When its time is over, the copy is thrown away, and a helper walks for a new one. After a change, some students still get an old paper, but only for a short time.',
-      'Ippo tray la irukura ovvoru copy-kum oru chinna clock. Neram mudinja, andha copy-a thooki poduvanga, helper pudhusa oru copy-ku nadandhu povanga. Paper maarina apram kooda sila students-ku pazhaya paper kidaikum, aana konja neram mattum thaan.'),
+      'Now every copy on the tray has a small clock. When its time is over, the copy is thrown away. For the next student who wants it, a helper walks to get a new one. After a change, some students still get an old paper, but only for a short time.',
+      'Ippo tray la irukura ovvoru copy-kum oru chinna clock. Neram mudinja, andha copy-a thooki poduvanga. Aduththa student adha ketta, helper nadandhu poi pudhusa kondu varuvanga. Paper maarina apram kooda sila students-ku pazhaya paper kidaikum, aana konja neram mattum thaan.'),
     computer: words(
-      'Now every copy in the cache has a time limit. When its time is over, the copy is deleted, and the server asks the database again. This limit is called TTL, time to live. After a change, some answers are still old, but only for a short time.',
-      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum, server marubadiyum database-a kekum. Indha limit-ku peru TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
+      'Now every copy in the cache has a time limit. When its time is over, the copy is deleted. At the next request for it, the server asks the database again. This limit is called TTL, time to live. After a change, some answers are still old, but only for a short time.',
+      'Ippo cache la irukura ovvoru copy-kum oru time limit. Neram mudinja, copy delete aagum. Aduththa thadava adhuku request vandha, server marubadiyum database-a kekum. Indha limit-ku peru TTL, time to live. Data maarina apram kooda sila badhil pazhasa irukum, aana konja neram mattum thaan.'),
   },
   {
     sim: { every: 1.3, tray: 3, call: true, wants: usual, changes: { paper: T, first: 8, every: 14 }, show: 'old' },
@@ -128,8 +128,8 @@ export const moods = {
     ['There is a newer Timetable in the office, but the tray has the old one. Nothing tells the shop. Give the copies a time limit, or let the office call.', 'Office la pudhu Timetable iruku, aana tray la pazhasu thaan iruku. Kadai-ku yaarum sollala. Copy-ku oru time limit kudu, illana office-a phone panna sollu.'],
     ['There is a newer Timetable in the database, but the cache has the old one. Nothing tells the cache. Set a time to live, or delete the copy after a change.', 'Database la pudhu Timetable iruku, aana cache la pazhasu thaan iruku. Cache-ku yaarum sollala. Oru time to live vei, illana maarina udane copy-a delete pannu.']),
   oldShort: say(
-    ['The Timetable has changed, and the copy on the tray is old. When its time is over, a helper brings the new one.', 'Timetable maaridhu, tray la irukura copy pazhasu. Adhoda neram mudinja, helper pudhusa kondu varuvanga.'],
-    ['The Timetable has changed, and the copy in the cache is old. When its time is over, the server gets the new one.', 'Timetable maaridhu, cache la irukura copy pazhasu. Adhoda neram mudinja, server pudhusa eduthukum.']),
+    ['The Timetable has changed, and the copy on the tray is old. When its time is over, the next student who asks gets the new one.', 'Timetable maaridhu, tray la irukura copy pazhasu. Adhoda neram mudinja, aduththu kekura student-ku pudhusu kidaikum.'],
+    ['The Timetable has changed, and the copy in the cache is old. When its time is over, the next request gets the new one.', 'Timetable maaridhu, cache la irukura copy pazhasu. Adhoda neram mudinja, aduththa request-ku pudhusu kidaikum.']),
   line: say(
     ['Some people have waited long, because a walk to the office takes time. When more papers are found on the tray, the line gets short.', 'Office ku nadandhu poitu vara neram aagum, so sila per romba neram wait pannitaanga. Tray la neraya paper kidaicha, line korayum.'],
     ['Some requests have waited long, because the database takes time. When more answers are found in the cache, the line gets short.', 'Database-ku neram aagum, so sila request romba neram wait pannuchu. Cache la neraya badhil kidaicha, line korayum.']),
@@ -205,6 +205,6 @@ export const quiz = [
     q: 'An LRU cache is full and a new copy comes. Which copy goes?',
     options: ['The one that was not used for the longest time', 'The biggest one', 'The newest one'],
     right: 0,
-    why: words('Step 4 shows it. The papers that are wanted again and again stay on the tray.', 'Step 4 la paathome. Thirumba thirumba kekura paper ellam tray laye irukum.'),
+    why: words('Step 4 shows it. Only the last use counts. A copy that was used often can go too, if nobody has asked for it for a long time.', 'Step 4 la paathome. Kadaisiya eppo use aachu nu mattum thaan kanakku. Munnadi adikkadi use aana copy kooda, romba nerama yaarum kekkala na poidum.'),
   },
 ]

@@ -70,24 +70,24 @@ export const steps = [
     sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 24, board: 'note', every: 1.4 },
     title: 'The desk writes it down',
     shop: {
-      en: 'Asking everyone takes time. So the desk writes the answer in a notebook. The next home that calls gets the number at once. After some time the desk wipes the note and asks again, because a shop can move.',
-      ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichitu marubadiyum kekkuranga, yaen na kadai edam maaralam.',
+      en: 'Asking everyone takes time. So the desk writes the answer in a notebook. The next home that calls gets the number at once. After some time the desk wipes the note, because a shop can move. At the next call it asks again.',
+      ta: 'Ellar kittayum kekka neram aagudhu. So desk la badhil-a oru notebook la ezhudhi vechukuranga. Adutha call vandha, udane number solluranga. Konja neram kazhichu adha azhichiduvanga, yaen na kadai edam maaralam. Adutha call vandha, marubadiyum kekkuranga.',
     },
     computer: {
-      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. Then DNS asks again.',
-      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram DNS marubadiyum kekkum.',
+      en: 'DNS keeps the answer for some time. This is called a cache. The next phone gets the number at once. How long it is kept is called the TTL, which means time to live. After that, DNS must ask again for the next phone.',
+      ta: 'DNS andha badhil-a konja neram vechukum. Adhu peru cache. Adutha phone-ku udane number kidaikum. Evlo neram vechukanum nu solradhu TTL, adhavadhu time to live. Adhu mudinja apram, adutha phone-kaaga DNS marubadiyum kekkum.',
     },
   },
   {
     sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 22, noted: true, board: 'note', every: 1.6, events: [{ at: 7.5, move: ['cakes', 1] }], loop: 45 },
     title: 'The shop moves',
     shop: {
-      en: 'Anbu Cakes moves to Door 37 and corrects its own list. But the notebook at the desk still says Door 24. People go there and get nothing. When the note is wiped, the desk asks again, and everyone finds the shop.',
-      ta: 'Anbu Cakes Door 37-ku maaridhu, avanga list-aiyum maathitanga. Aana desk notebook la innum Door 24 thaan iruku. Anga poravangaluku onnum kidaikadhu. Note-a azhicha apram desk la marubadiyum kekkuranga, ellarum kadai-a kandupidikuranga.',
+      en: 'Anbu Cakes moves to Door 37 and corrects its own list. But the notebook at the desk still says Door 24. People go there and get nothing. When the note is wiped, the desk asks again at the next call, and everyone finds the shop.',
+      ta: 'Anbu Cakes Door 37-ku maaridhu, avanga list-aiyum maathitanga. Aana desk notebook la innum Door 24 thaan iruku. Anga poravangaluku onnum kidaikadhu. Note-a azhicha apram, adutha call vandha desk la marubadiyum kekkuranga, ellarum kadai-a kandupidikuranga.',
     },
     computer: {
-      en: 'The website moves to a new server, and the name server has the new number. But the DNS cache still has the old one. Phones go there and get nothing. When the TTL ends, DNS asks again, and every phone finds the website.',
-      ta: 'Website pudhu server-ku maarudhu, name server la pudhu number iruku. Aana DNS cache la innum pazhaya number thaan. Anga pora phone-ku onnum kidaikadhu. TTL mudinja apram DNS marubadiyum kekkum, ella phone-um website-a kandupidikum.',
+      en: 'The website moves to a new server, and the name server has the new number. But the DNS cache still has the old one. Phones go there and get nothing. When the TTL ends, DNS asks again for the next phone, and every phone finds the website.',
+      ta: 'Website pudhu server-ku maarudhu, name server la pudhu number iruku. Aana DNS cache la innum pazhaya number thaan. Anga pora phone-ku onnum kidaikadhu. TTL mudinja apram, adutha phone-kaaga DNS marubadiyum kekkum, ella phone-um website-a kandupidikum.',
     },
   },
   {
@@ -96,7 +96,7 @@ export const steps = [
     title: 'You use this every day',
     shop: {
       en: 'It is Diwali, and people want cakes, books and flowers. Nobody knows a single door number. Each person says a name, the desk gives the number, and each one reaches the right shop.',
-      ta: 'Diwali vandhachu. Cake, book, poo ellam venum. Yaarukum oru door number kooda theriyadhu. Avanga per-a mattum solluranga, desk la number solluranga, ellarum correct-ana kadai-ku poranga.',
+      ta: 'Diwali vandhachu. Cake, book, poo ellam venum. Yaarukum oru door number kooda theriyadhu. Avanga kadai per-a mattum solluranga, desk la number solluranga, ellarum correct-ana kadai-ku poranga.',
     },
     computer: {
       en: 'You type or tap only a name, and DNS finds the number for you before the page opens. It is like the contact list in your phone. You tap “Amma”, and the phone knows which number to call.',
@@ -109,12 +109,12 @@ export const tryIt = {
   sim: { homes: 3, doors: [[24, 'cakes'], [37, null]], by: 'name', lines: ANBU, chain: true, keep: 20, board: 'note', every: 1.8 },
   title: 'Now it is your turn',
   shop: {
-    en: 'Move the shop to the other door and watch the notebook. Close the desk. Then let the homes use the number they saved last week, Door 24, and try both again.',
-    ta: 'Kadai-a innoru door-ku maathi, notebook-a gavani. Desk-a close pannu. Apram pona vaaram save panna number, Door 24, adha use panna sollu. Rendaiyum marubadiyum try pannu.',
+    en: 'Move the shop to the other door and watch the notebook. Close the desk. Then tap “A saved number”. Now the homes use Door 24, which they saved last week. Try both again.',
+    ta: 'Kadai-a innoru door-ku maathi, notebook-a gavani. Desk-a close pannu. Apram “A saved number” tap pannu. Ippo pona vaaram save panna Door 24-ku thaan ellarum povanga. Rendaiyum marubadiyum try pannu.',
   },
   computer: {
-    en: 'Move the website to the other server and watch the cache. Turn DNS off. Then let the phones use the number they saved last week, 203.0.113.24, and try both again.',
-    ta: 'Website-a innoru server-ku maathi, cache-a gavani. DNS-a off pannu. Apram pona vaaram save panna number, 203.0.113.24, adha phone-a use panna sollu. Rendaiyum marubadiyum try pannu.',
+    en: 'Move the website to the other server and watch the cache. Turn DNS off. Then tap “A saved number”. Now the phones use 203.0.113.24, which they saved last week. Try both again.',
+    ta: 'Website-a innoru server-ku maathi, cache-a gavani. DNS-a off pannu. Apram “A saved number” tap pannu. Ippo phone ellam pona vaaram save panna 203.0.113.24-a use pannum. Rendaiyum marubadiyum try pannu.',
   },
 }
 
@@ -138,7 +138,7 @@ export const labels = {
 const say = (shop, computer, ok) => ({ ok, shop: { en: shop[0], ta: shop[1] }, computer: { en: computer[0], ta: computer[1] } })
 export const moods = {
   good: say(
-    ['The homes say the name, and the desk finds the right door.', 'Veetla irundhu per-a solluranga, desk la correct-ana door-a kandupidikuranga.'],
+    ['The homes say the name, and the desk finds the right door.', 'Veetla irundhu kadai per-a solluranga, desk la correct-ana door-a kandupidikuranga.'],
     ['The phones send the name, and DNS finds the right number.', 'Phone per-a anuppudhu, DNS correct-ana number-a kandupidikudhu.'], true),
   number: say(
     ['The homes use the saved number, Door 24. It works as long as the shop stays there.', 'Save panna number, Door 24, adha use pannuranga. Kadai anga irukura varaikum idhu work aagum.'],

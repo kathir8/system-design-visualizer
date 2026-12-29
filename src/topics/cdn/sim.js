@@ -3,6 +3,8 @@
 // A town can have a small shop of its own, which keeps the pages and prints them for its homes.
 // The same thing in a computer: users, a server far away, and the machines of a CDN near the users.
 
+import { watch } from '../../liveMessage.js'
+
 export const NEAR = 0.5 // seconds from a home to the shop of its town
 export const FAR = 1.5 // seconds from a town to the city
 export const NEXT = 0.9 // seconds from a home to the shop of the next town
@@ -17,11 +19,11 @@ export const TOWNS = 3
 export const HOMES = 4
 export const PAGES = ['News', 'Sport', 'Cinema', 'Jobs', 'Weather', 'Puzzle', 'Letter']
 export const [N, S, C, J, W, Z, L] = PAGES.keys() // a Letter is only for one home, so nobody may keep it
-const HOLD = 3 // seconds a live message stays at least
 
 export class Sim {
   constructor(cfg) {
     this.time = 0
+    this.lineAt = -99 // when somebody stood in line in the city the last time
     this.cfg = cfg
     this.homes = []
     this.each = cfg.homes ?? 3 // homes in each town
@@ -53,8 +55,6 @@ export class Sim {
     this.took = [] // seconds of the last 9 orders
     this.nr = 0
     this.done = this.old = this.lost = this.hits = this.misses = this.cityWork = this.sent = this.midLooks = this.midHits = 0
-    this.shown = null
-    this.since = 0
     if (this.push) this.bring(this.push)
     if (cfg.have) for (const shop of this.shops) for (const page of cfg.have) this.keep(shop, page, 1, 0) // already there from this morning
   }
@@ -66,6 +66,7 @@ export class Sim {
   isOld(c) { return c.v < this.latest[c.page] }
   // `at` is when the page left the city, so its time also runs on the road and in the shop in the middle.
   keep(shop, page, v, at) {
+    shop.had = { ...shop.had, [page]: Math.max(v, shop.had?.[page] ?? 0) }
     const have = shop.copies.find((c) => c.page === page)
     if (have) { if (v >= have.v) Object.assign(have, { v, at }) } else shop.copies.push({ page, v, at, place: [0, 1, 2, 3, 4].find((k) => !shop.copies.some((c) => c.place === k)) })
     if (shop.copies.length <= this.room) return
@@ -118,7 +119,8 @@ export class Sim {
     for (const o of [...this.orders]) this.move(o, dt)
     for (const t of [...this.trips]) this.ride(t, dt)
     this.work(dt)
-    this.watchMood()
+    if (this.waiting) this.lineAt = this.time
+    if (this.cfg.trying) watch(this)
   }
 
   events() {
@@ -294,7 +296,7 @@ export class Sim {
 
   // ---- "Try it yourself"
 
-  click(fn) { fn(); this.shown = this.now; this.since = this.time }
+  click(fn) { fn(); watch(this, true) }
   setShop(town, there) {
     this.click(() => {
       const shop = this.shops[town]
@@ -314,21 +316,21 @@ export class Sim {
   setNumbers(on) { this.click(() => { this.numbers = on }) }
   clickChange() { this.click(() => this.change(N)) }
 
-  get now() {
+  // The live messages that are true now, the best one first. liveMessage.js chooses one that can be read.
+  get truths() {
     const shops = this.shops.filter((s) => s.there)
-    if (!shops.length) return this.crowd && this.waiting > (this.shown === 'line' ? 1 : 3) ? 'line' : 'none'
-    if (!this.numbers && shops.some((s) => s.copies.some((c) => this.isOld(c)))) return this.ttl ? 'oldShort' : 'old'
-    if (shops.length < TOWNS) return 'some'
-    const ends = this.ttl && !(this.numbers && this.time - this.changed[N] < 10) // the page is only away because its time was over
-    if (!shops.every((s) => this.copyIn(s, N, this.latest[N])) && !(ends && ['ttl', 'soon', 'numbers'].includes(this.shown))) return 'cold'
-    if (this.time2get > LONG || this.homes.some((h) => this.living(h) && this.sad(h))) return 'soon'
-    return this.numbers ? 'numbers' : this.ttl ? 'ttl' : 'good'
+    if (!shops.length) return !this.crowd || this.time - this.lineAt > 3 ? ['none'] : this.waiting > 1 ? ['line', 'none'] : ['none', 'line']
+    const old = !this.numbers && shops.some((s) => s.copies.some((c) => this.isOld(c)))
+    const list = old ? [this.ttl ? 'oldShort' : 'old'] : []
+    if (shops.length < TOWNS) return [...list, 'some']
+    const sad = this.time2get > LONG || this.homes.some((h) => this.living(h) && this.sad(h))
+    const here = shops.every((s) => this.copyIn(s, N, this.latest[N]))
+    const before = shops.every((s) => s.had?.[N] === this.latest[N]) // then the page is only away because its time was over
+    if (!here && !before) list.push('cold')
+    if (here && sad) list.push('soon')
+    if (!old && !sad && before) list.push(this.numbers ? 'numbers' : this.ttl ? 'ttl' : 'good')
+    if (!here && before) list.push('cold')
+    return list
   }
-  watchMood() {
-    const { now } = this
-    if (now === this.shown || (this.shown && this.time - this.since < HOLD)) return
-    this.shown = now
-    this.since = this.time
-  }
-  get mood() { return this.shown ?? this.now }
+  get mood() { return this.message?.id ?? this.truths[0] }
 }

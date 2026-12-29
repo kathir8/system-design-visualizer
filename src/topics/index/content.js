@@ -170,8 +170,8 @@ export const moods = {
     ['There is a line now, but the work is quick enough for this crowd.', 'Ippo line iruku, aana indha koottathuku vela podhumana alavuku fast-a nadakudhu.'],
     ['Some requests are waiting now, but the work is quick enough for them.', 'Ippo sila request wait pannudhu, aana adhuku vela podhumana alavuku fast-a nadakudhu.'], true),
   late: say(
-    ['Some people waited too long and gave up.', 'Sila per romba neram wait panni, kaduppu aagi kelambitanga.'],
-    ['Some requests waited too long and failed.', 'Sila request romba neram wait panni, fail aayiduchu.']),
+    ['Some people waited too long and gave up, or will give up soon.', 'Sila per romba neram wait panni kelambitanga, illana seekiram kelambiduvanga.'],
+    ['Some requests waited too long and failed, or will fail soon.', 'Sila request romba neram wait panni fail aayiduchu, illana seekiram fail aagidum.']),
 }
 
 export const recap = {

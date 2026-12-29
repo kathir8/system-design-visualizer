@@ -222,7 +222,7 @@ export const typeGroups = [
         },
         cost: {
           shop: { en: 'There are not enough numbers, so many people must share one door.', ta: 'Number pathadhu, so niraya per ore door-a share pannikanum.' },
-          computer: { en: 'There are not enough numbers. So all the machines in a house often share one. This is called NAT.', ta: 'Number pathadhu. So oru veetla irukura ella machine-um perumbaalum onna share pannikum. Adhu peru NAT.' },
+          computer: { en: 'There are not enough numbers. Each machine in a house has its own private number. But on the internet, the router often uses one public number for all of them. This is called NAT.', ta: 'Number pathadhu. Veetla ovvoru machine-kum thani private number iruku. Aana internet-ku pogum bodhu, router perumbaalum ellathukum ore public number-a use pannum. Adhu peru NAT.' },
         },
         when: {
           shop: { en: 'Everybody must be able to read it, also the old people.', ta: 'Ellaralaiyum padika mudiyanum, periyavangalum kooda na.' },

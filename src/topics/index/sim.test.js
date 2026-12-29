@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DRAWERS, Sim, TITLES, drawerOf } from './sim.js'
 import { moods, steps, tryIt } from './content.js'
+import { twin } from '../../liveMessage.js'
+import { messageProblems } from '../../../scripts/checkMessages.js'
 
 const run = (s, seconds, each = () => {}) => { for (let i = 0; i < seconds * 60; i++) { s.step(1 / 60); each(s) } return s }
 const step = (n) => new Sim(steps[n - 1].sim)
@@ -155,5 +157,59 @@ test('changing things all the time never breaks the picture', () => {
     assert.ok(s.boxes('writers').every((b) => b.places.length <= 5)) // a longer list would not fit on a phone
     assert.equal(new Set(s.books.map((b) => b.title)).size, 20)
     if (!s.desk) agree(s)
+  }
+})
+
+test('each live message is true for its whole time, can be read, and does not switch back and forth', () => {
+  let gone = -99
+  let lost = 0
+  let now = null
+  // Who gave up a moment ago is still in the picture with a sad face.
+  const each = (s) => { if (s !== now) { now = s; lost = s.lost; gone = -99 } if (s.lost > lost) gone = s.time; lost = s.lost }
+  const calm = (s) => !s.tooMany && (!s.lost || s.time - gone > 1.2) && !s.making
+  const nobodyLate = (s) => calm(s) && s.queue.every((j) => s.time - j.came <= s.patience)
+  const fits = (s) => s.has(s.question === 'WRITER' ? 'writers' : 'titles')
+  const facts = {
+    quick: (s) => nobodyLate(s) && s.question !== 'SWAP' && fits(s),
+    fewPeople: (s) => nobodyLate(s) && s.question !== 'SWAP' && !fits(s),
+    writeOnce: (s) => nobodyLate(s) && s.question === 'SWAP' && !s.notebooks.length,
+    writeSome: (s) => nobodyLate(s) && s.question === 'SWAP' && s.notebooks.length > 0,
+    line: (s) => nobodyLate(s) && s.waiting >= 1,
+    late: (s) => (s.lost > 0 && s.time - gone < 13) || soon(s),
+    noBook: (s) => s.question !== 'SWAP' && !s.notebooks.length && s.rate * (s.books.length * s.step1) > 0.9,
+    wrongBook: (s) => s.question !== 'SWAP' && s.notebooks.length > 0 && !fits(s) && s.rate * (s.books.length * s.step1) > 0.9,
+    crowd: (s) => s.tooMany && (s.question === 'SWAP' ? !s.notebooks.length : fits(s)),
+    writeMany: (s) => s.tooMany && s.question === 'SWAP' && s.notebooks.length > 0,
+    making: (s) => s.jobs.some((j) => j.own),
+  }
+  // Does somebody who waits now, or comes in a moment, really give up, or wait until the very last moment?
+  let asked = null
+  function soon(s) {
+    if (asked?.s === s && s.time - asked.at < 1 && s.time >= asked.at) return asked.yes
+    const t = twin(s)
+    t.patience -= 0.4
+    for (let i = 0; i < 14 * 60 && t.lost === s.lost; i++) t.step(1 / 60)
+    asked = { s, at: s.time, yes: t.lost > s.lost }
+    return asked.yes
+  }
+  const clicks = [
+    (s, roll) => s.setQuestion(QUESTIONS[roll(3)]),
+    (s, roll) => s.setRate((1 + roll(15)) / 10), (s, roll) => s.setRate((1 + roll(15)) / 10),
+    (s, roll) => { const id = ['titles', 'writers'][roll(2)]; if (!s.making) s.setNotebook(id, !s.has(id)) },
+  ]
+  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, news: ['making'], rounds: 200 }), [])
+})
+
+test('the cases that a checker found: a big crowd, then a small one', () => {
+  for (const [question, notebooks, rate, seconds, then] of [['TITLE', ['titles'], 1.5, 25, 0.5], ['SWAP', [], 1.5, 40, 0.5], ['TITLE', [], 0.5, 17, 0.1]]) {
+    const s = run(tried((x) => set(x, question, notebooks, rate)), seconds)
+    s.setRate(then)
+    let { lost, mood } = s
+    let since = s.time
+    run(s, 60, () => {
+      if (s.mood !== mood) { assert.ok(s.time - since > 3.9, `${mood} for ${s.time - since}`); mood = s.mood; since = s.time }
+      if (moods[mood].ok) { lost = Math.max(lost, s.lost); assert.equal(s.lost, lost) } else lost = s.lost
+    })
+    assert.ok(moods[mood].ok, mood)
   }
 })

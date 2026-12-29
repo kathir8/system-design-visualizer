@@ -167,19 +167,19 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 03 IP address and DNS
 
-- [ ] **L09 · Ask for the shop by name**  
+- [x] **L09 · Ask for the shop by name**  
   Step 8 · Shop · Tanglish only  
   “Avanga per-a” can mean the visitors give their own names. That would send the desk looking for the wrong thing.  
   **Tanglish** · Cake vaanganumna cake kadai peru sollu. Enquiry desk-la andha kadaiyoda door number solraanga. Adha vechu correct-aana kadaikku poidalaam.  
   [content.js L98–99](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/ip-dns/content.js#L98-L99)
 
-- [ ] **L10 · Show how to use the saved address**  
+- [x] **L10 · Show how to use the saved address**  
   Try it · Computer · Tanglish only  
   “Adha phone-a use panna sollu” reverses who uses what and leaves the control unnamed.  
   **Tanglish** · Website-a innoru server-ku maathu. DNS-a off pannu. Ippo “A saved number” select pannu. Phones 203.0.113.24-a use pannum. Website-a thirumba maathinaa enna aagudhunu paaru.  
   [content.js L116–117](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/ip-dns/content.js#L116-L117)
 
-- [ ] **L11 · Say which address the devices share**  
+- [x] **L11 · Say which address the devices share**  
   Types · IPv4 · Cost · Computer · English and Tanglish  
   “Share one” leaves out the difference between the addresses inside a home and the address seen outside.  
   **English** · In this example, the phone and laptop have separate private IP addresses. The router uses one public IPv4 address for both when they reach the internet.  
@@ -188,14 +188,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 04 Request and response (HTTP)
 
-- [ ] **L12 · Show what actually comes back with 204**  
+- [x] **L12 · Show what actually comes back with 204**  
   Live cancel · Computer · English and Tanglish  
   “Nothing to send back” can be mistaken for a lost reply, even though the phone received a status.  
   **English** · The server replies with 204 No Content. The order is gone and the reply has no body. Try the same request again.  
   **Tanglish** · 204 No Content. Order delete aayiduchu. Response vandhirukku, aana body illa. Adhe request-a thirumba anuppinaa enna varudhunu paaru.  
   [content.js L166](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/http/content.js#L166)
 
-- [ ] **L13 · Explain what stays the same after a repeat**  
+- [x] **L13 · Explain what stays the same after a repeat**  
   Types · PUT and DELETE · What you gain · Computer · English and Tanglish  
   “The result is the same” can be read as a promise of the same reply. “Pazhasu ellam poidum” also suggests that DELETE removes every old order.  
   **English** · Repeating this PUT leaves the same order details. DELETE targets one order. Repeating DELETE can return 404 because that order is already gone. Other orders stay unchanged.  
@@ -204,14 +204,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 05 What is an API
 
-- [ ] **L14 · Point to an actual endpoint**  
+- [x] **L14 · Point to an actual endpoint**  
   Step 3 · Computer · English and Tanglish  
   “Each line of an API” makes the definition depend on how the text is formatted. The picture already gives a concrete example.  
   **English** · To track a parcel, the app asks `GET /parcels/{no}`. It sends the parcel number and receives the location. This is one endpoint in the parcel API. API stands for Application Programming Interface.  
   **Tanglish** · Parcel enga irukkunu theriyanumaa? Inga app `GET /parcels/{no}` endpoint-ku parcel number-a anuppum. Parcel irukkura idam thirumba varum. API-oda full form Application Programming Interface.  
   [content.js L42–43](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api/content.js#L42-L43) · [Stage.jsx L28](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api/Stage.jsx#L28)
 
-- [ ] **L15 · Show why the requests fail**  
+- [x] **L15 · Show why the requests fail**  
   Try it · PIN code required · Computer · English and Tanglish  
   “No app knows that” hides what is missing from the request and what a learner must change.  
   **English** · The API now requires a PIN code. These apps still send requests without it, so each one gets a 400 response.  
@@ -220,14 +220,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 06 What is a database
 
-- [ ] **L16 · Identify the value that increases**  
+- [x] **L16 · Identify the value that increases**  
   Step 6 · Computer · English and Tanglish  
   “One more in the same row” leaves the learner guessing whether the programs add records or change a field.  
   **English** · Both requests add one to Pieces in the same row. Here the second waits, reads the updated count and adds one more. The total rises by two.  
   **Tanglish** · Ore row-la Pieces count-a rendu programs-um ovvonnu adhigamaakkudhu. First update mudinjadhum second program pudhu count-a padichu innum onnu serkkudhu. Motham rendu adhigamaagudhu.  
   [content.js L78–79](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/database/content.js#L78-L79)
 
-- [ ] **L17 · Limit the promise about invalid data**  
+- [x] **L17 · Limit the promise about invalid data**  
   Recap · What you gain · English and Tanglish  
   “Wrong data is refused” gives the database credit for rules nobody has defined.  
   **English** · The database checks the rules we set. In this example, Size must be a number, so it rejects “Big”.  
@@ -236,14 +236,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 07 Frontend and backend
 
-- [ ] **L18 · Describe both attempts in the order example**  
+- [x] **L18 · Describe both attempts in the order example**  
   Try it · Two requests · Computer · English and Tanglish  
   “Nothing goes wrong” contradicts the missing size and hides why Phone 2 makes two requests.  
   **English** · Phone 2 leaves out the size. The backend rejects the first request. Phone 2 adds the size and tries again. Two requests, one order.  
   **Tanglish** · Phone 2 size anuppalainu backend-la dhaan theriyudhu. Size serthu thirumba anuppinaa order aagudhu. Oru order-ku rendu requests!  
   [content.js L142](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/frontend-backend/content.js#L142)
 
-- [ ] **L19 · Avoid suggesting a one-month delay**  
+- [x] **L19 · Avoid suggesting a one-month delay**  
   See it in code · NGINX · Rented · Note 2 · English and Tanglish  
   “Oru maatham” sounds like one month. This setting asks for a check the next time the page opens.  
   **English** · With `no-cache`, the browser checks whether `index.html` has changed before reusing it. If it changed, the browser gets the new page.  
@@ -313,21 +313,21 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 12 Cache
 
-- [ ] **L28 · Separate expiry from the next read**  
+- [x] **L28 · Separate expiry from the next read**  
   Step 6 · Computer · English and Tanglish  
   The sentence makes it sound as if the clock itself fetches the replacement. In the simulation the clock only removes the expired copy.  
   **English** · When the time limit ends, the cached copy expires. The next request for that item makes the server ask the database again.  
   **Tanglish** · TTL mudinjadhum inga cache-la irukkura copy-a remove pannidum. Adhe data-ku adutha request varumbodhu dhaan server database-kitta thirumba kekkum.  
   [content.js L65–66](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/cache/content.js#L65-L66) · [sim.js L146](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/cache/sim.js#L146-L148)
 
-- [ ] **L29 · Explain which item leaves a full LRU cache**  
+- [x] **L29 · Explain which item leaves a full LRU cache**  
   Quiz 4 · English and Tanglish  
   “Wanted again and again” suggests counting uses. The correct option depends on when each copy was last used.  
   **English** · The copy that has gone longest without being used leaves first. Even a once-popular copy can go if nobody used it recently.  
   **Tanglish** · Kadaisiyaa use panni romba neram aana copy-a dhaan eduppaanga. Munnadi neraya thadava use pannirundhaalum, recent-aa use pannalainaa adhu pogalaam.  
   [content.js L208](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/cache/content.js#L208)
 
-- [ ] **L30 · Identify what the first request shares**  
+- [x] **L30 · Identify what the first request shares**  
   See it in code · Node.js · Read-through · Note 1 · English and Tanglish  
   “The cache keeps the answer before it has come” describes a result that does not exist yet.  
   **English** · The cache tracks the read while it is running. Ten simultaneous requests for the same item can wait for one database read.  
@@ -336,7 +336,7 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 13 CDN
 
-- [ ] **L31 · Explain how many copies can stay in the shop**  
+- [x] **L31 · Explain how many copies can stay in the shop**  
   Step 4 · Shop and Computer · Tanglish only  
   “Kadaisiya ketta page thaan” sounds like only the last page survives. The shop has space for three and the computer view also stores multiple files.  
   **Tanglish**  
@@ -344,7 +344,7 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
   **Computer** · Edge server recent-aa ketta files-a vechirukkum. Ketta file irundhaa hit. Illainaa miss.  
   [content.js L42–43](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/cdn/content.js#L42-L43) · [content.js L45–46](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/cdn/content.js#L45-L46)
 
-- [ ] **L32 · Treat three failed checks as a signal**  
+- [x] **L32 · Treat three failed checks as a signal**  
   See it in code · Terraform · Health checks · Note 1 · Tanglish only  
   “Server ninnuduchu nu artham” states that the server stopped. The check only says the service did not respond as expected.  
   **Tanglish** · Inga 3 health checks thodarndhu fail aanaa andha endpoint-a unhealthy-nu mark pannum. Server yen respond pannalainu idha mattum vechu solla mudiyaadhu.  
@@ -404,14 +404,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 17 Index
 
-- [ ] **L40 · Keep both ends of the title range**  
+- [x] **L40 · Keep both ends of the title range**  
   See it in code · JavaScript clustered · Note 3 · English and Tanglish  
   “Everything before K” also includes A to E. The sample starts at F.  
   **English** · Include titles starting with F, G, H, I or J. Stop before K. Titles starting with E or K stay out.  
   **Tanglish** · F-la aarambichu K-kku munnadiye niruthurom. Appo F, G, H, I, J-la start aagura titles dhaan kidaikkum.  
   [notes.js L15](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/index/notes.js#L15) · [frontend.clustered.js L17](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/index/samples/frontend.clustered.js#L17)
 
-- [ ] **L41 · Separate a slow query from its possible cause**  
+- [x] **L41 · Separate a slow query from its possible cause**  
   See it in code · Docker Compose · Note 1 · English and Tanglish  
   The log records how long a query took. Its presence alone cannot tell the learner an index is missing.  
   **English** · This log lists queries that took more than half a second. Use it to choose a slow query to investigate, then check whether an index would help.  
@@ -507,14 +507,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 23 REST, GraphQL and gRPC
 
-- [ ] **L53 · Check the GraphQL result even after HTTP 200**  
+- [x] **L53 · Check the GraphQL result even after HTTP 200**  
   See it in code · JavaScript and Angular · GraphQL · Note 3 · English and Tanglish  
   “Ellam nallaruku” can be read as proof that the query succeeded. Both samples also check the error list.  
   **English** · HTTP 200 can arrive with GraphQL errors. Check `errors` in the response before treating the query as successful.  
   **Tanglish** · Status 200 vandhuduchaa? Response-kulla `errors` irukkaanu paaru. GraphQL-la query run aagumbodhu error vandhaalum HTTP status 200 varalaam.  
   [notes.js L14](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api-styles/notes.js#L14)
 
-- [ ] **L54 · Place the translator between the right two systems**  
+- [x] **L54 · Place the translator between the right two systems**  
   Types · gRPC · Failure example · Computer · Tanglish only  
   “Page-ku naduvula” can place the translator inside the page. The diagram puts it between the browser and the gRPC server.  
   **Tanglish** · Browser-la irundhu indha gRPC server-a direct-aa call panna mudiyala. Browser-ukkum gRPC server-ukkum naduvula oru translator venum.  
@@ -522,13 +522,13 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 24 Polling and WebSockets
 
-- [ ] **L55 · Show which side missed the message**  
+- [x] **L55 · Show which side missed the message**  
   Quiz 4 · Tanglish only  
   “Message poiduchu” can mean it went through. The point of quiz 4 is that it never reached the browser.  
   **Tanglish** · Connection cut aana nerathula server anuppuna message browser-ku vandhu serala. Browser thaanaa WebSocket-a thirumba open pannaadhu. App code-la dhaan reconnect pannanum.  
   [content.js L248](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/polling-websockets/content.js#L248)
 
-- [ ] **L56 · Explain why buffering is switched off**  
+- [x] **L56 · Explain why buffering is switched off**  
   See it in code · NGINX · Server-sent events · Note 1 · English and Tanglish  
   “News-a niruthi vechidum” suggests updates stop entirely. The setting addresses delay.  
   **English** · Collecting several updates before sending them would delay the news. This sample sets `proxy_buffering off` to forward updates as they arrive.  

@@ -5,7 +5,7 @@ async function ask() {
   try {
     // "Is there anything after number 3?"
     const response = await fetch(`/news?after=${last}`);
-    // Most of the time this list is empty.
+    // This list can be empty.
     if (response.ok) (await response.json()).forEach(show);
   } catch {
     // The internet is gone for a moment. The next question tries again.

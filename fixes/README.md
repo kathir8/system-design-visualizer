@@ -9,10 +9,10 @@ New topics wait until part 3 is live. The Writer works only on the words of thes
 |---|---|---|
 | 0 | Connection pool goes live as normal | done |
 | 1 | B1 to B6. B6 first, so that the screen test is right for the others | done, with L01 to L06, L33 and L34 |
-| 2 | Lines that teach something wrong: L12, L13, L21, L24, L27, L40, L42, L44, L47, L48, L50, L58, L59, L60, L61 | 7 of 11 topics done. Open: http, scaling, index, sharding (live messages being fixed) |
-| 3a | All other corrections of topics 01 to 09 | words done, not checked yet |
-| 3b | All other corrections of topics 10 to 18 | words done, not checked yet |
-| 3c | All other corrections of topics 19 to 27 | words done, not checked yet |
+| 2 | Lines that teach something wrong: L12, L13, L21, L24, L27, L40, L42, L44, L47, L48, L50, L58, L59, L60, L61 | open: scaling, sharding. The other 9 topics are done |
+| 3a | All other corrections of topics 01 to 09 | open: client-server, latency. The other 4 are done |
+| 3b | All other corrections of topics 10 to 18 | open: auto-scaling, sql-nosql. Done: cache, cdn |
+| 3c | All other corrections of topics 19 to 27 | open: replication, object-storage. Done: api-styles, polling-websockets |
 
 The corrected words of parts 2 to 3c wait in `fixes/words-on-the-way.patch` (use `git apply`) until part 1 is live. Topics of part 2 have all their
 points done together, so that each topic needs only one new review.

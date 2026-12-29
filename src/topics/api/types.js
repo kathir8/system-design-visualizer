@@ -249,7 +249,7 @@ export const typeGroups = [
           },
           computer: {
             en: 'One request over the slow mobile network instead of three. The servers talk to each other on a fast network.',
-            ta: 'Slow-aana mobile network la moonu request-ku badhila onnu. Server-kulla pesikuradhu fast-aana network la nadakum.',
+            ta: 'Slow-aana mobile network la moonu request-ku badhila onnu. Servers onnoda onnu fast-aana network la pesikum.',
           },
         },
         cost: {

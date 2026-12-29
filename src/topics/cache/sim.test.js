@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { HELPERS, LINE, LONG, PLACES, Sim, T } from './sim.js'
 import { labels, moods, steps, tryIt } from './content.js'
 import { allTypes } from './types.js'
+import { messageProblems } from '../../../scripts/checkMessages.js'
 
 const run = (sim, seconds, look) => {
   for (let i = 0; i < seconds * 60; i++) { sim.step(1 / 60); look?.(sim) }
@@ -181,7 +182,7 @@ test('when the call is switched on, the old copy in the hands of a helper goes t
     run(sim, 20, (s) => {
       assert.equal(s.old, old)
       assert.ok(!(moods[s.mood].ok && s.people.some((p) => p.old)))
-      if (s.now === 'line') assert.ok(s.time2get > LONG || s.waiting > 4 || s.people.some((p) => s.sad(p)))
+      if (s.truths[0] === 'line') assert.ok(s.time2get > LONG || s.waiting > 4 || s.people.some((p) => s.sad(p)))
     })
   }
 })
@@ -225,4 +226,52 @@ test('"not many copies" is never said beside a full tray', () => {
       if (roll() < 0.003) click(s, roll)
     })
   }
+})
+test('when the time of a copy is over, nobody walks before the next student asks for it', () => {
+  const sim = run(new Sim(steps[5].sim), 12)
+  sim.next = sim.changes.first = Infinity // nobody comes in any more
+  run(sim, 30)
+  assert.ok(!sim.tray.length && !sim.people.length)
+  const { walks } = sim
+  run(sim, 20, () => assert.ok(sim.walks === walks && !sim.tray.length))
+  sim.enter(T, false)
+  run(sim, 10)
+  assert.equal(sim.walks, walks + 1)
+  assert.equal(sim.people.length, 0)
+  assert.ok(sim.old === 0 || sim.onTray(T))
+})
+
+test('each live message is true for its whole time, can be read, and does not switch back and forth', () => {
+  const old = (s) => s.tray.some((e) => s.isOld(e)) || s.people.some((p) => p.old)
+  // Who waits long has a sad face in the picture.
+  const sad = (s) => s.time2get > LONG || s.people.some((p) => s.sad(p))
+  let bad = -99
+  const each = (s) => {
+    if (s.asked.length < 3 || s.found < (s.asked.length < 6 ? 100 : 83) || s.time < miss) miss = s.time
+    if (sad(s) || s.waiting > 4) bad = s.time; if (most(s) || s.time < fine) fine = s.time; if (s.time < bad) bad = -99
+  }
+  const most = (s) => s.size > 0 && s.found >= 60 && s.asked.length >= 6 && !sad(s)
+  // "ttl" and "call" say nothing about lines, so one long wait may pass by. "good" says that nobody waits long.
+  let fine = -99
+  let miss = -99 // the last time when many papers were not found
+  const facts = {
+    none: (s) => s.size === 0,
+    cold: (s) => s.size > 0 && s.tray.length < s.size,
+    old: (s) => !s.ttl && !s.call && old(s),
+    oldShort: (s) => s.ttl > 0 && !s.call && old(s),
+    line: (s) => s.time - bad < 3.2,
+    calls: (s) => s.call && s.changes !== 0 && (s.time - s.called < 12.1 || s.people.some((p) => p.old)),
+    filled: (s) => s.size === PLACES && s.tray.length === PLACES && s.found < 84,
+    soon: (s) => s.found > 50,
+    small: (s) => s.size > 0 && s.size < PLACES && s.time - miss < 2.6,
+    short: (s) => s.ttl > 0 && s.found < 83 && s.asked.length >= 6,
+    good: (s) => most(s) && !old(s) && !s.ttl && !s.call,
+    ttl: (s) => s.time - fine < 2.6 && !old(s) && s.ttl > 0 && !s.call,
+    call: (s) => s.time - fine < 2.6 && !old(s) && s.call,
+  }
+  const clicks = [
+    (s, r) => s.setSize(r(PLACES + 1)), (s, r) => s.setSize(1 + r(PLACES)), (s) => s.clickChange(), (s) => s.clickChange(),
+    (s, r) => s.setTtl(labels.keeps[r(3)][0]), (s) => s.setCall(!s.call), (s) => { if (s.size) s.clickEmpty() },
+  ]
+  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, apart: 12, rounds: 120 }), [])
 })

@@ -245,6 +245,6 @@ export const quiz = [
     q: 'An open connection breaks for a few seconds. What must a good chat app do?',
     options: ['Nothing, messages can never be lost', 'Send each message ten times', 'Connect again and ask for what it missed'],
     right: 2,
-    why: { en: 'A message that is sent into a broken connection is lost. A browser does not open a WebSocket again by itself.', ta: 'Odanja connection la anuppuna message poiduchu. Browser adhuva WebSocket-a marubadi open pannadhu.' },
+    why: { en: 'A message that is sent into a broken connection is lost. A browser does not open a WebSocket again by itself.', ta: 'Odanja connection la anuppuna message tholanjudum, andha pakkam varadhu. Browser adhuva WebSocket-a marubadi open pannadhu.' },
   },
 ]

@@ -41,6 +41,8 @@ export const claims = {
     [
       { says: 'So some homes get the old one.', from: 16, test: (s) => s.news.length >= 1 && s.news.every((c) => s.time - c.at < 7 || c.old >= 2) },
       { says: 'When its time is over, the shop throws the page away', test: (s) => s.shops.every((x) => x.copies.every((c) => s.time - c.at <= s.ttl)) },
+      { says: 'For the next home that asks, it gets a new one.', test: (s) => s.trips.every((t) => s.orders.some((o) => o.phase === 'wait' && o.shop === t.shop && o.key === t.key)) && s.shops.every((x) => x.copies.every((c) => s.brought.some((b) => b.shop === x && b.page === c.page))) },
+      { says: 'For the next home that asks, it gets a new one.', from: 20, test: (s) => s.cityWork >= 3 * Math.floor(s.time / 18) },
       { says: 'the number on it goes up', from: 16, test: (s) => s.latest[N] === s.news.length + 1 && s.latest[N] >= 2 },
     ],
     [

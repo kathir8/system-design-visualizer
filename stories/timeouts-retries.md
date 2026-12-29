@@ -1,5 +1,5 @@
 State: written
-Round: 1
+Round: 2
 
 # Timeouts and retries
 
@@ -13,7 +13,7 @@ Use **Ground** and **At the ground**. Stay beside the rope. The travel app reads
 
 ## Shared picture and arithmetic
 
-Keep the same three columns even for a solo try. Meena / Phone 1 on the left in red, Blue / Phone 2 in the middle, Green / Phone 3 on the right. The names Red, Blue, Green identify the teams. Ravi’s list / server records map them / three distinct train numbers to 2, 1, 3 respectively. A caller can see only their own answer once received. Keep the source visible to the learner. Each phone has one ticket from the start. The reminder opens it unless a lookup still blocks the screen. The whistle starts stretches in place.
+Keep the same three columns even for a solo try. Meena / Phone 1 on the left in red, Blue / Phone 2 in the middle, Green / Phone 3 on the right. The names Red, Blue, Green identify the teams. Ravi’s list / server records map them / three distinct train numbers to 2, 1, 3 respectively. A caller can see only their own answer once received. Keep the source visible to the learner. Each phone has one ticket from the start. The reminder opens it unless a lookup still blocks the screen. In steps 1 to 4 the two idle lanes already have their numbers. For the missing field in step 4, show the empty train number in the lookup form separately from the existing ticket. The whistle starts stretches in place.
 
 On a 380 by 460 picture reserve the upper right 100 by 125 for player controls. Put the list and Ravi / server at upper left, a single elapsed clock alongside, then three separate paths below y 130, centred at 65, 190 and 315. Use separate outgoing and returning tracks within each column. Below them keep one row for each caller’s remaining wait or gap and one for the result. Fit names within 110 units. On wide screens run three rows left to right with the receiver below the controls. Show a clash by breaking up three separate speech bubbles / requests at the receiver. Keep the last outcome and a history of try marks under each caller, at most five marks each. No sound needed. Check actual text widths when building.
 
@@ -28,15 +28,30 @@ For the storm use a deliberately tiny receiver as stated in step 5. Three simult
 | 1 | An open wait blocks the next thing | Only Meena asks at 0. Drum covers “2”. Whistle at 5, two stretch | Lost reply, reminder at 5, two tickets open | No retry or end to the first wait. Still spinning at 8 when the replay ends |
 | 2 | Bound one wait | Same drum. At 2 Meena lowers her hand. At 5 all stretch | Stop spinner at 2. Open all tickets at 5 | Source sent 2 at 1. No received number. Keep the question mark |
 | 3 | A safe second try | Drum stops at 1.75. Ask at 0 and 2. Write 2 at 3.5 | Lost first reply, same read twice, one ticket | Two sends, one answer, source unchanged. Keep the 5 second cue |
-| 4 | Fix missing input | Blue alone leaves the team name empty. Ravi points to the empty field | Phone 2 omits train number. Error comes at 1.5 | One send, no retry. Keep a small trace of the previous lost reply beside the answered error to show the difference |
+| 4 | Fix missing input | Blue alone leaves the team name empty. Ravi asks which team. Blue checks the blank | Phone 2 omits train number. Error comes at 1.5 | One send, no retry. Keep the empty field visible through the whistle |
 | 5 | Retries feed a storm | All three now have names. Shouts at 0, 2, 4 | Three full waves. Counts 3, 6, 9 | End waits at 6. No fourth try or filled space |
 | 6 | Doubling gaps | All call at 0, 3, 7 | Wait 2 each time, gaps 1 and 2. Last timeout at 9 | Same nine sends and zero answers. The gaps begin only at 2 and 5 |
-| 7 | Jitter separates tries | Clash at 0. After timeout and gap of 1 show rolls 1, 3, 6 at 3 | Same fixed example of independent random draws. Send again at 4, 6, 9 | Replies 5.5, 7.5, 10.5. Six sends. Keep a small pair of matching dice / equal picks as a possible alternative, separate from actual history |
+| 7 | Jitter separates tries | Clash at 0. After timeout and gap of 1 show rolls 1, 3, 6 at 3 | Same fixed example of independent random draws. Send again at 4, 6, 9 | Replies 5.5, 7.5, 10.5. Six sends. Keep a small pair of matching picks in Computer view only as a possible alternative, separate from actual history |
 | 8 | One total deadline | Repeat 7 with whistle at 8. Green puts away the die | Deadline stops all remaining work on the phones | Five sends. Two replies by 7.5. Green would send at 9. No send at or after deadline |
+
+## One clock for every cue
+
+The whistle / reminder stays at the same point in the match / trip. Reset elapsed time to zero at each replay’s first question. Starting 6 seconds earlier in step 5 changes the time available from 5 to 11. Starting 3 seconds later in step 8 leaves 8. Show the remaining time from the start. The cue only ends an unfinished wait once the captains / phones adopt it as a hard stop in step 8. The clock in step 1 keeps running through the cue.
+
+| Step | Drum / return path | Whistle / reminder | Other times and replay end |
+|---|---|---|---|
+| 1 | Loud / broken from 1 until 1.75, cancelling receipt at 1.5 | 5, only the two idle lanes switch | First lane still waiting at 8 |
+| 2 | Same 1 to 1.75 | 5, all switch | First lane stops at 2. End 8 |
+| 3 | Same 1 to 1.75, quiet for second call | 5, all switch | 2 + 1.5 = 3.5. End 8 |
+| 4 | Already quiet / restored as in the end of 3 | 5, all switch | Missing field reported at 1.5. End 8 |
+| 5 | Quiet / working, names clash at receiver | 11, earlier start, all switch | Last wait ends at 4 + 2 = 6. End 14 |
+| 6 | Quiet / working, same collisions | 11, keep earlier start | Last wait ends at 7 + 2 = 9. End 14 |
+| 7 | Quiet / working, only first calls clash | 11, keep earlier start | Last reply at 2 + 1 + 6 + 1.5 = 10.5. End 14 |
+| 8 | Quiet / working, only first calls clash | 8, later start, all switch | Second reply at 7.5. Last caller still has 1 second of gap left at 8. End 11 |
 
 ## Types
 
-These are separate replays. For the first four, isolate the named part of the trip starting at time 0. The clock for a piece starts afresh for each piece. Then compare the two wider clocks. Finally vary the gap. Jitter can modify a gap, and a suggested wait only applies when supplied. All examples below stop at the final listed try even when the trouble continues.
+These are separate close-ups. Only total and hint need the whistle / reminder, at the times in their rows. Others isolate a wait or a gap before warm-up, without a scheduled cue. Keep the drum silent unless a row names it. On the solo loss days it covers replies from 1 until the listed end. For pool the occupied connection carries a photo. For write the two pieces carry the question itself. In hint bad show the ticket at the reminder, not the moment of the 503. For the first four, isolate the named part of the trip starting at time 0. The clock for a piece starts afresh for each piece. Then compare the two wider clocks. Finally vary the gap. Jitter can modify a gap, and a suggested wait only applies when supplied. All examples below stop at the final listed try even when the trouble continues.
 
 | Type and day | Idea | Ground | Computer | Always true |
 |---|---|---|---|---|
@@ -93,14 +108,23 @@ The times, train numbers, overload threshold and dice outcomes are teaching exam
 | Constant, linear and exponential delays, maximum delay, jitter, checking a prior result before retrying | [Polly, Retry delay calculation and options](https://www.pollydocs.org/strategies/retry.html) |
 | A 503 can suggest a wait. Retry-After can be a date or seconds from receipt | [RFC 9110 section 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) |
 
-## Writer check
+## Writer check, round 2
 
-- Retellable? Yes. A drum hides a number, three voices clash and dice separate them.
-- Same cast and place? Yes. All four stay at the rope, including quiet captains.
-- Familiar in India? Yes. A village kabaddi meet, a drum and a warm-up whistle.
-- Problem first? Yes. Meena misses the start while listening.
-- One idea per step? Yes. The step table traces each change to the preceding outcome.
-- Visible? Yes by design. Keep the clocks, late replies, source list and try marks visible. Rendering remains for the Builder.
-- Same behaviour? Yes. Both views share the same departure, failure, receipt and stop times.
-- Distinct? Yes. The repeated clash after a longer break distinguishes this from the other stories.
-- Friendly Tanglish? Yes. Reviewed each pair for numbers, respect for people and machine verbs.
+### How long and how deep
+
+- Both views of the eight steps run from 45 to 65 English words. Step 1 introduces everyone before the first call. “Meena is the captain of Red. The other two captains lead the Blue and Green teams.” Ravi runs the matches and holds the list.
+- Each day in both views takes 36 to 47 words. For example, “The photo takes 3 seconds to finish. The next task waits only 2 seconds for the shared connection. It stops before it can send anything.” The type table gives the cause and observable end for every pair.
+- Gain, cost and choice have 12 to 16 words each. For example, “The cap limits each gap, so you still need a separate limit on tries.” A longer rest and a shared instant of failure can coexist.
+- Each everyday example leaves the ground. In order they visit school, a tea stall, a post office, a music lesson, an apartment door, a railway station, a vegetable market, a clinic, a bedroom at home, a bus stop, a picnic and a bakery. “At a clinic, a nurse pauses for the same few seconds between calls for a missing patient.”
+
+### Is the story good?
+
+1. A child can retell the central surprise in step 6. “But look at their mouths. They still open together!”
+2. The four people stay by the rope. Even when time runs out, “All three start warming up.” Keep the quiet captains in place on solo days.
+3. A village kabaddi meet gives the caller a real reason to hurry. “At 5 seconds the warm-up whistle blows.”
+4. The loss comes first. “Blue and Green start stretching. Meena is still listening.”
+5. A bounded wait leads to another try, a missing name rules one out, and three voices expose the danger. “Ravi gets longer breaks” leads directly to the dice and then the last clock.
+6. Each outcome has a visible cause in the step and day tables. “Green is still counting when the whistle blows.” Keep the last second visible beside the blank.
+7. Both views use the same three departure times after the clash. “The server finishes each request before the next one arrives.” Each 1.5 second trip fits even the shortest 2 second spacing.
+8. The first loss costs warm-up time. The later problem is “Nine calls and three blank spaces when the whistle blows!” Reading one number again changes no order and creates no duplicate purchase.
+9. The spoken question “Adhe kelviya thirumba kettaa Ravi-ku team peru eppadi theriyum?” leaves the missing name for the learner to spot. The dice use “number” in everyday speech.

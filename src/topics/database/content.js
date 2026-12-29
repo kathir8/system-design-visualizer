@@ -75,8 +75,8 @@ export const steps = [
       ta: 'Ippo ore register-a rendu tailor use pannuranga. Meena-vum Ravi-um ore kudumbam, ore nerathula varanga. Rendu perukum adhe order la innum onnu venum. Aana oru line-a ore nerathula oruthar thaan maatha mudiyum. Innoruthar wait panni, pudhu number-a paathu, adhoda onnu kootuvanga. So edhuvum tholaiyadhu.',
     },
     computer: {
-      en: 'Now two programs share the database. Two requests come at the same moment. Both want one more in the same row. But the database lets only one of them change a row at a time. The other one waits, reads the new number, and adds to that. So nothing gets lost.',
-      ta: 'Ippo ore database-a rendu program use pannudhu. Rendu request ore nerathula varudhu. Rendukum adhe row la innum onnu venum. Aana oru row-a ore nerathula onnu thaan maatha database vidum. Innonnu wait panni, pudhu number-a padichu, adhoda onnu kootum. So edhuvum tholaiyadhu.',
+      en: 'Now two programs share the database. Two requests come at the same moment. Both want to add one to Pieces in the same row. But the database lets only one of them change a row at a time. The other one waits, reads the new number, and adds to that. So nothing gets lost.',
+      ta: 'Ippo ore database-a rendu program use pannudhu. Rendu request ore nerathula varudhu. Rendum adhe row la Pieces-a onnu yetha paakudhu. Aana oru row-a ore nerathula onnu thaan maatha database vidum. Innonnu wait panni, pudhu number-a padichu, adhoda onnu kootum. So edhuvum tholaiyadhu.',
     },
   },
   {
@@ -187,8 +187,8 @@ export const recap = {
     {
       head: 'What you gain', tone: 'gain',
       body: {
-        en: 'With most databases, what is saved is still there after the power goes off. You find things fast. Wrong data is refused, and two changes at the same time do not spoil each other.',
-        ta: 'Mukkalvaasi database la, save aanadhu power ponaalum apdiye irukum. Seekiram kandupidikalam. Thappana data ulla varaadhu, ore nerathula rendu per maathinaalum onnu innonna kedukadhu.',
+        en: 'With most databases, what is saved is still there after the power goes off. You find things fast. Data that breaks your rules is refused, and two changes at the same time do not spoil each other.',
+        ta: 'Mukkalvaasi database la, save aanadhu power ponaalum apdiye irukum. Seekiram kandupidikalam. Nee vecha rule-a meerura data ulla varaadhu, ore nerathula rendu per maathinaalum onnu innonna kedukadhu.',
       },
     },
     {

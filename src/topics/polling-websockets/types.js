@@ -112,8 +112,8 @@ export const typeGroups = [
         bad: {
           sim: { how: 'open', fix: 1.6, cut: 8, homes: [{}, {}] },
           ...both(
-            ['The line breaks now and then, and nobody notices it at first. What the mechanic says into a dead line is lost. After a while the home notices the silence, and must call again.', 'Line appappo cut aagudhu, mudhal-la yaarukum theriyala. Mechanic cut aana line la sollura news poiduchu, yaarukum kekkala. Konja neram kazhichu thaan veetla kavanichu, marubadi call pannuranga.'],
-            ['The connection breaks now and then, and nobody notices it at first. What the server sends into a broken connection is lost. After a while the app notices the silence, and must connect again.', 'Connection appappo odayudhu, mudhal-la yaarukum theriyala. Odanja connection la server anuppura news poiduchu, varadhu. Konja neram kazhichu thaan app kavanichu, marubadi connect pannudhu.']),
+            ['The line breaks now and then, and nobody notices it at first. What the mechanic says into a dead line is lost. After a while the home notices the silence, and must call again.', 'Line appappo cut aagudhu, mudhal-la yaarukum theriyala. Mechanic cut aana line la sonna news tholanju poiduchu, yaarukum kekkala. Konja neram kazhichu thaan veetla kavanichu, marubadi call pannuranga.'],
+            ['The connection breaks now and then, and nobody notices it at first. What the server sends into a broken connection is lost. After a while the app notices the silence, and must connect again.', 'Connection appappo odayudhu, mudhal-la yaarukum theriyala. Odanja connection la server anuppuna news tholanju poiduchu, app-ku varala. Konja neram kazhichu thaan app kavanichu, marubadi connect pannudhu.']),
         },
         gain: both(
           ['Both sides can speak at any moment, and no time goes into new calls.', 'Rendu pakkamum eppo venalum pesalam, pudhu call pannura neram michcham.'],

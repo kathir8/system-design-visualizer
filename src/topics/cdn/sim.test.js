@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { FAR, HOMES, LONG, N, NEAR, PRESS, Sim, TOWNS } from './sim.js'
-import { moods, steps, tryIt } from './content.js'
+import { labels, moods, steps, tryIt } from './content.js'
+import { messageProblems } from '../../../scripts/checkMessages.js'
 
 const run = (sim, seconds, each) => {
   for (let i = 0; i < seconds * 60; i++) { sim.step(1 / 60); each?.(sim) }
@@ -112,4 +113,43 @@ test('a good message is never beside somebody who waited long or got an old pape
     })
   }
   assert.ok(bad / all < 0.03, `${(100 * bad / all).toFixed(1)}%`)
+})
+test('when the time of a page is over, no rider goes before the next home asks for it', () => {
+  const sim = run(new Sim({ ...steps[5].sim, changes: null }), 10)
+  sim.homes.forEach((h) => { if (!h.order) h.rest = Infinity })
+  run(sim, 30, (s) => s.homes.forEach((h) => { if (!h.order) h.rest = Infinity }))
+  const { cityWork } = sim
+  run(sim, 20, (s) => assert.ok(!s.trips.length && s.cityWork === cityWork && s.shops.every((x) => !x.copies.length)))
+  sim.homes[0].rest = 0
+  run(sim, 8, (s) => { if (!s.homes[0].order && s.homes[0].page.at > s.time - 1) s.homes[0].rest = Infinity })
+  assert.equal(sim.cityWork, cityWork + 1)
+  assert.ok(sim.shops[0].copies.length === 1 && !sim.shops[1].copies.length)
+})
+test('each live message is true for its whole time, can be read, and does not switch back and forth', () => {
+  const shops = (s) => s.shops.filter((x) => x.there)
+  const all = (s) => shops(s).length === TOWNS
+  const news = (s, x) => x.copies.some((c) => c.page === N && c.v === s.latest[N])
+  const oldPage = (s) => shops(s).some((x) => x.copies.some((c) => c.v < s.latest[c.page]))
+  // Who waits long, or has just got an old paper, has a sad face in the picture.
+  const calm = (s) => all(s) && !s.homes.some((h) => s.living(h) && s.sad(h))
+  let stood = -99
+  const each = (s) => { if (s.waiting || s.time < stood) stood = s.waiting ? s.time : -99 }
+  const facts = {
+    none: (s) => !shops(s).length,
+    line: (s) => !shops(s).length && s.time - stood < 3.1,
+    some: (s) => shops(s).length > 0 && !all(s),
+    cold: (s) => all(s) && !shops(s).every((x) => news(s, x)),
+    soon: (s) => all(s) && shops(s).every((x) => news(s, x)) && (s.time2get > LONG || !calm(s)),
+    old: (s) => !s.ttl && !s.numbers && oldPage(s),
+    oldShort: (s) => s.ttl > 0 && !s.numbers && oldPage(s),
+    good: (s) => calm(s) && !s.ttl && !s.numbers && !oldPage(s),
+    ttl: (s) => calm(s) && s.ttl > 0 && !s.numbers && !oldPage(s),
+    numbers: (s) => calm(s) && s.numbers,
+  }
+  const keeps = labels.keeps.map(([n]) => n)
+  const clicks = [
+    (s, r) => { const t = r(TOWNS); s.setShop(t, !s.shops[t].there) }, (s, r) => { const t = r(TOWNS); if (!s.shops[t].there) s.setShop(t, true) },
+    (s) => s.setCrowd(!s.crowd), (s) => s.clickChange(), (s, r) => s.setTtl(keeps[r(keeps.length)]), (s) => s.setNumbers(!s.numbers),
+  ]
+  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, rounds: 200 }), [])
 })

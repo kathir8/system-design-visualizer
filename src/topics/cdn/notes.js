@@ -83,7 +83,7 @@ export const areas = [
             note('origin_shield_region', 'It should be near your origin, not near your users. Here it is Mumbai.', 'Idhu un origin pakkathula irukanum, users pakkathula illa. Inga Mumbai.'),
           ]),
           variant('book', 'The address book', [
-            note('failure_threshold', 'After three failed checks, the edge server counts as stopped.', 'Moonu check fail aana, edge server ninnuduchu nu artham.'),
+            note('failure_threshold', 'After three failed checks in a row, the edge server counts as not healthy. The check does not say why.', 'Thodarndhu moonu check fail aana, edge server sariya illa nu eduthukum. Yen nu indha check sollaadhu.'),
             note('ttl ', 'A phone may remember the address for 60 seconds. For that long it can still ask a stopped server.', 'Phone andha address-a 60 second nyabagam vechukalam. Avlo neram ninnupona server-a kooda kekalam.'),
             note('latency_routing_policy', 'Each user gets the edge server with the fastest way for them.', 'Ovvoru user-kum avangaluku romba vegamaana edge server kidaikum.'),
           ]),

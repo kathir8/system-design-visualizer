@@ -138,8 +138,8 @@ export const moods = {
     ['The front catches the missing size, and the back says no to the false “Paid”. Now switch off a check.', 'Vitu pona size-a front kandupidikudhu, poiyana “Paid”-ku back mudiyadhu nu solludhu. Ippo oru check-a off pannu.'],
     ['The frontend catches the missing size, and the backend says no to the false “Paid”. Now switch off a check.', 'Vitu pona size-a frontend kandupidikudhu, poiyana “Paid”-ku backend mudiyadhu nu solludhu. Ippo oru check-a off pannu.'], true),
   trips: say(
-    ['Nothing goes wrong, but seat 2 needs two trips for one box. The back finds the mistake, only later.', 'Thappu edhuvum nadakala, aana seat 2-ku oru box-ku rendu trip aagudhu. Thappa back thaan kandupidikudhu, aana late-a.'],
-    ['Nothing goes wrong, but phone 2 needs two requests for one order. The backend finds the mistake, only later.', 'Thappu edhuvum nadakala, aana phone 2-ku oru order-ku rendu request aagudhu. Thappa backend thaan kandupidikudhu, aana late-a.']),
+    ['The first slip of seat 2 has no size, and only the back finds that. So seat 2 needs two trips for one box.', 'Seat 2 oda mudhal slip la size illa, adha back thaan kandupidikudhu. So oru box-ku rendu trip aagudhu.'],
+    ['The first request of phone 2 has no size, and only the backend finds that. So phone 2 needs two requests for one order.', 'Phone 2 oda mudhal request la size illa, adha backend thaan kandupidikudhu. So oru order-ku rendu request aagudhu.']),
   cheated: say(
     ['Seat 3 gets shoes without paying, because the back room trusts every slip. The front cannot stop that.', 'Seat 3 kaasu kudukamale shoe vaangitu poranga, yen na back endha slip-aiyum nambidudhu. Adha front-ala thadukka mudiyadhu.'],
     ['Phone 3 gets shoes without paying, because the backend trusts every request. The frontend cannot stop that.', 'Phone 3 kaasu kudukamale shoe vaangudhu, yen na backend endha request-aiyum nambidudhu. Adha frontend-ala thadukka mudiyadhu.']),
