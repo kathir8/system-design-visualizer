@@ -1,27 +1,27 @@
 # Review of api
 
-Version: 029908d851
+Version: 93734344db
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | New pictures opened. Homes walk into the back room, boxes move and get red edges, and nearly every home goes home with "Got nothing" (97 of 98 in 180 seconds). Same in Computer view and on the phone. |
-| step 2 | OK | New pictures opened. The line that is asked turns yellow, and every home gets a number, a place or a price. The shelf starts at 7 to 12, and a parcel that is asked for is never on the shelf (32 questions, 0 on the shelf). |
-| step 3 | OK | New pictures opened. The parts of a line light up one after the other. No. 3 is asked, it is not on the shelf, and the answer is "Erode". On the phone the moving label stands beside the person. That the label is not cut while it moves I tested in the browser in the last round, and not again. |
-| step 4 | OK | New pictures opened. No address gives "No address" (400), the cake gives "Not on the board" (404), the shelf stays in order, and Home 1 comes again and gets a number. The browser test is from the last round. |
-| step 5 | OK | New pictures opened. Worker and machine change places, and so do the old and the new program. The board stays the same and nobody is refused in 180 seconds. The browser test is from the last round. |
-| step 6 | OK | The fault is gone. Home 3 was refused in 0 of 2100 runs of 110 seconds, and Homes 1 and 2 were sent away in every run. In the browser I looked at every drawn frame at 360 and 1366 pixels in both views, also with several restarts: Home 3 (Phone 3) never had "No PIN code", and the others did. The PIN tag of the home and of its person always agree. With both lines on the board nobody was refused. No label was cut. |
-| step 7 | OK | New pictures opened. Three people go to three shops and all three answers come home. Computer view has Map, Weather and Bus with fitting pictures. The browser test is from the last round. |
-| open good | OK | New pictures opened. Four homes ask without a card, and all go home with an answer, after about 3.5 seconds each. |
-| open bad | OK | New pictures opened. Home 3 sends one child after another, the line grows to 5 or 6, and the others wait behind it. One answer takes about 6.9 seconds. |
-| partner good | OK | New pictures opened. The two shops have a card and their bills grow. The stranger has no card and gets "No card" (401) every time. |
-| partner bad | OK | New pictures opened. The stranger has the card of the sweet shop, his parcels are accepted, and that bill grows twice as fast (26 and 13 after 70 seconds). |
-| private good | OK | New pictures opened. Driver, packer and cashier get the PIN tag at the same moment, also the ones on the way. Nobody was sent away in 500 runs of 100 seconds. |
-| private bad | OK | New pictures opened. The board says "Nothing is written here". Driver and packer get answers, the new worker gets "Wrong guess" (404) again and again. |
-| composite good | OK | New pictures opened. One person waits at the wedding planner, three helpers go out at the same time, and one bag comes home with all three things. The places of the planner are empty when the bag leaves. |
-| composite bad | OK | New pictures opened. The flower shop (Map API) has a red edge and "Slow today". The other two things are already with the planner, but the home still has nothing. It takes 11.9 seconds and not 6.6. |
-| try it | OK | I ran all 24 settings again, and the message was true each time. I tested three settings with PIN tags again in the browser at 360 and 1366 pixels in both views: the tags are on the right homes and nothing is cut. The setting with both lines I saw in the browser in the last round. |
-| story | OK | The text did not change since the last round. One courier shop from start to end, and each step follows from the one before. Step 6 and its picture agree now. |
-| english | OK | The text did not change since the last round, when I read all of it. Short sentences and easy words. Shop words stay in Shop view and computer words in Computer view. |
-| tanglish | OK | The text did not change since the last round, when I read all of it. It sounds like a friend talking. People get the respectful form and machines do not. |
-| facts | OK | The text did not change since the last round. 201, 400, 401, 404 and 429 are used correctly, and so are the four types, OpenAPI, Postman and the gateways. |
-| code | OK | I ran Node.js and C# again with 27 requests, C# in Production and in Development mode. Normal requests agree. Broken text gives 400 and "I cannot read this" in both modes, and /api/all without values gives 400 in both servers. The JavaScript sample worked with both. OpenAPI now has the 400 of /api/all. Angular, OpenAPI and NGINX I only read. |
+| step 1 | OK | Homes walk into the back room, the boxes get red edges in a wrong order, and most of them go home with a cross. The apps do the same with the data. |
+| step 2 | OK | One window with a worker and a board with three lines. Each home gets a number, a place or a price, and nobody goes inside. |
+| step 3 | OK | The board has three columns, and the part in use lights up. The home gives No. 3 and gets Erode. The computer view shows GET /parcels/{no} with no and place, exactly the endpoint that the new words name. |
+| step 4 | OK | Home 1 comes without an address and is sent back, Home 2 asks for a cake that is not on the board. The phones get 400 and 404, and Phone 1 then gets a number. The boxes stay in order. |
+| step 5 | OK | The worker changes to a machine, and the old program to a new one. The board stays the same and everybody still gets answers. |
+| step 6 | OK | The board asks for a PIN, Homes 1 and 2 are sent away and Home 3 with the PIN gets a number. Then an old and a new line, or v1 and v2, stand side by side and all get answers. |
+| step 7 | OK | One home sends three people to three windows and gets flowers, hall and parcel. The phone gets map, weather and bus. |
+| open good | OK | Four homes come without any card, and each gets an answer. |
+| open bad | OK | Home 3 fills the line with its children, and Homes 1 and 2 stand between or behind them. The line has five or six people. |
+| partner good | OK | The sweet shop and the book shop have a card and their own line in the bills. The stranger has none and is sent away, in the computer view with 401 No key. |
+| partner bad | OK | The stranger holds the card of the sweet shop, and the bill of the sweet shop grows twice as fast as the one of the book shop. |
+| private good | OK | When the board asks for a PIN, driver, packer and cashier all have it at the same moment, and nobody is sent away. |
+| private bad | OK | The board says Nothing is written here. The new worker comes with a question mark and gets the red words Wrong guess, or 404 in the computer view. |
+| composite good | OK | One person goes to the wedding planner, who asks three shops at the same time and gives one bag. The phone sends one request. |
+| composite bad | OK | The flower shop says Slow today. Hall and parcel are already with the planner, but the home gets nothing until the flowers come. |
+| try it | OK | I ran 600 rounds with changes of every setting at any moment. No message was false, too short to read or switching. The new message says that no app sends a PIN code and every app gets the error 400, and this is what happens. |
+| story | OK | One courier shop from start to end, first with an open back room, then with a window and a board. Each step follows from the one before. |
+| english | OK | I read all steps, types, messages, recap, quiz and code notes. The sentences are short, and API and endpoint are explained when they come. |
+| tanglish | OK | All texts have the same meaning as the English. The type One trip for everything now says "Servers onnoda onnu fast-aana network la pesikum", so the servers talk to each other, as in the English. |
+| facts | OK | Endpoint, 400, 401, 404, versions, open, partner, private and composite APIs, and the secret key that stays on the own server are correct. |
+| code | OK | I ran a copy of the Node.js sample on this computer only. Both versions, the place, the price, the combined answer and the wrong requests gave 201, 200, 400 and 404 as the notes say. C#, the browser, Angular, OpenAPI and NGINX samples I only read with their notes. |

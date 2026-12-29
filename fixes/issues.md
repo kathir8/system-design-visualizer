@@ -204,14 +204,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 05 What is an API
 
-- [ ] **L14 · Point to an actual endpoint**  
+- [x] **L14 · Point to an actual endpoint**  
   Step 3 · Computer · English and Tanglish  
   “Each line of an API” makes the definition depend on how the text is formatted. The picture already gives a concrete example.  
   **English** · To track a parcel, the app asks `GET /parcels/{no}`. It sends the parcel number and receives the location. This is one endpoint in the parcel API. API stands for Application Programming Interface.  
   **Tanglish** · Parcel enga irukkunu theriyanumaa? Inga app `GET /parcels/{no}` endpoint-ku parcel number-a anuppum. Parcel irukkura idam thirumba varum. API-oda full form Application Programming Interface.  
   [content.js L42–43](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api/content.js#L42-L43) · [Stage.jsx L28](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api/Stage.jsx#L28)
 
-- [ ] **L15 · Show why the requests fail**  
+- [x] **L15 · Show why the requests fail**  
   Try it · PIN code required · Computer · English and Tanglish  
   “No app knows that” hides what is missing from the request and what a learner must change.  
   **English** · The API now requires a PIN code. These apps still send requests without it, so each one gets a 400 response.  

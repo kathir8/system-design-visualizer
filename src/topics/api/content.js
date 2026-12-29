@@ -39,8 +39,8 @@ export const steps = [
       ta: 'Board la ovvoru line laiyum moonu part iruku: enna kekkalam, nee enna kudukanum, unaku enna kidaikum. Parcel enga nu theriyanum na, adhoda number-a kudu, edam theriyum. Adhuku mela unaku edhuvum theriya vendam.',
     },
     computer: {
-      en: 'Each line of an API is called an endpoint. It says what an app can ask, what it sends, and what comes back. API is short for Application Programming Interface. It is the place where two programs meet.',
-      ta: 'API oda ovvoru line-kum endpoint nu peru. App enna kekkalam, enna anuppanum, enna thirumbi varum nu adhu sollum. API na Application Programming Interface. Rendu program sandhikura edam nu vechukalam.',
+      en: 'Each thing that you can ask an API for is called an endpoint, such as GET /parcels/{no}. The app sends the number of the parcel, and gets the place. API is short for Application Programming Interface. It is the place where two programs meet.',
+      ta: 'API kitta kekka mudinja ovvonnukum endpoint nu peru, GET /parcels/{no} maari. App parcel oda number-a anuppum, edam thirumbi varum. API na Application Programming Interface. Rendu program sandhikura edam nu vechukalam.',
     },
   },
   {
@@ -135,8 +135,8 @@ export const moods = {
     ['Now a machine does the work. The board is the same, so the homes notice nothing.', 'Ippo machine velai seiyudhu. Board maarala, so veetla irukuravangaluku edhuvum theriyala.'],
     ['Now a new program does the work. The API is the same, so the apps notice nothing.', 'Ippo pudhu program velai seiyudhu. API maarala, so endha app-kum edhuvum theriyala.'], true),
   broken: say(
-    ['The board asks for a PIN code, but no home knows that. Everyone is sent away.', 'Board PIN code kekkudhu, aana adhu endha veetukum theriyadhu. Ellaraiyum thiruppi anuppuranga.'],
-    ['The API needs a PIN code, but no app knows that. Everyone gets the error 400.', 'API-ku PIN code venum, aana adhu endha app-kum theriyadhu. Ellathukum 400 nu error varudhu.']),
+    ['The board asks for a PIN code, but no home gives one. So everyone is sent away.', 'Board PIN code kekkudhu, aana yaarum adha kudukala. So ellaraiyum thiruppi anuppuranga.'],
+    ['The API needs a PIN code, but no app sends one. So every app gets the error 400.', 'API-ku PIN code venum, aana endha app-um adha anuppala. So ella app-kum 400 nu error varudhu.']),
   some: say(
     ['Homes that know the new way get a number. The others are still sent away.', 'Pudhu vazhi therinjavangaluku number kidaikudhu. Mathavangala innum thiruppi anuppuranga.'],
     ['Apps that know the new way get a number. The others still get the error 400.', 'Pudhu vazhi therinja app-ku number kidaikudhu. Matha app-ku innum 400 error thaan.']),
