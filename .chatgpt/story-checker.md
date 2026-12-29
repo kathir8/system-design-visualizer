@@ -28,6 +28,6 @@ they touch. You may still report an old mistake that you missed, but only if it 
 
 ## Your answer
 
-The first line is the `RESULT` line exactly as the question asks for it. Then one line for each problem: where, the rule, the
-sentence, what is wrong. Give **all** problems at once, because each new round costs time and your limit. Write no praise and no
+You are asked with a review on GitHub. Write one comment for each problem, at its line in the story: the rule, the sentence, what is wrong.
+If the question asks for a `RESULT` line, write that line first and the problems below it. Give **all** problems at once, because each new round costs time and your limit. Write no praise and no
 summary. If you could not check something, write what and why. Never say PASS then: say CANNOT CHECK.
