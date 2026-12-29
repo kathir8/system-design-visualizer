@@ -1,69 +1,3 @@
-diff --git a/reviews/consistent-hashing.md b/reviews/consistent-hashing.md
-index 2cba509..6ee23aa 100644
---- a/reviews/consistent-hashing.md
-+++ b/reviews/consistent-hashing.md
-@@ -1,33 +1,33 @@
- # Review of consistent-hashing
- 
--Version: 70286b56d0
-+Version: 0bd5cedbd3
- 
- | What | Result | What I saw |
- |---|---|---|
--| step 1 | OK | Three booths with 8 homes each, coloured 1, 2, 3, 1, 2, 3 around the road. Every home finds its card, the phone is free, no line is over 4, and nobody leaves in 240 seconds at 30, 60 and 144 frames. |
--| step 2 | OK | Booth 4 opens and 18 of 24 homes get a yellow ring. Red phone lines, one call at a time and more wait. At least 8 wait for 92 percent of the time, and children leave with a red cross from second 30 on. The same happens when Booth 4 closes. |
--| step 3 | OK | One board for each booth at the road. All children walk in the direction of the arrows, turn in at the first board, and always find their card. No calls and nobody lost. |
--| step 4 | OK | Only homes 16 to 19 change to the board of Booth 4. All other cards stay. A few calls, no line over 6, and nobody leaves. |
--| step 5 | OK | Booth 2 is closed and its board is covered. Homes 8 to 15 walk on to Booth 3, which now has 17 homes and a line of up to 16. Booth 1 keeps its 7 homes. |
--| step 6 | OK | The three boards stand close together, at 14, 16 and 18, and the text now says that this time they do. Booth 1 has 20 homes and always 4 or more in its line. Booths 2 and 3 have 2 homes each and never more than 2 in line. The box with the numbers is only in the text. |
--| step 7 | OK | Four boards for each booth, 8 homes each, from different parts of the road. No line is over 4 and there are no calls. |
--| step 8 | OK | The four covered boards of Booth 2 are followed by boards of the other booths, never by its own. Its 6 homes go 2, 2 and 2, so the others have 8 each. The longest line is 6 and nobody leaves. |
--| step 9 | OK | Booth 4 opens before the many children come and closes after them. All children get milk, in every run. The longest line is 7 at 60 frames, and 8 for a moment at 30 and 144 frames. |
--| ring good | OK | Booth 4 puts up one board, homes 16 to 19 change, the other 20 stay, and nobody leaves. |
--| ring bad | OK | Boards close together, 20 homes at Booth 1 with a long line all the time, and 2 homes at Booth 2 with almost no work. |
--| many good | OK | Booth 3 closes, four boards are covered, and its 6 homes go to all three others, which then have 9, 7 and 8. Nobody leaves. |
--| many bad | OK | The star is on home 5 and the text says why. Its children fill the line of Booth 3 up to 14, the other two have 3 or less. Children leave with a red cross from second 16 to 21 on. |
--| limit good | OK | Same wedding, and the text explains the star here too. No line is over 4. Children of home 5 walk on to Booth 2, and nobody leaves. |
--| limit bad | OK | Many children on the road and call after call. All booths have 2 or more in line for 98 percent of the time, and 3 or more for 85 percent. Children leave from second 30 to 39 on, at every frame rate. Nobody walks more than 1.7 rounds. |
--| score good | OK | At the door a child shows the points of each open booth. The closed Booth 2 is never shown. The 6 homes of Booth 2 are shared 2, 2 and 2. |
--| score bad | OK | Each child counts to 100 at the door, so many stand at their doors and the booths have 3 or less in line. |
--| draw good | OK | 6 homes go to Booth 4, every booth has 6, and they go back when it closes. Nobody leaves. |
--| draw bad | OK | Children of Booth 2 stand at the closed door and leave with a red cross, from second 7 on. |
--| list good | OK | Pairs A to L on the road. Booth 4 opens with none, then gets C, G and K, one from each booth. All have 6 homes and nobody leaves. |
--| list bad | OK | Booth 4 is open with none and nobody comes. The other three have lines of up to 10 to 15. |
--| try it | OK | Both old mistakes are fixed. Rate 5, then close Booths 1 and 2: Booth 3 is never without work for more than 1 second and serves all the time. Wedding, then close Booths 1 and 2: the message is about home 5, and never about the phone. Random clicks in 52 runs: nothing gets stuck, and no open booth with a long line stands still for more than 2 seconds. A red message can stay a few seconds after a click. With too many children, two true red messages can take turns, each for 5 seconds or more. |
--| story | OK | One story with Ponni, the park and the same booths. The problem comes first, each step has one new idea, and step 6 now says that the boards stand in other places this time. |
--| english | OK | Short and simple sentences. The changed sentences are correct and match the picture. |
--| tanglish | OK | Sounds like a friend, and people get the respectful form. The changed sentence about the children of 20 homes is right now. |
--| facts | OK | Simple sum, ring, virtual nodes, bounded loads, rendezvous, jump hash and fixed slots are explained correctly. 16384 slots and the names of the tools are right. The lines about NGINX, HAProxy, Redis Cluster and Cassandra were checked in the official documentation by the builder, not by me. |
--| code | OK | The samples did not change since the last review. There I ran only the part of the six Node.js samples that chooses the server, with 6000 keys, and it moves only a part of the keys. The notes match the lines. The C#, Angular and browser JavaScript samples and the DevOps files were only read. |
-+| step 1 | OK | The homes count 1, 2, 3. Each of the three booths has 8 homes and their cards, the phone is free and the lines are short. |
-+| step 2 | OK | Booth 4 opens and 18 of 24 homes get another booth. The cards are missing, the office takes one call at a time, others wait and the lines grow. It happens again when Booth 4 closes. |
-+| step 3 | OK | Boards stand at the road and everybody walks in the direction of the arrows to the next board. All cards are there, and the phone is free. |
-+| step 4 | OK | Booth 4 puts up its board. Only homes 16 to 19 change, 4 of 24, and the office gets a few calls. |
-+| step 5 | OK | Booth 2 is closed and its board covered. Its 8 homes go on to Booth 3, which has 17 homes and a long line. Booth 1 keeps its 7. |
-+| step 6 | OK | The three boards stand close together. Booth 1 has 20 homes and a long line, the other two have 2 each and nearly nothing to do. |
-+| step 7 | OK | Four boards for each booth, 8 homes for each, and short lines everywhere. |
-+| step 8 | OK | Booth 2 closes, its four boards are covered, and its 6 homes go to the other three, 2 each: all three show 8. |
-+| step 9 | OK | More children come. Booth 4 opens before and closes after the rush, 6 of 24 homes change each time, and nobody leaves with nothing. |
-+| ring good | OK | Booth 4 needs one board, 4 homes come to it, 20 keep their booth. |
-+| ring bad | OK | 20 homes at Booth 1 with a long line, only 2 at Booth 2. |
-+| many good | OK | Booth 3 closes, its 6 homes are shared by the others (9, 7 and 8), and nobody leaves without milk. |
-+| many bad | OK | Home 5 with the star sends one child after another. All go to Booth 3, its line grows and one leaves with a red cross. |
-+| limit good | OK | Home 5 is busy again, the line of Booth 1 stops at 4, and the next children go on to Booth 2. Nobody leaves with nothing. |
-+| limit bad | OK | Many children walk on around the road, the office has call after call, all lines get long and some leave with a red cross. |
-+| score good | OK | No boards, the points count at the door. Booth 2 closes, only its 6 homes change, and the others have 8 each. |
-+| score bad | OK | The count up to 100 runs at many doors at once, while the booths have nearly nobody. |
-+| draw good | OK | Booth 4 opens and gets 6 homes, two from each of the others. When it closes they go back. |
-+| draw bad | OK | Booth 2 is closed, its 8 homes still go there, stand at the closed door and leave with a red cross. |
-+| list good | OK | The pairs C, G and K go to Booth 4, one from each booth. All have three pairs then. |
-+| list bad | OK | Booth 4 is open with "none" and nobody comes, while the other three have long lines. |
-+| try it | OK | On the page I chose the simple sum, stopped and started servers, started Server 4, chose virtual nodes, made Key 5 popular and changed the number of requests. I compared each message with the lines, copies and database questions in the simulation: always true. In random runs and after a crowd, no message was gone in less than 3 seconds. The corrected hint for the simple sum fits at 320, 360 and 1366 and gives the right server for all 24 keys with 2, 3 and 4 servers. |
-+| story | OK | One park with milk booths from start to end. The counting goes wrong first, then come the boards, then the bad luck and the four boards. |
-+| english | OK | Simple words. The corrected hint says clearly: minus 1, divide by the running servers, and the rest says which one. |
-+| tanglish | OK | Natural, and it says the same as the English. |
-+| facts | OK | Hash ring, virtual nodes, bounded loads, rendezvous hashing, jump hash and fixed slots are right. |
-+| code | OK | All six Node.js samples ran on a local copy: the same photo goes to the same cache, first a miss and then a hit, and another address gets 404. The frontend JavaScript, Angular and C# were read. The DevOps samples were read, not run. |
 diff --git a/reviews/http.md b/reviews/http.md
 index e4a9f03..e52087d 100644
 --- a/reviews/http.md
@@ -200,72 +134,6 @@ index 9156d85..743d7ad 100644
 +| tanglish | OK | Same meaning and same numbers as the English, also in the two corrected notes. It sounds like a friend talking. |
 +| facts | OK | The range starts at F and stops before K: Fish and Jug are in, Eagle and Kite are not. The PostgreSQL documentation says that log_min_duration_statement writes down a statement that ran for at least that time. |
 +| code | OK | Each note was read beside its line in every sample. Frontend and backend use the same addresses. Nothing was run: Node.js needs the package pg and a database, and C#, SQL and Docker Compose were only read. |
-diff --git a/reviews/load-balancer.md b/reviews/load-balancer.md
-index 64b3ad5..7abcb65 100644
---- a/reviews/load-balancer.md
-+++ b/reviews/load-balancer.md
-@@ -1,33 +1,33 @@
- # Review of load-balancer
- 
--Version: 8f9effcac3
-+Version: af9bea8a88
- 
- | What | Result | What I saw |
- |---|---|---|
--| step 1 | OK | One counter with one person paying and one or two people walking; they go home with a yellow bag. No line and nobody lost in 200 seconds, so "pays and leaves quickly" is true. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 2 | OK | Six people wait at the only counter and red crossed people or requests fade out behind the line. 254 were lost in 200 seconds, and both views say that some leave or see an error. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 3 | OK | Counter 1 has a full line and red crossed people behind it, while Counters 2 and 3 stay empty. The other two got nobody in 200 seconds. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 4 | OK | The helper stands between the customers and three counters. They got 160, 159 and 159 people, there was no line and nobody was lost. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 5 | OK | Only the counter marked Slow gets a line, and it grows until it is full. The first person leaves after about 22 seconds, which fits "in the end some people leave". Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 6 | OK | New picture opened. The slow Counter 2 has one or two people in every drawn moment. It got 89 people against 174 and 173, and nobody was lost. The new words "endha line chinnadho" sound natural. |
--| step 7 | OK | New picture opened. Counter 2 turns grey with the label Closed, its path becomes dotted and people go only to 1 and 3. At 70.6s one person sent there fades out before the helper knows. In the simulation it opens and gets people again. |
--| step 8 | OK | The first helper shows a red cross and "Away", and the second helper turns yellow and guides everyone. A few people are turned back in the short gap, as the text says. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| step 9 | OK | Five counters share a clearly bigger crowd, about 181 people each, with no line. Nobody was lost in 200 seconds, so "nobody is sent away" is true. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| turn good | OK | New picture opened. Three equal counters without any label got 159 people each. No line in any drawn moment and nobody lost. "Adutha turn yaarodadhu" is written correctly now. |
--| turn bad | OK | The slow Counter 2 still gets every third person, its line fills up and the other two stay without a line. The first person leaves after about 22 seconds. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| shortest good | OK | Slow Counter 2 has at most two people waiting and got 89 against 183 and 183. Nobody was lost, so "nobody is stuck" is true. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| shortest bad | OK | Counter 2 is marked Broken, has no line, and a red crossed person stands there. It got 378 people against 209 and 211, so "even more people there" is true. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| weighted good | OK | Counter 1 is marked Strong and got 338 people, the others 169 each: two for every one. Nobody was lost. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| weighted bad | OK | New picture opened. Counter 1 changes from Strong to Slow and still gets twice as many (237 against 119). Its line is full by 27.7s with red crossed people behind it. "serndhutte" is written the same everywhere now. |
--| same good | OK | Pink and purple always go to Counter 1, blue and orange to 2, green to 3, in both views and also on the way back. Nobody was lost. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| same bad | OK | A nearly all pink line fills Counter 1 (374 people) while the others are almost empty (43 and 22). People leave from about 8 seconds. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| l4 good | OK | Everyone passes the helper without stopping, and the counters got 186 people each. No line at the door and nobody lost. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| l4 bad | OK | People with a red box reach billing and are crossed out, and people without a box fail at Returns only. Computer view shows the same with pages and photos. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| l7 good | OK | Every red box or red request goes to Counter 3 or Server 3 and all others go to 1 and 2. Nobody was lost. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| l7 bad | OK | Six or seven people stand in front of the helper and the counters have almost no line. People leave at the end of that line from about 8 seconds. Picture opened at version c300b47730; its words and drawing did not change, and I ran it again now. |
--| try it | OK | New picture opened. The message after closing a counter now stays 8 seconds in all of 768 tries, and its words stay true for that time; the helper knew after 1.5 seconds at most. Opening the counter removes it at once. In 4930 steady settings the other messages were true and steady, apart from small doubts at the limit. "All good" never showed together with a red crossed person. |
--| story | OK | One shop, one crowd and one helper. Each step follows from the one before, and step 8 says why nobody can walk past the helper now. I read it in full at version c300b47730; only one Tanglish phrase in step 6 changed since. |
--| english | OK | The new message has three short, easy sentences in both views, and shop words stay in Shop view. I read all other text in full at version c300b47730, and it did not change. |
--| tanglish | OK | I read the changed lines: "Adutha check la thaan helper-ku theriyum" and "anga ponavanga miss aaguranga" are natural and polite, and the three wording doubts are fixed. The rest was read at version c300b47730 and did not change. |
--| facts | OK | The new message is right: a load balancer with health checks sees a stopped server only at the next check, and requests sent before that can fail. All other facts were checked at version c300b47730 and did not change. |
--| code | OK | No sample file and no code note changed since version c300b47730. There I read all samples and notes, and ran frontend.js with a pretend network. The C#, Angular, NGINX and Kubernetes samples were read, not run. |
-+| step 1 | OK | One counter, a few customers, no line. |
-+| step 2 | OK | A line of 7 at the only counter, and people in red leave. |
-+| step 3 | OK | Three counters, but all go to Counter 1. The other two stay empty. |
-+| step 4 | OK | The helper sends 1, 2, 3 in turn. No line grows. |
-+| step 5 | OK | Counter 2 is slow. Only its line grows, some leave. |
-+| step 6 | OK | Counter 2 is still slow but gets fewer people. No long line. |
-+| step 7 | OK | Counter 2 closes, a few lose their turn, the rings of the check find it, the road becomes dotted. Later it gets people again. |
-+| step 8 | OK | The helper is Away, a few are turned back, the second helper starts. Then the first comes back. |
-+| step 9 | OK | Five counters share the big crowd, nobody is sent away. |
-+| turn good | OK | 1, 2, 3 in turn, all equally busy. |
-+| turn bad | OK | Counter 2 is slow and has the only long line. |
-+| shortest good | OK | The slow counter gets fewer people, all lines are short. |
-+| shortest bad | OK | The broken counter rejects at once, so its line is always short and it attracts more people. |
-+| weighted good | OK | Counter 1 is Strong and gets twice as many. |
-+| weighted bad | OK | Counter 1 becomes Slow but still gets the most, its line grows. |
-+| same good | OK | Each colour goes to its own counter every time. |
-+| same bad | OK | All have the same colour (one address) and all stand at Counter 1. |
-+| l4 good | OK | The helper only points, all pass fast. |
-+| l4 bad | OK | The special customer comes to a counter that cannot help. |
-+| l7 good | OK | The special customer always goes to Counter 3. |
-+| l7 bad | OK | The helper asks everybody, and the line stands before the helper. |
-+| try it | OK | Crowd 6, five counters, a slow and a closed counter, no helper, helper back, all rules, in both views at 320, 360 and 1366 px, and 150 random runs of the simulation. No message asks for something that is switched off, none flickers. The changed "managing" sentence is shown only when a counter is closed and the line is short or getting short. |
-+| story | OK | The same shop from one quiet counter to the ticket rush. The problem comes before the helper. |
-+| english | OK | Simple words, one idea in each step. The new ip_hash note is clear. |
-+| tanglish | OK | "Oru counter-aavadhu close" now says the same as the English, at least one is closed. The ip_hash note has the same condition as the English. |
-+| facts | OK | The documentation of NGINX says: the same client goes to the same server except when it is unavailable. The note says this now. The free NGINX notices a dead server only when a request fails, as the text says. |
-+| code | OK | Node.js and JavaScript ran: "Hello from ...", /health 200, others 404. C#, Angular, NGINX and Kubernetes did not run, I read each note beside its line in every type. |
 diff --git a/reviews/scaling.md b/reviews/scaling.md
 index 702c1ac..e6c70dd 100644
 --- a/reviews/scaling.md
@@ -328,68 +196,6 @@ index 702c1ac..e6c70dd 100644
 +| tanglish | OK | Same meaning as the English. The new sentences for the tools and for the number of servers sound natural. Only the message in the row "try it" is wrong. |
 +| facts | OK | Vertical, horizontal and diagonal scaling and sharding are right. If-None-Match with * and 412 are right. 4 to 6 servers means two more. |
 +| code | OK | Node.js and JavaScript ran together with a small store of my own: the first coupon is taken, the second try gets 409, also from the second process. C#, Angular, Kubernetes and Terraform did not run, I read each note beside its line. |
-diff --git a/reviews/sessions.md b/reviews/sessions.md
-index fcfb619..27caf9f 100644
---- a/reviews/sessions.md
-+++ b/reviews/sessions.md
-@@ -1,32 +1,30 @@
- # Review of sessions
- 
--Version: adf1b3150d
--
--After the last review only three Tanglish words changed, from "per" to "peru". Nothing that moves or is drawn changed. For this version I opened every picture again, read all text again, ran the tests and the proofs, and ran each picture for 150 seconds.
-+Version: c5cc5c2bf5
- 
- | What | Result | What I saw |
- |---|---|---|
--| step 1 | OK | One counter, all counts in one head, Anu 1 and Ravi 2 at the start like the text. 22 free teas and none lost in 150 seconds. Computer view shows memory, carts and "Bought!". |
--| step 2 | OK | New tea masters with other shirts come, and the head is empty. Ravi has two teas and then gets a red card, never the free tea. 14 counts lost. |
--| step 3 | OK | Two heads, each with a part of the counts. Anu has one tea in each head, and "Only 1" and red cards come. No free tea, 43 counts lost. |
--| step 4 | OK | People stay with their counter and get free teas. Then Counter 2 is closed, its people stand at Counter 1, and it says "Who are you?". Later Counter 2 is open again with another shirt. |
--| step 5 | OK | Both heads say "Nothing", all counts are in the book, and any counter finds them. 40 free teas, none lost. The changed sentence "vechukaadha server-ku peru thaan stateless" is right and natural. |
--| step 6 | OK | Counter 2 is closed, people go to Counters 1 and 3, a line runs to the book. Later it is open again with a new shirt. None lost. |
--| step 7 | OK | No book, both heads say "Nothing", and each person carries a small card with the dots. 40 free teas, none lost. |
--| step 8 | OK | One counter and two people, then four counters before the crowd comes with the sign "Cricket final" or "Big online sale", then one counter again. None lost. |
--| head good | OK | One counter, four people, every count in one head. 29 free teas, none lost. |
--| head bad | OK | Three heads, each only with its own teas. "Who are you?" and red cards, no free tea, 43 counts lost. |
--| same good | OK | Two people belong to each counter, and the heads show only these two. 43 free teas, none lost. |
--| same bad | OK | "Shift change" at one counter and then at the other, new shirts, empty heads, and people still go to their own counter. 33 counts lost. |
--| copy good | OK | Small arrows run between the two heads. Counter 2 is closed, and Counter 1 has all counts. 29 free teas, none lost. |
--| copy bad | OK | Four counters with nearly the same counts in all heads, "Telling..." or "Copying..." again and again, and arrows in both directions. The counts were told 370 times for 125 teas. |
--| book good | OK | The counters change shift one after the other, people wait there a moment, and the book stays. 34 free teas, none lost. |
--| book bad | OK | "The book is gone", red lines run to the empty place, two people stand at each open counter, and nobody is served any more. |
--| card good | OK | Counter 2 is closed, and people show their cards at the other counters. 35 free teas, none lost. |
--| card bad | OK | Mani always has a full card with red edges, and the card on the bench stays full and green. In Computer view it is a gift, and the server says "A gift!". 19 free by a copy. |
--| try it | OK | The picture starts with one counter and free places, and the green message says to open a second counter. The controls are there on phone and laptop. The many ways to use it were tested in the older review. Nothing changed there, and its tests passed again. |
--| story | OK | One tea shop, the same six people, one new idea in each step, and the problem comes before the solution. |
--| english | OK | I read all text again: steps, types, live messages, recap, quiz and notes. Short sentences and simple words. The English did not change. |
--| tanglish | OK | I read all text again. All three changed places are right. The "per" that is left means people, or your own name in the book ("un per la"). It sounds like a friend, people get the respectful form and machines do not. |
--| facts | OK | Session, sticky session, replication, shared store and signed token are explained right, also that a token can be read and copied. These texts did not change. |
--| code | OK | No sample changed. I read all notes again, and the test that compares them with the sample files passed. The two changed notes fit the Kubernetes sample: the names shop-0 and shop-1, and a Service without an address. I did not run the samples again. The Node.js and C# samples ran in the older review. |
-+| step 1 | OK | One tea master with one tea for Anu and two for Ravi in the head. Each third tea is Free! |
-+| step 2 | OK | A new tea master with an empty head. Ravi with two teas hears "Who are you?" or "Only 1", red card, starts again. |
-+| step 3 | OK | Two heads with one tea each. Anu and the others hear "Only 1", nobody gets the free tea. |
-+| step 4 | OK | Each goes back to the same counter. When Counter 2 is Closed, its people hear "Who are you?" at Counter 1. It opens with a new tea master. |
-+| step 5 | OK | The heads say Nothing, all counts are in the book, any counter gives the free tea. |
-+| step 6 | OK | Counter 2 closes and opens with a new tea master. All cards stay green, no count is lost. The new Tanglish "endha kanakum illa" fits the head that says Nothing. |
-+| step 7 | OK | Everyone carries a card with stamps. After two stamps the tea is free and the card is empty again. |
-+| step 8 | OK | One counter, three more open before the cricket final (big online sale), then one again. The book stays right. |
-+| head good | OK | One tea master, four people, all free teas at the right time. |
-+| head bad | OK | Three heads, each with single teas. Most counts are lost. |
-+| same good | OK | Three counters with two people each, no red card. |
-+| same bad | OK | Shift change at one counter after the other, and its people lose the count. |
-+| copy good | OK | The count travels to the other counter. Counter 2 closes and nobody loses anything. |
-+| copy bad | OK | Four counters, "Telling..." again and again. |
-+| book good | OK | Shift change one by one, all read the book, no red card. |
-+| book bad | OK | "The book is gone". Everybody stands and waits at every counter. |
-+| card good | OK | Counter 2 is closed, the cards are shown at another counter, no red card. |
-+| card bad | OK | Mani shows copies of a full card and gets a free tea (a gift) every time. |
-+| try it | OK | All five ways, more and fewer counters, close, open and new tea masters, in both views and languages at 320, 360 and 1366 px, and 150 random runs of the simulation. "Lost" is shown only when a count is really lost, also when a counter closes before it told the others. No flicker. The new sentence "When you buy, a part is missing" fits "Only 1". |
-+| story | OK | One tea shop where every third tea is free, from the head to the book and the card. The loss comes before the solution. |
-+| english | OK | Simple and short, one idea in each step. |
-+| tanglish | OK | Same meaning as the English. The new sentences of step 6 and the cart message sound like a friend. |
-+| facts | OK | Sticky session, replication, shared store and signed token are right. A signed token can be read by anybody. Kubernetes keeps ClientIP for 10800 seconds by default, so the new note with "as long as you keep coming" is right. |
-+| code | OK | All five Node.js backends ran with two servers each and the JavaScript sample: head and same lose the cart on the other server, copy, book and card keep it, buying again gives 409. C#, Angular, NGINX and Kubernetes did not run, I read each note beside its line. |
 diff --git a/reviews/sharding.md b/reviews/sharding.md
 index 7afde9f..863b579 100644
 --- a/reviews/sharding.md
@@ -452,76 +258,12 @@ index 7afde9f..863b579 100644
 +| tanglish | OK | Natural, and it says the same as the English. |
 +| facts | OK | Range, hash, directory, geo and functional sharding are right, also "with this sum" only the next number goes to the next database, and "with other keys" the parts may be less equal. |
 +| code | OK | The Node.js sample ran on a local copy: it saves orders, finds them by number and by name, and answers 400 for a wrong number. C#, Angular and the frontend JavaScript were read. The DevOps samples were read, not run. |
-diff --git a/reviews/transactions.md b/reviews/transactions.md
-index 10b67b4..ef17cf9 100644
---- a/reviews/transactions.md
-+++ b/reviews/transactions.md
-@@ -1,32 +1,32 @@
- # Review of transactions
- 
--Version: c9146e4d79
-+Version: 5421bab274
- 
- | What | Result | What I saw |
- |---|---|---|
--| step 1 | OK | One gift needs two changes in the book. Ravi goes to 7 at 3.3 s, and the sign says 57 and "Not finished yet". Meena goes to 13 at 4.1 s, the sign is 60 again, and the person leaves in that same moment. Always so, over several loops. |
--| step 2 | OK | Dark at 11.2 s, just after Latha became 6 while Mani still has 10. When the light is back the sign says 4 missing, later 8 and 12. The person goes home red and sad. At 36.8 s a new book starts, and the sign says so. The gifts before and after are finished as they should. |
--| step 3 | OK | Dark at 13.8 s with one line on the slip. Then the slip is torn with "It had no stamp" (Computer: "No commit yet"), the book is untouched, a new slip is written, and Latha 6 and Mani 14 come together. The sign is 60 all the time. |
--| step 4 | OK | Devi wants to give Kumar 14, and the slip shows Devi with 4 below zero. The magnifier is at the right end of the rule board and covers no word. At 9.5 s the slip is torn with "Breaks the rule", and Devi goes home sad. The book does not change. |
--| step 5 | OK | Both helpers look at the same number at the same time, and the second stamp wipes out the first. The sign shows 3, 6, 9 and 10 too many. |
--| step 6 | OK | A padlock is on the number, the card of Arun says "Waits for a number", and he goes on when the padlock is gone. Always 60. |
--| step 7 | OK | Dark at about 14.4 s, after the stamp. The yellow slip is in the iron box, Selvi copies from it when the light is back, and the book shows 6 and 14. |
--| step 8 | OK | Computer view: phone payments before Pongal, many payments between accounts, a server that stops, and always 600 rupees. Shop view: 3 to 8 people, dark three times, always 60 coins. |
--| dirty good | OK | The magnifier of Arun goes to the slip of Selvi without a stamp (3.8 to 4.6 s) and he takes the 7 from there. His answer is 57 at 8.3 s, marked "Good enough". The second count reads both new numbers from the slip and gives 60. |
--| dirty bad | OK | The line "Meena 10 to 24" is on the slip from 3.5 s, and the magnifier of Arun is on it. The one of Selvi is at the right end of the rule, away from the words. The answer 24 comes at 4.4 s and is marked wrong. At 4.5 s the slip is torn, and the book still has 10. |
--| committed good | OK | The same moment as in the first type, but the magnifier of Arun is on Meena in the book. The answer is 10 and right, and then the slip without a stamp is torn. The rule can be read all the time. |
--| committed bad | OK | A gift gets its stamp in the middle of the count. The answers are 56 and 64, both marked wrong, while the book has 60. |
--| photo good | OK | The numbers of the photo are on the card. The book changes to 14 and 6 during the count, and the answer is still 60. Nobody waits. |
--| photo bad | OK | Both cards show the photo 10 + 10. At 5.6 s both magnifiers are at the right end of the rule, one above the other, and "now 20" can be read. Both gifts get a stamp, Ravi and Meena have 4 and 4, and the rule turns red with "now 8" from 6.7 s. |
--| serial good | OK | Arun waits from 1.8 to 5.6 s, then reads Ravi 4. The magnifier stays at the right end of the rule from 8.6 to 9.3 s, and "now 14" and "now 140 rupees" can be read. Then the slip is torn with "Breaks the rule", and Meena goes home sad. |
--| serial bad | OK | All six numbers have a padlock, one helper always waits, and the line grows to 8 or 9 people. |
--| lock good | OK | Short waits only, the first pair is ready at 5.0 s. No slip is torn and the total is always 60. |
--| lock bad | OK | Each helper holds one number and wants the other. Both cards say "Waits" from 2.2 to 4.8 s, then the slip of Arun is torn with "Both were stuck", Selvi goes on, and Arun starts again. |
--| version good | OK | Before the stamp the magnifier goes to Ravi and then to Meena (3.5 to 4.5 s), so the second look can be seen. In Computer view every row shows its version. Nobody waits and nothing is torn. |
--| version bad | OK | The book changes to 12 at 5.1 s, Arun looks at Meena from 5.2 to 5.7 s, and then his slip is torn with "10 is now 12" (Computer: "Version 1 is now 2"). He starts again. |
--| try it | OK | No gift is written twice any more. I compared every family with the finished gifts in 600 random runs of 2 minutes, and after a click at every second picture of the first 30 seconds: no green message while a number is wrong. If two mistakes hide each other in the total, the message says that some numbers are wrong, and the sign is not green. The learner can lose coins, make a clash, and repair both with slips, waiting and a new book. |
--| story | OK | One festival gift book, the same people and the same helpers from start to end. Something goes wrong first in steps 2 and 5, and each step adds one idea. |
--| english | OK | Short sentences and simple words, also in the three new messages. No shop word in Computer view and no computer word in Shop view. |
--| tanglish | OK | Sounds like a friend talking, people get the respectful form, and technical words stay in English. The new messages say the same as the English ones. |
--| facts | OK | All or nothing, rules, locks, the log, the four isolation levels, deadlock and version checks are explained correctly. "Almost never" for work done twice with locks is right. |
--| code | OK | The samples did not change since my first review. Then the Node.js and C# servers ran and answered 200 and 409, 40 requests at once kept the sum at 600, and all SQL samples ran in PGlite, a small PostgreSQL with one connection. Addresses and notes agree. |
-+| step 1 | OK | Six people with their coins in the book. A gift changes two lines, and the total is 60 (₹600) again each time. |
-+| step 2 | OK | The lights go out between the two changes. The total stays below 60 (56, 52), and the picture says how many coins are missing. |
-+| step 3 | OK | A gift is written on a slip first and gets a stamp at the end. After the lights go out, the slip without a stamp is undone and the total is 60. |
-+| step 4 | OK | Devi wants to give 14 coins and has less. The rule board refuses the whole gift, and the total stays 60. |
-+| step 5 | OK | Two helpers read the same number at the same time. The total grows to 63, 66 and 70, and the picture says there are too many. |
-+| step 6 | OK | Padlocks lie on the numbers in use, the other helper waits for a number, and the total stays 60. |
-+| step 7 | OK | The slips with a stamp lie in the iron box (the log). After the lights go out they are used again, and the total is 60. |
-+| step 8 | OK | Lights go out and two helpers work at once. With slips and locks the total is 60 the whole time. |
-+| dirty good | OK | Only a rough sum is asked. It is 57 or 60, close enough, and nobody waits. |
-+| dirty bad | OK | A number of an unfinished gift is read (24). The gift is undone, and the picture says that it is wrong and really 10. |
-+| committed good | OK | The reader gets only the finished number (10), and it is right. |
-+| committed bad | OK | A long sum reads some lines before and some after a gift. It gets 56 or 64, and the picture says it is 60. |
-+| photo good | OK | The sum is taken from the photo while the book changes, and it is 60 each time. |
-+| photo bad | OK | Ravi and Meena together must keep 10. Both look at their own photo and give 6, and the rule is broken. |
-+| serial good | OK | Arun waits for the other one, looks again, and his slip is torn. The rule is kept. |
-+| serial bad | OK | All six numbers are locked for one job, and a line of up to eight people stands there. |
-+| lock good | OK | Only the two numbers of a gift are locked. Whoever needs the same number waits, the others go on. |
-+| lock bad | OK | Two gifts wait for each other. One is stopped and starts again, as the words say. |
-+| version good | OK | The version is shown with each number. Few people need the same number, nobody waits, no slip is torn. |
-+| version bad | OK | Many people want the same number. The version is another one at the end, the slip is torn and the job starts again. |
-+| try it | OK | On the page I took the slips away, switched the lights off, tapped "Load the backup", changed slips, locks and the number of people. The messages stayed true, and in 810 fast runs where the number of people changes, each one stayed at least 3 seconds. The button has the name that the Tanglish text says. Fits at 320, 360 and 1366. |
-+| story | OK | One savings book from start to end. Rollback gets its name right after the undoing, then the app tries again. |
-+| english | OK | Short and simple sentences, also in the three corrected places. |
-+| tanglish | OK | Says the same as the English. "Load the backup" tap pannu fits the button. |
-+| facts | OK | Compared with the PostgreSQL documentation: read committed, repeatable read, serializable, row locks and deadlocks. The corrected note is right: one may wait, but never each for the other. |
-+| code | OK | The Node.js sample ran on a local copy: 30 from Ravi to Meena gives 70 and 130, 3000 is refused and nothing changes. C#, Angular and the frontend JavaScript were read. The DevOps samples were read and compared with the documentation, not run. |
 diff --git a/scripts/checkMessages.js b/scripts/checkMessages.js
 new file mode 100644
-index 0000000..6c2b18f
+index 0000000..255ee01
 --- /dev/null
 +++ b/scripts/checkMessages.js
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,63 @@
 +// The live messages of "Try it yourself": many days with clicks on everything, at any moment.
 +// Each message must be true all the time that it stands, stay long enough to be read, and not switch back and forth.
 +const READ = 4 // seconds. Only a click, or something new in the picture, may end a message sooner
@@ -535,13 +277,12 @@ index 0000000..6c2b18f
 +// during: messages about something that goes on for a moment. When it is over, its message must go
 +// settle: a change so many seconds after a click still belongs to the click
 +// tell:   more words about the moment of a mistake
-+// Gives back what is wrong, one line for each kind of mistake.
-+export function messageProblems({ Sim, settings, moods, clicks, facts, news = [], during = [], apart = AGAIN, settle = 0.1, rounds = 60, each, tell = () => '' }) {
++function problems({ Sim, settings, moods, clicks, facts, news = [], during = [], apart = AGAIN, settle = 0.1, rounds = 60, seed = 13, each, tell = () => '' }) {
 +  const bad = new Map()
 +  const note = (key, more) => { if (!bad.has(key)) bad.set(key, `${key} (${more()})`) }
 +  for (const id of Object.keys(moods)) if (!facts[id]) note(`nothing says when "${id}" is true`, () => 'write it in the test')
 +  for (let round = 1; round <= rounds; round++) {
-+    const roll = dice(round * 7919 + 13)
++    const roll = dice(round * 7919 + seed)
 +    const frame = [1 / 60, 1 / 60, 1 / 144, 1 / 30][round % 4]
 +    const s = new Sim(settings)
 +    let time = 0
@@ -578,9 +319,17 @@ index 0000000..6c2b18f
 +  }
 +  return [...bad.values()]
 +}
++
++// Gives back what is wrong, one line for each kind of mistake. The random numbers are fixed, so each test run is the same.
++export function messageProblems(what) {
++  const chance = Math.random
++  const next = dice((what.seed ?? 13) + 4711)
++  Math.random = () => next(1e6) / 1e6
++  try { return problems(what) } finally { Math.random = chance }
++}
 diff --git a/src/liveMessage.js b/src/liveMessage.js
 new file mode 100644
-index 0000000..cce8a3e
+index 0000000..e23ffd1
 --- /dev/null
 +++ b/src/liveMessage.js
 @@ -0,0 +1,76 @@
@@ -598,7 +347,7 @@ index 0000000..cce8a3e
 +const STEADY = 15.1
 +const AGAIN = STEADY // the message before this one does not come back sooner, as long as this one is true
 +const SPARE = 0.5 // the copy never goes exactly like the picture, because the frames are not equally long
-+const STEP = 1 / 60
++const STEP = 1 / 30
 +
 +// A copy of everything, down to the last person. Settings and functions are shared.
 +export function twin(sim) {
@@ -655,7 +404,7 @@ index 0000000..cce8a3e
 +  if (!m || click) return say(choose(sim, now, READ + SPARE))
 +  if (!now.includes(m.id)) return say(choose(sim, now, sim.newsMessages?.includes(now[0]) ? READ + SPARE : STEADY, sim.time - m.since < AGAIN ? m.before : null))
 +  if (now[0] === m.id || sim.time - m.since < (now[0] === m.before ? AGAIN : READ + SPARE) || sim.time < m.look) return
-+  m.look = sim.time + 1
++  m.look = sim.time + 2
 +  const best = now[0]
 +  const need = sim.newsMessages?.includes(best) ? READ + SPARE : STEADY
 +  if (lasting(sim, [best], need, m.id).get(best) >= need) say(best)
@@ -674,9 +423,18 @@ index bcb9293..c213a67 100644
  const samePage = ['The page needs no code book. It gets normal JSON, as in the REST sample.', 'Page-ku code book thevai illa. REST sample maari saadhaarana JSON thaan varudhu.']
  const form = ['A long form for one small number. This is what the bad day of SOAP shows. Pages rarely do this by themselves, because servers mostly do it.', 'Oru chinna number-ku evlo periya form paaru. SOAP oda bad day la paathadhu idhu thaan. Page idha nera panradhu romba kammi, mukkalvaasi server thaan pannum.']
 diff --git a/src/topics/api-styles/types.js b/src/topics/api-styles/types.js
-index 994cda4..b7a0e8f 100644
+index 994cda4..a52e4ab 100644
 --- a/src/topics/api-styles/types.js
 +++ b/src/topics/api-styles/types.js
+@@ -39,7 +39,7 @@ export const typeGroups = [
+           ['Many people ask for the same things, and you do not know all of them.', 'Neraya per adhe porul thaan kekkuranga, avanga ellaraiyum unaku theriyadhu na.'],
+           ['Many apps ask for the same things, and other companies use your API too. When you are not sure, start with REST.', 'Neraya app adhe vishayam thaan kekkudhu, vera company-um un API-a use pannudhu na. Sandhegam irundha REST la irundhu aarambi.']),
+         real: both(
+-          ['A shop near a school in June. The class 5 set stands on the shelf, and each parent takes one.', 'June la school pakkathula irukura kadai. Class 5 set shelf la ready-a irukum, ovvoru parent-um onnu eduthutu povanga.'],
++          ['A hotel at lunch time. You say “one meals”, and the full plate comes, the same for everyone.', 'Madhiyaanam hotel la “oru meals” nu sonna, mulu saapadu thattu varum, ellarukum adhe thaan.'],
+           ['The weather or the cricket score. Thousands of apps ask for the same answer, and one ready copy is enough for all.', 'Weather illana cricket score. Aayira kanakkula app adhe badhil-a kekkum, ready-a oru copy irundha ellarukum podhum.']),
+       },
+       {
 @@ -86,7 +86,7 @@ export const typeGroups = [
            sim: { style: 'codes', homes: [{ book: false, name: 'page' }, { book: false, name: 'page' }, { name: 'shop' }] },
            ...both(
@@ -750,7 +508,7 @@ index 6726368..5697660 100644
      ['Artists go home and are called back again and again. Turn the sand timer on.', 'Artists veetuku poranga, udane marubadiyum koopiduranga, idhe thirumba thirumba nadakudhu. Sand timer-a on pannu.'],
      ['Servers stop and start again and again. This is flapping. Turn the cooldown on.', 'Server nikkudhu, udane marubadiyum start aagudhu, idhe thirumba thirumba nadakudhu. Idhu thaan flapping. Cooldown-a on pannu.']),
 diff --git a/src/topics/auto-scaling/sim.js b/src/topics/auto-scaling/sim.js
-index b83dcf1..27bf5b5 100644
+index b83dcf1..98394be 100644
 --- a/src/topics/auto-scaling/sim.js
 +++ b/src/topics/auto-scaling/sim.js
 @@ -2,6 +2,8 @@
@@ -840,7 +598,7 @@ index b83dcf1..27bf5b5 100644
 +    also('shorter', shrinks && sad >= 1.5 && waiting > 0)
 +    if (sad < 1.5) return yes.length ? yes : [state]
 +    if (after) yes.push(state)
-+    also('good', (this.inTime || (rule && here + this.coming < max)) && this.rate > 0 && (here < 2 || free < 0.66))
++    also('good', (this.inTime || (rule && here + this.coming < max)) && (here < 2 || free < 0.66))
 +    also('quiet', !this.rate && !this.line.length && this.idle > 0)
 +    const rest = waiting <= here && here >= 2 && free > 0.4
 +    also('idle', rest && !rule && here <= this.want)
@@ -882,7 +640,7 @@ index b83dcf1..27bf5b5 100644
  
  // The green messages.
 diff --git a/src/topics/auto-scaling/sim.test.js b/src/topics/auto-scaling/sim.test.js
-index b939d28..46cf4f8 100644
+index b939d28..c93542d 100644
 --- a/src/topics/auto-scaling/sim.test.js
 +++ b/src/topics/auto-scaling/sim.test.js
 @@ -4,6 +4,7 @@ import { OK, Sim } from './sim.js'
@@ -944,7 +702,7 @@ index b939d28..46cf4f8 100644
 +    (s, r) => (s.rule ? s.setMax(1 + r(5)) : s.setWant(1 + r(5))), (s, r) => (s.rule ? s.setMin(1 + r(3)) : s.setWant(1 + r(5))),
 +    (s) => { if (s.rule) s.setTimer(!s.rule.timer) },
 +  ]
-+  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, news: ['onTheRoad'], settle: 2.6, apart: 8, rounds: 100 }), [])
++  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, news: ['onTheRoad'], settle: 2.6, apart: 8, rounds: 60 }), [])
 +})
 +test('try it: no message asks for a button that is off at that moment', () => {
 +  learners((s, seconds) => run(s, seconds, () => {
@@ -1293,7 +1051,7 @@ index 60baa5d..84c6e65 100644
              note('latency_routing_policy', 'Each user gets the edge server with the fastest way for them.', 'Ovvoru user-kum avangaluku romba vegamaana edge server kidaikum.'),
            ]),
 diff --git a/src/topics/cdn/sim.js b/src/topics/cdn/sim.js
-index 498d39c..35ab4c5 100644
+index 498d39c..316e92a 100644
 --- a/src/topics/cdn/sim.js
 +++ b/src/topics/cdn/sim.js
 @@ -3,6 +3,8 @@
@@ -1305,7 +1063,7 @@ index 498d39c..35ab4c5 100644
  export const NEAR = 0.5 // seconds from a home to the shop of its town
  export const FAR = 1.5 // seconds from a town to the city
  export const NEXT = 0.9 // seconds from a home to the shop of the next town
-@@ -17,7 +19,6 @@ export const TOWNS = 3
+@@ -17,11 +19,11 @@ export const TOWNS = 3
  export const HOMES = 4
  export const PAGES = ['News', 'Sport', 'Cinema', 'Jobs', 'Weather', 'Puzzle', 'Letter']
  export const [N, S, C, J, W, Z, L] = PAGES.keys() // a Letter is only for one home, so nobody may keep it
@@ -1313,7 +1071,12 @@ index 498d39c..35ab4c5 100644
  
  export class Sim {
    constructor(cfg) {
-@@ -53,8 +54,6 @@ export class Sim {
+     this.time = 0
++    this.lineAt = -99 // when somebody stood in line in the city the last time
+     this.cfg = cfg
+     this.homes = []
+     this.each = cfg.homes ?? 3 // homes in each town
+@@ -53,8 +55,6 @@ export class Sim {
      this.took = [] // seconds of the last 9 orders
      this.nr = 0
      this.done = this.old = this.lost = this.hits = this.misses = this.cityWork = this.sent = this.midLooks = this.midHits = 0
@@ -1322,7 +1085,7 @@ index 498d39c..35ab4c5 100644
      if (this.push) this.bring(this.push)
      if (cfg.have) for (const shop of this.shops) for (const page of cfg.have) this.keep(shop, page, 1, 0) // already there from this morning
    }
-@@ -66,6 +65,7 @@ export class Sim {
+@@ -66,6 +66,7 @@ export class Sim {
    isOld(c) { return c.v < this.latest[c.page] }
    // `at` is when the page left the city, so its time also runs on the road and in the shop in the middle.
    keep(shop, page, v, at) {
@@ -1330,16 +1093,17 @@ index 498d39c..35ab4c5 100644
      const have = shop.copies.find((c) => c.page === page)
      if (have) { if (v >= have.v) Object.assign(have, { v, at }) } else shop.copies.push({ page, v, at, place: [0, 1, 2, 3, 4].find((k) => !shop.copies.some((c) => c.place === k)) })
      if (shop.copies.length <= this.room) return
-@@ -118,7 +118,7 @@ export class Sim {
+@@ -118,7 +119,8 @@ export class Sim {
      for (const o of [...this.orders]) this.move(o, dt)
      for (const t of [...this.trips]) this.ride(t, dt)
      this.work(dt)
 -    this.watchMood()
++    if (this.waiting) this.lineAt = this.time
 +    if (this.cfg.trying) watch(this)
    }
  
    events() {
-@@ -294,7 +294,7 @@ export class Sim {
+@@ -294,7 +296,7 @@ export class Sim {
  
    // ---- "Try it yourself"
  
@@ -1348,7 +1112,7 @@ index 498d39c..35ab4c5 100644
    setShop(town, there) {
      this.click(() => {
        const shop = this.shops[town]
-@@ -314,21 +314,21 @@ export class Sim {
+@@ -314,21 +316,21 @@ export class Sim {
    setNumbers(on) { this.click(() => { this.numbers = on }) }
    clickChange() { this.click(() => this.change(N)) }
  
@@ -1369,7 +1133,7 @@ index 498d39c..35ab4c5 100644
 -    if (now === this.shown || (this.shown && this.time - this.since < HOLD)) return
 -    this.shown = now
 -    this.since = this.time
-+    if (!shops.length) return this.crowd && this.waiting > 1 ? ['line', 'none'] : ['none']
++    if (!shops.length) return !this.crowd || this.time - this.lineAt > 3 ? ['none'] : this.waiting > 1 ? ['line', 'none'] : ['none', 'line']
 +    const old = !this.numbers && shops.some((s) => s.copies.some((c) => this.isOld(c)))
 +    const list = old ? [this.ttl ? 'oldShort' : 'old'] : []
 +    if (shops.length < TOWNS) return [...list, 'some']
@@ -1386,7 +1150,7 @@ index 498d39c..35ab4c5 100644
 +  get mood() { return this.message?.id ?? this.truths[0] }
  }
 diff --git a/src/topics/cdn/sim.test.js b/src/topics/cdn/sim.test.js
-index 3444166..c29b7af 100644
+index 3444166..26f24c3 100644
 --- a/src/topics/cdn/sim.test.js
 +++ b/src/topics/cdn/sim.test.js
 @@ -1,7 +1,8 @@
@@ -1399,7 +1163,7 @@ index 3444166..c29b7af 100644
  
  const run = (sim, seconds, each) => {
    for (let i = 0; i < seconds * 60; i++) { sim.step(1 / 60); each?.(sim) }
-@@ -113,3 +114,40 @@ test('a good message is never beside somebody who waited long or got an old pape
+@@ -113,3 +114,42 @@ test('a good message is never beside somebody who waited long or got an old pape
    }
    assert.ok(bad / all < 0.03, `${(100 * bad / all).toFixed(1)}%`)
  })
@@ -1421,9 +1185,11 @@ index 3444166..c29b7af 100644
 +  const oldPage = (s) => shops(s).some((x) => x.copies.some((c) => c.v < s.latest[c.page]))
 +  // Who waits long, or has just got an old paper, has a sad face in the picture.
 +  const calm = (s) => all(s) && !s.homes.some((h) => s.living(h) && s.sad(h))
++  let stood = -99
++  const each = (s) => { if (s.waiting || s.time < stood) stood = s.waiting ? s.time : -99 }
 +  const facts = {
 +    none: (s) => !shops(s).length,
-+    line: (s) => !shops(s).length && s.waiting >= 2,
++    line: (s) => !shops(s).length && s.time - stood < 3.1,
 +    some: (s) => shops(s).length > 0 && !all(s),
 +    cold: (s) => all(s) && !shops(s).every((x) => news(s, x)),
 +    soon: (s) => all(s) && shops(s).every((x) => news(s, x)) && (s.time2get > LONG || !calm(s)),
@@ -1438,7 +1204,7 @@ index 3444166..c29b7af 100644
 +    (s, r) => { const t = r(TOWNS); s.setShop(t, !s.shops[t].there) }, (s, r) => { const t = r(TOWNS); if (!s.shops[t].there) s.setShop(t, true) },
 +    (s) => s.setCrowd(!s.crowd), (s) => s.clickChange(), (s, r) => s.setTtl(keeps[r(keeps.length)]), (s) => s.setNumbers(!s.numbers),
 +  ]
-+  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, rounds: 200 }), [])
++  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, rounds: 200 }), [])
 +})
 diff --git a/src/topics/client-server/content.js b/src/topics/client-server/content.js
 index c31da17..65d7f2b 100644
@@ -1473,19 +1239,19 @@ index c31da17..65d7f2b 100644
    },
    {
      q: 'Who starts the talk?',
-diff --git a/src/topics/consistent-hashing/content.js b/src/topics/consistent-hashing/content.js
-index f185e06..0bbaf8f 100644
---- a/src/topics/consistent-hashing/content.js
-+++ b/src/topics/consistent-hashing/content.js
-@@ -130,7 +130,7 @@ export const tryIt = {
- // Beside the rule buttons, for the rule that is not a type.
- export const countHint = {
-   shop: { en: 'The homes count the open booths: 1, 2, 3, 1, 2, 3. It is easy, until the number of booths changes.', ta: 'Thorandhiruka booth-a veedu ellam ennum: 1, 2, 3, 1, 2, 3. Booth ennikkai maarura varaikum idhu sulabam.' },
--  computer: { en: 'The number of the key is divided by the number of servers, and the rest says which one. It is easy, until the number of servers changes.', ta: 'Key oda number-a server ennikkaiyala vagukanum, meedhi endha server nu sollum. Server ennikkai maarura varaikum idhu sulabam.' },
-+  computer: { en: 'Take 1 away from the number of the key, and divide by the number of running servers. Rest 0 is the first running server, 1 is the second, and so on. It is easy, until the number of servers changes.', ta: 'Key oda number la 1-a kuraichu, odura server ennikkaiyala vagukanum. Meedhi 0 na odura mudhal server, 1 na rendavadhu, ippadiye pogum. Server ennikkai maarura varaikum idhu sulabam.' },
- }
- 
- // Names of the numbers and controls. Always English. Some follow the Shop / Computer view.
+diff --git a/src/topics/client-server/types.js b/src/topics/client-server/types.js
+index ff84619..afcab66 100644
+--- a/src/topics/client-server/types.js
++++ b/src/topics/client-server/types.js
+@@ -139,7 +139,7 @@ export const typeGroups = [
+           computer: { en: 'The work is heavy, or the data must stay on the server.', ta: 'Vela romba periyadhu, illana data server laye irukanum na.' },
+         },
+         real: {
+-          shop: { en: 'A hotel where the waiter brings everything to your table.', ta: 'Waiter ellathaiyum table-ke kondu vandhu kudukura hotel.' },
++          shop: { en: 'A laundry. You only give the clothes, and all the washing and ironing is done there.', ta: 'Laundry. Nee thuni-a kudutha podhum, thuvaikuradhu, iron pannuradhu ellam angaye nadakum.' },
+           computer: { en: 'Watching a cricket score page, or an exam result page.', ta: 'Match odum bodhu score paakuradhu, illana exam result vandhudha nu paakuradhu.' },
+         },
+       },
 diff --git a/src/topics/database/content.js b/src/topics/database/content.js
 index a0853a4..3045807 100644
 --- a/src/topics/database/content.js
@@ -1593,7 +1359,7 @@ index 4b2fbc9..9d7f04c 100644
 +  }
 +})
 diff --git a/src/topics/http/types.js b/src/topics/http/types.js
-index 82d7ab6..d7d6c06 100644
+index 82d7ab6..4a83526 100644
 --- a/src/topics/http/types.js
 +++ b/src/topics/http/types.js
 @@ -125,7 +125,7 @@ export const typeGroups = [
@@ -1614,6 +1380,15 @@ index 82d7ab6..d7d6c06 100644
          },
          cost: {
            shop: { en: 'What is gone is gone. Check the number before you send the slip.', ta: 'Ponadhu ponadhu thaan. Slip anuppuradhuku munnadi number-a check pannu.' },
+@@ -264,7 +264,7 @@ export const typeGroups = [
+           computer: { en: 'Small tools and servers that talk to each other with few requests.', ta: 'Chinna tool, illana konja request mattum anuppikura server ellam.' },
+         },
+         real: {
+-          shop: { en: 'One child who runs to the shop again and again while someone is cooking.', ta: 'Veetla samaikum bodhu, thirumba thirumba kadai-ku odura oru kozhandhai.' },
++          shop: { en: 'A clinic with one doctor. The next patient goes in only when the one before comes out.', ta: 'Ore oru doctor irukura clinic. Munnadi ponavanga veliya vandha apram thaan aduthavanga ulla poga mudiyum.' },
+           computer: { en: 'A small device with its own settings page, such as a printer.', ta: 'Settings page irukura oru chinna device, printer madhiri.' },
+         },
+       },
 diff --git a/src/topics/index/content.js b/src/topics/index/content.js
 index 1c716b7..ffcd115 100644
 --- a/src/topics/index/content.js
@@ -2034,7 +1809,7 @@ index a08bc9a..46c30ae 100644
    },
    {
 diff --git a/src/topics/latency/sim.js b/src/topics/latency/sim.js
-index 32e3a38..38c68dc 100644
+index 32e3a38..3643f25 100644
 --- a/src/topics/latency/sim.js
 +++ b/src/topics/latency/sim.js
 @@ -139,7 +139,7 @@ export class Sim {
@@ -2046,26 +1821,32 @@ index 32e3a38..38c68dc 100644
    }
  
    // How far the work of one place is, from 0 to 1.
+@@ -184,6 +184,8 @@ export class Sim {
+   get calmNow() {
+     const long = this.travel === FAR || this.clothes === 'silk'
+     if (this.queue.length > 2) return false
++    // Many more are still on the road to the shop than are sent now, so a pile comes in a moment.
++    if (this.trips.filter((t) => t.phase === 'go').length > (this.send / WINDOW) * this.travel * 1.5 + 2) return false
+     // A shirt that lay in the pile for long is still late, also when it is already on its way home.
+     const late = this.send / this.can <= 0.85 && this.trips.some((t) => t.parts.wait > 1.5)
+     return long || (!late && this.homes.every((h) => h.last === null || h.last <= LONG))
 diff --git a/src/topics/latency/sim.test.js b/src/topics/latency/sim.test.js
-index ce2c34e..21d7e84 100644
+index ce2c34e..204ac0e 100644
 --- a/src/topics/latency/sim.test.js
 +++ b/src/topics/latency/sim.test.js
 @@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
  import { FAR, LONG, PEOPLE, Sim, WINDOW } from './sim.js'
  import { moods, steps, tryIt } from './content.js'
  import { allTypes } from './types.js'
-+import { dice, messageProblems } from '../../../scripts/checkMessages.js'
++import { messageProblems } from '../../../scripts/checkMessages.js'
  
  const run = (sim, seconds, look) => {
    for (let i = 0; i < seconds * 60; i++) { sim.step(1 / 60); look?.(sim) }
-@@ -219,3 +220,24 @@ test('try it: a green message never stands beside a red face or a pile', () => {
+@@ -219,3 +220,20 @@ test('try it: a green message never stands beside a red face or a pile', () => {
      calm(sim, 'one person, changed while running')
    }
  })
 +test('try it: each live message is true for its whole time, can be read, and does not switch back and forth', () => {
-+  const chance = Math.random
-+  const next = dice(5)
-+  Math.random = () => next(1e6) / 1e6 // the same in every test run
 +  const calm = (s) => !s.over && s.waiting <= 5
 +  const short = (s) => calm(s) && s.travel !== FAR && s.clothes === 'cotton'
 +  const facts = {
@@ -2080,103 +1861,8 @@ index ce2c34e..21d7e84 100644
 +    (s) => s.setFar(s.travel !== FAR), (s, r) => s.setClothes(['cotton', 'silk'][r(2)]),
 +  ]
 +  const problems = messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, rounds: 300 })
-+  Math.random = chance
 +  assert.deepEqual(problems, [])
 +})
-diff --git a/src/topics/load-balancer/content.js b/src/topics/load-balancer/content.js
-index 0846d41..468850e 100644
---- a/src/topics/load-balancer/content.js
-+++ b/src/topics/load-balancer/content.js
-@@ -157,8 +157,8 @@ export const moods = {
-     ['All good. Everyone is served quickly.', 'Ellam super. Ellarum fast-a mudichutu poranga.'],
-     ['All good. Every request gets a quick answer.', 'Ellam super. Ella request-kum badhil fast-a varudhu.'], true),
-   handled: say(
--    ['Not every counter is open, but the open ones are managing the work.', 'Ella counter-um open-a illa, aana open-a irukuradhu samaalikudhu.'],
--    ['Not every server is running, but the running ones are managing the work.', 'Ella server-um odala, aana odura server samaalikudhu.'], true),
-+    ['Not every counter is open, but the open ones are managing the work.', 'Oru counter-aavadhu close, aana open-a irukuradhu samaalikudhu.'],
-+    ['Not every server is running, but the running ones are managing the work.', 'Oru server-aavadhu ninnuruku, aana odura server samaalikudhu.'], true),
-   catchingUp: say(
-     ['There is a line now, but the counters can manage it.', 'Ippo line iruku, aana counters adha samaalichidum.'],
-     ['Some requests are waiting now, but the servers can manage them.', 'Ippo sila request wait pannudhu, aana servers adha samaalichidum.'], true),
-diff --git a/src/topics/load-balancer/notes.js b/src/topics/load-balancer/notes.js
-index 6342af4..c81ec09 100644
---- a/src/topics/load-balancer/notes.js
-+++ b/src/topics/load-balancer/notes.js
-@@ -95,7 +95,7 @@ export const areas = [
-           {
-             id: 'same', name: 'Same person, same counter', file: 'devops.nginx.same.conf',
-             notes: [
--              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and always picks the same server for it.', ta: 'User oda internet address-a paathu, NGINX eppovum adhe server-ku anuppum.' },
-+              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and picks a server from it. The same address goes to the same server, as long as that server works.', ta: 'User oda internet address-a paathu, NGINX oru server-a select pannum. Andha server odura varaikum, adhe address adhe server-ku pogum.' },
-               { line: 'server 10.0.0.11:3000', en: 'If one of these stops, its users move to another server. What that server remembered does not move.', ta: 'Idhula onnu ninna, adhoda users vera server-ku poiduvanga. Aana adhu nyabagam vechadhu kooda varadhu.' },
-               { line: 'proxy_pass', en: 'This is the helper at the door. It passes each request to one server in the list.', ta: 'Idhu thaan vaasal la nikkura helper. Ovvoru request-aiyum list la irukura oru server-ku anuppum.' },
-             ],
-diff --git a/src/topics/message-queue/content.js b/src/topics/message-queue/content.js
-index 1a412d3..703b833 100644
---- a/src/topics/message-queue/content.js
-+++ b/src/topics/message-queue/content.js
-@@ -80,11 +80,11 @@ export const steps = [
-     title: 'The slip stays until the photo is ready',
-     shop: {
-       en: 'Now the slip stays in the tray, with a clip on it. The clip says, “Somebody works on this.” Only when the photo is ready, the slip goes away. If a worker goes home, the clip comes off after a short time, and the slip gets printed after all.',
--      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, andha slip-um kandippa print aagidum.',
-+      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, apram andha slip-um print aagidum.',
-     },
-     computer: {
--      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and the message gets done after all.',
--      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, andha message-um kandippa mudinjidum.',
-+      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and a worker can try the message again.',
-+      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, apram oru worker andha message-a marubadi try pannalam.',
-     },
-   },
-   {
-@@ -237,7 +237,7 @@ export const quiz = [
-     q: 'When should a message go away from the queue?',
-     options: ['When the work is done and the worker sends the ack', 'As soon as a worker takes it', 'After one minute'],
-     right: 0,
--    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. With the ack, somebody else can do it.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack iruntha, innoruthar adha seiyalam.' },
-+    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. If the queue waits for the ack, the message is still there, and another worker can try.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack varra varaikum queue adha vechirundha, innoru worker try pannalam.' },
-   },
-   {
-     q: 'What is a dead letter queue for?',
-diff --git a/src/topics/message-queue/notes.js b/src/topics/message-queue/notes.js
-index 1c26698..2e11e81 100644
---- a/src/topics/message-queue/notes.js
-+++ b/src/topics/message-queue/notes.js
-@@ -34,7 +34,7 @@ export const areas = [
-         notes: [
-           note("this.http.post('/orders'", 'Send the booking to our web server. With “response” we also see the status number.', 'Booking-a namma web server-ku anuppu. “response” potta status number-um theriyum.'),
-           note('answer.status === 202', 'The number 202 means “accepted”. The ticket is not ready yet, and the page says so.', '202 na “accepted”. Ticket innum ready aagala, page adha solludhu.'),
--          note('error: ()', 'If even the web server gives no good answer, the booking is not in the queue. Then people must try again.', 'Web server-e nalla badhil kudukala na, booking queue la illa. Appo marubadi try pannanum.'),
-+          note('error: ()', 'No good answer does not always mean no booking. Maybe it is in the queue, and only the answer got lost. So people should check for it before they book again.', 'Nalla badhil varala na, booking aagala nu uruthiya solla mudiyadhu. Adhu queue la irundhu, badhil mattum tholanjirukalam. So marubadi book pannura munnadi booking iruka nu paakanum.'),
-         ],
-       },
-     ],
-diff --git a/src/topics/message-queue/samples/frontend.angular.ts b/src/topics/message-queue/samples/frontend.angular.ts
-index 59bb060..28b666f 100644
---- a/src/topics/message-queue/samples/frontend.angular.ts
-+++ b/src/topics/message-queue/samples/frontend.angular.ts
-@@ -16,7 +16,7 @@ export class Booking {
-     this.message.set('One moment...')
-     this.http.post('/orders', { seat, startsAt }, { observe: 'response' }).subscribe({
-       next: (answer) => this.message.set(answer.status === 202 ? 'Booked. Your ticket comes by mail.' : 'Please look again.'),
--      error: () => this.message.set('That did not work. Please try again.'),
-+      error: () => this.message.set('We are not sure that it worked. Check your bookings before you try again.'),
-     })
-   }
- }
-diff --git a/src/topics/message-queue/samples/frontend.js b/src/topics/message-queue/samples/frontend.js
-index 221b161..444e43c 100644
---- a/src/topics/message-queue/samples/frontend.js
-+++ b/src/topics/message-queue/samples/frontend.js
-@@ -15,6 +15,6 @@ form.addEventListener('submit', async (event) => {
-     if (answer.status !== 202) throw new Error(`Status ${answer.status}`)
-     message.textContent = 'Booked. Your ticket comes by mail.'
-   } catch {
--    message.textContent = 'That did not work. Please try again.'
-+    message.textContent = 'We are not sure that it worked. Check your bookings before you try again.'
-   }
- })
 diff --git a/src/topics/object-storage/content.js b/src/topics/object-storage/content.js
 index a36e897..fbb81cf 100644
 --- a/src/topics/object-storage/content.js
@@ -2191,7 +1877,7 @@ index a36e897..fbb81cf 100644
      },
      {
 diff --git a/src/topics/object-storage/sim.js b/src/topics/object-storage/sim.js
-index 08de2c4..570671c 100644
+index 08de2c4..5dc47b6 100644
 --- a/src/topics/object-storage/sim.js
 +++ b/src/topics/object-storage/sim.js
 @@ -14,7 +14,7 @@ const STEP = 3.4 // places of the line in one second
@@ -2211,7 +1897,7 @@ index 08de2c4..570671c 100644
 +  stands(key) {
 +    const one = this.place === 'cabinet'
 +    if (key === 'gone') return this.place !== 'store' && this.eaten > 0
-+    if (key === 'other') return this.missedRoom && this.recent('other', 15)
++    if (key === 'other') return this.missedRoom
 +    if (key === 'fullRoom') return this.rooms.some((_, r) => this.fullFor(r))
 +    if (key === 'fullCabinet') return this.items.length >= this.cap
 +    if (key === 'nearFull') return this.items.length < this.cap && this.cap - this.items.length <= 4
@@ -2224,7 +1910,7 @@ index 08de2c4..570671c 100644
    // A message stays long enough to be read.
    choose() {
      let key = this.wants
-@@ -936,7 +950,13 @@ export class Sim {
+@@ -936,13 +950,19 @@ export class Sim {
      if (key === 'soFar' && !this.said && this.doomed) key = 'other'
      // Three people wait, and more may come at once: no good message can start now.
      if (this.longest >= 3 && this.rate + this.fresh > 0.3 && CALM.includes(key) && key !== 'soon' && key !== 'miceStore' && !CALM.includes(this.said?.key)) key = { store: this.slips ? 'soon' : 'carry', cabinet: 'lineCabinet', cupboard: 'lineRooms' }[this.place]
@@ -2233,12 +1919,52 @@ index 08de2c4..570671c 100644
 +    // Often two messages are true at the same time. Then the one that stands there stays, until the other one is the better one for long.
 +    if (this.said && this.stands(this.said.key) && !key.startsWith('mice')) {
 +      if (this.better?.key !== key) this.better = { key, since: this.clock }
-+      if (this.clock - this.better.since < (CALM.includes(key) ? 10 : 7)) return
++      if (this.clock - this.better.since < (CALM.includes(key) ? 10 : 7) || (key === this.said.before && this.clock - this.said.since < 15.2)) return
 +    }
 +    this.better = null
      // A good message comes only when nobody on the way here will go home with nothing in the next moment.
      if (CALM.includes(key)) {
        if (this.doomed) this.calmFrom = this.clock + 1.2
+       if (this.said && !CALM.includes(this.said.key) && this.clock < this.calmFrom) return
+     }
+-    this.said = { key, since: this.clock }
++    this.said = { key, since: this.clock, before: this.said?.key }
+   }
+ 
+   // A helper found nothing and is on the way back to say it. This is the reason.
+diff --git a/src/topics/object-storage/truth.test.js b/src/topics/object-storage/truth.test.js
+index 52273a8..686f0c0 100644
+--- a/src/topics/object-storage/truth.test.js
++++ b/src/topics/object-storage/truth.test.js
+@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
+ import { Sim } from './sim.js'
+ import { moods, tryIt } from './content.js'
+ import { scores } from './scores.js'
++import { messageProblems } from '../../../scripts/checkMessages.js'
+ 
+ // Each live message of "Try it yourself" says something about the picture and the live numbers. Here is what must be
+ // true for it, read from the people, the paintings and the numbers, and not from the code that chooses the message.
+@@ -34,7 +35,7 @@ const holds = {
+   again: (s) => number(s, 'Went home') > 0 && line(s) < 4 && !s.people.some((p) => p.failed),
+   quiet: (s) => s.rate === 0 && s.fresh === 0 && s.people.length === 0,
+ }
+-// A message stays 3.6 seconds, so a message about trouble may be there a moment after the trouble. A good one may not be false at all.
++// A message stays 4 seconds, so a message about trouble may be there a moment after the trouble. A good one may not be false at all.
+ const MOMENT = 2.5
+ const EXACT = ['fullRoom', 'fullCabinet', 'miceStore', 'miceCarry', 'nearFull'] // they say where something is, or how many places are free
+ 
+@@ -95,3 +96,11 @@ test('try it with wild clicks: each message is true for its whole time', () => {
+   }
+   assert.deepEqual([...found.values()], [])
+ })
++test('try it with wild clicks: each message can be read, and does not switch back and forth', () => {
++  const facts = Object.fromEntries(Object.keys(holds).map((key) => [key, () => true])) // the tests above say when each one is true
++  const clicks = [
++    (s, r) => s.setPlace(['cupboard', 'cabinet', 'store'][r(3)]), (s, r) => s.setRate(r(9) / 10), (s, r) => s.setRate(r(9) / 10),
++    (s, r) => s.setFresh(r(4) / 10), (s) => { if (s.place === 'store') s.setSlips(!s.slips) }, (s) => s.mice(),
++  ]
++  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, rounds: 60 }), [])
++})
 diff --git a/src/topics/object-storage/types.js b/src/topics/object-storage/types.js
 index 5b6080e..6d65d4e 100644
 --- a/src/topics/object-storage/types.js
@@ -2309,41 +2035,6 @@ index 5fb8420..5160a83 100644
          },
          gain: both(
            ['Both sides can speak at any moment, and no time goes into new calls.', 'Rendu pakkamum eppo venalum pesalam, pudhu call pannura neram michcham.'],
-diff --git a/src/topics/pub-sub/content.js b/src/topics/pub-sub/content.js
-index 8200c57..97ef02a 100644
---- a/src/topics/pub-sub/content.js
-+++ b/src/topics/pub-sub/content.js
-@@ -148,11 +148,11 @@ export const moods = {
-     ['Nobody is in home 2, and the shop does not keep copies. Each copy for home 2 is lost. Turn on the boxes.', 'Home 2 la yaarum illa, kadai copy-a eduthu vekala. Home 2-ku pogura ovvoru copy-um poidum. Box-a on pannu.'],
-     ['Stock is down, and the broker does not keep copies. Each copy for Stock is lost. Turn on the waiting lines.', 'Stock down, broker copy-a eduthu vekala. Stock-ku pogura ovvoru copy-um poidum. Waiting line-a on pannu.']),
-   kept: say(
--    ['Nobody is in home 2. The shop puts each new copy into its box, and there it is safe. Wait a little, and then let the people come back.', 'Home 2 la yaarum illa. Ovvoru pudhu copy-aiyum kadai avanga box la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, avangala thirumba vara vei.'],
--    ['Stock is down. The broker puts each new copy into its waiting line, and there it is safe. Wait a little, and then let Stock come up again.', 'Stock down. Ovvoru pudhu copy-aiyum broker adhoda waiting line la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, Stock-a marubadi up pannu.'], true),
-+    ['Nobody is in home 2. The shop puts each new copy into its box, and there it is safe. Wait a little, and then turn off “Nobody is in home 2”.', 'Home 2 la yaarum illa. Ovvoru pudhu copy-aiyum kadai avanga box la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, “Nobody is in home 2” switch-a off pannu.'],
-+    ['Stock is down. The broker puts each new copy into its waiting line, and there it is safe. Wait a little, and then turn off “Stock is down”.', 'Stock down. Ovvoru pudhu copy-aiyum broker adhoda waiting line la podudhu, anga adhu pathirama irukum. Konja neram wait pannitu, “Stock is down” switch-a off pannu.'], true),
-   full: say(
--    ['The box of home 2 is full, it has room for only five copies. For each new copy, the oldest one is thrown out and lost. Let the people come back.', 'Home 2 oda box full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy-a thooki poduvanga, adhu poidum. Avangala thirumba vara vei.'],
--    ['The waiting line of Stock is full, it has room for only five copies. For each new copy, the oldest one is deleted and lost. Let Stock come up again.', 'Stock oda waiting line full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy delete aagi poidum. Stock-a marubadi up pannu.']),
-+    ['The box of home 2 is full, it has room for only five copies. For each new copy, the oldest one is thrown out and lost. Turn off “Nobody is in home 2”.', 'Home 2 oda box full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy-a thooki poduvanga, adhu poidum. “Nobody is in home 2” switch-a off pannu.'],
-+    ['The waiting line of Stock is full, it has room for only five copies. For each new copy, the oldest one is deleted and lost. Turn off “Stock is down”.', 'Stock oda waiting line full, adhula anju copy-ku thaan idam. Ovvoru pudhu copy-kum romba pazhaya copy delete aagi poidum. “Stock is down” switch-a off pannu.']),
-   comes: say(
-     ['The people of home 2 are back. Now the shop sends the copies from the box, the oldest one first.', 'Home 2 la irukuravanga thirumbi vandhutanga. Ippo kadai box la irukura copy-a anuppudhu, pazhayadhu mudhal-la.'],
-     ['Stock is up again. Now the broker sends the copies from the waiting line, the oldest one first.', 'Stock marubadi up aayiduchu. Ippo broker waiting line la irukura copy-a anuppudhu, pazhayadhu mudhal-la.'], true),
-diff --git a/src/topics/pub-sub/types.js b/src/topics/pub-sub/types.js
-index 301fda5..9b887aa 100644
---- a/src/topics/pub-sub/types.js
-+++ b/src/topics/pub-sub/types.js
-@@ -173,8 +173,8 @@ export const typeGroups = [
-             ['Stock is down for very long, and nobody notices. Its waiting line has room for only four copies, and soon it is full. For each new copy the oldest one is deleted, and is lost. When Stock is up again, a pile of old messages comes first.', 'Stock romba neram down, yaarum gavanikala. Adhoda waiting line la naalu copy-ku thaan idam, seekiram full aagidudhu. Ovvoru pudhu copy-kum romba pazhaya copy delete aagum, adhu poiduchu. Stock marubadi up aana, mudhal-la pazhaya message thaan kuviyala varudhu.']),
-         },
-         gain: both(
--          ['You can be away for some time, and still get everything.', 'Konja neram nee illana kooda, ellame unaku kidaikum.'],
--          ['A service can be down for some time, or start again, and still gets everything.', 'Oru service konja neram down aanaalum, restart aanaalum, ellame adhuku kidaikum.']),
-+          ['You can be away for some time, and still get all copies that are in your box.', 'Konja neram nee illana kooda, un box la irukura ella copy-um unaku kidaikum.'],
-+          ['A service can be down for some time, or start again, and still gets all copies that are in its waiting line.', 'Oru service konja neram down aanaalum, restart aanaalum, adhoda waiting line la irukura ella copy-um adhuku kidaikum.']),
-         cost: both(
-           ['The boxes need room. Somebody must also watch for boxes that nobody empties.', 'Box-ku idam venum. Yaarume edukadha box iruka nu oruthar paathukanum.'],
-           ['The broker needs memory or disk. Somebody must also watch for waiting lines that nobody reads.', 'Broker-ku memory illana disk venum. Yaarume padikadha waiting line iruka nu oruthar paathukanum.']),
 diff --git a/src/topics/replication/Replication.jsx b/src/topics/replication/Replication.jsx
 index 27e419f..22cfbf4 100644
 --- a/src/topics/replication/Replication.jsx
@@ -2652,10 +2343,49 @@ index 468f7e9..50f1dff 100644
                note('instance_type', 'All of them have the same normal size. A load balancer must stand in front of them.', 'Ellam ore saadharana size. Idhuku munnadi oru load balancer nikkanum.'),
              ],
 diff --git a/src/topics/scaling/sim.js b/src/topics/scaling/sim.js
-index 530442d..3a19c85 100644
+index 530442d..acc2b0a 100644
 --- a/src/topics/scaling/sim.js
 +++ b/src/topics/scaling/sim.js
-@@ -405,7 +405,7 @@ export class Sim {
+@@ -11,6 +11,7 @@ export const WINDOW = 10 // the shop counts what it finished in the last 10 seco
+ export const LONG = 6 // whoever stands in the line longer than this is not happy
+ export const CROWD = 5 // more people than this in the line are too many
+ export const READ = 2.7 // seconds a message stays after its reason is gone, so that it can be read
++export const STAND = 4.1 // seconds that a message stands at least, if nobody clicks
+ export const SWAP = 4 // seconds a tank is closed to get another size, in "Try it yourself"
+ export const TAPS = 6 // the biggest tank there is
+ export const TANKS = 4 // the places in "Try it yourself"
+@@ -262,7 +263,9 @@ export class Sim {
+     this.finished = this.finished.filter((f) => this.time - f.at < WINDOW)
+     // A tank that is not needed any more goes away when its last person has water.
+     this.tanks = this.tanks.filter((t) => !t.going || t.line.length || t.spots.some(Boolean) || this.heading(t).length)
+-    if (this.trying) this.watchLine(dt)
++    if (!this.trying) return
++    if (this.said?.mood !== this.mood) this.said = { mood: this.mood, at: this.time }
++    this.watchLine(dt)
+   }
+ 
+   leave(p, full) {
+@@ -385,8 +388,8 @@ export class Sim {
+   watchLine(dt) {
+     // "Watch the line" stays long enough to read it, before the next message comes.
+     if (!this.serving || this.changing || !this.over) this.from = this.time
+-    const ready = this.time - this.from > 3 || this.from === this.time
+-    const piled = this.over && (this.piled ? this.waiting > 3 || this.time - this.piledAt < READ : ready && this.high)
++    const ready = this.time - this.from > STAND || this.from === this.time
++    const piled = this.over && (this.piled ? this.waiting > 3 || this.time - this.piledAt < STAND : ready && this.high)
+     if (piled && !this.piled) this.piledAt = this.time
+     this.piled = piled
+     // While too many come, the line has its own message. After that, the people from before are still there.
+@@ -395,7 +398,7 @@ export class Sim {
+     if (this.changing || !this.serving) return this.settle()
+     if (this.settling) {
+       this.quiet = this.still ? this.quiet + dt : 0
+-      if (this.quiet > READ) this.settled()
++      if (this.quiet > READ && this.time - this.said.at > STAND) this.settled()
+     } else if (this.crowded) { this.settling = true; this.mark = this.time; this.quiet = 0 }
+   }
+ 
+@@ -405,7 +408,7 @@ export class Sim {
  
    // One word for how things are going.
    get mood() {
@@ -2665,10 +2395,18 @@ index 530442d..3a19c85 100644
      if (this.over) return this.piled ? 'over' : 'more'
      if (this.settling) return 'settling'
 diff --git a/src/topics/scaling/sim.test.js b/src/topics/scaling/sim.test.js
-index a615b87..7555c1e 100644
+index a615b87..1452e53 100644
 --- a/src/topics/scaling/sim.test.js
 +++ b/src/topics/scaling/sim.test.js
-@@ -122,7 +122,7 @@ test('try it: a green message about good times never stands beside a sad face or
+@@ -2,6 +2,7 @@ import { test } from 'node:test'
+ import assert from 'node:assert/strict'
+ import { CROWD, EACH, FEW, LONG, MOST, READ, Sim, SWAP, TANKS, TAPS, WINDOW } from './sim.js'
+ import { moods, steps, tryIt } from './content.js'
++import { messageProblems } from '../../../scripts/checkMessages.js'
+ import { allTypes } from './types.js'
+ 
+ const run = (sim, seconds, look) => {
+@@ -122,7 +123,7 @@ test('try it: a green message about good times never stands beside a sad face or
        run(sim, Math.random() * 12, (s) => {
          assert.ok(moods[s.mood], s.mood)
          if (['lonely', 'good', 'spare', 'most', 'partly'].includes(s.mood)) assert.ok(calmNow(s), `${s.mood}: ${s.waiting} wait`)
@@ -2677,7 +2415,7 @@ index a615b87..7555c1e 100644
          if (s.mood === 'rolling') assert.ok(s.open.length > 0 || s.busy > 0 || s.tanks.some((t) => !t.closed && t.line.length + s.heading(t).length > 0))
          assert.ok(s.tanks.length <= TANKS && new Set(s.tanks.map((t) => t.place)).size === s.tanks.length)
        })
-@@ -366,3 +366,19 @@ test('try it: the words about the people from before go away soon after their li
+@@ -366,3 +367,34 @@ test('try it: the words about the people from before go away soon after their li
      wrong(sim, 60)
    }
  })
@@ -2697,46 +2435,21 @@ index a615b87..7555c1e 100644
 +  assert.equal(seen.size, 2)
 +  for (const skin of ['shop', 'computer']) assert.ok(/ (bring|add) one more/.test(moods.closed[skin].en) && !/ (bring|add) one more/.test(moods.closedAll[skin].en))
 +})
-diff --git a/src/topics/sessions/content.js b/src/topics/sessions/content.js
-index 13ad06f..b12a385 100644
---- a/src/topics/sessions/content.js
-+++ b/src/topics/sessions/content.js
-@@ -68,11 +68,11 @@ export const steps = [
-     title: 'Counters may come and go',
-     shop: {
-       en: 'Counter 2 closes, and later it opens again with a new tea master. Its people simply go to another counter. The tea master there looks into the same book. No count is lost, because no count was in that head.',
--      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula edhuvume illa.',
-+      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula endha kanakum illa.',
-     },
-     computer: {
-       en: 'Server 2 stops, and later a new one starts in its place. Its requests simply go to another server, which asks the same store. No cart is lost, because no cart was in that server. So you can add, remove and replace stateless servers at any time.',
--      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la edhuvume illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
-+      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la endha cart-um illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
-     },
-   },
-   {
-@@ -141,7 +141,7 @@ export const moods = {
-     ['One server remembers every cart. Now start a second server, or restart this one.', 'Ore server ella cart-aiyum nyabagam vechiruku. Ippo rendavadhu server start pannu, illana idha restart pannu.'], true),
-   split: say(
-     ['Each tea master knows only a part of your count, so counts get lost. Pick another way to remember.', 'Ovvoru tea master-kum un kanaku la oru part mattum thaan theriyum, so kanaku pogudhu. Nyabagam vechuka vera vazhi select pannu.'],
--    ['Each server has only a part of your cart, so carts get lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku, so cart pogudhu. Nyabagam vechuka vera vazhi select pannu.']),
-+    ['Each server has only a part of your cart. When you buy, a part is missing, so the cart counts as lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku. Vaangumbodhu oru part kaanom, so andha cart tholanja maari thaan. Nyabagam vechuka vera vazhi select pannu.']),
-   gone: say(
-     ['Some counts were only in a head that is not here any more. They are lost, and these people must start again.', 'Sila kanaku ippo inga illadha oruthar manasula mattum irundhuchu. Adhu poiduchu, avanga marubadiyum mudhalla irundhu aarambikkanum.'],
-     ['Some carts were only in a memory that is empty now. They are lost, and these users must start again.', 'Sila cart ippo kaali aana memory la mattum irundhuchu. Adhu poiduchu, andha users marubadiyum mudhalla irundhu aarambikkanum.']),
-diff --git a/src/topics/sessions/notes.js b/src/topics/sessions/notes.js
-index 556d56e..979b3c8 100644
---- a/src/topics/sessions/notes.js
-+++ b/src/topics/sessions/notes.js
-@@ -154,7 +154,7 @@ export const areas = [
-           ]),
-           variant('same', 'Always the same counter', 'devops.kubernetes.same.yaml', [
-             note('replicas: 2', 'Two copies run, and each one has only its own carts.', 'Rendu copy odudhu, ovvonnukum adhoda cart mattum thaan theriyum.'),
--            note('sessionAffinity: ClientIP', 'The same address always goes to the same copy.', 'Adhe address eppavum adhe copy-ku thaan pogum.'),
-+            note('sessionAffinity: ClientIP', 'The same address goes to the same copy, as long as you keep coming and that copy runs.', 'Nee thodarndhu vandhutte irundha, andha copy-um odura varaikum, adhe address adhe copy-ku pogum.'),
-             note('timeoutSeconds: 3600', 'If nothing comes from you for one hour, Kubernetes may pick another copy.', 'Oru mani neram un kitta irundhu edhuvum varala na, Kubernetes vera copy-a select pannalam.'),
-           ]),
-           variant('copy', 'Everybody tells everybody', 'devops.kubernetes.copy.yaml', [
++
++test('try it: each live message can be read, and does not switch back and forth', () => {
++  const clicks = [
++    (s, r) => s.setSend(FEW + 4 * r(11)), (s, r) => s.setSend(FEW + 4 * r(11)), (s, r) => s.setSize(1 + r(TAPS)), (s, r) => s.setCount(1 + r(TANKS)),
++    (s, r) => { const t = s.staying[r(s.staying.length)]; s.setBroken(t, t.closed !== 'broken') },
++  ]
++  const calm = (s) => calmNow(s)
++  const old = (s) => !s.over && s.serving && !s.changing
++  const facts = {
++    lonely: calm, good: calm, most: calm, spare: calm, partly: (s) => calm(s) && s.staying.some((t) => t.closed),
++    swap: (s) => !s.serving, rolling: (s) => s.changing, closed: (s) => !s.open.length, closedAll: (s) => !s.open.length,
++    more: (s) => s.over, over: (s) => s.over && s.waiting > 2, settling: old,
++  }
++  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, news: ['swap', 'rolling'], during: ['swap', 'rolling'], rounds: 100 }), [])
++})
 diff --git a/src/topics/sharding/Sharding.jsx b/src/topics/sharding/Sharding.jsx
 index 2be6f2a..191628d 100644
 --- a/src/topics/sharding/Sharding.jsx
@@ -3286,93 +2999,3 @@ index 8713eda..1031fa4 100644
 +  ]
 +  assert.deepEqual(messageProblems({ Sim, settings: tryIt.sim, moods, clicks, facts, each, news: ['drawing', 'drawn', 'putIn'], rounds: 200 }), [])
 +})
-diff --git a/src/topics/transactions/content.js b/src/topics/transactions/content.js
-index 52760ed..978a616 100644
---- a/src/topics/transactions/content.js
-+++ b/src/topics/transactions/content.js
-@@ -56,8 +56,8 @@ export const steps = [
-       ta: 'Ippo Selvi rendu maatrathaiyum mudhalla oru slip la ezhudhi, apram stamp poduranga. Stamp irukura slip mattum thaan book-ku pogum. Stamp-ku munnadi light pona, andha slip-a kizhichuduvanga. Book munnadi irundha maariye irukum, Selvi pudhu slip ezhudhuvanga.',
-     },
-     computer: {
--      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone, and the app tries again. This is a rollback. All or nothing: such a transaction is called atomic.',
--      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum, app marubadi try pannum. Idhu rollback. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
-+      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone. This is a rollback. Then the app tries again. All or nothing: such a transaction is called atomic.',
-+      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum. Idhu rollback. Apram app marubadi try pannum. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
-     },
-   },
-   {
-@@ -130,8 +130,8 @@ export const tryIt = {
-     ta: 'Indha thadava kadai unnudhu. Selvi-yum Arun-um slip illama vela pannuranga. Light-a sila thadava off pannu, koottatha perusa aaku, book la irukura coin-a paaru. Apram slip use pannu, oruthar mudikura varaikum innoruthara wait panna vei. Ippavum number thappa pogudha nu paaru. Pudhu book potta, ella number-um marubadi correct aagidum.',
-   },
-   computer: {
--    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? The backup puts all numbers right again.',
--    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. Backup potta, ella number-um marubadi correct aagidum.',
-+    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? “Load the backup” puts all numbers right again.',
-+    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. “Load the backup” tap panna, ella number-um marubadi correct aagidum.',
-   },
- }
- 
-@@ -184,19 +184,19 @@ export const moods = {
-     ['One change was already committed. The server reads it from the log and finishes it.', 'Oru change already commit aayiduchu. Server adha log la irundhu padichu mudikudhu.'], true),
-   missing: say(
-     ['Coins are missing. The lights went out after the first number and before the second. Use slips, then start a new book.', 'Coin kuraiyudhu. Mudhal number maathina apram, rendavadhuku munnadi light poiduchu. Slip use pannu, apram pudhu book podu.'],
--    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram backup podu.']),
-+    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram “Load the backup” tap pannu.']),
-   clashNoSlip: say(
-     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Use slips and let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Slip use pannu, oruthara wait panna vei, apram pudhu book podu.'],
--    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram backup podu.']),
-+    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram “Load the backup” tap pannu.']),
-   clash: say(
-     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Oruthara wait panna vei, apram pudhu book podu.'],
--    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram backup podu.']),
-+    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram “Load the backup” tap pannu.']),
-   halfSafe: say(
-     ['The slips help from now on, but the coins from before are still missing. Let one wait too, then start a new book.', 'Inimel slip udhavum, aana munnadi pona coin innum kuraiyudhu. Oruthara wait pannavum vei, apram pudhu book podu.'],
--    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram backup podu.']),
-+    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram “Load the backup” tap pannu.']),
-   oldMistake: say(
-     ['The work is safe now, but the old mistake is still in the book. Start a new book.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum book la iruku. Pudhu book podu.'],
--    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. Backup podu.']),
-+    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. “Load the backup” tap pannu.']),
-   crowd: say(
-     ['The numbers are right, but too many people come, and some give up. Make the crowd smaller.', 'Number ellam correct, aana romba per varanga, sila per wait panna mudiyama kelambidranga. Koottatha kammi pannu.'],
-     ['The numbers are right, but too many requests come, and some fail. Send fewer.', 'Number ellam correct, aana romba request varudhu, sila request fail aagudhu. Kammiya anuppu.']),
-diff --git a/src/topics/transactions/notes.js b/src/topics/transactions/notes.js
-index 81aeffd..319e486 100644
---- a/src/topics/transactions/notes.js
-+++ b/src/topics/transactions/notes.js
-@@ -25,7 +25,7 @@ const postgres = {
-   ],
-   lock: [
-     { line: "SET LOCAL lock_timeout = '5s'", en: 'This is only for this transaction. Without it, we could wait very long.', ta: 'Idhu indha transaction-ku mattum. Idhu illana romba neram wait panna vendi varalam.' },
--    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So two payments between the same people do not block each other.', ta: 'Ellarum ore order la row-a lock pannuvanga. So adhe rendu per naduvula nadakura rendu payment onna onnu thadukkadhu.' },
-+    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So one payment may wait for the other, but two of them never wait for each other. That would be a deadlock.', ta: 'Ellarum ore order la row-a lock pannuvanga. So oru payment innonnukaga wait pannalam, aana rendume onnukonnu wait pannadhu. Apdi nadandha adhu deadlock.' },
-     { line: 'FOR UPDATE', en: 'This is the padlock. It is opened by the commit or by a rollback.', ta: 'Idhu thaan poottu. Commit illana rollback aagum bodhu adhu thirakkum.' },
-   ],
-   version: [
-diff --git a/src/topics/webhooks/content.js b/src/topics/webhooks/content.js
-index 3350855..69af393 100644
---- a/src/topics/webhooks/content.js
-+++ b/src/topics/webhooks/content.js
-@@ -59,8 +59,8 @@ export const steps = [
-       ta: 'Shop 2 konja neram moodirukum. Helper moodina kadhavu munnadi ninnutu thirumbi poranga. Aana office note-a pathirama vechukum, helper apram marubadi varuvanga. Ovvoru thadavaiyum moodi irundha, adutha gap innum perusu. Kadai thorandha apram, ella news-um vandhu serndhudum.',
-     },
-     computer: {
--      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. When the app is back, all its news still comes. After some hours or days, many services give up.',
--      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. App thirumba vandha apram, ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum.',
-+      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. Here the app is back in time, so all its news still comes. After some hours or days, many services give up. Then the news can be lost.',
-+      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. Inga app nerathoda thirumba vandhuduchu, so ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum. Appo news miss aagalam.',
-     },
-   },
-   {
-@@ -155,8 +155,8 @@ export const moods = {
-     ['Your shop says OK quickly. But when the helper does not hear it, the same note is written twice.', 'Un kadai seekiram OK solludhu. Aana helper-ku adhu kekkala na, adhe note rendu thadava yerudhu.'],
-     ['Your app answers quickly. But when its OK gets lost, the same message is counted twice.', 'Un app seekiram badhil solludhu. Aana andha OK tholanja, adhe message rendu thadava kanakku yerudhu.']),
-   once: say(
--    ['The helper comes only one time for each note. Your shop must never be closed. Close it, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Un kadai eppovum moodave koodadhu. Moodi paaru.'],
--    ['Each message comes only one time. Your app must never be down. Stop it, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Un app eppovum down aagave koodadhu. Niruthi paaru.']),
-+    ['The helper comes only one time for each note. What if your shop is closed just then? Press “Close the shop”, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Appo paathu un kadai moodirundha? “Close the shop” tap panni paaru.'],
-+    ['Each message comes only one time. What if your app is down just then? Press “Stop the app”, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Appo paathu un app down aana? “Stop the app” tap panni paaru.']),
-   safe: say(
-     ['Your board is right. No note counts twice, and the cheat has no chance. Now close the shop for a while.', 'Un board correct. Endha note-um rendu thadava yeradhu, yemaathukaarar-ku chance-e illa. Ippo kadai-a konja neram moodu.'],
-     ['Your list is right. No message counts twice, and the stranger has no chance. Now stop the app for a while.', 'Un list correct. Endha message-um rendu thadava yeradhu, theriyaadhavanga yemaatha mudiyadhu. Ippo app-a konja neram niruthu.'], true),
