@@ -11,7 +11,7 @@ const about = {
     ['After a change the copy is deleted. The next one who asks gets the new text.', 'Maatrathuku apram copy delete aagudhu. Aduththu kekuravangaluku pudhu text kidaikum.'],
   ],
   read: [
-    ['The cache keeps the answer before it has come. So ten people who ask at the same moment wait for one trip to the database.', 'Badhil varradhuku munnadiye cache adha vechukudhu. So ore nerathula kekura pathu perum, database ku pora ore trip-kaaga wait pannuvanga.'],
+    ['The cache remembers that a trip to the database has started. So ten people who ask at the same moment wait for this one trip.', 'Database ku oru trip start aana udane, cache adha nyabagam vechukudhu. So ore nerathula kekura pathu perum, andha ore trip-kaaga wait pannuvanga.'],
     ['The cache gets the way to the database only once, here. It does the rest by itself.', 'Database-a eppadi kekkanum nu cache-ku inga ore thadava solrom. Mathadha adhuve paathukum.'],
     ['After a change the cache forgets its copy.', 'Maatrathuku apram cache andha copy-a marandhudum.'],
   ],

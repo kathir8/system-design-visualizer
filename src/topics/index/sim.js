@@ -11,6 +11,8 @@
 //   drawers          a rule turns the title into the number of a drawer
 //   racks            no notebook: the books themselves stand in order
 
+import { READ, watch } from '../../liveMessage.js'
+
 export const TITLES = ['Moon', 'Fish', 'Sun', 'Boat', 'Queen', 'Ink', 'Drum', 'Owl', 'Ant', 'Kite', 'River', 'Goat', 'Eagle', 'Lamp', 'Pearl', 'Crow', 'Tiger', 'House', 'Nest', 'Jug']
 // In "Try it yourself" a family brings one of these and takes the old one with the same first letter.
 const OTHER = { Moon: 'Mango', Fish: 'Fan', Sun: 'Star', Boat: 'Bell', Queen: 'Quiz', Ink: 'Ice', Drum: 'Door', Owl: 'Onion', Ant: 'Apple', Kite: 'King', River: 'Rose', Goat: 'Gold', Eagle: 'Egg', Lamp: 'Leaf', Pearl: 'Pot', Crow: 'Cake', Tiger: 'Tree', House: 'Hat', Nest: 'Nose', Jug: 'Jam' }
@@ -72,7 +74,6 @@ export class Sim {
     this.visitor = 0
     this.made = false
     this.answers = 0
-    this.longLine = false
   }
 
   get waiting() { return this.queue.length }
@@ -111,7 +112,7 @@ export class Sim {
     return Array.from({ length: DRAWERS }, (_, i) => ({ name: i + 1, books: this.books.filter((b) => drawerOf(b.title) === i + 1) }))
   }
 
-  // ---- The places to look at, one after the other. `run` is what gets written there.
+  // ---- The places to look at, one after the other. `run` is what gets written there, in the simulation that it gets.
   planFor({ ask }) {
     const { do: what } = ask
     const see = (place, more) => ({ place, secs: this.look, ...more })
@@ -150,7 +151,7 @@ export class Sim {
     }
 
     switch (what) {
-      case 'MAKE': return [{ place: `make:${ask.id}`, secs: this.cfg.making ?? 4, pen: true, making: true, run: () => { this.notebooks.push(ask.id) } }]
+      case 'MAKE': return [{ place: `make:${ask.id}`, secs: this.cfg.making ?? 4, pen: true, making: true, run: (s) => { s.notebooks.push(ask.id) } }]
       case 'TITLE': {
         const b = find((x) => x.title === ask.title)[0]
         if (this.has('titles')) { const at = open('titles', (l) => l.title === ask.title); return [at.front, at.line, shelf(b)] }
@@ -193,7 +194,7 @@ export class Sim {
         // so every notebook must be corrected as well.
         const b = this.books[ask.i]
         const lines = this.notebooks.map((id) => (id === 'titles' ? `l:titles:${b.place}` : `x:writers:${ask.writer}`))
-        return [pen(`b:${b.place}`, () => this.changeBook(b.place, lines, () => Object.assign(b, { title: ask.to, writer: ask.writer }))), ...lines.map((p) => pen(p))]
+        return [pen(`b:${b.place}`, (s) => s.changeBook(b.place, lines, () => Object.assign(s.books[ask.i], { title: ask.to, writer: ask.writer }))), ...lines.map((p) => pen(p))]
       }
       default: return walk() // ENDS and FROM: no list is in an order that helps
     }
@@ -276,7 +277,7 @@ export class Sim {
       if (this.left <= 0) {
         const place = j.plan[j.at]
         if (place) {
-          place.run?.()
+          place.run?.(this)
           if (this.behind) this.behind.left = this.behind.left.filter((p) => p !== place.place)
           j.at++
           this.left += j.plan[j.at]?.secs ?? HAND
@@ -298,7 +299,7 @@ export class Sim {
       }
     }
     this.jobs = this.jobs.filter((j) => j.phase !== 'gone')
-    this.longLine = this.waiting >= 4 || (this.longLine && this.waiting > 1)
+    if (this.trying) watch(this)
   }
 
   // Nila writes a new notebook. This is work too, so the others wait.
@@ -307,6 +308,7 @@ export class Sim {
     const j = { id: nextId++, own: true, ask: { do: 'MAKE', id }, phase: 'wait', t: 0, began: this.time, came: this.time, plan: null, at: 0 }
     this.jobs.push(j)
     this.queue.unshift(j)
+    if (this.trying) watch(this, true)
   }
   get making() { return this.jobs.find((j) => j.own)?.ask.id ?? null }
 
@@ -318,6 +320,7 @@ export class Sim {
     const notebooks = [...this.notebooks, ...(this.making ? [this.making] : [])] // a notebook that was begun is ready now
     this.begin()
     Object.assign(this, { question, notebooks, rate, recent: [], lastPlan: [], done: 0, lost: 0, lostAt: undefined })
+    watch(this, true)
   }
   setNotebook(id, on) {
     if (on) return this.make(id)
@@ -325,10 +328,12 @@ export class Sim {
     const notebooks = this.notebooks.filter((n) => n !== id)
     this.begin()
     Object.assign(this, { question, notebooks, rate, recent: [], lastPlan: [], lostAt: undefined, done: 0, lost: 0 })
+    watch(this, true)
   }
   setRate(rate) {
     this.rate = rate
     this.untilNext = Math.min(this.untilNext, 1 / rate)
+    watch(this, true)
   }
 
   get helps() { return this.has(this.question === 'WRITER' ? 'writers' : 'titles') }
@@ -340,16 +345,31 @@ export class Sim {
   }
   get tooMany() { return this.rate * this.work > 1 }
 
-  // One word for how things are going, for the live message.
-  get mood() {
-    const { question } = this
-    if (this.making) return 'making'
-    if (question === 'SWAP') {
-      if (this.tooMany) return this.notebooks.length ? 'writeMany' : 'crowd'
-    } else if (this.tooMany) return this.helps ? 'crowd' : this.notebooks.length ? 'wrongBook' : 'noBook'
-    if (this.time - this.lostAt < 5) return 'late'
-    if (this.longLine) return 'line'
-    if (question === 'SWAP') return this.notebooks.length ? 'writeSome' : 'writeOnce'
-    return this.helps ? 'quick' : 'fewPeople'
+  // Will everybody who is here now get an answer before the patience ends? Nobody overtakes, so this can be counted.
+  get inTime() {
+    const { desk, time } = this
+    const come = this.jobs.filter((j) => j.phase === 'go').sort((a, b) => b.t - a.t)
+    let free = desk ? this.left + desk.plan.slice(desk.at + 1).reduce((n, p) => n + p.secs, desk.at < desk.plan.length ? HAND : 0) : 0
+    const next = { phase: 'go', t: -Math.max(0, this.untilNext) / this.travel } // the next one, who starts in a moment
+    return [...this.queue, ...come, next].every((j) => {
+      const there = j.phase === 'go' ? (1 - j.t) * this.travel : 0
+      const start = Math.max(free, there)
+      free = start + (j.own ? j.plan ? 0 : (this.cfg.making ?? 4) + HAND : this.work)
+      return j.own || start - there + (j.phase === 'go' ? 0 : time - j.came) < this.patience - 0.2
+    })
   }
+
+  // The live messages that are true now, the best one first. liveMessage.js chooses one that can be read.
+  get truths() {
+    const { question, waiting } = this
+    if (this.making) return ['making']
+    if (this.tooMany) return [question === 'SWAP' ? (this.notebooks.length ? 'writeMany' : 'crowd') : this.helps ? 'crowd' : this.notebooks.length ? 'wrongBook' : 'noBook']
+    const calm = question === 'SWAP' ? (this.notebooks.length ? 'writeSome' : 'writeOnce') : this.helps ? 'quick' : 'fewPeople'
+    const ago = this.time - (this.lostAt ?? -Infinity)
+    // No green message while somebody gives up, or will.
+    if (!this.inTime || ago < READ) return ['late']
+    const list = waiting >= 4 ? ['line', calm] : waiting ? [calm, 'line'] : [calm]
+    return ago < 3 * READ ? [...list, 'late'] : list
+  }
+  get mood() { return this.message?.id ?? this.truths[0] }
 }

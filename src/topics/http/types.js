@@ -125,7 +125,7 @@ export const typeGroups = [
         },
         gain: {
           shop: { en: 'You can send the same slip two times, and the book looks the same as after one.', ta: 'Adhe slip-a rendu thadava anuppinalum, oru thadava anuppina madhiriye thaan book irukum.' },
-          computer: { en: 'You can send it again without fear. The result is the same as after one time. This is called idempotent.', ta: 'Bayapadama marubadiyum anuppalam. Oru thadava anuppina adhe result thaan. Idhuku peru idempotent.' },
+          computer: { en: 'You can send it again without fear. The order looks the same as after one time. This is called idempotent.', ta: 'Bayapadama marubadiyum anuppalam. Oru thadava anuppina madhiriye thaan order irukum. Idhuku peru idempotent.' },
         },
         cost: {
           shop: { en: 'You must write everything, even the lines that stay the same.', ta: 'Maaradha line kooda serthu, ellathaiyum ezhudhanum.' },
@@ -207,7 +207,7 @@ export const typeGroups = [
         },
         gain: {
           shop: { en: 'The book stays clean. A second slip for the same order does no more harm.', ta: 'Book clean-a irukum. Adhe order-ku rendavadhu slip vandhalum onnum aagadhu.' },
-          computer: { en: 'Old things go away. Sending it again does no more harm: it is already gone.', ta: 'Pazhasu ellam poidum. Marubadiyum anuppinalum onnum aagadhu, adhu munnadiye poiduchu.' },
+          computer: { en: 'Only this one order goes away. Sending it again does no more harm: it is already gone, so the answer can be 404.', ta: 'Indha oru order mattum thaan poidum. Marubadiyum anuppinalum onnum aagadhu: adhu munnadiye poiduchu, so badhil 404 varalam.' },
         },
         cost: {
           shop: { en: 'What is gone is gone. Check the number before you send the slip.', ta: 'Ponadhu ponadhu thaan. Slip anuppuradhuku munnadi number-a check pannu.' },
@@ -264,7 +264,7 @@ export const typeGroups = [
           computer: { en: 'Small tools and servers that talk to each other with few requests.', ta: 'Chinna tool, illana konja request mattum anuppikura server ellam.' },
         },
         real: {
-          shop: { en: 'One child who runs to the shop again and again while someone is cooking.', ta: 'Veetla samaikum bodhu, thirumba thirumba kadai-ku odura oru kozhandhai.' },
+          shop: { en: 'A clinic with one doctor. The next patient goes in only when the one before comes out.', ta: 'Ore oru doctor irukura clinic. Munnadi ponavanga veliya vandha apram thaan aduthavanga ulla poga mudiyum.' },
           computer: { en: 'A small device with its own settings page, such as a printer.', ta: 'Settings page irukura oru chinna device, printer madhiri.' },
         },
       },

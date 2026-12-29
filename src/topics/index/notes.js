@@ -12,7 +12,7 @@ const wanted = {
   sorted: { line: '{ from: 40, to: 60 }', en: 'We want all books from ₹40 to ₹60.', ta: '₹40 la irundhu ₹60 varaikum irukura book ellam venum.' },
   hash: { line: "{ title: 'Kite' }", en: 'We know the full title, so we want exactly this one.', ta: 'Mulu title theriyum, so correct-a adhu mattum venum.' },
   words: { line: "{ word: 'rain' }", en: 'We know only one word from the story.', ta: 'Kadhai la irundhu oru vaarthai mattum thaan theriyum.' },
-  clustered: { line: "{ first: 'F', before: 'K' }", en: 'We want all titles from F to J. That is everything before K.', ta: 'F la irundhu J varaikum irukura title venum. Adhavadhu K-ku munnadi irukura ellam.' },
+  clustered: { line: "{ first: 'F', before: 'K' }", en: 'We want the titles that start with F, G, H, I or J. The list starts at F and stops before K.', ta: 'F, G, H, I, J la aarambikura title venum. List F la aarambichu, K-ku munnadi ninnudum.' },
   composite: { line: "{ writer: 'Meena', upto: 80 }", en: 'We ask for two things together: the writer, and the highest price.', ta: 'Rendu vishayam onna kekkarom: writer, apram evlo vilai varaikum nu.' },
   covering: { line: "{ title: 'Kite' }", en: 'We show only the title and the price. So the index alone can answer this.', ta: 'Title-um price-um mattum thaan kaaturom. So index mattume badhil solla mudiyum.' },
 }
@@ -26,7 +26,7 @@ const fits = {
   sorted: { line: 'WHERE price BETWEEN $1 AND $2', en: 'All prices between two values. The index has the prices in order, so it reads one short piece.', ta: 'Rendu value-ku naduvula irukura price ellam. Index la price order la iruku, so oru chinna part-a mattum padikum.' },
   hash: { line: 'WHERE title = $1', en: 'Only “is equal to” can use a hash index. With “bigger than” it would not help.', ta: '“Is equal to” mattum thaan hash index-a use pannum. “Bigger than” na adhu udhavadhu.' },
   words: { line: "to_tsvector('english', text) @@", en: 'This cuts the text into words and looks for ours. It must be written just like in the index.', ta: 'Idhu text-a vaarthai vaarthai-a pirichu, namma vaarthai-a thedum. Index la ezhudhuna maariye inga-yum ezhudhanum.' },
-  clustered: { line: 'WHERE title >= $1 AND title < $2', en: 'From one letter up to another. These rows lie close together, so few pages are read.', ta: 'Oru letter la irundhu innoru letter varaikum. Indha row ellam pakkathula iruku, so konja page thaan padikum.' },
+  clustered: { line: 'WHERE title >= $1 AND title < $2', en: 'From one letter up to another. With < the second letter, K, stays out. These rows lie close together, so few pages are read.', ta: 'Oru letter la irundhu innoru letter varaikum. < potta, rendavadhu letter K seraadhu. Indha row ellam pakkathula iruku, so konja page thaan padikum.' },
   composite: { line: 'WHERE writer = $1 AND price <= $2', en: 'The writer comes first, as in the index. Without the writer, the index would help little or not at all.', ta: 'Index la irukura maari writer thaan mudhalla. Writer illana, index romba kammiya thaan udhavum, illana udhavave udhavadhu.' },
   covering: { line: 'SELECT title, price FROM books', en: 'Only two columns, and the index has both. If we wrote SELECT *, the database would read the table too.', ta: 'Rendu column thaan, rendume index la iruku. SELECT * nu ezhudhuna, database table-aiyum padikanum.' },
 }
@@ -106,7 +106,7 @@ export const areas = [
       {
         name: 'Docker Compose', file: 'devops.compose.yaml', comment: '#',
         notes: [
-          { line: '- log_min_duration_statement=500', en: 'Every query that takes longer than half a second is written down. This is how you find out where an index is missing.', ta: 'Arai second-ku mela aagura ella query-um ezhudhi vekkapadum. Enga index illa nu ippadi thaan kandupidikuradhu.' },
+          { line: '- log_min_duration_statement=500', en: 'Every query that takes half a second or longer is written down. Look at these first, and then check if an index would help.', ta: 'Arai second, illana adhuku mela aagura ella query-um ezhudhi vekkapadum. Mudhalla idha paaru, apram index udhavuma nu check pannu.' },
           { line: '- auto_explain.log_min_duration=500', en: 'For these slow queries, the plan is written down too. There you see if the whole table was read.', ta: 'Indha slow query-ku plan-um ezhudhi vekkapadum. Mulu table-aiyum padichudha nu anga theriyum.' },
           { line: 'POSTGRES_PASSWORD_FILE', en: 'The password is in its own file, and that file is never saved with the code.', ta: 'Password thaniya oru file la iruku. Andha file code kooda save aagadhu.' },
         ],

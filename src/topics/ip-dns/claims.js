@@ -8,6 +8,18 @@ const never = (s, i) => !s.homes[i].has && (s.homes[i].busy || s.homes[i].failed
 // Nobody is lost, and everybody who came back has something. `from` is after everyone has started.
 const everyone = (says, from = 3, share) => ({ says, from, test: allFine, ...share })
 const noteOf = (s) => s.desk.notes.get('cakes')
+// After a wipe, only the next call brings a note again. So each new note must come right after the last office has
+// answered the call that stood at the desk, and nobody asks the offices while there is no call or while a note is there.
+const looked = new WeakMap()
+const onlyForACall = (s) => {
+  const before = looked.get(s)
+  const now = { round: s.rounds, note: noteOf(s), call: s.desk.busy, office: s.desk.busy?.office }
+  looked.set(s, now)
+  const asking = ['out', 'in'].includes(now.call?.phase)
+  if (asking && (now.note || !s.homes[now.call.who].busy)) return false
+  if (!before || before.round !== now.round || !now.note || now.note === before.note) return true
+  return before.call?.office === 2 && s.answers.at(-1).asked === 3 && !s.answers.at(-1).note
+}
 
 export const claims = {
   steps: [
@@ -39,12 +51,14 @@ export const claims = {
     [
       { says: 'The next home that calls gets the number at once.', from: 5, test: (s) => s.lost === 0 && s.answers.every((a) => (a.note ? a.seconds < 0.5 : a.seconds > 2.5)) },
       { says: 'the desk writes the answer in a notebook', from: 5, share: 0.8, because: 'the note is wiped, and then the desk asks again', test: (s) => noteOf(s)?.no === 24 },
-      { says: 'After some time the desk wipes the note and asks again', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
+      { says: 'After some time the desk wipes the note, because a shop can move.', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
+      { says: 'At the next call it asks again.', test: onlyForACall },
     ],
     [
       { says: 'People go there and get nothing.', share: 0.2, because: 'this is the middle part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 24 && s.lost > 0 },
       { says: 'the notebook at the desk still says Door 24', share: 0.2, because: 'this is the middle part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 24 },
       { says: 'everyone finds the shop', share: 0.3, because: 'this is the last part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 37 && s.homes.every((h) => !h.failed) },
+      { says: 'the desk asks again at the next call', test: onlyForACall },
     ],
     [
       everyone('each one reaches the right shop', 4),

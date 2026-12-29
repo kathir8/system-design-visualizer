@@ -40,10 +40,10 @@ export const steps = [
     title: 'The first one waits',
     shop: words(
       'A town shop is small. It has place for only three pages, the ones that its homes asked for last. When somebody wants a page that is not there, they must wait until the rider of the shop is back from the city. The next one who wants this page gets it at once.',
-      'Oor kadai chinnadhu. Moonu page-ku thaan edam, kadaisiya ketta page thaan anga irukum. Illaadha page-a yaaravadhu ketta, kadai rider city la irundhu thirumbi vara varaikum wait pannanum. Adhe page-a kekura aduththa aalukku udane kidaikum.'),
+      'Oor kadai chinnadhu. Moonu page-ku thaan edam, kadaisiya ketta moonu page anga irukum. Illaadha page-a yaaravadhu ketta, kadai rider city la irundhu thirumbi vara varaikum wait pannanum. Adhe page-a kekura aduththa aalukku udane kidaikum.'),
     computer: words(
       'An edge server is small too. It has place for only a few files, the ones that its users asked for last. When a file is not there, this is a miss, and the user waits until the origin has answered. The next one who wants this file gets it at once. This is a hit.',
-      'Edge server-um chinnadhu thaan. Konja file-ku thaan edam, users kadaisiya ketta file thaan anga irukum. File illana adhu miss, origin badhil thara varaikum user wait pannanum. Adhe file-a kekura aduththa user-ku udane kidaikum. Adhu hit.'),
+      'Edge server-um chinnadhu thaan. Sila file-ku thaan edam, users kadaisiya ketta sila file anga irukum. File illana adhu miss, origin badhil thara varaikum user wait pannanum. Adhe file-a kekura aduththa user-ku udane kidaikum. Adhu hit.'),
   },
   {
     sim: { shops: all, wants: [N, N, L], show: 'city' },
@@ -59,11 +59,11 @@ export const steps = [
     sim: { shops: all, ttl: 12, changes: { page: N, first: 9, every: 18 }, show: 'old' },
     title: 'Yesterday’s News',
     shop: words(
-      'In the city there is a newer News, and the number on it goes up. But the town shops do not know that. So some homes get the old one. That is why each page has a small clock. When its time is over, the shop throws the page away and gets a new one.',
-      'City la pudhu News vandhuduchu, adhu mela irukura number yerudhu. Aana oor kadaigaluku adhu theriyaadhu. So sila veetuku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru page-kum oru chinna clock iruku. Neram mudinja, kadai andha page-a thooki potutu pudhusa kondu varum.'),
+      'In the city there is a newer News, and the number on it goes up. But the town shops do not know that. So some homes get the old one. That is why each page has a small clock. When its time is over, the shop throws the page away. For the next home that asks, it gets a new one.',
+      'City la pudhu News vandhuduchu, adhu mela irukura number yerudhu. Aana oor kadaigaluku adhu theriyaadhu. So sila veetuku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru page-kum oru chinna clock iruku. Neram mudinja, kadai andha page-a thooki podum. Aduththa veetla irundhu ketta, pudhusa kondu varum.'),
     computer: words(
-      'There is a newer News on the origin, and its number goes up. But the edge servers do not know that. So some users get the old one. That is why each copy has a time limit, the time to live. When it is over, the edge server asks the origin again.',
-      'Origin la pudhu News vandhuduchu, adhoda number yerudhu. Aana edge server-ku adhu theriyaadhu. So sila users-ku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru copy-kum oru time limit iruku, peru time to live. Adhu mudinja, edge server marubadiyum origin-a kekum.'),
+      'There is a newer News on the origin, and its number goes up. But the edge servers do not know that. So some users get the old one. That is why each copy has a time limit, the time to live. When it is over, the copy is deleted. At the next request, the edge server asks the origin again.',
+      'Origin la pudhu News vandhuduchu, adhoda number yerudhu. Aana edge server-ku adhu theriyaadhu. So sila users-ku pazhasu thaan kidaikudhu. Adhunaala thaan ovvoru copy-kum oru time limit iruku, peru time to live. Adhu mudinja, copy delete aagum. Aduththa request vandha, edge server marubadiyum origin-a kekum.'),
   },
   {
     sim: { shops: all, numbers: true, changes: { page: N, first: 9, every: 12 }, show: 'old' },
@@ -148,14 +148,14 @@ export const moods = {
     ['The city has a newer News, but a town shop still has the old one, and it does not know. Give each page a time limit, or let people ask for the number.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan, adhuku idhu theriyaadhu. Page-ku oru time limit kudu, illana number solli kekka sollu.'],
     ['The origin has a newer News, but an edge server still has the old one, and it does not know. Set a time to live, or give every new file a new name.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan, adhuku idhu theriyaadhu. Oru time to live vei, illana ovvoru pudhu file-kum pudhu peru kudu.']),
   oldShort: say(
-    ['The city has a newer News, but a town shop still has the old one. When its time is over, a rider brings the new one.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan. Adhoda neram mudinja, rider pudhusa kondu varuvanga.'],
-    ['The origin has a newer News, but an edge server still has the old one. When its time is over, it gets the new one.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan. Adhoda neram mudinja, adhu pudhusa eduthukum.']),
+    ['The city has a newer News, but a town shop still has the old one. When its time is over, the next home that asks gets the new one.', 'City la pudhu News iruku, aana oru oor kadai la innum pazhasu thaan. Adhoda neram mudinja, aduththu kekura veetuku pudhusu kidaikum.'],
+    ['The origin has a newer News, but an edge server still has the old one. When its time is over, the next user who asks gets the new one.', 'Origin la pudhu News iruku, aana oru edge server la innum pazhasu thaan. Adhoda neram mudinja, aduththu kekura user-ku pudhusu kidaikum.']),
   good: say(
     ['Every town has a shop, and nobody rides far. Now print a new News in the city.', 'Ella oor layum kadai iruku, yaarum dhooram pogala. Ippo city la pudhu News print pannu.'],
     ['Every area has an edge server, and the answers come from close by. Now change the News on the origin.', 'Ella area layum edge server iruku, badhil pakkathula irundhe varudhu. Ippo origin la News-a maathu.'], true),
   ttl: say(
-    ['Each page is thrown away when its time is over, and a rider brings it again. Print a new News, and count the old papers.', 'Neram mudinja ovvoru page-aiyum thooki poduvanga, rider marubadiyum kondu varuvanga. Pudhu News print panni, evlo pazhaya paper pogudhu nu ennu.'],
-    ['Each copy is deleted when its time is over, and the origin is asked again. Change the News, and count the old answers.', 'Neram mudinja ovvoru copy-um delete aagum, marubadiyum origin-a kekum. News-a maathi, evlo pazhaya badhil varudhu nu ennu.'], true),
+    ['Each page is thrown away when its time is over. When the next home asks for it, a rider brings it again. Print a new News, and count the old papers.', 'Neram mudinja ovvoru page-aiyum thooki poduvanga. Aduththa veetla irundhu ketta, rider marubadiyum kondu varuvanga. Pudhu News print panni, evlo pazhaya paper pogudhu nu ennu.'],
+    ['Each copy is deleted when its time is over. At the next request, the origin is asked again. Change the News, and count the old answers.', 'Neram mudinja ovvoru copy-um delete aagum. Aduththa request vandha, marubadiyum origin-a kekum. News-a maathi, evlo pazhaya badhil varudhu nu ennu.'], true),
   numbers: say(
     ['People ask for the newest number. Print a new News as often as you like: nobody who asks gets an old one.', 'Makkal pudhu number-a solli kekuranga. Evlo thadava venaalum pudhu News print pannu: kekura yaarukum pazhasu kidaikaadhu.'],
     ['Every new file has a new name. Change the News as often as you like: nobody who asks gets an old one.', 'Ovvoru pudhu file-kum pudhu peru. News-a evlo thadava venaalum maathu: kekura yaarukum pazhasu varaadhu.'], true),

@@ -167,3 +167,23 @@ test('try it: any order of changes never gets stuck', () => {
   assert.equal(sim.sent, sent + 1)
   assert.ok(sim.homes[0].reply && !sim.trips.length)
 })
+test('try it: one message is true for the whole trip, on the way there and on the way back', () => {
+  const sim = new Sim(tryIt.sim)
+  const phases = new Set()
+  for (const part of [{ do: 'NEW' }, { do: 'CANCEL', no: 2 }, { do: 'SHOW', no: 9 }, { name: false }]) {
+    sim.edit(part)
+    sim.send()
+    run(sim, 6, (s) => {
+      const [trip] = s.trips
+      if (!trip) return
+      phases.add(trip.phase)
+      assert.equal(s.mood, 'away')
+    })
+  }
+  for (const phase of ['go', 'make', 'back']) assert.ok(phases.has(phase), phase)
+  // So the words speak about the wait for the reply, and not about the way there.
+  for (const skin of ['shop', 'computer']) {
+    assert.ok(!/on its way|poitu iruku/.test(moods.away[skin].en + moods.away[skin].ta))
+    assert.ok(/wait until .*(reply|response)/.test(moods.away[skin].en) && /(reply|response).* varaikum wait/i.test(moods.away[skin].ta))
+  }
+})

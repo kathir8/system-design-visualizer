@@ -1,38 +1,38 @@
 # Review of ip-dns
 
-Version: b3b20e9edc
+Version: 0d1d99fdcd
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | All doors say "Door ?", and people knock at one after another. 74 cakes in 200 seconds, 6.1 seconds each. When two people pass each other, only the front "?" is drawn, for half a second at most. Nobody stands in a door |
-| step 2 | OK | Every door has a number, and everybody goes straight to Door 24. 115 cakes, 2.6 seconds each, so the text "back soon" is true. The signs with 24 can be read |
-| step 3 | OK | Home 2 shows a red 42, stands at Flowers and comes back with a red cross every time: 38 times nothing, never a cake. Homes 1 and 3 always get theirs |
-| step 4 | OK | The bubble with "?" goes to the desk, "24" comes back, then the person walks to Door 24 and carries the cake home. 70 of 70 get a cake, 4.8 seconds each |
-| step 5 | OK | The call goes to the market office, the street office and Anbu's list, one after another, and the desk writes each answer. 7.9 seconds each, longer than step 4 as the text says |
-| step 6 | OK | The first call goes to the offices, the next ones get "24" at once from the notebook. 84 of 84 get a cake. Nobody runs through anybody now. On the phone a number behind another one is gone for 0.5 seconds at most, and people at the door keep theirs |
-| step 7 | OK | Red Door 24 in the notebook, people stand at the empty shop and get nothing. Then the note runs out, the desk asks again and everybody finds Door 37. On the phone a paper without a number is seen behind another one for 0.3 seconds, 0.7 at most |
-| step 8 | OK | Four homes want cakes, books and flowers, and each one reaches the right shop: 109 of 109. The calls at the desk are in the order in which they came, and the front number can always be read |
-| public good | OK | Every home gets its cake at Door 24, 120 of 120. People with a cake and people with a sign pass each other in the street, and the sign in front can be read |
-| public bad | OK | Three pranksters with dark caps come again and again. The line at Door 24 is straight and grows to three or four, and homes wait 5.5 seconds, not 2.6. Homes that stand in the line keep their number 24, it is gone only for 0.1 seconds while the line moves up |
-| private good | OK | The two workers inside the building get flour every time (84), and the stranger stays outside the wall and gets nothing every time (45). Nobody walks through the wall |
-| private bad | OK | The worker gets flour, and both friends stop on the street between other buildings that also have a Room 5, and get nothing: 90 of 90 |
-| static good | OK | The day counter goes from 1 to 15, Anbu Cakes stays at Door 24, and an old number still works: 120 of 120 |
-| static bad | OK | Two doors have the number 24. Some people come to Books and go home with a red cross: 52 times nothing, 77 cakes. This matches "some people" |
-| dynamic good | OK | The room number under each guest changes every day, and still every guest gets a cake (119 of 119). Nobody comes to look for them, as the text says |
-| dynamic bad | OK | The shop is at another door each day, and people stand at the grey door of yesterday. 136 times nothing, no cake at all |
-| v4 good | OK | Short numbers 11, 24 and 42 on the doors and on the signs. Each home reaches its own shop and carries the right thing home, 120 of 120 |
-| v4 bad | OK | The toy shop says "No number" in red. Homes 2 and 3 stop on the street with "?" and go home with a cross each time, and Home 1 gets its cake |
-| v6 good | OK | All four doors have long numbers, the toy shop too. 130 of 130 reach their shop. The long numbers fit into the doors on the phone |
-| v6 bad | OK | Only Home 2 stops on the street and gets nothing (47 times). Homes 1 and 3 always succeed (86), as the text says |
-| a good | OK | The list has one line with a number for each name, and each home goes to the shop of its line: 87 of 87. The list can be read at all times |
-| a bad | OK | One green line and two red lines with Door 24. Homes 2 and 3 stand at the empty shop and get nothing 58 of 58 times, and Home 1 gets its cake at Door 37. Nobody runs through anybody at Door 24 now |
-| cname good | OK | After the move only the line of Anbu Cakes changes to Door 37, and all three names still lead to the shop: 83 of 83 |
-| cname bad | OK | Anbu Cakes says "removed", every answer is a red cross, nobody walks, and 132 of 132 get nothing while the shop is open. The calls stay on their own lines now and do not slide through each other sideways |
-| mx good | OK | The home goes to Door 24 for a cake, and both senders bring their letters to the post room at Door 52 and get a green tick: 87 of 87 |
-| mx bad | OK | The letters line is red and shows the old post room. Both senders stand at the closed door and come back with "Not delivered", 58 of 58, and the home still gets its cake |
-| try it | OK | Buttons, all 7 messages and numbers are right in two simulated hours of random clicks: no message was too short, and no green message stood beside a failed home. With 4 homes on the phone a number is gone for 0.6 seconds at most. In 40 turns of the phone nobody stood on "On the way" any more. Only a call touched the words "Enquiry desk" for two frames |
-| story | OK | One story with Anbu Cakes and the same homes from the first knock to Diwali. The problem comes first in steps 1, 3, 5 and 7, and each step follows from the one before. A child can tell it again |
-| english | OK | I read all steps, types, messages, recap, quiz and notes. Short sentences and easy words. The hard words IP address, DNS, cache and TTL are explained when they come. The changed note about step 7 is clear |
-| tanglish | OK | It sounds like a friend: people get the respectful form (solluvanga, poranga), machines do not (anuppum, kekkum). It says the same as the English, also in the note about step 7, and headings and labels stay English |
-| facts | OK | Root server, .com server and name server, cache and TTL, private addresses, IPv4 with about four billion, AAAA, CNAME and MX are right. The example names and the numbers 203.0.113.x, 192.168.1.5 and 2001:db8:: are reserved or private ones |
-| code | OK | The Node.js sample ran as a copy on 127.0.0.1 in the first review and gave 200 and 404 correctly, and it did not change. I only read the C#, Angular, JavaScript, Terraform and Kubernetes samples, and found no mistake. The notes match the marked lines, and their tests pass |
+| step 1 | OK | Four doors look the same, with a question mark instead of a number. People knock at one after another until they come home with a cake. The phones ask one server after another. |
+| step 2 | OK | Each door has its number now. Everybody carries a 24 straight to Anbu Cakes and comes back with a cake, and the requests go straight to 203.0.113.24. |
+| step 3 | OK | Home 2 carries a red 42 to the flower shop and always comes back with a cross. Homes 1 and 3 get their cake. The phones show the same. |
+| step 4 | OK | A home calls, gets 24 from the desk, and only then goes out itself. The cake comes from the shop and never from the desk. |
+| step 5 | OK | For each call the desk asks the market office, the street office and the list of Anbu, and the answers stand below each other. The computer view shows root, .com and name server. |
+| step 6 | OK | The notebook has Door 24 with a bar that gets shorter. Calls get the number at once. When the bar is empty the note is gone, and the desk asks again only when the next call comes, as the new words say. |
+| step 7 | OK | The shop is at Door 37 and its own list says 37, but the notebook has a red 24. People get nothing until the note is wiped and the next call makes the desk ask again. Then all find the shop. |
+| step 8 | OK | Four homes want cakes, books and flowers, call the desk and reach the right shops. The words now say that they tell the name of the shop. |
+| public good | OK | Three homes go to Door 24 on the street and each gets a cake. |
+| public bad | OK | Three pranksters or red attackers stand in the line again and again, and the two real homes wait behind them. |
+| private good | OK | Two workers inside the building get flour from Room 5. The stranger outside comes back with a cross. The phones on the Wi-Fi print, and the stranger gets nothing. |
+| private bad | OK | Two other buildings also have a Room 5, and both friends come back with nothing. The worker inside has no problem. The new example says that each machine at home has its own private number behind one public number, which is right. |
+| static good | OK | The days go from 1 to 15 and Anbu Cakes stays at Door 24. Every home gets its cake. |
+| static bad | OK | Two shops both have Door 24. Some people come to the book shop and get nothing, others get their cake. |
+| dynamic good | OK | The room or the 192.168.1 number of each guest or phone changes each day, and each of them still gets what it wants. |
+| dynamic bad | OK | Anbu Cakes is at another door each day. People carry the number of the day before and always meet an empty door. |
+| v4 good | OK | Short numbers, and each home reaches the shop it wants. |
+| v4 bad | OK | The toy shop has the red words No number. Homes 2 and 3 look for it and get nothing, and Home 1 gets its cake. |
+| v6 good | OK | Long numbers on all shops, also on the new toy shop, and everybody gets what they want. The servers show 2001:db8 addresses. |
+| v6 bad | OK | Only Home 2 comes back with nothing. Home 3 reaches the same toy shop without a problem. |
+| a good | OK | Three lines with a name and a door number, and each home finds its shop. |
+| a bad | OK | One line says 37, two red lines still say 24. The homes with these two names meet an empty door. |
+| cname good | OK | Two lines say "same as Anbu Cakes". The shop moves, one line changes to 37, and all three names still work. |
+| cname bad | OK | The first line says removed. Every call comes back with a cross while the shop is open. |
+| mx good | OK | One line for the shop and one for letters. The home gets a cake and both senders get a green tick. |
+| mx bad | OK | The line for letters still names the old, closed post room. The home gets its cake, and both letters come back. |
+| try it | OK | I ran 900 rounds with changes of every setting at any moment. No message was false, too short to read or switching. The hint now names the button "A saved number" exactly as the page does. |
+| story | OK | One market with Anbu Cakes and the enquiry desk from start to end. A problem comes first, and each step follows from the one before. |
+| english | OK | I read all steps, types, messages, recap, quiz and code notes. The sentences are short, and IP address, DNS, domain name, cache and TTL are explained when they come. |
+| tanglish | OK | The same meaning and numbers as the English in every text. Step 8 and the live message now say kadai per, so nobody thinks that the people say their own name. |
+| facts | OK | Root, .com and name server, TTL, private numbers behind one public number, IPv4 and IPv6, A, AAAA, CNAME and MX are correct. The example names and numbers are the ones kept for documentation. |
+| code | OK | I ran a copy of the Node.js sample on this computer only. It gave 404 with the right messages for a name without an answer and for a wrong path. The 200 could not be tried, because this computer has no DNS. C#, the browser, Angular, Terraform and Kubernetes samples I only read with their notes. |

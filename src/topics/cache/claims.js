@@ -40,6 +40,9 @@ export const claims = {
     ],
     [
       { says: 'When its time is over, the copy is thrown away', test: (s) => s.tray.every((e) => s.time - e.put <= s.ttl) },
+      // One walk for each student who did not find the paper, and a new copy only when a helper is back for that student.
+      { says: 'For the next student who wants it, a helper walks to get a new one.', test: (s) => s.walks === s.misses && s.helpers.every((h) => !['out', 'desk', 'back'].includes(h.phase) || h.line[0]?.paper === h.p.paper) && s.tray.every((e) => e.put !== s.time || s.helpers.some((h) => h.phase === 'print' && h.from === null && h.p.paper === e.paper)) },
+      { says: 'For the next student who wants it, a helper walks to get a new one.', from: 20, test: (s) => s.walks >= 3 + Math.floor((s.time - 10) / 12) },
       { says: 'some students still get an old paper', from: 20, test: (s) => s.old >= Math.max(1, Math.floor(s.time / 30)) },
       { says: 'but only for a short time', test: (s) => s.tray.every((e) => !s.isOld(e) || s.time - s.changed[e.paper] < s.ttl) },
     ],

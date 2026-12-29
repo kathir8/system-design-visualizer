@@ -2,6 +2,8 @@
 // Students want a copy of a paper. The originals are in the college office, and the way there is long.
 // The shop can keep a few copies on a tray. The same thing in a computer: requests, a database and a cache.
 
+import { watch } from '../../liveMessage.js'
+
 export const COME = 1.6 // seconds to walk in
 export const GO = 1.8 // seconds to walk out
 export const STEP = 0.4 // seconds until the next one stands at the counter
@@ -17,7 +19,7 @@ export const PLACES = 4 // the biggest tray
 export const PAPERS = ['Timetable', 'Maths', 'Physics', 'English', 'History', 'Chemistry', 'Biology', 'Geography']
 export const [T, M, P, E, H, C, B, G] = PAPERS.keys()
 const DOOR = 0.6 // seconds between two people at the door
-const HOLD = 3 // seconds a live message stays at least
+const PAST = 3 // so many seconds after a long wait, the picture still shows it
 
 export class Sim {
   constructor(cfg) {
@@ -60,8 +62,10 @@ export class Sim {
     this.called = -99 // when a copy was thrown away because of a change
     this.spills = 0
     this.redone = 0 // walks that were needed again, because the paper changed on the way
-    this.shown = null
-    this.since = 0
+    this.low = true // the helpers walk a lot
+    this.missAt = -99 // when many papers were not found on the tray, the last time
+    this.calmAt = -99 // when most papers came from the tray and nobody waited long, the last time
+    this.longAt = -99 // when somebody waited too long the last time
   }
 
   // ---- the tray
@@ -192,7 +196,14 @@ export class Sim {
     this.atDesk(dt)
     for (const h of this.helpers) this.work(h, dt)
     if (this.keeper) this.keep(this.keeper, dt)
-    this.watchMood()
+    if (!this.trying) return
+    const n = this.asked.length
+    if (n < 3 || this.found < (n < 6 ? 100 : 83)) this.missAt = this.time
+    const miss = this.time - this.missAt < 2.5
+    this.low = n < 6 || (!this.low ? this.found < 51 : this.size < PLACES ? miss : this.found < 70)
+    if (this.longest > LONG || this.waiting > 4) this.longAt = this.time
+    else if (this.found >= 60) this.calmAt = this.time
+    watch(this)
   }
 
   // The office serves one after the other.
@@ -343,8 +354,7 @@ export class Sim {
 
   click(fn) {
     fn()
-    this.shown = this.now
-    this.since = this.time
+    watch(this, true)
   }
   setSize(n) {
     this.click(() => {
@@ -359,28 +369,35 @@ export class Sim {
   clickChange() { this.click(() => this.change(T)) }
   clickEmpty() { this.click(() => { this.empty(); this.asked = [] }) }
 
-  get now() {
-    if (!this.size) return 'none'
-    if (!this.call && (this.tray.some((e) => this.isOld(e)) || this.people.some((p) => p.old))) return this.ttl ? 'oldShort' : 'old'
-    if (this.people.some((p) => p.old)) return 'calls' // somebody still walks out with the old one
-    const filling = this.tray.length < this.size
-    const enough = ['small', 'short'].includes(this.shown) ? 75 : 60 // one good moment does not end the trouble
-    if (this.asked.length < 6 || this.found < enough) {
-      if (this.call && this.time - this.called < 8 && !this.onTray(this.calledFor)) return 'calls'
-      if (this.asked.length >= 6 && this.ttl && ((this.ttl < 10 && this.size > 2) || (this.asked.length === 12 && this.size === PLACES))) return 'short'
-      if (filling && (this.asked.length < 12 || this.size === PLACES)) return 'cold'
-      return this.size < PLACES ? 'small' : 'filled'
-    }
-    const longest = Math.max(this.time2get, ...this.people.filter((p) => p.phase === 'line').map((p) => p.waited))
-    if (longest > LONG || this.waiting > 4) return 'line'
-    // "Nobody waits long" comes only when nobody is even close to it.
-    if (longest > LONG - HOLD && !['good', 'ttl', 'call'].includes(this.shown)) return 'soon'
-    return this.call ? 'call' : this.ttl ? 'ttl' : 'good'
+  get longest() { return Math.max(this.time2get, ...this.people.filter((p) => p.phase === 'line').map((p) => p.waited)) }
+  // The live messages that are true now, the best one first. liveMessage.js chooses one that can be read.
+  // For each it is written when it comes first, and how long it is still true.
+  get truths() {
+    if (!this.size) return ['none']
+    const yes = []
+    const say = (id, first, still) => { if (first) yes.unshift(id); else if (still) yes.push(id) }
+    const { call, ttl, size, found, longest } = this
+    const low = this.low || this.asked.length < 6
+    const old = !call && this.tray.some((e) => this.isOld(e))
+    const taken = this.people.some((p) => p.old) // somebody still walks out with the old one
+    const full = this.tray.length >= size
+    const big = size === PLACES
+    const known = this.asked.length >= 6
+    const long = longest > LONG || this.waiting > 4
+    const again = !this.onTray(this.calledFor)
+    const green = !low && !old && !taken
+    say(call ? 'call' : ttl ? 'ttl' : 'good', green && found >= 60 && !long, false)
+    // These two say nothing about lines, so one long wait may pass by.
+    if (green && !yes.length && (call || ttl) && this.time - this.calmAt < 2.5) yes.push(call ? 'call' : 'ttl')
+    say('soon', false, found > 50)
+    say('line', !low && long && !yes.length, long || this.time - this.longAt < PAST)
+    say('filled', low && big && full, found < 84 && big && full)
+    say('small', low && !big && this.time - this.missAt < 2.5 && (full || this.asked.length === 12), !big && this.time - this.missAt < 2.5)
+    say('cold', low && !full && (this.asked.length < 12 || big), !full)
+    say('short', low && known && ttl && ((ttl < 10 && size > 2) || (this.asked.length === 12 && big)), known && found < 83 && ttl && ((ttl < 10 && size > 2) || big))
+    say('calls', call && ((this.time - this.called < 8 && again && low) || taken), call && (this.time - this.called < 6 || (again && this.time - this.called < 12)))
+    if (old || (taken && !call)) yes.unshift(ttl ? 'oldShort' : 'old')
+    return yes
   }
-  // One word for how things are going. A message stays long enough to read it.
-  watchMood() {
-    if (this.shown && (this.now === this.shown || this.time - this.since < HOLD)) return
-    if (this.shown !== this.now) { this.shown = this.now; this.since = this.time }
-  }
-  get mood() { return this.shown ?? this.now }
+  get mood() { return this.message?.id ?? this.truths[0] }
 }

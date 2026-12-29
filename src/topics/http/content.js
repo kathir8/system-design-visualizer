@@ -147,8 +147,8 @@ export const moods = {
     ['Your slip is ready. Change it, or send it now.', 'Un slip ready. Edhavadhu maathu, illana ippove anuppu.'],
     ['Your request is ready. Change it, or send it now.', 'Un request ready. Edhavadhu maathu, illana ippove anuppu.'], true),
   away: say(
-    ['The slip is on its way.', 'Slip poitu iruku.'],
-    ['The request is on its way.', 'Request poitu iruku.'], true),
+    ['You sent the slip. Now wait until your child brings the reply home.', 'Slip anuppiyaachu. Un kozhandhai reply-a veetuku kondu vara varaikum wait pannu.'],
+    ['You sent the request. Now wait until the response arrives.', 'Request anuppiyaachu. Response vara varaikum wait pannu.'], true),
   show: say(
     ['Done. The shopkeeper read the order to you. The book is still the same.', 'Mudinjudhu. Kadaikaaranga order-a padichu sonnanga. Book apdiye thaan iruku.'],
     ['200 OK. Here is the order. Reading it changed nothing.', '200 OK. Idho order. Padichadhala edhuvum maarala.'], true),
@@ -163,7 +163,7 @@ export const moods = {
     ['200 OK. This order now says 5 kg. The other orders did not change.', '200 OK. Indha order la ippo 5 kg nu iruku. Matha order edhuvum maarala.'], true),
   cancel: say(
     ['Done. The order is out of the book. Send the same slip again and see what happens.', 'Mudinjudhu. Order book la irundhu poiduchu. Adhe slip-a marubadiyum anuppi, enna aagudhu nu paaru.'],
-    ['204 No Content. The order is gone, so there is nothing to send back. Send the same request again and see what happens.', '204 No Content. Order poiduchu, so thiruppi anuppa onnum illa. Adhe request-a marubadiyum anuppi, enna aagudhu nu paaru.'], true),
+    ['204 No Content. The order is gone. The reply came, but it has no body. Send the same request again and see what happens.', '204 No Content. Order poiduchu. Response vandhuduchu, aana adhula body illa. Adhe request-a marubadiyum anuppi, enna aagudhu nu paaru.'], true),
   missing: say(
     ['This order number is not in the book. The mistake is on your slip.', 'Indha order number book la illa. Thappu un slip la thaan iruku.'],
     ['404 Not Found. There is no order with this number. The mistake is in your request.', '404 Not Found. Indha number la order-e illa. Thappu un request la thaan iruku.']),
