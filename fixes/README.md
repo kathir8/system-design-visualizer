@@ -17,6 +17,9 @@ New topics wait until part 3 is live. The Writer works only on the words of thes
 The corrected words of parts 2 to 3c wait in `fixes/words-on-the-way.patch` (use `git apply`) until part 1 is live. Topics of part 2 have all their
 points done together, so that each topic needs only one new review.
 
+Checks of part 2 (in the copy): transactions and consistent-hashing PASS. Still to fix in "Try it yourself": `index` (the green message
+"There is a line now, but the work is quick enough" flashes or is false after a smaller crowd) and `sharding` (the green message flashes after a crowd).
+
 ## How each point is done
 
 1. Prove it. For a bug, first write a test that fails because of it. For words, read the code, the picture and the sample beside the sentence.
