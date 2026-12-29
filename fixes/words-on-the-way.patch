@@ -76,6 +76,20 @@ index 6726368..6ee9144 100644
      },
    },
    {
+diff --git a/src/topics/cache/claims.js b/src/topics/cache/claims.js
+index 126dd0a..f2aa74b 100644
+--- a/src/topics/cache/claims.js
++++ b/src/topics/cache/claims.js
+@@ -40,6 +40,9 @@ export const claims = {
+     ],
+     [
+       { says: 'When its time is over, the copy is thrown away', test: (s) => s.tray.every((e) => s.time - e.put <= s.ttl) },
++      // One walk for each student who did not find the paper, and a new copy only when a helper is back for that student.
++      { says: 'For the next student who wants it, a helper walks to get a new one.', test: (s) => s.walks === s.misses && s.helpers.every((h) => !['out', 'desk', 'back'].includes(h.phase) || h.line[0]?.paper === h.p.paper) && s.tray.every((e) => e.put !== s.time || s.helpers.some((h) => h.phase === 'print' && h.from === null && h.p.paper === e.paper)) },
++      { says: 'For the next student who wants it, a helper walks to get a new one.', from: 20, test: (s) => s.walks >= 3 + Math.floor((s.time - 10) / 12) },
+       { says: 'some students still get an old paper', from: 20, test: (s) => s.old >= Math.max(1, Math.floor(s.time / 30)) },
+       { says: 'but only for a short time', test: (s) => s.tray.every((e) => !s.isOld(e) || s.time - s.changed[e.paper] < s.ttl) },
+     ],
 diff --git a/src/topics/cache/content.js b/src/topics/cache/content.js
 index ec0b758..5d96385 100644
 --- a/src/topics/cache/content.js
@@ -128,6 +142,40 @@ index 2af63a2..1149eaf 100644
      ['The cache gets the way to the database only once, here. It does the rest by itself.', 'Database-a eppadi kekkanum nu cache-ku inga ore thadava solrom. Mathadha adhuve paathukum.'],
      ['After a change the cache forgets its copy.', 'Maatrathuku apram cache andha copy-a marandhudum.'],
    ],
+diff --git a/src/topics/cache/sim.test.js b/src/topics/cache/sim.test.js
+index 3e5bc8f..d049d37 100644
+--- a/src/topics/cache/sim.test.js
++++ b/src/topics/cache/sim.test.js
+@@ -226,3 +226,16 @@ test('"not many copies" is never said beside a full tray', () => {
+     })
+   }
+ })
++test('when the time of a copy is over, nobody walks before the next student asks for it', () => {
++  const sim = run(new Sim(steps[5].sim), 12)
++  sim.next = sim.changes.first = Infinity // nobody comes in any more
++  run(sim, 30)
++  assert.ok(!sim.tray.length && !sim.people.length)
++  const { walks } = sim
++  run(sim, 20, () => assert.ok(sim.walks === walks && !sim.tray.length))
++  sim.enter(T, false)
++  run(sim, 10)
++  assert.equal(sim.walks, walks + 1)
++  assert.equal(sim.people.length, 0)
++  assert.ok(sim.old === 0 || sim.onTray(T))
++})
+diff --git a/src/topics/cdn/claims.js b/src/topics/cdn/claims.js
+index d9f7a77..5ace774 100644
+--- a/src/topics/cdn/claims.js
++++ b/src/topics/cdn/claims.js
+@@ -41,6 +41,8 @@ export const claims = {
+     [
+       { says: 'So some homes get the old one.', from: 16, test: (s) => s.news.length >= 1 && s.news.every((c) => s.time - c.at < 7 || c.old >= 2) },
+       { says: 'When its time is over, the shop throws the page away', test: (s) => s.shops.every((x) => x.copies.every((c) => s.time - c.at <= s.ttl)) },
++      { says: 'For the next home that asks, it gets a new one.', test: (s) => s.trips.every((t) => s.orders.some((o) => o.phase === 'wait' && o.shop === t.shop && o.key === t.key)) && s.shops.every((x) => x.copies.every((c) => s.brought.some((b) => b.shop === x && b.page === c.page))) },
++      { says: 'For the next home that asks, it gets a new one.', from: 20, test: (s) => s.cityWork >= 3 * Math.floor(s.time / 18) },
+       { says: 'the number on it goes up', from: 16, test: (s) => s.latest[N] === s.news.length + 1 && s.latest[N] >= 2 },
+     ],
+     [
 diff --git a/src/topics/cdn/content.js b/src/topics/cdn/content.js
 index 93ff4ec..7119ccf 100644
 --- a/src/topics/cdn/content.js
@@ -193,6 +241,25 @@ index 60baa5d..84c6e65 100644
              note('ttl ', 'A phone may remember the address for 60 seconds. For that long it can still ask a stopped server.', 'Phone andha address-a 60 second nyabagam vechukalam. Avlo neram ninnupona server-a kooda kekalam.'),
              note('latency_routing_policy', 'Each user gets the edge server with the fastest way for them.', 'Ovvoru user-kum avangaluku romba vegamaana edge server kidaikum.'),
            ]),
+diff --git a/src/topics/cdn/sim.test.js b/src/topics/cdn/sim.test.js
+index 3444166..7539a0a 100644
+--- a/src/topics/cdn/sim.test.js
++++ b/src/topics/cdn/sim.test.js
+@@ -113,3 +113,14 @@ test('a good message is never beside somebody who waited long or got an old pape
+   }
+   assert.ok(bad / all < 0.03, `${(100 * bad / all).toFixed(1)}%`)
+ })
++test('when the time of a page is over, no rider goes before the next home asks for it', () => {
++  const sim = run(new Sim({ ...steps[5].sim, changes: null }), 10)
++  sim.homes.forEach((h) => { if (!h.order) h.rest = Infinity })
++  run(sim, 30, (s) => s.homes.forEach((h) => { if (!h.order) h.rest = Infinity }))
++  const { cityWork } = sim
++  run(sim, 20, (s) => assert.ok(!s.trips.length && s.cityWork === cityWork && s.shops.every((x) => !x.copies.length)))
++  sim.homes[0].rest = 0
++  run(sim, 8, (s) => { if (!s.homes[0].order && s.homes[0].page.at > s.time - 1) s.homes[0].rest = Infinity })
++  assert.equal(sim.cityWork, cityWork + 1)
++  assert.ok(sim.shops[0].copies.length === 1 && !sim.shops[1].copies.length)
++})
 diff --git a/src/topics/client-server/content.js b/src/topics/client-server/content.js
 index c31da17..65d7f2b 100644
 --- a/src/topics/client-server/content.js
@@ -360,18 +427,44 @@ index a1c5f2c..73f1bc0 100644
            { line: 'POSTGRES_PASSWORD_FILE', en: 'The password is in its own file, and that file is never saved with the code.', ta: 'Password thaniya oru file la iruku. Andha file code kooda save aagadhu.' },
          ],
 diff --git a/src/topics/ip-dns/claims.js b/src/topics/ip-dns/claims.js
-index a26a2cf..3c7272f 100644
+index a26a2cf..8ec613c 100644
 --- a/src/topics/ip-dns/claims.js
 +++ b/src/topics/ip-dns/claims.js
-@@ -39,7 +39,7 @@ export const claims = {
+@@ -8,6 +8,18 @@ const never = (s, i) => !s.homes[i].has && (s.homes[i].busy || s.homes[i].failed
+ // Nobody is lost, and everybody who came back has something. `from` is after everyone has started.
+ const everyone = (says, from = 3, share) => ({ says, from, test: allFine, ...share })
+ const noteOf = (s) => s.desk.notes.get('cakes')
++// After a wipe, only the next call brings a note again. So each new note must come right after the last office has
++// answered the call that stood at the desk, and nobody asks the offices while there is no call or while a note is there.
++const looked = new WeakMap()
++const onlyForACall = (s) => {
++  const before = looked.get(s)
++  const now = { round: s.rounds, note: noteOf(s), call: s.desk.busy, office: s.desk.busy?.office }
++  looked.set(s, now)
++  const asking = ['out', 'in'].includes(now.call?.phase)
++  if (asking && (now.note || !s.homes[now.call.who].busy)) return false
++  if (!before || before.round !== now.round || !now.note || now.note === before.note) return true
++  return before.call?.office === 2 && s.answers.at(-1).asked === 3 && !s.answers.at(-1).note
++}
+ 
+ export const claims = {
+   steps: [
+@@ -39,12 +51,14 @@ export const claims = {
      [
        { says: 'The next home that calls gets the number at once.', from: 5, test: (s) => s.lost === 0 && s.answers.every((a) => (a.note ? a.seconds < 0.5 : a.seconds > 2.5)) },
        { says: 'the desk writes the answer in a notebook', from: 5, share: 0.8, because: 'the note is wiped, and then the desk asks again', test: (s) => noteOf(s)?.no === 24 },
 -      { says: 'After some time the desk wipes the note and asks again', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
 +      { says: 'After some time the desk wipes the note, because a shop can move.', share: 0.08, because: 'it happens only now and then', from: 5, test: (s) => !noteOf(s) },
++      { says: 'At the next call it asks again.', test: onlyForACall },
      ],
      [
        { says: 'People go there and get nothing.', share: 0.2, because: 'this is the middle part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 24 && s.lost > 0 },
+       { says: 'the notebook at the desk still says Door 24', share: 0.2, because: 'this is the middle part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 24 },
+       { says: 'everyone finds the shop', share: 0.3, because: 'this is the last part of each round', test: (s) => s.shopNumber === 37 && noteOf(s)?.no === 37 && s.homes.every((h) => !h.failed) },
++      { says: 'the desk asks again at the next call', test: onlyForACall },
+     ],
+     [
+       everyone('each one reaches the right shop', 4),
 diff --git a/src/topics/ip-dns/content.js b/src/topics/ip-dns/content.js
 index b17849e..d30bd40 100644
 --- a/src/topics/ip-dns/content.js
@@ -444,6 +537,31 @@ index b17849e..d30bd40 100644
      ['The phones send the name, and DNS finds the right number.', 'Phone per-a anuppudhu, DNS correct-ana number-a kandupidikudhu.'], true),
    number: say(
      ['The homes use the saved number, Door 24. It works as long as the shop stays there.', 'Save panna number, Door 24, adha use pannuranga. Kadai anga irukura varaikum idhu work aagum.'],
+diff --git a/src/topics/ip-dns/sim.test.js b/src/topics/ip-dns/sim.test.js
+index e824d92..443356f 100644
+--- a/src/topics/ip-dns/sim.test.js
++++ b/src/topics/ip-dns/sim.test.js
+@@ -200,6 +200,20 @@ test('try it: each message is true for the picture', () => {
+   const stuck = after((s) => { s.setBy('number'); s.tryMove(1) })
+   assert.ok(stuck.mood === 'stuck' && stuck.done === 0 && stuck.lost > 3)
+ })
++test('6: after the wipe the desk rests, and only the next call makes it ask again', () => {
++  const quiet = (s) => s.homes.forEach((h) => { if (!h.busy) h.next = Infinity })
++  const sim = run(make(6), 10)
++  assert.ok(sim.desk.notes.has('cakes'))
++  quiet(sim)
++  run(sim, 30, quiet)
++  assert.ok(!sim.desk.notes.has('cakes') && !sim.trips.length)
++  run(sim, 20, (s) => assert.ok(!s.desk.busy && !s.desk.notes.has('cakes')))
++  const asked = new Set()
++  sim.homes[1].next = sim.time
++  run(sim, 12, (s) => { if (s.desk.busy?.phase === 'out') asked.add(s.desk.busy.office); quiet(s) })
++  assert.deepEqual([...asked], [0, 1, 2])
++  assert.equal(sim.desk.notes.get('cakes').no, 24)
++})
+ test('try it: any order of changes never gets stuck', () => {
+   const sim = new Sim(tryIt.sim)
+   const pick = (n) => Math.floor(Math.random() * n)
 diff --git a/src/topics/ip-dns/types.js b/src/topics/ip-dns/types.js
 index abe2a56..607a58e 100644
 --- a/src/topics/ip-dns/types.js
@@ -541,6 +659,31 @@ index 1c26698..2e11e81 100644
          ],
        },
      ],
+diff --git a/src/topics/message-queue/samples/frontend.angular.ts b/src/topics/message-queue/samples/frontend.angular.ts
+index 59bb060..28b666f 100644
+--- a/src/topics/message-queue/samples/frontend.angular.ts
++++ b/src/topics/message-queue/samples/frontend.angular.ts
+@@ -16,7 +16,7 @@ export class Booking {
+     this.message.set('One moment...')
+     this.http.post('/orders', { seat, startsAt }, { observe: 'response' }).subscribe({
+       next: (answer) => this.message.set(answer.status === 202 ? 'Booked. Your ticket comes by mail.' : 'Please look again.'),
+-      error: () => this.message.set('That did not work. Please try again.'),
++      error: () => this.message.set('We are not sure that it worked. Check your bookings before you try again.'),
+     })
+   }
+ }
+diff --git a/src/topics/message-queue/samples/frontend.js b/src/topics/message-queue/samples/frontend.js
+index 221b161..444e43c 100644
+--- a/src/topics/message-queue/samples/frontend.js
++++ b/src/topics/message-queue/samples/frontend.js
+@@ -15,6 +15,6 @@ form.addEventListener('submit', async (event) => {
+     if (answer.status !== 202) throw new Error(`Status ${answer.status}`)
+     message.textContent = 'Booked. Your ticket comes by mail.'
+   } catch {
+-    message.textContent = 'That did not work. Please try again.'
++    message.textContent = 'We are not sure that it worked. Check your bookings before you try again.'
+   }
+ })
 diff --git a/src/topics/object-storage/content.js b/src/topics/object-storage/content.js
 index a36e897..fbb81cf 100644
 --- a/src/topics/object-storage/content.js
