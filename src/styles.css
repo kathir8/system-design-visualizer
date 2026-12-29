@@ -59,6 +59,11 @@ button:disabled { cursor: default; opacity: .4; }
 .page-button { font-size: 11px; font-weight: 600; }
 .desk-price { font-size: 26px; font-weight: 600; }
 .tap { cursor: pointer; }
+/* A tap leaves no frame on the picture. The keyboard keeps its frame. A drawing can bring its own, smaller one, as .tap-frame. */
+.stage :focus:not(:focus-visible) { outline: none; }
+.tap-frame { fill: none; stroke: none; stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.tap:has(> .tap-frame):focus-visible { outline: none; }
+.tap:focus-visible > .tap-frame { stroke: var(--blue); }
 .score { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px; }
 .score div { text-align: center; padding: 0 4px; }
 .score dt { font-size: .875rem; line-height: 1.2; color: var(--soft); }

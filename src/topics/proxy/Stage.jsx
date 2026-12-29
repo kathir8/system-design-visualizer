@@ -329,12 +329,15 @@ function Desk({ L, sim, skin, change }) {
   const { keeper, cfg } = sim
   const up = keeper === 'selvi'
   const tap = tapOn(change, (x) => x.tapDesk(), say.selvi, !up)
+  // On a phone the words of the list and of the desk are near, so the frame of the keyboard goes around the desk alone.
+  const frame = tap && L.tall && <rect className="tap-frame" x={L.desk.x - 42} y={L.desk.y - 33} width="84" height="66" rx="8" pointerEvents="none" />
   const lead = L.tall ? { x: 0, y: -4 } : { x: 0, y: 0 }
   if (machine) {
     return (
       <g {...tap}>
         <Proxy at={L.desk} nameAt={L.deskName} name={say.selvi} up={up} stopped={say.away} busy={sim.orders.some((o) => o.phase === 'desk') && up} k={L.tall ? 0.9 : 1.05} s={s} />
         {cfg.second && <Proxy at={L.second} nameAt={L.secondName} name={say.latha} idle={keeper !== 'latha'} busy={keeper === 'latha'} k={L.tall ? 0.9 : 1.05} s={s} />}
+        {frame}
       </g>
     )
   }
@@ -355,6 +358,7 @@ function Desk({ L, sim, skin, change }) {
           <Txt x={L.secondName.x} y={L.secondName.y} s={s} c="s-line">{say.rests}</Txt>
         </g>
       )}
+      {frame}
     </g>
   )
 }

@@ -184,6 +184,40 @@ const walk = async () => {
   return { bad: [...bad], looks, heads }
 }
 
+// A real tap on everything in the picture of "Try it yourself". The browser may leave no frame there. The keyboard needs one.
+async function tapPicture(page) {
+  const bad = []
+  await page.click('.dots button:last-child')
+  await page.click('.trying .controls button')
+  const things = '.trying .stage svg [role="button"]'
+  const frame = () => page.evaluate(() => {
+    const at = document.activeElement
+    const own = at.querySelector('.tap-frame')
+    return at.closest('.stage svg') && (getComputedStyle(at).outlineStyle !== 'none' || (own && getComputedStyle(own).stroke !== 'none')) ? at.getAttribute('aria-label') : null
+  })
+  for (let i = 0; i < await page.locator(things).count(); i++) {
+    const at = await page.evaluate(([things, i]) => {
+      const thing = document.querySelectorAll(things)[i]
+      thing.scrollIntoView({ block: 'center' })
+      const r = thing.getBoundingClientRect()
+      for (const y of [0.5, 0.25, 0.75, 0.1, 0.9]) for (const x of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+        const spot = { x: r.x + r.width * x, y: r.y + r.height * y }
+        if (thing.contains(document.elementFromPoint(spot.x, spot.y))) return spot
+      }
+    }, [things, i])
+    if (!at) continue // something else lies on it at this moment
+    await page.mouse.click(at.x, at.y)
+    const left = await frame()
+    if (left) bad.push(`try it: after a tap on "${left}", a frame of the browser stays`)
+  }
+  if (await page.locator(things).count()) {
+    await page.focus('.trying .controls button:last-child')
+    await page.keyboard.press('Tab')
+    if (!await frame()) bad.push('try it: the keyboard has no frame in the picture')
+  }
+  return bad
+}
+
 export async function checkScreens(browser, url, path) {
   const results = await Promise.all(SIZES.map(([width, height]) => withPage(browser, [width, height], async (page) => {
     const errors = []
@@ -195,6 +229,7 @@ export async function checkScreens(browser, url, path) {
     for (const h of ['What to remember', 'See it in code', 'Check yourself']) {
       if (!heads.some((x) => x.toLowerCase() === h.toLowerCase())) bad.push(`the heading "${h}" is missing`)
     }
+    if (width === 360) bad.push(...await tapPicture(page))
     return { looks, bad: [...bad, ...errors].map((b) => `${width}x${height}: ${b}`) }
   })))
   return { looks: results.reduce((n, r) => n + r.looks, 0), bad: results.flatMap((r) => r.bad) }
