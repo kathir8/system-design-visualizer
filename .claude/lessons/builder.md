@@ -21,3 +21,4 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - Pause and Restart never lie on the picture. Look at 320x640 too, if they are hidden behind Next.
 - After a repair the live message stays true until everybody is served, and it stays at least 4 seconds.
 - On a phone the whole step heading stands above the bar with "Next". `scripts/screens.js` checks it at 320x640 and 360x740.
+- Live messages of "Try it yourself": test them with `scripts/checkMessages.js`, with changes of every setting at any moment and fixed random numbers. If they flash, use `src/liveMessage.js`.

@@ -1,33 +1,33 @@
 # Review of consistent-hashing
 
-Version: 70286b56d0
+Version: 0bd5cedbd3
 
 | What | Result | What I saw |
 |---|---|---|
-| step 1 | OK | Three booths with 8 homes each, coloured 1, 2, 3, 1, 2, 3 around the road. Every home finds its card, the phone is free, no line is over 4, and nobody leaves in 240 seconds at 30, 60 and 144 frames. |
-| step 2 | OK | Booth 4 opens and 18 of 24 homes get a yellow ring. Red phone lines, one call at a time and more wait. At least 8 wait for 92 percent of the time, and children leave with a red cross from second 30 on. The same happens when Booth 4 closes. |
-| step 3 | OK | One board for each booth at the road. All children walk in the direction of the arrows, turn in at the first board, and always find their card. No calls and nobody lost. |
-| step 4 | OK | Only homes 16 to 19 change to the board of Booth 4. All other cards stay. A few calls, no line over 6, and nobody leaves. |
-| step 5 | OK | Booth 2 is closed and its board is covered. Homes 8 to 15 walk on to Booth 3, which now has 17 homes and a line of up to 16. Booth 1 keeps its 7 homes. |
-| step 6 | OK | The three boards stand close together, at 14, 16 and 18, and the text now says that this time they do. Booth 1 has 20 homes and always 4 or more in its line. Booths 2 and 3 have 2 homes each and never more than 2 in line. The box with the numbers is only in the text. |
-| step 7 | OK | Four boards for each booth, 8 homes each, from different parts of the road. No line is over 4 and there are no calls. |
-| step 8 | OK | The four covered boards of Booth 2 are followed by boards of the other booths, never by its own. Its 6 homes go 2, 2 and 2, so the others have 8 each. The longest line is 6 and nobody leaves. |
-| step 9 | OK | Booth 4 opens before the many children come and closes after them. All children get milk, in every run. The longest line is 7 at 60 frames, and 8 for a moment at 30 and 144 frames. |
-| ring good | OK | Booth 4 puts up one board, homes 16 to 19 change, the other 20 stay, and nobody leaves. |
-| ring bad | OK | Boards close together, 20 homes at Booth 1 with a long line all the time, and 2 homes at Booth 2 with almost no work. |
-| many good | OK | Booth 3 closes, four boards are covered, and its 6 homes go to all three others, which then have 9, 7 and 8. Nobody leaves. |
-| many bad | OK | The star is on home 5 and the text says why. Its children fill the line of Booth 3 up to 14, the other two have 3 or less. Children leave with a red cross from second 16 to 21 on. |
-| limit good | OK | Same wedding, and the text explains the star here too. No line is over 4. Children of home 5 walk on to Booth 2, and nobody leaves. |
-| limit bad | OK | Many children on the road and call after call. All booths have 2 or more in line for 98 percent of the time, and 3 or more for 85 percent. Children leave from second 30 to 39 on, at every frame rate. Nobody walks more than 1.7 rounds. |
-| score good | OK | At the door a child shows the points of each open booth. The closed Booth 2 is never shown. The 6 homes of Booth 2 are shared 2, 2 and 2. |
-| score bad | OK | Each child counts to 100 at the door, so many stand at their doors and the booths have 3 or less in line. |
-| draw good | OK | 6 homes go to Booth 4, every booth has 6, and they go back when it closes. Nobody leaves. |
-| draw bad | OK | Children of Booth 2 stand at the closed door and leave with a red cross, from second 7 on. |
-| list good | OK | Pairs A to L on the road. Booth 4 opens with none, then gets C, G and K, one from each booth. All have 6 homes and nobody leaves. |
-| list bad | OK | Booth 4 is open with none and nobody comes. The other three have lines of up to 10 to 15. |
-| try it | OK | Both old mistakes are fixed. Rate 5, then close Booths 1 and 2: Booth 3 is never without work for more than 1 second and serves all the time. Wedding, then close Booths 1 and 2: the message is about home 5, and never about the phone. Random clicks in 52 runs: nothing gets stuck, and no open booth with a long line stands still for more than 2 seconds. A red message can stay a few seconds after a click. With too many children, two true red messages can take turns, each for 5 seconds or more. |
-| story | OK | One story with Ponni, the park and the same booths. The problem comes first, each step has one new idea, and step 6 now says that the boards stand in other places this time. |
-| english | OK | Short and simple sentences. The changed sentences are correct and match the picture. |
-| tanglish | OK | Sounds like a friend, and people get the respectful form. The changed sentence about the children of 20 homes is right now. |
-| facts | OK | Simple sum, ring, virtual nodes, bounded loads, rendezvous, jump hash and fixed slots are explained correctly. 16384 slots and the names of the tools are right. The lines about NGINX, HAProxy, Redis Cluster and Cassandra were checked in the official documentation by the builder, not by me. |
-| code | OK | The samples did not change since the last review. There I ran only the part of the six Node.js samples that chooses the server, with 6000 keys, and it moves only a part of the keys. The notes match the lines. The C#, Angular and browser JavaScript samples and the DevOps files were only read. |
+| step 1 | OK | The homes count 1, 2, 3. Each of the three booths has 8 homes and their cards, the phone is free and the lines are short. |
+| step 2 | OK | Booth 4 opens and 18 of 24 homes get another booth. The cards are missing, the office takes one call at a time, others wait and the lines grow. It happens again when Booth 4 closes. |
+| step 3 | OK | Boards stand at the road and everybody walks in the direction of the arrows to the next board. All cards are there, and the phone is free. |
+| step 4 | OK | Booth 4 puts up its board. Only homes 16 to 19 change, 4 of 24, and the office gets a few calls. |
+| step 5 | OK | Booth 2 is closed and its board covered. Its 8 homes go on to Booth 3, which has 17 homes and a long line. Booth 1 keeps its 7. |
+| step 6 | OK | The three boards stand close together. Booth 1 has 20 homes and a long line, the other two have 2 each and nearly nothing to do. |
+| step 7 | OK | Four boards for each booth, 8 homes for each, and short lines everywhere. |
+| step 8 | OK | Booth 2 closes, its four boards are covered, and its 6 homes go to the other three, 2 each: all three show 8. |
+| step 9 | OK | More children come. Booth 4 opens before and closes after the rush, 6 of 24 homes change each time, and nobody leaves with nothing. |
+| ring good | OK | Booth 4 needs one board, 4 homes come to it, 20 keep their booth. |
+| ring bad | OK | 20 homes at Booth 1 with a long line, only 2 at Booth 2. |
+| many good | OK | Booth 3 closes, its 6 homes are shared by the others (9, 7 and 8), and nobody leaves without milk. |
+| many bad | OK | Home 5 with the star sends one child after another. All go to Booth 3, its line grows and one leaves with a red cross. |
+| limit good | OK | Home 5 is busy again, the line of Booth 1 stops at 4, and the next children go on to Booth 2. Nobody leaves with nothing. |
+| limit bad | OK | Many children walk on around the road, the office has call after call, all lines get long and some leave with a red cross. |
+| score good | OK | No boards, the points count at the door. Booth 2 closes, only its 6 homes change, and the others have 8 each. |
+| score bad | OK | The count up to 100 runs at many doors at once, while the booths have nearly nobody. |
+| draw good | OK | Booth 4 opens and gets 6 homes, two from each of the others. When it closes they go back. |
+| draw bad | OK | Booth 2 is closed, its 8 homes still go there, stand at the closed door and leave with a red cross. |
+| list good | OK | The pairs C, G and K go to Booth 4, one from each booth. All have three pairs then. |
+| list bad | OK | Booth 4 is open with "none" and nobody comes, while the other three have long lines. |
+| try it | OK | On the page I chose the simple sum, stopped and started servers, started Server 4, chose virtual nodes, made Key 5 popular and changed the number of requests. I compared each message with the lines, copies and database questions in the simulation: always true. In random runs and after a crowd, no message was gone in less than 3 seconds. The corrected hint for the simple sum fits at 320, 360 and 1366 and gives the right server for all 24 keys with 2, 3 and 4 servers. |
+| story | OK | One park with milk booths from start to end. The counting goes wrong first, then come the boards, then the bad luck and the four boards. |
+| english | OK | Simple words. The corrected hint says clearly: minus 1, divide by the running servers, and the rest says which one. |
+| tanglish | OK | Natural, and it says the same as the English. |
+| facts | OK | Hash ring, virtual nodes, bounded loads, rendezvous hashing, jump hash and fixed slots are right. |
+| code | OK | All six Node.js samples ran on a local copy: the same photo goes to the same cache, first a miss and then a hit, and another address gets 404. The frontend JavaScript, Angular and C# were read. The DevOps samples were read, not run. |

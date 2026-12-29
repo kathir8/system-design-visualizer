@@ -59,8 +59,8 @@ export const steps = [
       ta: 'Shop 2 konja neram moodirukum. Helper moodina kadhavu munnadi ninnutu thirumbi poranga. Aana office note-a pathirama vechukum, helper apram marubadi varuvanga. Ovvoru thadavaiyum moodi irundha, adutha gap innum perusu. Kadai thorandha apram, ella news-um vandhu serndhudum.',
     },
     computer: {
-      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. When the app is back, all its news still comes. After some hours or days, many services give up.',
-      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. App thirumba vandha apram, ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum.',
+      en: 'App 2 is down for some time. The payment server gets no answer. But it keeps the message and sends it again later. This is called a retry. After each failed try, the rest is longer. Here the app is back in time, so all its news still comes. After some hours or days, many services give up. Then the news can be lost.',
+      ta: 'App 2 konja neram down. Payment server-ku badhil varala. Aana message-a vechutu, apram marubadi anuppum. Idhuku peru retry. Ovvoru thadavaiyum fail aana, adutha gap innum perusu. Inga app nerathoda thirumba vandhuduchu, so ella news-um vandhu serndhudum. Sila mani neram illa sila naal apram, neraya service vitrum. Appo news miss aagalam.',
     },
   },
   {
@@ -155,8 +155,8 @@ export const moods = {
     ['Your shop says OK quickly. But when the helper does not hear it, the same note is written twice.', 'Un kadai seekiram OK solludhu. Aana helper-ku adhu kekkala na, adhe note rendu thadava yerudhu.'],
     ['Your app answers quickly. But when its OK gets lost, the same message is counted twice.', 'Un app seekiram badhil solludhu. Aana andha OK tholanja, adhe message rendu thadava kanakku yerudhu.']),
   once: say(
-    ['The helper comes only one time for each note. Your shop must never be closed. Close it, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Un kadai eppovum moodave koodadhu. Moodi paaru.'],
-    ['Each message comes only one time. Your app must never be down. Stop it, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Un app eppovum down aagave koodadhu. Niruthi paaru.']),
+    ['The helper comes only one time for each note. What if your shop is closed just then? Press “Close the shop”, and see.', 'Ovvoru note-kum helper ore oru thadava thaan varuvanga. Appo paathu un kadai moodirundha? “Close the shop” tap panni paaru.'],
+    ['Each message comes only one time. What if your app is down just then? Press “Stop the app”, and see.', 'Ovvoru message-um ore oru thadava thaan varum. Appo paathu un app down aana? “Stop the app” tap panni paaru.']),
   safe: say(
     ['Your board is right. No note counts twice, and the cheat has no chance. Now close the shop for a while.', 'Un board correct. Endha note-um rendu thadava yeradhu, yemaathukaarar-ku chance-e illa. Ippo kadai-a konja neram moodu.'],
     ['Your list is right. No message counts twice, and the stranger has no chance. Now stop the app for a while.', 'Un list correct. Endha message-um rendu thadava yeradhu, theriyaadhavanga yemaatha mudiyadhu. Ippo app-a konja neram niruthu.'], true),

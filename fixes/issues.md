@@ -276,13 +276,13 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 10 Load balancer
 
-- [ ] **L23 · Distinguish a partial outage from a total outage**  
+- [x] **L23 · Distinguish a partial outage from a total outage**  
   Try it · Some servers stopped · Computer · Tanglish only  
   “Ella server-um odala” can sound as if every server is down. The picture still shows requests being handled.  
   **Tanglish** · Sila servers down. Aana ippo varra requests-a meedhi irukkura servers handle pannudhu.  
   [content.js L161](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/load-balancer/content.js#L161)
 
-- [ ] **L24 · Qualify the promise about the same server**  
+- [x] **L24 · Qualify the promise about the same server**  
   See it in code · NGINX · Same person, same counter · Note 1 · English and Tanglish  
   “Always picks the same server” conflicts with the next note, which moves users when their server stops.  
   **English** · In this setup, requests from the same IP normally go to the same server. If it stops, another server takes over.  
@@ -291,20 +291,20 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 11 Stateless servers and sessions
 
-- [ ] **L25 · Name the data that survives a server restart**  
+- [x] **L25 · Name the data that survives a server restart**  
   Step 6 · Computer · Tanglish only  
   “Andha server la edhuvume illa” says the server contains nothing. The key fact is where the cart is stored.  
   **Tanglish** · Cart details shared store-la irukku. Server 2 ninnuduchunaalum vera server adhe store-la irundhu cart-a eduthukkum. Adhaan cart miss aagala.  
   [content.js L74–75](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/sessions/content.js#L74-L75)
 
-- [ ] **L26 · Distinguish a split cart from a deleted cart**  
+- [x] **L26 · Distinguish a split cart from a deleted cart**  
   Try it · Split cart · Computer · English and Tanglish  
   “Carts get lost” suggests deletion. Each server in the scene still has some items.  
   **English** · Each server has only part of your cart. That is why the whole cart never appears together. Choose “Shared session store”.  
   **Tanglish** · Ovvoru server-layum cart-oda oru part dhaan irukku. Adhaan full cart-a paakka mudiyala. “Shared session store” select panni paaru.  
   [content.js L144](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/sessions/content.js#L144)
 
-- [ ] **L27 · Keep the one-hour limit in the explanation**  
+- [x] **L27 · Keep the one-hour limit in the explanation**  
   See it in code · Kubernetes · Always the same counter · Note 2 · English and Tanglish  
   “Always” contradicts the next note and the sample’s `timeoutSeconds` value of 3600.  
   **English** · This setting tries to send the same IP to the same app copy. After an hour without a request, another copy may be chosen.  
@@ -420,14 +420,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 18 Transactions (ACID)
 
-- [ ] **L42 · Separate undoing a transfer from trying it again**  
+- [x] **L42 · Separate undoing a transfer from trying it again**  
   Step 3 · Computer · English and Tanglish  
   “This is a rollback” follows the retry, which gives the name to the wrong action.  
   **English** · If the transfer stops before commit, the unfinished changes are undone. That is the rollback. The app can then try a new transaction.  
   **Tanglish** · Commit aaguradhukku munnadi transfer ninnuduchunaa, paadhiyila nadandha changes-a undo pannidum. Adhu dhaan rollback. Adhukku apram app thirumba try pannalaam.  
   [content.js L59–60](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/transactions/content.js#L59-L60)
 
-- [ ] **L43 · Tell the learner to restore the saved data**  
+- [x] **L43 · Tell the learner to restore the saved data**  
   Try it · Previous transfer still wrong · Both recovery messages · Tanglish only  
   “Backup podu” commonly means making a new backup. The control loads the earlier copy to undo the old mistake.  
   **Tanglish**  
@@ -435,7 +435,7 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
   **Locks on** · Ippo pudhu payments sariyaa nadakkudhu. Pazhaya thappa sari panna “Load the backup” tap pannu.  
   [content.js L196](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/transactions/content.js#L196) · [content.js L199](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/transactions/content.js#L199)
 
-- [ ] **L44 · Allow for waiting when two payments need the same rows**  
+- [x] **L44 · Allow for waiting when two payments need the same rows**  
   See it in code · PostgreSQL lock · Note 2 · English and Tanglish  
   “Do not block each other” contradicts the lock and timeout in this same sample. Consistent lock order avoids the two payments waiting on each other in a circle.  
   **English** · Both payments lock rows in name order. One can wait for the other to finish. This order avoids a deadlock between these two payments.  
@@ -483,7 +483,7 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 21 Consistent hashing
 
-- [ ] **L50 · Include the missing subtraction**  
+- [x] **L50 · Include the missing subtraction**  
   Try it · Server count hint · Computer · English and Tanglish  
   The hint divides the key directly. The simulation first subtracts one. With three running servers, keys 1 and 4 both go to the first server in the list.  
   **English** · Subtract 1 from the key number. Divide by the number of running servers. Remainder 0 picks the first running server, 1 picks the second, and so on.  
@@ -537,14 +537,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 25 Webhooks
 
-- [ ] **L57 · Explain the purpose of stopping the app**  
+- [x] **L57 · Explain the purpose of stopping the app**  
   Try it · Retries off · Computer · English and Tanglish  
   “Your app must never be down. Stop it” gives two conflicting instructions and leaves out the active setting.  
   **English** · Retries are off. Press Stop the app and watch what happens to messages sent while it is down.  
   **Tanglish** · Ippo retry off-la irukku. “Stop the app” tap pannu. App down-aa irukkumbodhu anuppura messages enna aagudhunu paaru.  
   [content.js L159](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/webhooks/content.js#L159)
 
-- [ ] **L58 · Keep the retry deadline in the promise**  
+- [x] **L58 · Keep the retry deadline in the promise**  
   Step 5 · Computer · English and Tanglish  
   “All its news still comes” conflicts with the last sentence saying that retries eventually stop.  
   **English** · Here App 2 comes back while the sender is still retrying, so the updates arrive. If retries have already stopped, an update may never reach it.  
@@ -553,14 +553,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 26 Message queue
 
-- [ ] **L59 · Correct the acknowledgement rule**  
+- [x] **L59 · Correct the acknowledgement rule**  
   Quiz 3 + Step 7 · Computer · English and Tanglish  
   Quiz 3 says “With the ack, somebody else can do it.” In step 7, an acknowledgement removes the message. The step also promises success after a lock expires. Only another attempt becomes possible.  
   **English** · An acknowledgement means the work finished, so the queue removes the message. If no acknowledgement arrives, the lock expires and another worker can try.  
   **Tanglish** · Velai mudinjadhum worker ack anuppum. Ack vandhaa queue-la irundhu message-a remove pannidum. Ack varalainaa lock mudinja apram innoru worker adha eduthu try pannalaam.  
   [content.js L240](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/message-queue/content.js#L240) · [content.js L86–87](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/message-queue/content.js#L86-L87)
 
-- [ ] **L60 · Avoid a false claim that a booking was lost**  
+- [x] **L60 · Avoid a false claim that a booking was lost**  
   See it in code · Angular · Note 3 · English and Tanglish  
   The Angular error handler changes the message on the page. It cannot tell whether a booking entered the queue before the reply was lost. Telling someone to submit again can create a duplicate. Update the example’s “Please try again” message as well as the note.  
   **English** · The page did not receive confirmation. The booking may already be in the queue. Check its status before submitting again.  
@@ -569,14 +569,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 27 Publish and subscribe
 
-- [ ] **L61 · Limit the catch-up promise to retained messages**  
+- [x] **L61 · Limit the catch-up promise to retained messages**  
   Types · Durable subscription · What you gain · Computer · English and Tanglish  
   “Still gets everything” contradicts the four-place queue in this type’s failure example. When it fills, old copies can be lost.  
   **English** · After a restart, the service can receive the messages the broker still holds. Anything already dropped is missing.  
   **Tanglish** · Service thirumba start aanadhum broker-kitta innum irukkura messages kidaikkum. Queue full aagi erkanave remove aana messages thirumba kidaikkaadhu.  
   [types.js L177](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/pub-sub/types.js#L177) · [types.js L170](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/pub-sub/types.js#L170-L173)
 
-- [ ] **L62 · Give the exact recovery action for Stock**  
+- [x] **L62 · Give the exact recovery action for Stock**  
   Try it · Full queue · Computer · English and Tanglish  
   “Stock-a marubadi up pannu” does not tell the learner that the switch is worded in reverse. This try-it queue holds five.  
   **English** · The five places are full. Each new copy pushes out the oldest one. Switch off “Stock is down” to restart Stock.  

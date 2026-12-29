@@ -68,11 +68,11 @@ export const steps = [
     title: 'Counters may come and go',
     shop: {
       en: 'Counter 2 closes, and later it opens again with a new tea master. Its people simply go to another counter. The tea master there looks into the same book. No count is lost, because no count was in that head.',
-      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula edhuvume illa.',
+      ta: 'Counter 2 moodiduranga, apram pudhu tea master oda marubadiyum thirakkuranga. Anga irundhavanga vera counter ku poidranga. Anga irukura tea master-um adhe book-a thaan paapanga. Endha kanakum pogala, yen na andha master manasula endha kanakum illa.',
     },
     computer: {
       en: 'Server 2 stops, and later a new one starts in its place. Its requests simply go to another server, which asks the same store. No cart is lost, because no cart was in that server. So you can add, remove and replace stateless servers at any time.',
-      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la edhuvume illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
+      ta: 'Server 2 ninnududhu, apram adhe edathula pudhusu onnu start aagudhu. Adhoda request vera server ku pogum, adhuvum adhe store-a thaan kekkum. Endha cart-um pogala, yen na andha server la endha cart-um illa. So stateless server-a eppa venaalum serkalam, edukkalam, maathalam.',
     },
   },
   {
@@ -141,7 +141,7 @@ export const moods = {
     ['One server remembers every cart. Now start a second server, or restart this one.', 'Ore server ella cart-aiyum nyabagam vechiruku. Ippo rendavadhu server start pannu, illana idha restart pannu.'], true),
   split: say(
     ['Each tea master knows only a part of your count, so counts get lost. Pick another way to remember.', 'Ovvoru tea master-kum un kanaku la oru part mattum thaan theriyum, so kanaku pogudhu. Nyabagam vechuka vera vazhi select pannu.'],
-    ['Each server has only a part of your cart, so carts get lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku, so cart pogudhu. Nyabagam vechuka vera vazhi select pannu.']),
+    ['Each server has only a part of your cart. When you buy, a part is missing, so the cart counts as lost. Pick another way to remember.', 'Ovvoru server la un cart oda oru part mattum thaan iruku. Vaangumbodhu oru part kaanom, so andha cart tholanja maari thaan. Nyabagam vechuka vera vazhi select pannu.']),
   gone: say(
     ['Some counts were only in a head that is not here any more. They are lost, and these people must start again.', 'Sila kanaku ippo inga illadha oruthar manasula mattum irundhuchu. Adhu poiduchu, avanga marubadiyum mudhalla irundhu aarambikkanum.'],
     ['Some carts were only in a memory that is empty now. They are lost, and these users must start again.', 'Sila cart ippo kaali aana memory la mattum irundhuchu. Adhu poiduchu, andha users marubadiyum mudhalla irundhu aarambikkanum.']),

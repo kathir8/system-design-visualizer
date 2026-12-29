@@ -157,8 +157,8 @@ export const moods = {
     ['All good. Everyone is served quickly.', 'Ellam super. Ellarum fast-a mudichutu poranga.'],
     ['All good. Every request gets a quick answer.', 'Ellam super. Ella request-kum badhil fast-a varudhu.'], true),
   handled: say(
-    ['Not every counter is open, but the open ones are managing the work.', 'Ella counter-um open-a illa, aana open-a irukuradhu samaalikudhu.'],
-    ['Not every server is running, but the running ones are managing the work.', 'Ella server-um odala, aana odura server samaalikudhu.'], true),
+    ['Not every counter is open, but the open ones are managing the work.', 'Oru counter-aavadhu close, aana open-a irukuradhu samaalikudhu.'],
+    ['Not every server is running, but the running ones are managing the work.', 'Oru server-aavadhu ninnuruku, aana odura server samaalikudhu.'], true),
   catchingUp: say(
     ['There is a line now, but the counters can manage it.', 'Ippo line iruku, aana counters adha samaalichidum.'],
     ['Some requests are waiting now, but the servers can manage them.', 'Ippo sila request wait pannudhu, aana servers adha samaalichidum.'], true),

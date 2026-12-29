@@ -69,7 +69,7 @@ export const typeGroups = [
           ['There are a few clear kinds of pages. This is the right way for most shops.', 'Konja vidhamana page thaan, adhuvum thelivaa iruku na. Neraya kadaiku idhu thaan sari.'],
           ['There are a few clear kinds of messages. This is the right start for most systems.', 'Konja vidhamana message thaan, adhuvum thelivaa iruku na. Neraya system-ku idhu la aarambikuradhu thaan sari.']),
         real: both(
-          ['The daily paper and the weekly film paper. You ask only for the one you read.', 'Dhinasari paper, vaara cinema paper. Nee padikuradha mattum kettu vaangura.'],
+          ['The clubs in a school. Chess news goes to everyone in the chess club, and dance news only to the dance club.', 'School la irukura club. Chess news chess club la irukura ellarukum pogum, dance news dance club-ku mattum thaan.'],
           ['A video app. You subscribe to a channel, and hear only about its new videos.', 'Video app. Oru channel-a subscribe panna, adhoda pudhu video pathi mattum news varum.']),
       },
       {
@@ -173,8 +173,8 @@ export const typeGroups = [
             ['Stock is down for very long, and nobody notices. Its waiting line has room for only four copies, and soon it is full. For each new copy the oldest one is deleted, and is lost. When Stock is up again, a pile of old messages comes first.', 'Stock romba neram down, yaarum gavanikala. Adhoda waiting line la naalu copy-ku thaan idam, seekiram full aagidudhu. Ovvoru pudhu copy-kum romba pazhaya copy delete aagum, adhu poiduchu. Stock marubadi up aana, mudhal-la pazhaya message thaan kuviyala varudhu.']),
         },
         gain: both(
-          ['You can be away for some time, and still get everything.', 'Konja neram nee illana kooda, ellame unaku kidaikum.'],
-          ['A service can be down for some time, or start again, and still gets everything.', 'Oru service konja neram down aanaalum, restart aanaalum, ellame adhuku kidaikum.']),
+          ['You can be away for some time, and still get all copies that are in your box.', 'Konja neram nee illana kooda, un box la irukura ella copy-um unaku kidaikum.'],
+          ['A service can be down for some time, or start again, and still gets all copies that are in its waiting line.', 'Oru service konja neram down aanaalum, restart aanaalum, adhoda waiting line la irukura ella copy-um adhuku kidaikum.']),
         cost: both(
           ['The boxes need room. Somebody must also watch for boxes that nobody empties.', 'Box-ku idam venum. Yaarume edukadha box iruka nu oruthar paathukanum.'],
           ['The broker needs memory or disk. Somebody must also watch for waiting lines that nobody reads.', 'Broker-ku memory illana disk venum. Yaarume padikadha waiting line iruka nu oruthar paathukanum.']),

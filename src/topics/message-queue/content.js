@@ -80,11 +80,11 @@ export const steps = [
     title: 'The slip stays until the photo is ready',
     shop: {
       en: 'Now the slip stays in the tray, with a clip on it. The clip says, “Somebody works on this.” Only when the photo is ready, the slip goes away. If a worker goes home, the clip comes off after a short time, and the slip gets printed after all.',
-      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, andha slip-um kandippa print aagidum.',
+      ta: 'Ippo slip tray-laye iruku, adhu mela oru clip. “Idha yaaro seiyuranga” nu andha clip solludhu. Photo ready aana apram thaan slip-a edukuranga. Worker veetuku poita, konja nerathula clip kazhandidum, apram andha slip-um print aagidum.',
     },
     computer: {
-      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and the message gets done after all.',
-      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, andha message-um kandippa mudinjidum.',
+      en: 'Now the message stays in the queue, but it is locked. Only when the work is done, the worker says so, and the message goes away. This “done” is called an acknowledgement, or ack. If no ack comes, the lock opens after a short time, and a worker can try the message again.',
+      ta: 'Ippo message queue-laye iruku, aana lock aagi iruku. Velai mudinja apram thaan worker “done” nu sollum, message queue-a vittu pogum. Indha “done”-ku peru acknowledgement, surukama ack. Ack varala na, konja nerathula lock open aagum, apram oru worker andha message-a marubadi try pannalam.',
     },
   },
   {
@@ -237,7 +237,7 @@ export const quiz = [
     q: 'When should a message go away from the queue?',
     options: ['When the work is done and the worker sends the ack', 'As soon as a worker takes it', 'After one minute'],
     right: 0,
-    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. With the ack, somebody else can do it.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack iruntha, innoruthar adha seiyalam.' },
+    why: { en: 'If it goes away too early and the worker stops, the work is lost, as in step 6. If the queue waits for the ack, the message is still there, and another worker can try.', ta: 'Munnadiye pochu na, worker ninna udane velai tholanjidum, step 6 maari. Ack varra varaikum queue adha vechirundha, innoru worker try pannalam.' },
   },
   {
     q: 'What is a dead letter queue for?',

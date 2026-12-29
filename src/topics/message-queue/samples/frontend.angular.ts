@@ -16,7 +16,7 @@ export class Booking {
     this.message.set('One moment...')
     this.http.post('/orders', { seat, startsAt }, { observe: 'response' }).subscribe({
       next: (answer) => this.message.set(answer.status === 202 ? 'Booked. Your ticket comes by mail.' : 'Please look again.'),
-      error: () => this.message.set('That did not work. Please try again.'),
+      error: () => this.message.set('We are not sure that it worked. Check your bookings before you try again.'),
     })
   }
 }

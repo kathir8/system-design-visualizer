@@ -12,4 +12,6 @@ The first line says how far it is. Only the main chat changes it, after the Writ
 | `State: built` | the Final checker reviews it |
 | `State: review problems` | the Builder fixes the list at the end of the file |
 
+Before a story goes to the Story checker, `npm run story -- <topic>` must say READY. `npm test` runs the same test for all stories here.
+
 The second line counts the rounds of the check that runs now: `Round: 1`.

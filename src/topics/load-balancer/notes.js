@@ -95,7 +95,7 @@ export const areas = [
           {
             id: 'same', name: 'Same person, same counter', file: 'devops.nginx.same.conf',
             notes: [
-              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and always picks the same server for it.', ta: 'User oda internet address-a paathu, NGINX eppovum adhe server-ku anuppum.' },
+              { line: 'ip_hash;', en: 'NGINX looks at the user’s internet address and picks a server from it. The same address goes to the same server, as long as that server works.', ta: 'User oda internet address-a paathu, NGINX oru server-a select pannum. Andha server odura varaikum, adhe address adhe server-ku pogum.' },
               { line: 'server 10.0.0.11:3000', en: 'If one of these stops, its users move to another server. What that server remembered does not move.', ta: 'Idhula onnu ninna, adhoda users vera server-ku poiduvanga. Aana adhu nyabagam vechadhu kooda varadhu.' },
               { line: 'proxy_pass', en: 'This is the helper at the door. It passes each request to one server in the list.', ta: 'Idhu thaan vaasal la nikkura helper. Ovvoru request-aiyum list la irukura oru server-ku anuppum.' },
             ],

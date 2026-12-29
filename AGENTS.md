@@ -169,6 +169,7 @@ npm run build     make the production files in dist/
 npm run check -- cache     decide if the topic "cache" is done (needs Chrome or Edge)
 npm run check     the same for every open topic
 npm run status    update the Status block in this file
+npm run story -- cache     find the mistakes in a new story that a computer can find
 npm run github    show the result of the newest check on GitHub
 npm run chatgpt -- read    show what ChatGPT answered
 ```
@@ -230,6 +231,7 @@ and the picture**. Do not write a dry list called "What, Why, Where, When, How".
 - All words beside the picture follow the view. In Shop view they talk only about the shop, and in
   Computer view only about computers. This includes "In real life": a daily-life place in Shop view,
   and an app or website in Computer view.
+- "In real life" in Shop view is another daily-life place for each type, never the place or the people of the story.
 - For each type write: what you gain, what it costs, choose it when, and a real-life example.
 - Do not put code or settings in the types section. All code belongs in "See it in code".
 - Every type offered in "Try it yourself" must be explained in the types section.
@@ -381,11 +383,21 @@ For each part:
 5. When a mistake could happen again, add one short line to `.claude/lessons/writer.md` or `.claude/lessons/builder.md`. This is how the
    agents get better. An agent does not remember the last topic, it only reads these files.
 
+### When ChatGPT writes a story
+
+The owner can start ChatGPT (Codex) by hand to write a story. It follows `.chatgpt/story-writer.md` and gives a draft pull request into `cloud`.
+
+- **Who writes a story never checks it.** A new Claude agent checks this story with `.chatgpt/story-checker.md`. Do not use `ask story` for it.
+- The Writer of Claude does not start a topic that ChatGPT is writing. Look at the open pull requests into `cloud` first.
+- Take only a pull request from this project itself, not from a fork, and only if it changes nothing but the three files of its topic.
+- First run `npm run story -- <topic>` on it. If it says NOT READY, give the list to the owner for ChatGPT and do not spend a checker on it.
+- If it says READY, join it into `cloud`, and check it. Small problems are fixed by the Writer of Claude. If the story itself is wrong, tell the owner in one line.
+
 ### How ChatGPT is asked
 
 **The plan of the owner, 29 December 2026: each check has one owner, and nothing is checked twice.**
 
-- **Stories: ChatGPT.** The script asks with `@codex review`, because GitHub refuses other tasks for ChatGPT. No Claude agent checks the same story.
+- **Stories: ChatGPT**, except a story that ChatGPT wrote itself. The script asks with `@codex review`, because GitHub refuses other tasks for ChatGPT. No Claude agent checks the same story.
 - **Finished topics: Claude.** A review of ChatGPT did not show that it can see the pictures. Do not use `ask final` until the owner says so.
 - If ChatGPT fails or its limit is used up, Claude takes over that story at once. First run `npm run chatgpt -- cancel story <topic>`. It tells ChatGPT clearly
   not to check this story. Then start a Claude checker. Claude finishes this story, with all its rounds. Ask ChatGPT again for the next one.
@@ -555,7 +567,7 @@ For ChatGPT, when it reviews a pull request of this project:
 
 ```
 .claude/agents/          the Writer and the Builder, one file each
-.chatgpt/                the two checkers: ChatGPT follows one for stories, a Claude agent the other
+.chatgpt/                the two checkers, and what ChatGPT follows when it writes a story
 .claude/lessons/         mistakes that were made, for the makers and the checkers
 stories/                 topics on the way: the plan for the Builder, and how far each one is
 src/
@@ -566,6 +578,7 @@ src/
   StepPlayer.jsx         shared: step buttons, picture, explanation and "Try it yourself"
   Types.jsx              shared: the types section, with a good day and a bad day
   Live.jsx               shared: runs a simulation and shows the picture with its numbers
+  liveMessage.js         shared: chooses a live message that is true, can be read, and does not switch back and forth
   Recap.jsx              shared: "What to remember"
   CodeSamples.jsx        shared: "See it in code"
   Quiz.jsx               shared: "Check yourself"
@@ -614,11 +627,13 @@ src/
     samples/             the code samples as real files
 scripts/status.js        writes the Status block
 scripts/checkNotes.js    the checks every topic's code samples must pass
+scripts/checkMessages.js  a test helper: clicks wildly in "Try it yourself" and compares each live message with the picture
 scripts/topicRules.js    the rules of this file that a computer can check, for every topic
 scripts/screens.js       opens a topic in a real browser on every size, and draws the pictures for the checker
 scripts/check.js         `npm run check`: decides if a topic is done
 scripts/ci-check.js      runs `npm run check` on GitHub and shows the problems there
 scripts/chatgpt.js       `npm run chatgpt`: asks ChatGPT for a check, and reads its answer
+scripts/story.js         `npm run story`: finds the mistakes in a new story that a computer can find
 scripts/github.js        `npm run github`: shows the result of the newest check on GitHub
 .github/workflows/       starts that check after every push to `main`
 reviews/                 what the separate checker saw in each topic

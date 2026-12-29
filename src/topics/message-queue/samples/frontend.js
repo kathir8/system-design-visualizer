@@ -15,6 +15,6 @@ form.addEventListener('submit', async (event) => {
     if (answer.status !== 202) throw new Error(`Status ${answer.status}`)
     message.textContent = 'Booked. Your ticket comes by mail.'
   } catch {
-    message.textContent = 'That did not work. Please try again.'
+    message.textContent = 'We are not sure that it worked. Check your bookings before you try again.'
   }
 })
