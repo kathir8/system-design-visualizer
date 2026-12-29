@@ -578,6 +578,7 @@ src/
   StepPlayer.jsx         shared: step buttons, picture, explanation and "Try it yourself"
   Types.jsx              shared: the types section, with a good day and a bad day
   Live.jsx               shared: runs a simulation and shows the picture with its numbers
+  liveMessage.js         shared: chooses a live message that is true, can be read, and does not switch back and forth
   Recap.jsx              shared: "What to remember"
   CodeSamples.jsx        shared: "See it in code"
   Quiz.jsx               shared: "Check yourself"
@@ -626,6 +627,7 @@ src/
     samples/             the code samples as real files
 scripts/status.js        writes the Status block
 scripts/checkNotes.js    the checks every topic's code samples must pass
+scripts/checkMessages.js  a test helper: clicks wildly in "Try it yourself" and compares each live message with the picture
 scripts/topicRules.js    the rules of this file that a computer can check, for every topic
 scripts/screens.js       opens a topic in a real browser on every size, and draws the pictures for the checker
 scripts/check.js         `npm run check`: decides if a topic is done
