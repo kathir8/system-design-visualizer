@@ -34,7 +34,7 @@ export const areas = [
         notes: [
           note("this.http.post('/orders'", 'Send the booking to our web server. With “response” we also see the status number.', 'Booking-a namma web server-ku anuppu. “response” potta status number-um theriyum.'),
           note('answer.status === 202', 'The number 202 means “accepted”. The ticket is not ready yet, and the page says so.', '202 na “accepted”. Ticket innum ready aagala, page adha solludhu.'),
-          note('error: ()', 'If even the web server gives no good answer, the booking is not in the queue. Then people must try again.', 'Web server-e nalla badhil kudukala na, booking queue la illa. Appo marubadi try pannanum.'),
+          note('error: ()', 'No good answer does not always mean no booking. Maybe it is in the queue, and only the answer got lost. So people should check for it before they book again.', 'Nalla badhil varala na, booking aagala nu uruthiya solla mudiyadhu. Adhu queue la irundhu, badhil mattum tholanjirukalam. So marubadi book pannura munnadi booking iruka nu paakanum.'),
         ],
       },
     ],

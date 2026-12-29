@@ -154,7 +154,7 @@ export const areas = [
           ]),
           variant('same', 'Always the same counter', 'devops.kubernetes.same.yaml', [
             note('replicas: 2', 'Two copies run, and each one has only its own carts.', 'Rendu copy odudhu, ovvonnukum adhoda cart mattum thaan theriyum.'),
-            note('sessionAffinity: ClientIP', 'The same address always goes to the same copy.', 'Adhe address eppavum adhe copy-ku thaan pogum.'),
+            note('sessionAffinity: ClientIP', 'The same address goes to the same copy, as long as you keep coming and that copy runs.', 'Nee thodarndhu vandhutte irundha, andha copy-um odura varaikum, adhe address adhe copy-ku pogum.'),
             note('timeoutSeconds: 3600', 'If nothing comes from you for one hour, Kubernetes may pick another copy.', 'Oru mani neram un kitta irundhu edhuvum varala na, Kubernetes vera copy-a select pannalam.'),
           ]),
           variant('copy', 'Everybody tells everybody', 'devops.kubernetes.copy.yaml', [

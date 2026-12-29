@@ -56,8 +56,8 @@ export const steps = [
       ta: 'Ippo Selvi rendu maatrathaiyum mudhalla oru slip la ezhudhi, apram stamp poduranga. Stamp irukura slip mattum thaan book-ku pogum. Stamp-ku munnadi light pona, andha slip-a kizhichuduvanga. Book munnadi irundha maariye irukum, Selvi pudhu slip ezhudhuvanga.',
     },
     computer: {
-      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone, and the app tries again. This is a rollback. All or nothing: such a transaction is called atomic.',
-      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum, app marubadi try pannum. Idhu rollback. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
+      en: 'Now both changes are one group, called a transaction. Its last step is the commit, and only then the changes count. If the server stops before that, everything is undone. This is a rollback. Then the app tries again. All or nothing: such a transaction is called atomic.',
+      ta: 'Ippo rendu change-um ore group, adhuku peru transaction. Kadaisi step commit, adhuku apram thaan change ellam kanakku. Adhuku munnadi server ninna, ellame pazhaya nilamaiku poidum. Idhu rollback. Apram app marubadi try pannum. Ellam nadakum, illana onnume nadakadhu: idha atomic nu solluvom.',
     },
   },
   {
@@ -130,8 +130,8 @@ export const tryIt = {
     ta: 'Indha thadava kadai unnudhu. Selvi-yum Arun-um slip illama vela pannuranga. Light-a sila thadava off pannu, koottatha perusa aaku, book la irukura coin-a paaru. Apram slip use pannu, oruthar mudikura varaikum innoruthara wait panna vei. Ippavum number thappa pogudha nu paaru. Pudhu book potta, ella number-um marubadi correct aagidum.',
   },
   computer: {
-    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? The backup puts all numbers right again.',
-    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. Backup potta, ella number-um marubadi correct aagidum.',
+    en: 'This time the database is yours. The requests run without transactions. Stop the server a few times, send more requests, and watch the money. Then use transactions, and lock the rows. Can you still get a wrong number? “Load the backup” puts all numbers right again.',
+    ta: 'Indha thadava database unnudhu. Request ellam transaction illama odudhu. Server-a sila thadava nippaatu, neraya request anuppu, motha panatha paaru. Apram transaction use pannu, row-a lock pannu. Ippavum number thappa pogudha nu paaru. “Load the backup” tap panna, ella number-um marubadi correct aagidum.',
   },
 }
 
@@ -184,19 +184,19 @@ export const moods = {
     ['One change was already committed. The server reads it from the log and finishes it.', 'Oru change already commit aayiduchu. Server adha log la irundhu padichu mudikudhu.'], true),
   missing: say(
     ['Coins are missing. The lights went out after the first number and before the second. Use slips, then start a new book.', 'Coin kuraiyudhu. Mudhal number maathina apram, rendavadhuku munnadi light poiduchu. Slip use pannu, apram pudhu book podu.'],
-    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram backup podu.']),
+    ['Money is missing. The server stopped after the first row and before the second. Use transactions, then load the backup.', 'Panam kuraiyudhu. Mudhal row maarina apram, rendavadhuku munnadi server ninnuduchu. Transaction use pannu, apram “Load the backup” tap pannu.']),
   clashNoSlip: say(
     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Use slips and let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Slip use pannu, oruthara wait panna vei, apram pudhu book podu.'],
-    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram backup podu.']),
+    ['Some balances are wrong. Two requests changed the same row at the same time. Use transactions and lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Transaction use pannu, row-a lock pannu, apram “Load the backup” tap pannu.']),
   clash: say(
     ['Some numbers in the book are wrong. Selvi and Arun changed the same number at the same time. Let one wait, then start a new book.', 'Book la sila number thappa iruku. Selvi-yum Arun-um ore number-a ore nerathula maathitanga. Oruthara wait panna vei, apram pudhu book podu.'],
-    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram backup podu.']),
+    ['Some balances are wrong. Two requests changed the same row at the same time. Lock the rows, then load the backup.', 'Sila balance thappa iruku. Rendu request ore row-a ore nerathula maathiduchu. Row-a lock pannu, apram “Load the backup” tap pannu.']),
   halfSafe: say(
     ['The slips help from now on, but the coins from before are still missing. Let one wait too, then start a new book.', 'Inimel slip udhavum, aana munnadi pona coin innum kuraiyudhu. Oruthara wait pannavum vei, apram pudhu book podu.'],
-    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram backup podu.']),
+    ['Transactions help from now on, but the money from before is still missing. Lock the rows too, then load the backup.', 'Inimel transaction udhavum, aana munnadi pona panam innum kuraiyudhu. Row-aiyum lock pannu, apram “Load the backup” tap pannu.']),
   oldMistake: say(
     ['The work is safe now, but the old mistake is still in the book. Start a new book.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum book la iruku. Pudhu book podu.'],
-    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. Backup podu.']),
+    ['The work is safe now, but the old mistake is still in the data. Load the backup.', 'Ippo vela safe-a nadakudhu, aana pazhaya thappu innum data la iruku. “Load the backup” tap pannu.']),
   crowd: say(
     ['The numbers are right, but too many people come, and some give up. Make the crowd smaller.', 'Number ellam correct, aana romba per varanga, sila per wait panna mudiyama kelambidranga. Koottatha kammi pannu.'],
     ['The numbers are right, but too many requests come, and some fail. Send fewer.', 'Number ellam correct, aana romba request varudhu, sila request fail aagudhu. Kammiya anuppu.']),

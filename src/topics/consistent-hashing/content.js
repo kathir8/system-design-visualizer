@@ -130,7 +130,7 @@ export const tryIt = {
 // Beside the rule buttons, for the rule that is not a type.
 export const countHint = {
   shop: { en: 'The homes count the open booths: 1, 2, 3, 1, 2, 3. It is easy, until the number of booths changes.', ta: 'Thorandhiruka booth-a veedu ellam ennum: 1, 2, 3, 1, 2, 3. Booth ennikkai maarura varaikum idhu sulabam.' },
-  computer: { en: 'The number of the key is divided by the number of servers, and the rest says which one. It is easy, until the number of servers changes.', ta: 'Key oda number-a server ennikkaiyala vagukanum, meedhi endha server nu sollum. Server ennikkai maarura varaikum idhu sulabam.' },
+  computer: { en: 'Take 1 away from the number of the key, and divide by the number of running servers. Rest 0 is the first running server, 1 is the second, and so on. It is easy, until the number of servers changes.', ta: 'Key oda number la 1-a kuraichu, odura server ennikkaiyala vagukanum. Meedhi 0 na odura mudhal server, 1 na rendavadhu, ippadiye pogum. Server ennikkai maarura varaikum idhu sulabam.' },
 }
 
 // Names of the numbers and controls. Always English. Some follow the Shop / Computer view.

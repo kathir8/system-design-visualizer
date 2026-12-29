@@ -25,7 +25,7 @@ const postgres = {
   ],
   lock: [
     { line: "SET LOCAL lock_timeout = '5s'", en: 'This is only for this transaction. Without it, we could wait very long.', ta: 'Idhu indha transaction-ku mattum. Idhu illana romba neram wait panna vendi varalam.' },
-    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So two payments between the same people do not block each other.', ta: 'Ellarum ore order la row-a lock pannuvanga. So adhe rendu per naduvula nadakura rendu payment onna onnu thadukkadhu.' },
+    { line: 'ORDER BY name', en: 'Everybody locks the rows in the same order. So one payment may wait for the other, but two of them never wait for each other. That would be a deadlock.', ta: 'Ellarum ore order la row-a lock pannuvanga. So oru payment innonnukaga wait pannalam, aana rendume onnukonnu wait pannadhu. Apdi nadandha adhu deadlock.' },
     { line: 'FOR UPDATE', en: 'This is the padlock. It is opened by the commit or by a rollback.', ta: 'Idhu thaan poottu. Commit illana rollback aagum bodhu adhu thirakkum.' },
   ],
   version: [
