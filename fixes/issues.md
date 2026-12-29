@@ -507,14 +507,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 23 REST, GraphQL and gRPC
 
-- [ ] **L53 · Check the GraphQL result even after HTTP 200**  
+- [x] **L53 · Check the GraphQL result even after HTTP 200**  
   See it in code · JavaScript and Angular · GraphQL · Note 3 · English and Tanglish  
   “Ellam nallaruku” can be read as proof that the query succeeded. Both samples also check the error list.  
   **English** · HTTP 200 can arrive with GraphQL errors. Check `errors` in the response before treating the query as successful.  
   **Tanglish** · Status 200 vandhuduchaa? Response-kulla `errors` irukkaanu paaru. GraphQL-la query run aagumbodhu error vandhaalum HTTP status 200 varalaam.  
   [notes.js L14](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/api-styles/notes.js#L14)
 
-- [ ] **L54 · Place the translator between the right two systems**  
+- [x] **L54 · Place the translator between the right two systems**  
   Types · gRPC · Failure example · Computer · Tanglish only  
   “Page-ku naduvula” can place the translator inside the page. The diagram puts it between the browser and the gRPC server.  
   **Tanglish** · Browser-la irundhu indha gRPC server-a direct-aa call panna mudiyala. Browser-ukkum gRPC server-ukkum naduvula oru translator venum.  
@@ -522,13 +522,13 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 24 Polling and WebSockets
 
-- [ ] **L55 · Show which side missed the message**  
+- [x] **L55 · Show which side missed the message**  
   Quiz 4 · Tanglish only  
   “Message poiduchu” can mean it went through. The point of quiz 4 is that it never reached the browser.  
   **Tanglish** · Connection cut aana nerathula server anuppuna message browser-ku vandhu serala. Browser thaanaa WebSocket-a thirumba open pannaadhu. App code-la dhaan reconnect pannanum.  
   [content.js L248](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/polling-websockets/content.js#L248)
 
-- [ ] **L56 · Explain why buffering is switched off**  
+- [x] **L56 · Explain why buffering is switched off**  
   See it in code · NGINX · Server-sent events · Note 1 · English and Tanglish  
   “News-a niruthi vechidum” suggests updates stop entirely. The setting addresses delay.  
   **English** · Collecting several updates before sending them would delay the news. This sample sets `proxy_buffering off` to forward updates as they arrive.  

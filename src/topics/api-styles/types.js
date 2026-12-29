@@ -39,7 +39,7 @@ export const typeGroups = [
           ['Many people ask for the same things, and you do not know all of them.', 'Neraya per adhe porul thaan kekkuranga, avanga ellaraiyum unaku theriyadhu na.'],
           ['Many apps ask for the same things, and other companies use your API too. When you are not sure, start with REST.', 'Neraya app adhe vishayam thaan kekkudhu, vera company-um un API-a use pannudhu na. Sandhegam irundha REST la irundhu aarambi.']),
         real: both(
-          ['A shop near a school in June. The class 5 set stands on the shelf, and each parent takes one.', 'June la school pakkathula irukura kadai. Class 5 set shelf la ready-a irukum, ovvoru parent-um onnu eduthutu povanga.'],
+          ['A hotel at lunch time. You say “one meals”, and the full plate comes, the same for everyone.', 'Madhiyaanam hotel la “oru meals” nu sonna, mulu saapadu thattu varum, ellarukum adhe thaan.'],
           ['The weather or the cricket score. Thousands of apps ask for the same answer, and one ready copy is enough for all.', 'Weather illana cricket score. Aayira kanakkula app adhe badhil-a kekkum, ready-a oru copy irundha ellarukum podhum.']),
       },
       {
@@ -53,8 +53,8 @@ export const typeGroups = [
         bad: {
           sim: { style: 'list', pick: 0.9, busy: true, homes: [{ kind: 'book' }, { kind: 'book' }, { kind: 'book' }] },
           ...both(
-            ['All three homes want the same four books. But there are no ready sets, so the worker picks them one by one for each list. So somebody almost always waits in the line.', 'Moonu veetukum adhe naalu book thaan venum. Aana ready set illa, so worker ovvoru list-kum onnu onna edukuraaru. So line la eppovum yaaravadhu wait pannuranga.'],
-            ['All three screens want the same four books. But no ready copy is kept, so the server collects them again for each query. So a request almost always waits.', 'Moonu screen-kum adhe naalu book thaan venum. Aana ready-a copy edhuvum vekkala, so server ovvoru query-kum marubadiyum sekkudhu. So request eppovum wait pannudhu.']),
+            ['All three homes want the same four books. But there are no ready sets, so the worker picks them one by one for each list. So somebody almost always waits in the line.', 'Moonu veetukum adhe naalu book thaan venum. Aana ready set illa, so worker ovvoru list-kum onnu onna edukuraaru. So line la kitta thatta eppovum yaaravadhu wait pannuranga.'],
+            ['All three screens want the same four books. But no ready copy is kept, so the server collects them again for each query. So a request almost always waits.', 'Moonu screen-kum adhe naalu book thaan venum. Aana ready-a copy edhuvum vekkala, so server ovvoru query-kum marubadiyum sekkudhu. So kitta thatta eppovum oru request wait pannudhu.']),
         },
         gain: both(
           ['One trip brings everything, and nothing extra. The next home can bring a new list, and the counter stays the same.', 'Ore trip la ellam vandhudum, extra edhuvum illa. Adutha veetla pudhu list kondu varalam, counter-a maatha thevai illa.'],
@@ -86,7 +86,7 @@ export const typeGroups = [
           sim: { style: 'codes', homes: [{ book: false, name: 'page' }, { book: false, name: 'page' }, { name: 'shop' }] },
           ...both(
             ['Two homes go to the store room by themselves. They have no code book, and nobody there understands them. So they go home with nothing. Only the shop gets its set.', 'Rendu veetla irundhu nera store room-ku poranga. Avanga kitta code book illa, anga yaarukum avanga pesuradhu puriyala. So verum kaiyoda thirumbi poranga. Kadai-ku mattum set kidaikudhu.'],
-            ['Two web pages call the gRPC server by themselves. A browser cannot speak gRPC directly, so their calls fail. Only the other server gets its answer. The pages need a translator in between.', 'Rendu web page nera gRPC server-a call pannudhu. Browser-ala nera gRPC pesa mudiyadhu, so adhoda call fail aagudhu. Matha server-ku mattum badhil kidaikudhu. Page-ku naduvula oru translator venum.']),
+            ['Two web pages call the gRPC server by themselves. A browser cannot speak gRPC directly, so their calls fail. Only the other server gets its answer. The pages need a translator in between.', 'Rendu web page nera gRPC server-a call pannudhu. Browser-ala nera gRPC pesa mudiyadhu, so adhoda call fail aagudhu. Matha server-ku mattum badhil kidaikudhu. Browser-kum gRPC server-kum naduvula oru translator venum.']),
         },
         gain: both(
           ['Notes are short and quick to read. The code book also shows a wrong code at once.', 'Note chinnadhu, seekiram padichidalam. Thappana code irundha code book-a paatha udane therinjudum.'],
@@ -112,8 +112,8 @@ export const typeGroups = [
         bad: {
           sim: { style: 'form', need: 'one', form: 1.6, check: 5.6, busy: true, homes: [{ name: 'school' }, { name: 'school' }, { name: 'school' }] },
           ...both(
-            ['Each school needs only one thing. But it must fill the whole long form, and the worker checks every line of it. So somebody almost always waits in the line, for one small thing.', 'Ovvoru school-kum ore oru porul thaan venum. Aana mulu form-aiyum fill pannanum, worker ovvoru line-aiyum check pannuvaaru. Oru chinna porul-ku, line la eppovum yaaravadhu wait pannuranga.'],
-            ['Each office needs only one thing. But it must send the whole long message, and the server checks every line of it. So a request almost always waits, for one small answer.', 'Ovvoru office-kum ore oru vishayam thaan venum. Aana mulu message-aiyum anuppanum, server ovvoru line-aiyum check pannum. Oru chinna badhil-ku, request ellam wait pannudhu.']),
+            ['Each school needs only one thing. But it must fill the whole long form, and the worker checks every line of it. So somebody almost always waits in the line, for one small thing.', 'Ovvoru school-kum ore oru porul thaan venum. Aana mulu form-aiyum fill pannanum, worker ovvoru line-aiyum check pannuvaaru. Oru chinna porul-ku, line la kitta thatta eppovum yaaravadhu wait pannuranga.'],
+            ['Each office needs only one thing. But it must send the whole long message, and the server checks every line of it. So a request almost always waits, for one small answer.', 'Ovvoru office-kum ore oru vishayam thaan venum. Aana mulu message-aiyum anuppanum, server ovvoru line-aiyum check pannum. Oru chinna badhil-ku, kitta thatta eppovum oru request wait pannudhu.']),
         },
         gain: both(
           ['The form says exactly what goes where. With the stamp, both sides can prove later who ordered.', 'Enga enna ezhudhanum nu form laye irukum. Stamp irukuradhala, yaaru order panna nu apram kooda kaata mudiyum.'],
