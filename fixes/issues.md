@@ -20,7 +20,7 @@ Covers the 27 published lessons in [version f9fabbd](https://github.com/kathir8/
 
 ## Behaviour, layout and tests
 
-### B1 · One visit can count as three failures
+### B1 · One visit can count as three failures (done)
 
 **What is a website → Try it yourself → Computer**
 
@@ -34,7 +34,7 @@ Use one phone with all four parts on. Switch off **Server is on** just after the
 
 [sim.js L107](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/sim.js#L107-L141) · [Website.jsx L14](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/Website.jsx#L14-L19) · [content.js L120](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L120-L130)
 
-### B2 · The disabled Buy button reloads the phone
+### B2 · The disabled Buy button reloads the phone (done)
 
 **What is a website → Try it yourself → Computer**
 
@@ -48,7 +48,7 @@ Set **Phones** to 1. Switch off **JavaScript** under **Parts of the page**. Refr
 
 [content.js L160](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L160-L162) · [Stage.jsx L152](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/Stage.jsx#L152-L153) · [Stage.jsx L185](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/Stage.jsx#L185-L196) · [Stage.jsx L270](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/Stage.jsx#L270) · [index.html L16](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/samples/index.html#L16-L23)
 
-### B3 · Restart covers information on small phones
+### B3 · Restart covers information on small phones (done)
 
 **Story player → Computer view**
 
@@ -62,7 +62,7 @@ At 360 × 740, open **Proxy and reverse proxy**, step 4. Select **In the compute
 
 [styles.css L226](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/styles.css#L226-L236) · [StepPlayer.jsx L53](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/StepPlayer.jsx#L53-L66) · [screens.js L67](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/scripts/screens.js#L67-L92)
 
-### B4 · The Payments label runs into its arrow
+### B4 · The Payments label runs into its arrow (done)
 
 **Proxy and reverse proxy → Step 4 → Computer**
 
@@ -76,7 +76,7 @@ Look at the second row of **Apps know** on a phone. The picture check `npm run c
 
 [places.js L74](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/proxy/places.js#L74) · [Stage.jsx L285](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/proxy/Stage.jsx#L285-L300)
 
-### B5 · A new code tab reports a copy failure
+### B5 · A new code tab reports a copy failure (done)
 
 **What is a website → See it in code → Frontend**
 
@@ -90,7 +90,7 @@ Select **JavaScript**, press **Copy** and switch to **Angular** while the first 
 
 [CodeSamples.jsx L14](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/CodeSamples.jsx#L14-L28) · [CodeSamples.jsx L51](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/CodeSamples.jsx#L51-L58)
 
-### B6 · The screen check misses hidden story headings
+### B6 · The screen check misses hidden story headings (done)
 
 **Shared screen test → Story steps**
 
@@ -106,21 +106,21 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 01 What is a website
 
-- [ ] **L01 · Include websites with just one page**  
+- [x] **L01 · Include websites with just one page**  
   Step 3 · Computer + Recap · English and Tanglish  
   Step 3 allows one page. The recap only mentions a set of pages and makes constant uptime sound essential. The server-off experiment still refers to the same site.  
   **English** · A website can have one page or many. Your browser asks a server for a page. If the server is down, you may have to try again later.  
   **Tanglish** · Oru website-la ore oru page irukkalaam, illa neraya pages irukkalaam. Browser server-kitta page-a kekkum. Server down-na konjam neram kazhichu thirumba try pannalaam.  
   [content.js L40–41](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L40-L41) · [content.js L170–171](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L170-L171)
 
-- [ ] **L02 · Explain what happens when you type a name**  
+- [x] **L02 · Explain what happens when you type a name**  
   Step 4 · Computer · English and Tanglish  
   “The name you type is the website address” suggests typing any shop name takes you straight to its page.  
   **English** · Type the website address in your browser. If you only type the shop’s name, you may see search results first.  
   **Tanglish** · Chrome-la website address-a type pannu. Kadai peru mattum type panninaa search results varalaam. Website-a open pannumbodhu browser server-kitta page-a kekkum.  
   [content.js L52–53](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L52-L53)
 
-- [ ] **L03 · Explain why the button survives when styling is missing**  
+- [x] **L03 · Explain why the button survives when styling is missing**  
   Step 5 · Computer + Quiz 3 · English and Tanglish  
   “HTML is the words” leaves out the heading and button. Quiz 3 repeats the shortcut instead of explaining why the words are still visible.  
   **English** · HTML gives this page its heading, price and button. CSS adds the colours and layout. JavaScript handles Buy here.  
@@ -129,21 +129,21 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
   **Quiz 3** · Text theriyudhu, aana colour illa. HTML vandhuduchu, CSS dhaan load aagala.  
   [content.js L64–65](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L64-L65) · [content.js L229](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L229)
 
-- [ ] **L04 · Explain the role of h1**  
+- [x] **L04 · Explain the role of h1**  
   See it in code · JavaScript · One paper for everyone · Note 2 · English and Tanglish  
   “The biggest heading” describes how the example looks. A change in text size would make the definition fail.  
   **English** · `<h1>` marks the main heading here. CSS controls how big it looks.  
   **Tanglish** · HTML-la page-oda main heading-a `<h1>` tag-kulla ezhudhurom. Adhu evlo perusaa theriyanumnu CSS-la set pannalaam.  
   [notes.js L21](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/notes.js#L21)
 
-- [ ] **L05 · Make the refresh instruction work when the server is off**  
+- [x] **L05 · Make the refresh instruction work when the server is off**  
   Try it · Computer · English and Tanglish  
   “Page marubadiyum open aagum” promises success immediately after asking the learner to turn the server off. A busy phone also ignores another tap.  
   **English** · Change the price, remove a part or turn off the server. When the phone is free, try a refresh. What comes back?  
   **Tanglish** · Price-a maathu, illa Photo-va off pannu. Server-a off panniyum paaru. Phone-la loading mudinjadhum refresh pannu. Ippo enna varudhu?  
   [content.js L114–115](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L114-L115) · [sim.js L69](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/sim.js#L69-L75) · [content.js L127](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/website/content.js#L127-L137)
 
-- [ ] **L06 · Separate an update from a failed page load**  
+- [x] **L06 · Separate an update from a failed page load**  
   Types · Single-page app · Real example · Computer · English and Tanglish  
   “Open aagadhu” can sound like the page failed. In the example, the reader successfully opens another email.  
   **English** · Choose a different email. The message changes while the rest of the page stays in place.  
@@ -352,14 +352,14 @@ In a temporary browser session, hide only the headings inside `.story .say b`. R
 
 ## 14 Proxy and reverse proxy
 
-- [ ] **L33 · Bring the proxy back before asking for a tap**  
+- [x] **L33 · Bring the proxy back before asking for a tap**  
   Try it · Computer · English and Tanglish  
   A learner who tries every action in order can end up with both proxies switched off and no proxy in the picture to tap.  
   **English** · Turn off Forward proxy and watch Phone addresses seen. Turn off Reverse proxy and press “Two servers swap addresses”. Turn the proxies back on before tapping one in the picture to stop it.  
   **Tanglish** · “Forward proxy” off panni “Phone addresses seen” count-a paaru. “Reverse proxy” off panni “Two servers swap addresses” press pannu. Enna fail aagudhu? Rendu proxy-aiyum thirumba on pannu. Ippo padathula oru proxy-a tap panni niruththi paaru.  
   [content.js L130–131](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/proxy/content.js#L130-L131) · [Proxy.jsx L55](https://github.com/kathir8/system-design-visualizer/blob/f9fabbdccf5d4d0e2d76ba1479d4cb1993db1e99/src/topics/proxy/Proxy.jsx#L55-L65)
 
-- [ ] **L34 · Separate restarting from bypassing**  
+- [x] **L34 · Separate restarting from bypassing**  
   Try it · Stopped forward proxy · Computer · English and Tanglish  
   “Tap it again, or turn it off” sends the learner to two different controls without saying which one restores the proxy.  
   **English** · Tap the stopped proxy in the picture to restart it. To send requests directly instead, switch off Forward proxy.  

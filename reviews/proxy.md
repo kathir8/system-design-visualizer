@@ -1,8 +1,8 @@
 # Review of proxy
 
-Version: 52a12897b5
+Version: 61b3ec18a5
 
-Second round after the fixes B3, B4, L33 and L34, in the running page at 320x640, 360x740, 740x360, 768x1024 and 1366x768, in both views and both languages.
+Third round after the fixes B3, B4, L33 and L34, in the running page at 320x640, 360x740, 740x360, 768x1024 and 1366x768, in both views and both languages.
 
 Pause and Restart on phones (B3) are good now. They stand in the bar between Back and Next, 50 to 52 px wide and 52 px high, and cover nothing. In all 9 steps the picture and the whole heading are above the bar: at 320 the heading ends at 566 and the bar starts at 572, at 360 it is 646 and 668. At 740x360 they stand above the picture, beside the view switch.
 
@@ -33,7 +33,7 @@ Pause and Restart on phones (B3) are good now. They stand in the bar between Bac
 | copies bad | OK | "No copy" shows at an order, all photos are different, and every order goes to the photo room. |
 | lock good | OK | Old lock, new lock at the desk, and the three rooms work on. |
 | lock bad | OK | The thief lights up when an open slip goes past him. On the road all boxes are closed. |
-| try it | WRONG | The two messages are right now: "deskEmpty" offers only the tap, and "wrongDoors" names the exact switches. Neither is cut at 320, 360 or 1366. But on a phone, a tap on Selvi or on the reverse proxy leaves a black frame of the browser in the picture until the learner taps something else. Its left line runs through the words of "Selvi's list" and "Settings". It was there before these fixes, and the first round missed it. |
+| try it | OK | A real tap leaves no frame at 320, 360 and 1366 in both views. Selvi, Mani and both proxies answered every tap, on the place and on the name, and Mani also while he stands or walks. With Tab a blue frame shows, and Enter and Space work. On phones it goes only around the desk or the reverse proxy, and never through the list. "deskEmpty" and "wrongDoors" give the right advice and are not cut. |
 | story | OK | One story from the hostel to the print shop. The problem comes before the solution, and no step contradicts another. |
 | english | OK | Easy words and short sentences, also in the two new messages. The names of the switches are the same as on the page. |
 | tanglish | OK | It sounds like a friend and says the same as the English, also in the two new messages. |
