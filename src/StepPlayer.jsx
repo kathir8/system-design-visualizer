@@ -3,6 +3,8 @@ import { ui, useLang } from './i18n.jsx'
 import { calm, Live, makeSim, usePhone } from './Live.jsx'
 import { showTypes } from './Types.jsx'
 
+const Sign = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
+
 // Step buttons, the moving picture with its explanation, and "Try it yourself" as the last step.
 // Every topic uses this. The topic gives:
 //   name      the heading
@@ -34,14 +36,14 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
     setPlaying(!calm)
     if (top.current.getBoundingClientRect().top < 60) top.current.scrollIntoView({ block: 'start' })
   }
-  // On a phone, Pause and Restart of a story step stand beside its heading, below the picture. So they never cover it.
+  // On a phone, Pause and Restart of a story step stand in the bar of the "Next" button. So they never lie on the picture and take no room from it.
+  const inBar = phone && !trying
   const controls = (
     <div className="controls">
-      <button onClick={() => setPlaying((p) => !p)}>{playing ? ui.pause : ui.play}</button>
-      <button onClick={() => { setRound((n) => n + 1); setPlaying(true) }}>{ui.replay}</button>
+      <button onClick={() => setPlaying((p) => !p)}>{inBar && <Sign d={playing ? 'M8 5v14M16 5v14' : 'M7 5l12 7-12 7z'} />}{playing ? ui.pause : ui.play}</button>
+      <button onClick={() => { setRound((n) => n + 1); setPlaying(true) }}>{inBar && <Sign d="M18 8a7 7 0 1 0 1 6M19 3v6h-6" />}{ui.replay}</button>
     </div>
   )
-  const beside = phone && !trying
   const change = (fn) => { fn(sim); refresh((n) => n + 1) }
 
   return (
@@ -65,14 +67,13 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
               <button aria-pressed={skin === 'shop'} onClick={() => setSkin('shop')}>{ui.shop}</button>
               <button aria-pressed={skin === 'computer'} onClick={() => setSkin('computer')}>{ui.computer}</button>
             </div>
-            {!beside && controls}
+            {!inBar && controls}
           </div>
           <Live key={`${at}-${round}`} {...{ sim, playing, skin, step, Stage, scores }}
             mood={trying ? mood : undefined} change={trying ? change : undefined} />
         </section>
 
         <section className="talk">
-          {beside && controls}
           <div aria-live="polite">
             <h2>{step.title}</h2>
             {trying ? <p className="try-intro">{t(tryIt[skin])}</p> : (
@@ -87,6 +88,7 @@ export function StepPlayer({ name, steps, tryIt, Sim, Stage, Controls, scores, m
           {trying && <Controls {...{ sim, change, skin, pickType }} play={() => setPlaying(true)} />}
           <div className="move">
             <button onClick={() => go(at - 1)} disabled={at === 0}>{ui.back}</button>
+            {inBar && controls}
             {trying && pickType ? <button className="main" onClick={showTypes}>{ui.toTypes}</button> : trying
               ? <button className="main" onClick={() => document.getElementById('remember').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })}>{ui.toRecap}</button>
               : <button className="main" onClick={() => go(at + 1)}>{at === last - 1 ? ui.tryIt : ui.next}</button>}

@@ -149,9 +149,10 @@ export const moods = {
   good: say(
     ['Whoever asks now gets the full page with today’s price.', 'Ippo yaar kettalum full page kidaikum, innaiku vilai-oda.'],
     ['Whoever opens the page now gets all of it, with today’s price.', 'Ippo yaar open pannalum full page varum, innaiku vilai-oda.'], true),
+  // Shown after every new price. It stays true, also when everybody has the new price already.
   old: say(
-    ['Some homes still have the old price. They get the new one when they ask again.', 'Sila veetla innum pazhaya vilai thaan iruku. Marubadiyum kekkum bodhu pudhu vilai kidaikum.'],
-    ['Some phones still show the old price. They get the new one after a refresh.', 'Sila phone la innum pazhaya vilai thaan theriyudhu. Refresh pannina pudhu vilai varum.']),
+    ['The price has changed. Whoever asks now gets the new one. A paper from before keeps the old price until that home asks again.', 'Vilai maaridichu. Ippo kekkuravangaluku pudhu vilai kidaikum. Munnadiye vaangina paper la, andha veetla irundhu marubadiyum kekkura varaikum pazhaya vilai thaan irukum.'],
+    ['The price has changed. Whoever opens the page now gets the new one. A page from before shows the old price until it is refreshed.', 'Vilai maaridichu. Ippo page-a open pannuravangaluku pudhu vilai varum. Munnadiye open-a irukura page la, refresh pannura varaikum pazhaya vilai thaan theriyum.']),
   off: say(
     ['The desk is closed. Whoever asks now gets no answer. A home that was still getting its page keeps only the parts that came.', 'Desk close. Ippo yaar kettalum badhil kidaikadhu. Page paadhi vandhutu irundha veetla, vandha part mattum thaan irukum.'],
     ['The server is off. Whoever opens or refreshes the page now gets no answer. A phone that was still loading keeps only the parts that came.', 'Server off. Ippo yaar page-a open pannalum, refresh pannalum badhil varadhu. Loading paadhi la irundha phone la, vandha part mattum thaan irukum.']),

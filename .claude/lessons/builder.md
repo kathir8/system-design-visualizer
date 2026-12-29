@@ -20,3 +20,4 @@ Read also "Mistakes that were made before" in `AGENTS.md`.
 - A tap on something inside the picture does only its own action. Feedback such as "Copied" belongs to one sample and goes away with it.
 - Pause and Restart never lie on the picture. Look at 320x640 too, if they are hidden behind Next.
 - After a repair the live message stays true until everybody is served, and it stays at least 4 seconds.
+- On a phone the whole step heading stands above the bar with "Next". `scripts/screens.js` checks it at 320x640 and 360x740.

@@ -272,3 +272,23 @@ test('after a repair the message stays, tells the truth and never comes back wit
     if (heard[0][0] === 'repaired') assert.ok(heard[1][1] - heard[0][1] > HEAL - 0.1, `${heard[1][1] - heard[0][1]}`)
   }
 })
+test('the message about a new price stays at least 4 seconds and never comes back, whenever the price changes', () => {
+  const now = (s) => (s.visitors.some((v) => s.isOld(v)) ? 1 : 0)
+  for (const homes of [1, 2, 3, 4]) for (let k = 0; k < 150; k++) {
+    const s = new Sim(tryIt.sim)
+    s.setVisitors(homes)
+    run(s, k / 10) // any moment, also before the first page is there
+    s.price += 5
+    assert.equal(s.mood, 'old', 'the message comes with the click')
+    // Sometimes a second change comes a little later, also back to the first price.
+    const again = k % 3 ? null : (k % 7) / 2
+    const heard = [['old', s.time]]
+    run(s, 35, (x, t) => {
+      if (again !== null && Math.abs(t - again) < 1 / 120) x.price += k % 2 ? 5 : -5
+      if (x.mood !== heard.at(-1)[0]) heard.push([x.mood, x.time])
+      if (now(x)) assert.equal(x.mood, 'old', 'while an old price is in the picture, the message explains it')
+    })
+    assert.deepEqual(heard.map(([m]) => m), ['old', 'good'], `${homes} homes, changed after ${k / 10}s`)
+    assert.ok(heard[1][1] - heard[0][1] > HEAL - 0.1, `${heard[1][1] - heard[0][1]}`)
+  }
+})

@@ -74,7 +74,10 @@ const walk = async () => {
     const views = all('.story .picture-top .seg button').map((b) => b.textContent)
     const cards = all('.story .talk .say')
     if (cards.length !== 2) say(`there are ${cards.length} explanation cards, not 2`)
-    if (!seen(document.querySelector('.story .talk h2'))) say('the heading of the step cannot be seen')
+    const head = document.querySelector('.story .talk h2')
+    if (!seen(head)) say('the heading of the step cannot be seen')
+    // On a phone, the picture and the whole heading are there when the step opens.
+    if (innerWidth <= 360 && head.getBoundingClientRect().bottom > document.querySelector('.story .move').getBoundingClientRect().top) say('the heading of the step is not whole above the bar with "Next"')
     cards.forEach((card, k) => {
       const name = `the card of view ${k + 1}${views[k] ? ` (${views[k]})` : ''}`
       if (!seen(card.querySelector('b'))) say(`${name} has no heading that can be seen`)
@@ -103,7 +106,9 @@ const walk = async () => {
         const boxes = /^(H1|H2|H3|P)$/.test(el.tagName) ? [...range.getClientRects()] : [el.getBoundingClientRect()]
         return boxes.some((b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1)
       }
-      const over = others.find(covers)
+      // In the bar at the bottom they are part of it. The words scroll under the bar, but the picture never does.
+      const bar = button.closest('.move')
+      const over = others.filter((el) => !bar || bar.contains(el)).find(covers)
       if (over) say(`the button "${button.innerText}" lies on "${(over.innerText || over.getAttribute('aria-label') || over.tagName).slice(0, 40)}"`)
       // Everything in a picture can move, so the buttons stay off the whole picture. The message names what is there now.
       for (const svg of all('.stage > svg').filter(covers)) {

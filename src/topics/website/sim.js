@@ -5,7 +5,7 @@ export const TRAVEL = 0.9 // seconds for one way
 export const TALK = 1.8 // seconds the owner needs to tell one person
 export const READY = 0.15 // seconds to hand over a page that is already made
 export const START_PRICE = 20
-export const HEAL = 4 // seconds that the message after a repair stays at least
+export const HEAL = 4 // seconds that the message after a repair or after a new price stays at least
 
 // The parts of a real page. The first one is the list that names the others.
 export const PARTS = ['words', 'looks', 'actions', 'picture']
@@ -44,6 +44,8 @@ export class Sim {
     this.done = 0 // the whole page came
     this.partly = 0 // a page came, but one or more of its parts did not
     this.lost = 0 // no page came
+    this.priced = null // since when the message about the new price is there
+    this.lastPrice = START_PRICE
     this.healing = null // when the learner repaired the last thing, while somebody still shows the damage
     this.wrong = 0 // pages that opened but did not answer the visitor
     this.recent = [] // last opened pages: seconds each one took
@@ -212,10 +214,15 @@ export class Sim {
     this.trips = this.trips.filter((r) => r.phase !== 'gone')
 
     // After a repair the message stays until everybody has seen the good page again, and long enough to read it.
+    // The message about a new price stays in the same way. While something is broken, another message is there, so its time starts again.
+    const broken = !this.on || this.missing.size > 0
+    if (this.price !== this.lastPrice) [this.lastPrice, this.priced] = [this.price, this.time]
+    else if (this.priced !== null && broken) this.priced = this.time
+    else if (this.priced !== null && this.time - this.priced > HEAL && !this.hasOld) this.priced = null
     const hurt = this.visitors.some((v) => this.isHurt(v))
-    if (!this.on || this.missing.size) this.healing = null
+    if (broken) this.healing = null
     else if (hurt) this.healing ??= this.time
-    else if (this.healing !== null && this.time - this.healing > HEAL && !this.visitors.some((v) => this.isOld(v))) this.healing = null
+    else if (this.healing !== null && this.time - this.healing > HEAL && this.priced === null) this.healing = null
   }
 
   // This visitor has no page, only a part of it, or is just bringing home less than was asked for.
@@ -225,6 +232,11 @@ export class Sim {
 
   isOld(v) {
     return !!v.page && !v.page.error && !v.page.own && v.page.price !== this.price
+  }
+
+  // Somebody has the old price, or is just getting it.
+  get hasOld() {
+    return this.visitors.some((v) => this.isOld(v)) || this.trips.some((r) => r.phase === 'back' && r.price !== undefined && r.part === this.parts[0] && r.price !== this.price)
   }
 
   get homes() {
@@ -245,7 +257,7 @@ export class Sim {
     if (!this.on) return 'off'
     for (const part of PARTS) if (this.missing.has(part)) return `no-${part}`
     if (this.healing !== null || this.visitors.some((v) => this.isHurt(v))) return 'repaired'
-    if (this.visitors.some((v) => this.isOld(v))) return 'old'
+    if (this.priced !== null || this.price !== this.lastPrice) return 'old'
     return 'good'
   }
 }

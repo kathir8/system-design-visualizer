@@ -223,14 +223,16 @@ fieldset .four button { white-space: normal; line-height: 1.2; }
   .play { gap: 12px; }
   /* Story steps: picture, then words, then scores, so both fit on one phone screen.
      The two explanation cards already switch the picture, so the extra switch is hidden.
-     Pause and Restart stand on the right of the heading, never on the picture. The heading flows around them. */
+     Pause and Restart stand in the bar with "Next", never on the picture. */
   .story .picture { display: contents; }
   .story .stage { border-radius: 14px; overflow: hidden; }
   .story .picture-top { display: none; }
-  .story .talk { order: 1; position: relative; }
-  .story .controls { position: absolute; top: -6px; right: 0; width: 126px; gap: 0; justify-content: space-between; }
-  .story .talk h2 { text-wrap: wrap; min-height: 38px; }
-  .story .talk h2::before { content: ''; float: right; width: 130px; height: 38px; }
+  .story .talk { order: 1; }
+  .story .move { gap: 6px; }
+  .story .move button { padding: 0 12px; }
+  .story .move .controls { gap: 0; }
+  .story .move .controls button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 50px; padding: 0 4px; border: 0; background: none; font-size: .8125rem; line-height: 1.1; }
+  .story .move svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .story .score { order: 2; background: var(--paper); border-radius: 14px; }
   .picture-top { padding: 6px; flex-wrap: nowrap; }
   .picture-top .seg button { padding: 4px 10px; }
@@ -243,6 +245,14 @@ fieldset .four button { white-space: normal; line-height: 1.2; }
   .areas span { font-size: .8125rem; display: block; }
   .editor pre { font-size: .8125rem; }
 }
-/* A long topic name stays on one line, so the picture, the heading and Pause fit on the smallest phone. */
-@media (max-width: 340px) { .lesson-head h1 { font-size: 1.12rem; } }
+/* Small phones: the name of the topic stays on one line, and the whole heading of the step stands above the bar with "Next". */
+@media (max-width: 380px) { .lesson-head h1 { font-size: 1.25rem; } }
+@media (max-width: 340px) {
+  .lesson { padding-top: 6px; }
+  .lesson-head { margin-bottom: 6px; }
+  .lesson-head h1 { font-size: 1.12rem; }
+  .story { gap: 8px; }
+  .story .talk h2 { font-size: 1.35rem; }
+  .story .move { padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
