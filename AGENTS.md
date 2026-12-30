@@ -385,6 +385,13 @@ For each part:
 
 ### When ChatGPT writes a story
 
+In Codex, use the project agent `story_writer` in `.codex/agents/story-writer.toml`.
+Start a fresh session with this branch checked out so Codex can discover the agent.
+If custom agents are unavailable, follow the same file and Writer guide directly.
+
+- New story example — “Use story_writer to write Circuit breaker (circuit-breaker) and open a draft PR into cloud.”
+- Correction example — “Use story_writer to correct PR #4 using the findings below. Update the same draft.”
+
 The owner can start ChatGPT (Codex) by hand to write a story. It follows `.chatgpt/story-writer.md` and gives a draft pull request into `cloud`.
 
 - **Who writes a story never checks it.** A new Claude agent checks this story with `.chatgpt/story-checker.md`. Do not use `ask story` for it.
